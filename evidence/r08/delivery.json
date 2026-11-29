@@ -1,0 +1,33 @@
+{
+  "implementation_publication": {
+    "repository": "Misterlaleche/Caveman-Ninja-Saturn",
+    "branch": "work/r08-phases",
+    "snapshot_commit": "9802ce69b0e96fd36271a945eedefb4ce55d75bf",
+    "tree_sha": "d16a159a9e97dd90d0afe426a2a072e52a73e60b",
+    "parent_sha": "a5163cbd70c5f7acbda0ddac873d79a5019bcba9",
+    "exact_local_tree": true,
+    "previous_r07_branch_unchanged": true
+  },
+  "archives": [
+    {
+      "filename": "Caveman_Ninja_Saturn_R08_desarrollo.zip",
+      "bytes": 21123395,
+      "sha256": "8b77989c6be6ac530fd2edb783c0fac0ad6c7d6fa5bfc4a402624357a2bd867e",
+      "members": 74,
+      "storage": "private delivered archive; not included in Git",
+      "members_verified_by": "SHA256, CRC32 and size"
+    },
+    {
+      "filename": "Caveman_Ninja_R08_audio_y_pruebas.zip",
+      "bytes": 95299332,
+      "sha256": "a4904f380024f220ec606f6afe422a9c5ba9ac9044264a4b5b5aace06fc9ddcc",
+      "members": 356,
+      "storage": "private delivered archive; not included in Git",
+      "members_verified_by": "SHA256, CRC32 and size"
+    }
+  ],
+  "private_saving_confirmed": true,
+  "original_local_history": "docs/history/R08_PHASES.bundle",
+  "source_commit_in_bundle": "d7fbb83ea40b1353f4f773d72a0c659a495cec4f",
+  "scope": "Development checkpoint. Completion metadata is recorded after successful source publication and private archive saving."
+}

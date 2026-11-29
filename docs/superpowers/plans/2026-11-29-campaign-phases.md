@@ -60,7 +60,7 @@
 - [x] Run isolated native all18-effect, music and cache diagnostic; compare complete tails and inspect clean transport.
 - [x] Run representative late-phase frozen renderer and exact320x240 native/reference comparison.
 - [x] Run full regression and fresh whole-branch review; fix consequential findings.
-- [ ] Preserve private native artifacts and publish an exact-tree development branch with recovery history and explicit limits.
+- [x] Preserve private native artifacts and publish an exact-tree development branch with recovery history and explicit limits.
 
 ## Execution decisions
 
