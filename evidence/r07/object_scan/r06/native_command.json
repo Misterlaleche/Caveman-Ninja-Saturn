@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/tmp/cninja_r06_20261129/restored/project/tools/run_mednafen.py",
+    "--runtime",
+    "/tmp/cliffhanger-runtime/AppDir",
+    "--bios",
+    "/workspace/scratch/acf88856286f/project_sources/02-mpr-17933-1-.bin",
+    "--cue",
+    "/tmp/cninja_r06_20261129/bench-r06/build/CNINJA_R06.cue",
+    "--elf",
+    "/tmp/cninja_r06_20261129/bench-r06/build/CNINJA_R06.elf",
+    "--output",
+    "/tmp/cninja_r06_20261129/bench-r06/native_run",
+    "--seconds",
+    "360.0",
+    "--fast-forward",
+    "8.0",
+    "--stop-tick",
+    "1201",
+    "--retain-every",
+    "10",
+    "--require-clean-video",
+    "--require-clean-audio",
+    "--require-fx-cache"
+  ],
+  "game_key_injection": false,
+  "stop_reason": "Tick 1201 ensures the exact tick-1200 record is fully published"
+}

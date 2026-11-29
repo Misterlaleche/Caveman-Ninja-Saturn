@@ -1,0 +1,109 @@
+{
+  "date": "2026-11-29",
+  "base_commit": "ea0f98120016080a019f9383ae3a76be61432c84",
+  "candidate_implementation_commit": "726724a30a6b1979b9ada13d1af471f7aee24b57",
+  "scope": "Combined inactive-object scan and low-PC dispatch prefilter; fixed play-v1 interval ticks 600 through 1200; one run per build. Emulated Saturn clock, not host FPS.",
+  "diagnostic_only": true,
+  "physical_saturn_tested": false,
+  "full_campaign_verified": false,
+  "environment": {
+    "emulator": "Mednafen 1.32.1",
+    "sdk": "Jo Engine 2026.3",
+    "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+    "resolution": [
+      320,
+      240
+    ],
+    "timing": "NTSC",
+    "cartridge_required": false
+  },
+  "matched_inputs": {
+    "compiler_sha256": true,
+    "disc_inputs_sha256": true,
+    "effective_sdk_inputs_sha256": true,
+    "sdk_provenance": true,
+    "audio": true,
+    "cartridge_required": true,
+    "fast_polls": true,
+    "music_work_buffer_bytes": true,
+    "native_blocks": true,
+    "resolution": true,
+    "revision": true,
+    "slice_exec": true,
+    "stream_assets": true,
+    "assets_sha256": true,
+    "benchmark_script_sha256": true,
+    "extracted_digest_sha256": true,
+    "extracted_inputs_sha256": true,
+    "generated_main_sha256": true,
+    "original_main_sha256": true,
+    "input_schedule": true,
+    "rom_sha256": true,
+    "state_digest": true
+  },
+  "changed_application_inputs": {
+    "src/board.c": {
+      "r06": "838fbdd01d7029801828b7f8cb2f183cf93078bc467f29abd6e8fec56989646c",
+      "r07": "b1b40d9ac032f104432e46c730a2a6d634994f48253c59a08a274c11fc383373"
+    },
+    "src/board.h": {
+      "r06": "d31b0a2f94aa260c909b48785434453a97969a93aa0f3768ddf1768b826b1ea3",
+      "r07": "fa329770e3ae5f171c997ebb18c9382c41f3c71356fabede5cce9d324db6d603"
+    },
+    "src/native_object_scan.inc": {
+      "r06": null,
+      "r07": "ce80cbb4136e2812045138b87372bb3a5be19b852d7c76fbe20dbfc92bb4cd64"
+    },
+    "tools/native_state.py": {
+      "r06": "b7908b7d1953dd40f3bce7c5cd6a57de48548172934125378811cb51179b690c",
+      "r07": "d01f71006cb88fd6e379566b8db8f976ba5d365e2d08b5495309f0d9619c5842"
+    }
+  },
+  "performance": {
+    "mean_logic_ms_per_update": {
+      "r06": 334.11833333333334,
+      "r07": 311.8283333333333,
+      "delta": -22.29000000000002,
+      "percent_change": -6.671289114136214
+    },
+    "mean_video_ms_per_update": {
+      "r06": 44.818333333333335,
+      "r07": 45.071666666666665,
+      "delta": 0.2533333333333303,
+      "percent_change": 0.5652448774682961
+    },
+    "elapsed_ms": {
+      "r06": 230056,
+      "r07": 216790,
+      "delta": -13266,
+      "percent_change": -5.766422088534961
+    },
+    "updates_per_emulated_second": {
+      "r06": 2.6080606461035574,
+      "r07": 2.7676553346556574,
+      "delta": 0.15959468855210002,
+      "percent_change": 6.119285944923658
+    }
+  },
+  "checkpoint_digests": {
+    "600": "f04ead09",
+    "1200": "5f56553d"
+  },
+  "checkpoint_overhead_ms": {
+    "r06": 22,
+    "r07": 23
+  },
+  "candidate_final_counters": {
+    "sample_tick": 1206,
+    "object_scan": 47817,
+    "slice_fallbacks": 0,
+    "audio_underruns": 0,
+    "unsupported_audio_controls": 1,
+    "last_unsupported_audio_control_hex": "0x9d",
+    "fx_cache_peak_bytes": 128568,
+    "fx_cache_failures": 0
+  },
+  "artifacts_and_final_states_hash_verified": true,
+  "benchmark_checks_passed_each": 4,
+  "native_checks_passed_each": 17
+}

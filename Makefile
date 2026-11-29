@@ -2,7 +2,7 @@ PYTHON ?= python3
 CC ?= cc
 BUILD ?= build
 
-.PHONY: test test-fast test-native test-r04 test-r05 test-r06 host import saturn clean
+.PHONY: test test-fast test-native test-r04 test-r05 test-r06 test-r07 host import saturn clean
 
 test:
 	$(PYTHON) -m unittest discover -s tests -p 'test_*.py' -v
@@ -48,6 +48,12 @@ test-r06:
 	mkdir -p $(BUILD)/tests
 	$(CC) -std=c11 -O2 -Wall -Wextra -Werror -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_sprite.c src/board.c src/core/src/m68k/*.c -o $(BUILD)/tests/native_sprite
 	$(BUILD)/tests/native_sprite
+
+test-r07:
+	mkdir -p $(BUILD)/tests
+	$(CC) -std=c11 -O2 -Wall -Wextra -Werror -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_object_scan.c src/board.c src/core/src/m68k/*.c -o $(BUILD)/tests/native_object_scan
+	$(BUILD)/tests/native_object_scan
+	$(PYTHON) -m unittest discover -s tests -p 'test_native_counters.py' -v
 
 host:
 	mkdir -p $(BUILD)/host

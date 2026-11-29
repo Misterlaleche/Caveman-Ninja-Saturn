@@ -89,9 +89,9 @@ def inspect(path, sym, include_board=False):
               "state_sha256": hashlib.sha256(Path(path).read_bytes()).hexdigest()}
     if "board_native_iterations" in sym:
         names = ("sprite_clear", "strided_clear", "object_sort", "stage_fill", "stage_copy",
-                 "sprite_pack", "sprite_pack_flip")
+                 "sprite_pack", "sprite_pack_flip", "object_scan")
         size = getattr(sym, "sizes", {}).get("board_native_iterations")
-        if size not in (12, 20, 28):
+        if size not in (12, 20, 28, 32):
             raise ValueError("Unknown native counter array extent in ELF")
         result["native_fused_iterations"] = {
             name: at(sym["board_native_iterations"] + 4*i)

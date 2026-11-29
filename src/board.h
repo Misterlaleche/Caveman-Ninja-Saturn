@@ -39,6 +39,7 @@ extern unsigned board_poll_skipped_iterations;
 enum { CN_NATIVE_SPRITE_CLEAR, CN_NATIVE_STRIDED_CLEAR,
        CN_NATIVE_OBJECT_SORT, CN_NATIVE_STAGE_FILL, CN_NATIVE_STAGE_COPY,
        CN_NATIVE_SPRITE_PACK, CN_NATIVE_SPRITE_PACK_FLIP,
+       CN_NATIVE_OBJECT_SCAN,
        CN_NATIVE_BLOCK_COUNT };
 void board_set_native_blocks(int enabled);
 extern unsigned board_native_iterations[CN_NATIVE_BLOCK_COUNT];

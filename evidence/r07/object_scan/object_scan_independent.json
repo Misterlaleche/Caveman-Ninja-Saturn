@@ -1,0 +1,16 @@
+{
+  "scope": "All synthetic scan cases against independently restored R05 sources; CPU prefix, complete Board/BoardDevices and observer count",
+  "baseline_commit": "031ddb488b03074e54d605021ba081696216123e",
+  "equal": true,
+  "streams": {
+    "r05_generic_scan": {
+      "bytes": 300967904,
+      "sha256": "64e452749168f2be6f788d9a747e84d3716a4b118eb4189994bbad8da743defc"
+    },
+    "r07_native_scan": {
+      "bytes": 300967904,
+      "sha256": "64e452749168f2be6f788d9a747e84d3716a4b118eb4189994bbad8da743defc"
+    }
+  },
+  "test_sha256": "084e2ab4823322c71b516de16282f434e62cec8a557dc1ad185be55a887643b1"
+}

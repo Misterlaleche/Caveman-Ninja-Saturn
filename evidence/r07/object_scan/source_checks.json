@@ -1,0 +1,28 @@
+{
+  "scope": "Fresh tests for the R07 object scan/prefilter checkpoint; does not constitute retail acceptance",
+  "commands": [
+    {
+      "command": "make test",
+      "exit_code": 0,
+      "python_discovered": 138,
+      "python_passed": 137,
+      "python_skipped": 1,
+      "skip_reason": "Real Ghidra/MC68000 probe requires CN_GHIDRA_DIR and CN_GHIDRA_JDK"
+    },
+    {
+      "command": "make test-fast test-native test-r04 test-r05 test-r06 test-r07",
+      "exit_code": 0
+    }
+  ],
+  "scan_cases": 5548,
+  "scan_accelerated_cases": 4401,
+  "source_sha256": {
+    "src/board.c": "b1b40d9ac032f104432e46c730a2a6d634994f48253c59a08a274c11fc383373",
+    "src/board.h": "fa329770e3ae5f171c997ebb18c9382c41f3c71356fabede5cce9d324db6d603",
+    "src/native_object_scan.inc": "ce80cbb4136e2812045138b87372bb3a5be19b852d7c76fbe20dbfc92bb4cd64",
+    "tests/test_native_object_scan.c": "084e2ab4823322c71b516de16282f434e62cec8a557dc1ad185be55a887643b1",
+    "tools/native_state.py": "d01f71006cb88fd6e379566b8db8f976ba5d365e2d08b5495309f0d9619c5842",
+    "tests/test_native_counters.py": "b320c39d1c0deb38ebcfbbede4e6752090776a1eed628e5fec2d0a8f0036d7ca",
+    "Makefile": "e171c8221107ee386ef4932dedb66f58537de2603398228c54ca4da9607095e8"
+  }
+}

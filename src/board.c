@@ -236,6 +236,7 @@ static int execution_is_unobserved(void)
 #include "native_sort.inc"
 #include "native_stage.inc"
 #include "native_sprite.inc"
+#include "native_object_scan.inc"
 static CN_FUSION_NOINLINE int fuse_native_iterations(void)
 {
     /* Original World ver4 loops, independently decoded with Ghidra and
@@ -249,6 +250,7 @@ static CN_FUSION_NOINLINE int fuse_native_iterations(void)
     if(cpu.pc==0x25d24u)return fuse_native_object_sort();
     if(cpu.pc==0x446u || cpu.pc==0x44eu)return fuse_native_stage();
     if(cpu.pc==0x3294u || cpu.pc==0x32f0u)return fuse_native_sprite_packets();
+    if(cpu.pc==0x315au)return fuse_native_object_scan();
     if(cpu.pc==0x484u){
         /* MOVE.L #01800000,(A1); ADDA.L #8,A1; CMPA.L #1a4800,A1;
          * BNE: 20+16+14+10=60 guest cycles per interior iteration. */
@@ -330,12 +332,25 @@ static CN_FUSION_NOINLINE int fuse_poll_iterations(void)
 static int board_fuse_step(M68kCpu *unused)
 {
     (void)unused;
+    /* Most original PCs cannot enter a fused block. Reject those with one
+     * byte lookup; collisions still pass all exact-PC and safety checks. */
+    static const unsigned char entry_low_byte[256]={
+#if CN_FAST_POLLS
+        [0x48]=1,[0x5c]=1,
+#endif
+#if CN_NATIVE_BLOCKS
+        [0x84]=1,[0x14]=1,[0x24]=1,[0x46]=1,[0x4e]=1,
+        [0x94]=1,[0xf0]=1,[0x5a]=1,
+#endif
+    };
+    if(!entry_low_byte[cpu.pc&255u])return 0;
 #if CN_FAST_POLLS
     if(cpu.pc==0x1148u || cpu.pc==0x115cu)return fuse_poll_iterations();
 #endif
 #if CN_NATIVE_BLOCKS
     if(cpu.pc==0x484u || cpu.pc==0x11e14u || cpu.pc==0x25d24u ||
-       (cpu.pc&~8u)==0x446u || cpu.pc==0x3294u || cpu.pc==0x32f0u)
+       (cpu.pc&~8u)==0x446u || cpu.pc==0x3294u || cpu.pc==0x32f0u ||
+       cpu.pc==0x315au)
        return fuse_native_iterations();
 #endif
     return 0;
@@ -417,6 +432,7 @@ void board_reset(unsigned char *rom,unsigned short dip)
     prepare_native_object_sort();
     prepare_native_stage();
     prepare_native_sprite_packets();
+    prepare_native_object_scan();
     native_blocks_enabled=1;
 #endif
 #if CN_FAST_POLLS

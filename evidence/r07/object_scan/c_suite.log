@@ -1,0 +1,58 @@
+mkdir -p /tmp/cninja_r06_20261129/checks-r07/tests
+cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_FAST_POLLS=1 -I src tests/test_board.c src/board.c src/core/src/m68k/*.c -o /tmp/cninja_r06_20261129/checks-r07/tests/board_fast
+/tmp/cninja_r06_20261129/checks-r07/tests/board_fast
+poll differential: 721920 cases, 247760 actually accelerated
+poll2 differential: 1155072 cases, 347056 actually accelerated
+1877223 checks, 0 failures
+mkdir -p /tmp/cninja_r06_20261129/checks-r07/tests
+cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -I src tests/test_native_blocks.c src/board.c src/core/src/m68k/*.c -o /tmp/cninja_r06_20261129/checks-r07/tests/native_blocks
+/tmp/cninja_r06_20261129/checks-r07/tests/native_blocks
+native blocks: 224450 checks, 0 failures
+cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -I src tests/test_native_sort.c src/board.c src/core/src/m68k/*.c -o /tmp/cninja_r06_20261129/checks-r07/tests/native_sort
+/tmp/cninja_r06_20261129/checks-r07/tests/native_sort
+native sort: 363691 checks, 0 failures, 128102 accelerated comparisons
+mkdir -p /tmp/cninja_r06_20261129/checks-r07/tests
+cc -std=c11 -O2 -Wall -Wextra -Werror -I tests/disc_stub -I src tests/test_disc.c src/disc.c -o /tmp/cninja_r06_20261129/checks-r07/tests/disc
+/tmp/cninja_r06_20261129/checks-r07/tests/disc
+disc: 788 checks, 0 failures
+cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_SOUND_TEST=1 -I src tests/test_sound.c src/sound.c -o /tmp/cninja_r06_20261129/checks-r07/tests/sound
+/tmp/cninja_r06_20261129/checks-r07/tests/sound
+sound: lazy load, silent priming, ordered commands, LRU, bounded accounting, mask replacement and failure scope PASS
+cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_SATURN=1 -DCN_AUDIO=1 -I tests/audio_stub -I src tests/test_sound_native.c src/sound.c -o /tmp/cninja_r06_20261129/checks-r07/tests/sound_native
+/tmp/cninja_r06_20261129/checks-r07/tests/sound_native
+sound native contract: real payloads, silent priming, copied PCM ownership, active eviction, pointer invalidation, unsplittable-8B bound, failures and canonical IMA PASS
+cc -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_SLICE_EXEC=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -I src tests/test_slice_exec.c src/board.c src/core/src/m68k/*.c -o /tmp/cninja_r06_20261129/checks-r07/tests/slice_exec
+lto-wrapper: warning: using serial compilation of 2 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+/tmp/cninja_r06_20261129/checks-r07/tests/slice_exec
+slice executor: 99833 checks, 0 failures
+mkdir -p /tmp/cninja_r06_20261129/checks-r07/tests
+cc -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -I src tests/test_rom_fetch.c src/board.c src/core/src/m68k/*.c -o /tmp/cninja_r06_20261129/checks-r07/tests/rom_fetch
+/tmp/cninja_r06_20261129/checks-r07/tests/rom_fetch
+ROM fetch contract: 0 failures
+cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_NATIVE_BLOCKS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_stage.c src/board.c src/core/src/m68k/*.c -o /tmp/cninja_r06_20261129/checks-r07/tests/native_stage
+/tmp/cninja_r06_20261129/checks-r07/tests/native_stage
+2048 stage loop differential/guard cases passed
+cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_FAST_POLLS=1 -DCN_NATIVE_BLOCKS=1 -DCN_SLICE_EXEC=1 -I src tests/test_sort_prefix.c src/board.c src/core/src/m68k/*.c -Wl,--wrap=m68k_exec_move -o /tmp/cninja_r06_20261129/checks-r07/tests/sort_prefix
+/tmp/cninja_r06_20261129/checks-r07/tests/sort_prefix
+sort prefix: 1900 checks, 0 failures
+mkdir -p /tmp/cninja_r06_20261129/checks-r07/tests
+cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_sprite.c src/board.c src/core/src/m68k/*.c -o /tmp/cninja_r06_20261129/checks-r07/tests/native_sprite
+/tmp/cninja_r06_20261129/checks-r07/tests/native_sprite
+sprite loops: 8582 differential/guard cases passed; 3354 accelerated
+mkdir -p /tmp/cninja_r06_20261129/checks-r07/tests
+cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_object_scan.c src/board.c src/core/src/m68k/*.c -o /tmp/cninja_r06_20261129/checks-r07/tests/native_object_scan
+/tmp/cninja_r06_20261129/checks-r07/tests/native_object_scan
+object scan: 5548 differential/guard cases passed; 4401 accelerated
+python3 -m unittest discover -s tests -p 'test_native_counters.py' -v
+test_address_without_explicit_extent_is_rejected (test_native_counters.NativeCounterTests.test_address_without_explicit_extent_is_rejected) ... ok
+test_extended_stage_counters_are_read_from_exact_extent (test_native_counters.NativeCounterTests.test_extended_stage_counters_are_read_from_exact_extent) ... ok
+test_object_scan_counter_respects_eight_counter_extent (test_native_counters.NativeCounterTests.test_object_scan_counter_respects_eight_counter_extent) ... ok
+test_original_three_counters_do_not_consume_adjacent_memory (test_native_counters.NativeCounterTests.test_original_three_counters_do_not_consume_adjacent_memory) ... ok
+test_sprite_packet_counters_are_read_without_adjacent_memory (test_native_counters.NativeCounterTests.test_sprite_packet_counters_are_read_without_adjacent_memory) ... ok
+test_unknown_or_misaligned_extent_is_rejected (test_native_counters.NativeCounterTests.test_unknown_or_misaligned_extent_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.095s
+
+OK

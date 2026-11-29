@@ -1,0 +1,11 @@
+--- src/board.c
++++ board.instrumented.c
+@@ -330,6 +330,8 @@
+ static int board_fuse_step(M68kCpu *unused)
+ {
+     (void)unused;
++    extern void profile_fuse(u32 address);
++    profile_fuse(cpu.pc);
+ #if CN_FAST_POLLS
+     if(cpu.pc==0x1148u || cpu.pc==0x115cu)return fuse_poll_iterations();
+ #endif

@@ -14,7 +14,7 @@ class NativeCounterTests(unittest.TestCase):
     def inspect_count(self, size, *, omit_size=False, plain_mapping=False):
         ram = bytearray(1048576)
         struct.pack_into(">II", ram, 32, 0x434e5231, 1)
-        struct.pack_into(">8I", ram, 512, 11, 22, 33, 44, 55, 66, 77, 0xdeadbeef)
+        struct.pack_into(">9I", ram, 512, 11, 22, 33, 44, 55, 66, 77, 88, 0xdeadbeef)
         ram[0::2], ram[1::2] = ram[1::2], ram[0::2]
         key = b"WorkRAMH"
         section = bytes([len(key)]) + key + struct.pack("<I", len(ram)) + ram
@@ -49,9 +49,15 @@ class NativeCounterTests(unittest.TestCase):
                           "sprite_pack": 66, "sprite_pack_flip": 77})
 
     def test_unknown_or_misaligned_extent_is_rejected(self):
-        for size in (0, 4, 13, 16, 24, 32):
+        for size in (0, 4, 13, 16, 24, 36):
             with self.subTest(size=size), self.assertRaises(ValueError):
                 self.inspect_count(size)
+
+    def test_object_scan_counter_respects_eight_counter_extent(self):
+        self.assertEqual(self.inspect_count(32),
+                         {"sprite_clear": 11, "strided_clear": 22, "object_sort": 33,
+                          "stage_fill": 44, "stage_copy": 55, "sprite_pack": 66,
+                          "sprite_pack_flip": 77, "object_scan": 88})
 
     def test_address_without_explicit_extent_is_rejected(self):
         for incomplete in ({"omit_size": True}, {"plain_mapping": True}):

@@ -1,0 +1,144 @@
+{
+  "scope": "Read-only profiling of recovered R06 with slice execution, native blocks and fast polls enabled",
+  "input": "Original ROM and ordinary-pad campaign tape, started from board_reset; no observer or memory writes by the diagnostic",
+  "counts_caveat": "Guest instruction and static SH-2 instruction counts. No Saturn speed or FPS measurement.",
+  "windows": {
+    "600-1200": {
+      "start_completed_tick": 600,
+      "end_completed_tick": 1200,
+      "interpreted_guest_instructions": 4274392,
+      "guest_instructions_outside_rom": 0,
+      "scanline_slices": 164400,
+      "board_fuse_step_calls": 4409299,
+      "board_fuse_step_exact_candidate_pc_calls": 359612,
+      "board_fuse_step_exact_candidate_miss_share": 0.91844236,
+      "guest_instructions_rejected_by_existing_candidates_low_byte_table": 3752391,
+      "guest_instructions_rejected_when_scan_pc_is_added_to_low_byte_table": 3655692,
+      "cpu_prepare_entries": 4276792,
+      "cpu_prepare_entries_irq_nonzero": 339320,
+      "cpu_prepare_entries_cpu_stopped": 0,
+      "m68k_fetch_calls_for_extension_words": 4177778,
+      "sprite_object_scan_315a": {
+        "entries": 46200,
+        "active_entries": 5186,
+        "inactive_entries": 41014,
+        "inactive_path_guest_instructions": 369126,
+        "projected_with_positive_remaining_budget": {
+          "batches": 6184,
+          "iterations": 36049,
+          "guest_instructions_eliminated": 324441,
+          "share_of_residual_instructions": 0.07590343
+        },
+        "projected_with_more_than_90_cycles_remaining": {
+          "batches": 5937,
+          "iterations": 31160,
+          "guest_instructions_eliminated": 280440,
+          "share_of_residual_instructions": 0.06560933
+        }
+      },
+      "object_dispatch_scan_3366c": {
+        "entries": 18600,
+        "active_entries": 384,
+        "inactive_entries": 18216
+      },
+      "object_collision_scan_11e44": {
+        "entries": 19210,
+        "entries_continuing_past_first_bit_test": 4279
+      },
+      "raw_counts": "profile2_600_1200.tsv"
+    },
+    "40000-42000": {
+      "start_completed_tick": 40000,
+      "end_completed_tick": 42000,
+      "interpreted_guest_instructions": 14778000,
+      "guest_instructions_outside_rom": 0,
+      "scanline_slices": 548000,
+      "board_fuse_step_calls": 15224206,
+      "board_fuse_step_exact_candidate_pc_calls": 1208297,
+      "board_fuse_step_exact_candidate_miss_share": 0.92063317,
+      "guest_instructions_rejected_by_existing_candidates_low_byte_table": 13040925,
+      "guest_instructions_rejected_when_scan_pc_is_added_to_low_byte_table": 12732509,
+      "cpu_prepare_entries": 14784998,
+      "cpu_prepare_entries_irq_nonzero": 1092336,
+      "cpu_prepare_entries_cpu_stopped": 0,
+      "m68k_fetch_calls_for_extension_words": 14257627,
+      "sprite_object_scan_315a": {
+        "entries": 154000,
+        "active_entries": 20832,
+        "inactive_entries": 133168,
+        "inactive_path_guest_instructions": 1198512,
+        "projected_with_positive_remaining_budget": {
+          "batches": 24197,
+          "iterations": 116578,
+          "guest_instructions_eliminated": 1049202,
+          "share_of_residual_instructions": 0.07099756
+        },
+        "projected_with_more_than_90_cycles_remaining": {
+          "batches": 22729,
+          "iterations": 100758,
+          "guest_instructions_eliminated": 906822,
+          "share_of_residual_instructions": 0.06136297
+        }
+      },
+      "object_dispatch_scan_3366c": {
+        "entries": 62000,
+        "active_entries": 5934,
+        "inactive_entries": 56066
+      },
+      "object_collision_scan_11e44": {
+        "entries": 75640,
+        "entries_continuing_past_first_bit_test": 21004
+      },
+      "raw_counts": "profile2_40000_42000.tsv"
+    }
+  },
+  "guest_cycles": {
+    "sprite_object_scan_315a": {
+      "taken": 86,
+      "terminal": 90,
+      "taken_instruction_cycles": [
+        4,
+        8,
+        12,
+        8,
+        4,
+        18,
+        12,
+        10,
+        10
+      ]
+    },
+    "object_dispatch_scan_3366c": {
+      "taken": 48,
+      "terminal": 52,
+      "taken_instruction_cycles": [
+        12,
+        10,
+        16,
+        10
+      ]
+    }
+  },
+  "sh2_selector": {
+    "compiler": "Jo Engine 2026.3 SH-2 GCC 8.2.0, recovered production object link with -m2 -mb -O2 -flto and -save-temps=obj",
+    "baseline_no_candidate_path_instructions": 37,
+    "prototype_low_byte_table_reject_path_instructions": 9,
+    "excludes_callsite": true,
+    "prototype_also_contains_unselected_IRQ_precheck": true
+  },
+  "source_sha256": {
+    "src/board.c": "838fbdd01d7029801828b7f8cb2f183cf93078bc467f29abd6e8fec56989646c",
+    "src/core/src/m68k/m68k.c": "89b2ceb7d8671a7e95c618a836839ba628b92d64d79e97fd704bc8604e714289",
+    "data/regions/maincpu.bin": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+    "evidence/r06/phases/campaign_round3_pads.bin": "e700957c06c9f5f3f3ae64175ed8f436958cb6c029a9b8bc3842981815c28fd0"
+  },
+  "diagnostic_sha256": {
+    "driver.c": "2be30ffc3f490b49f5f2d37576479de3dc27bde62b1f6084835b5646737110b7",
+    "board.instrumentation.diff": "642210f42aeffd6345f063f80beb713dcd84db6b02917deaef461f6500fa779c",
+    "m68k.instrumentation.diff": "49815fbf1623f2fef0d91cca51ebd9a1bf4c433113a62533555fac36fbc52952",
+    "cycle_probe.c": "6a6ff81bfd550c0022aefd36f269d877d80075ecaf422d2e73f74d28bab923d5",
+    "sh2_trial_board.diff": "566ea07a929419f2ae5016ad681b0240fbd6193ea9b1271809509f97a783e489",
+    "sh2_trial_m68k.diff": "e5ec45e9eb7b30901afa5a3a6ed7c59d8435b8727ab08ef0fc1372e1155dc80b"
+  },
+  "sprite_scan_interpreted_tail": "The numeric fault_pc survives MOVEQ. The >90-cycle reserve reaches the next original BTST in 66 cycles and restores fault_pc=0x316e even when the next object is active. Using only a positive remainder would require reproducing the numeric latch explicitly."
+}

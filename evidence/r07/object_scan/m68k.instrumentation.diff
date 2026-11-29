@@ -1,0 +1,29 @@
+--- src/core/src/m68k/m68k.c
++++ m68k.instrumented.c
+@@ -423,6 +423,8 @@
+ }
+ 
+ u16 m68k_fetch(M68kCpu* cpu) {
++    extern void profile_fetch(void);
++    profile_fetch();
+     set_fc(cpu, true);
+     u32 raw_fetch_addr = cpu->pc;
+     u32 fetch_addr = mask_address_24(raw_fetch_addr);
+@@ -1007,6 +1009,8 @@
+ /* Pre-instruction observers run before single stepping installs its recovery
+  * target, preserving the original entry's ordering and observer behavior. */
+ M68K_STEP_INLINE bool m68k_prepare_step(M68kCpu* cpu, bool check_exceptions, bool *trace_active) {
++    extern void profile_prepare(M68kCpu *cpu);
++    profile_prepare(cpu);
+     // These are re-entrancy guards for access helpers, not architectural state.
+     cpu->exception_thrown = 0;
+     cpu->in_address_error = false;
+@@ -1067,6 +1071,8 @@
+         return;
+     }
+     cpu->ir = opcode;
++    extern void profile_opcode(M68kCpu *cpu, u32 address, u16 opcode);
++    profile_opcode(cpu, address, opcode);
+     int cycles = 4;
+ 
+     /* Select a major opcode family once. Its original body and guest

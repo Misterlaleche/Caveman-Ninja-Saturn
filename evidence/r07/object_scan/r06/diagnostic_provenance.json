@@ -1,0 +1,23 @@
+{
+  "assets_path": "/tmp/cninja_r06_20261129/restored/project/data/graphics/GRAPH.BIN",
+  "assets_sha256": "81c833df8f0e0092b48fa8384a83ed05b12cf39c1a1652d1726b958eb9b214cf",
+  "benchmark_script_sha256": "10d2af32574c0e06a5ac921893dfc990ae72902d606bee973931857c9344e936",
+  "copied_and_modified_files": [
+    "src/main.c"
+  ],
+  "diagnostic_only": true,
+  "emulated_memory_writes": false,
+  "extracted_digest_sha256": "56931c6294cdbe99809e5b18fa198c06cd6206ed78301da087d8cd972ee9110f",
+  "extracted_inputs_sha256": "2a0ea913a8cd3fb5acc56e5f76ab79a9b31b69320e6bf530a09bc9ee1603ce77",
+  "generated_main_sha256": "e0148d47b63009be95e7fd50ce91d2caff655870b93a9408fbb3328a9312d0dd",
+  "generated_source": "/tmp/cninja_r06_20261129/bench-r06/generated_source",
+  "graphics_mode": "stream",
+  "input_schedule": "host_runner play-v1",
+  "original_main_sha256": "6d13b42a9f6926b17df92aee549f4d0c9993f6c30a3a9ddaeb5406a20d5c482c",
+  "other_source_files": "read-only links",
+  "rom_patches": false,
+  "rom_sha256": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+  "source": "/tmp/cninja_r06_20261129/restored/project",
+  "state_digest": "fnv1a32-cpu-board-devices-v2",
+  "state_loads": false
+}

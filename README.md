@@ -1,6 +1,8 @@
 # Caveman Ninja para Sega Saturn
 
-Port en desarrollo de **Caveman Ninja / Joe & Mac, World ver. 4**, a **320 × 240 NTSC**, con Jo Engine **2026.3**. Este repositorio recoge el código y las herramientas de **R06**, incluida la ampliación de audio y las nuevas rutinas de sprites.
+Port en desarrollo de **Caveman Ninja / Joe & Mac, World ver. 4**, a **320 × 240 NTSC**, con Jo Engine **2026.3**. Esta rama contiene el primer avance de rendimiento de **R07** sobre R06: recorrido de objetos inactivos y filtro del selector de rutinas nativas.
+
+**Resultado medido:** −6,67 % de tiempo de lógica y +6,12 % de actualizaciones por segundo en el ensayo fijo de Saturn emulada entre los ticks 600 y 1.200. [Estado de R07, pruebas y alcance](docs/STATUS_R07.md).
 
 **R06 sigue pendiente de aceptación como entrega jugable.** La velocidad todavía es insuficiente para jugar con normalidad. La campaña completa y la ejecución en una Saturn física no están verificadas. [Estado técnico y pruebas pendientes](docs/STATUS_R06.md)
 
@@ -43,10 +45,11 @@ La asignación es la misma para ambos puertos. Pulsa **C** y después **Start**.
 - `tests/`: pruebas de CPU, rutinas, audio, memoria y formatos.
 - `data/audio/`: catálogo y manifiesto de los recursos preparados.
 - `evidence/r06/`: informes y material seleccionado de las comprobaciones de R06.
-- [Estado de R06](docs/STATUS_R06.md), [construcción](docs/BUILD.md) y [atribuciones](THIRD_PARTY.md).
+- `evidence/r07/object_scan/`: equivalencia independiente, perfiles y comparación nativa de este avance.
+- [Estado de R07](docs/STATUS_R07.md), [estado de R06](docs/STATUS_R06.md), [construcción](docs/BUILD.md) y [atribuciones](THIRD_PARTY.md).
 - [Historial original R01–R05 y restauración de sus commits](docs/history/RESTORE.md).
 
-Los informes históricos conservan el alcance y la identidad de sus ensayos. Tras el reinicio del entorno de desarrollo se perdieron compilaciones, estados nativos y grabaciones temporales; esos ensayos deben repetirse antes de aceptar el disco R06. Las pruebas de componentes conservadas no sustituyen esa validación final.
+Los informes históricos conservan el alcance y la identidad de sus ensayos. El 29 de noviembre de 2026 se reconstruyó R06 y se repitió su ensayo fijo de rendimiento para compararlo con este avance de R07. Las compilaciones de diagnóstico y sus estados exactos se han conservado. Esta comparación y las pruebas de componentes no sustituyen la validación final de la campaña ni del disco jugable.
 
 ## Atribuciones
 

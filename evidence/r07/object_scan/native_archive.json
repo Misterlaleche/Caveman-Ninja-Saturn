@@ -1,0 +1,21 @@
+{
+  "filename": "Caveman_Ninja_R07_Evidencia_Nativa_20261129.zip",
+  "bytes": 62332987,
+  "sha256": "24468bec562496d9d7fa85ab83d2cb6075ca76f042b197d2d4a33b76454eb841",
+  "members": 436,
+  "manifest_entries": 435,
+  "private": true,
+  "diagnostic_only": true,
+  "retained": [
+    "R06 and candidate BIN/CUE, ELF/RAW/MAP",
+    "Build receipts, commands, diagnostic main and diff",
+    "Native checkpoints, board JSON, observations, screenshots, config and saves",
+    "Independent generic R06 host events and report"
+  ],
+  "omitted": [
+    "ISO duplicates: exact recovery from BIN verified and documented",
+    "CD staging and compiled objects",
+    "SDK, BIOS, emulator runtime, full source repository"
+  ],
+  "verification": "Every ZIP member CRC and manifest size/SHA256 checked; build artifacts and final states match original reports; both original ISOs recover byte-for-byte from BIN"
+}

@@ -82,7 +82,7 @@ make host
 La suite completa, con los recursos y evidencias externas que necesita cada prueba, se solicita mediante:
 
 ```sh
-make test test-fast test-native test-r04 test-r05 test-r06
+make test test-fast test-native test-r04 test-r05 test-r06 test-r07
 ```
 
 No toda la suite funciona en un clon que solo contenga código. Algunas pruebas consumen ROM importada, PCM, capturas originales, SDK o una base R05 independiente. La ausencia de esas entradas es una dependencia pendiente, no una prueba aprobada. Las conversiones y comprobaciones de formas de onda pueden consumir bastante memoria; conviene ejecutarlas por separado del emulador en entornos limitados.

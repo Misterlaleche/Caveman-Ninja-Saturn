@@ -1,0 +1,20 @@
+--- src/core/src/m68k/m68k.c
++++ m68k.irq-trial.c
+@@ -1017,7 +1017,7 @@
+     cpu->fault_trap_active = false;
+ 
+     if (cpu->stopped) {
+-        if (check_exceptions && check_interrupts(cpu)) {
++        if (check_exceptions && cpu->irq_level && check_interrupts(cpu)) {
+             cpu->cycles_remaining -= 44;
+             return false;
+         }
+@@ -1025,7 +1025,7 @@
+         return false;
+     }
+ 
+-    if (check_exceptions && check_interrupts(cpu)) {
++    if (check_exceptions && cpu->irq_level && check_interrupts(cpu)) {
+         cpu->cycles_remaining -= 44;
+         return false;
+     }

@@ -1,0 +1,14 @@
+--- src/board.c
++++ board.prefilter-trial.c
+@@ -330,6 +330,11 @@
+ static int board_fuse_step(M68kCpu *unused)
+ {
+     (void)unused;
++    static const unsigned char may_fuse[256]={
++        [0x48]=1,[0x5c]=1,[0x84]=1,[0x14]=1,[0x24]=1,
++        [0x46]=1,[0x4e]=1,[0x94]=1,[0xf0]=1
++    };
++    if(!may_fuse[cpu.pc&0xffu])return 0;
+ #if CN_FAST_POLLS
+     if(cpu.pc==0x1148u || cpu.pc==0x115cu)return fuse_poll_iterations();
+ #endif
