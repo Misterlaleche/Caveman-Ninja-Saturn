@@ -1,0 +1,233 @@
+{
+  "scope": "Read-only catalogue comparison against main-board ordered sound requests through completed tick130000. Requests establish neither PCM playback nor audible identity.",
+  "through_tick": 130000,
+  "tape_sha256": "365f96a4e61761c0630e2ca95cd639703aa3fc9415907a954f3b22ce4439d2cc",
+  "source_event_log": "/tmp/cninja_r06_20261129/investigation-phases-progress/round5_try31.events",
+  "source_event_log_sha256": "faa047b25af7ae7ffe6a2c7feb2116f5f792d2ece2f2b40fb59c6cb57b6d2fcf",
+  "manifest_sha256": "906052f1e264691ea437c01aca54234a48231905789add0ffa84e9f7f4ea6ed9",
+  "missing_effect_count": 18,
+  "missing_effect_commands": [
+    31,
+    38,
+    41,
+    48,
+    60,
+    61,
+    67,
+    82,
+    83,
+    84,
+    90,
+    91,
+    93,
+    94,
+    95,
+    96,
+    99,
+    100
+  ],
+  "missing_effect_hex": [
+    "1F",
+    "26",
+    "29",
+    "30",
+    "3C",
+    "3D",
+    "43",
+    "52",
+    "53",
+    "54",
+    "5A",
+    "5B",
+    "5D",
+    "5E",
+    "5F",
+    "60",
+    "63",
+    "64"
+  ],
+  "missing_effects": [
+    {
+      "command": "1f",
+      "label": "",
+      "count": 7,
+      "first_tick": 52544,
+      "scenes": [
+        "18"
+      ]
+    },
+    {
+      "command": "26",
+      "label": "F_jimen",
+      "count": 4,
+      "first_tick": 75663,
+      "scenes": [
+        "1c",
+        "20"
+      ]
+    },
+    {
+      "command": "29",
+      "label": "",
+      "count": 66,
+      "first_tick": 58547,
+      "scenes": [
+        "18"
+      ]
+    },
+    {
+      "command": "30",
+      "label": "",
+      "count": 21,
+      "first_tick": 44918,
+      "scenes": [
+        "10"
+      ]
+    },
+    {
+      "command": "3c",
+      "label": "",
+      "count": 29,
+      "first_tick": 59146,
+      "scenes": [
+        "18"
+      ]
+    },
+    {
+      "command": "3d",
+      "label": "",
+      "count": 16,
+      "first_tick": 84392,
+      "scenes": [
+        "28"
+      ]
+    },
+    {
+      "command": "43",
+      "label": "",
+      "count": 1,
+      "first_tick": 121794,
+      "scenes": [
+        "38"
+      ]
+    },
+    {
+      "command": "52",
+      "label": "t_maru",
+      "count": 10,
+      "first_tick": 77291,
+      "scenes": [
+        "20"
+      ]
+    },
+    {
+      "command": "53",
+      "label": "",
+      "count": 15,
+      "first_tick": 90833,
+      "scenes": [
+        "2c"
+      ]
+    },
+    {
+      "command": "54",
+      "label": "b_haku",
+      "count": 40,
+      "first_tick": 112540,
+      "scenes": [
+        "38"
+      ]
+    },
+    {
+      "command": "5a",
+      "label": "kamina",
+      "count": 16,
+      "first_tick": 88598,
+      "scenes": [
+        "2c",
+        "34"
+      ]
+    },
+    {
+      "command": "5b",
+      "label": "b_hit",
+      "count": 1,
+      "first_tick": 53900,
+      "scenes": [
+        "18"
+      ]
+    },
+    {
+      "command": "5d",
+      "label": "buki",
+      "count": 7,
+      "first_tick": 42585,
+      "scenes": [
+        "10",
+        "18",
+        "1c",
+        "2c"
+      ]
+    },
+    {
+      "command": "5e",
+      "label": "",
+      "count": 4,
+      "first_tick": 77158,
+      "scenes": [
+        "20"
+      ]
+    },
+    {
+      "command": "5f",
+      "label": "",
+      "count": 2,
+      "first_tick": 80859,
+      "scenes": [
+        "20"
+      ]
+    },
+    {
+      "command": "60",
+      "label": "",
+      "count": 21,
+      "first_tick": 88564,
+      "scenes": [
+        "2c",
+        "34"
+      ]
+    },
+    {
+      "command": "63",
+      "label": "attack",
+      "count": 105,
+      "first_tick": 80972,
+      "scenes": [
+        "20",
+        "38"
+      ]
+    },
+    {
+      "command": "64",
+      "label": "",
+      "count": 13,
+      "first_tick": 57085,
+      "scenes": [
+        "18",
+        "2c",
+        "34"
+      ]
+    }
+  ],
+  "driver_control_requests": [
+    {
+      "command": "9d",
+      "label": null,
+      "count": 1,
+      "first_tick": 1,
+      "scenes": [
+        "00"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "format_version": 3,
+  "format_version": 4,
   "source_game": "cninja World ver 4",
   "audio_rom_sha256": "ed6e991f508c4c5d87e96b69489b4392752643cc2c599dd866ee8f65937fe125",
   "descriptors": [
@@ -1646,6 +1646,52 @@
       "cache_heap_upper_bytes": 16560
     },
     {
+      "command": 31,
+      "hex": "1F",
+      "pointer": 45240,
+      "voice_mask": 4096,
+      "label": "",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd1F/out.wav",
+      "source_sha256": "d569f82fda5f22b8111f3b48edfd1dc3499fe03c61d98c13bef1140838415102",
+      "receipt_member": "masters/cmd1F/receipt.json",
+      "receipt_sha256": "95a5eecdfff2384ea13cf54da2c68ae4b79ccaf944a3cd3aa349c221f1b2609b",
+      "commands_sha256": "9d558915952c6d89066ddb7bdd32f6e78d80d325b98fe3287d2f4d3339fb5be4",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 31,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 120810,
+      "observed_silent_tail_seconds": 17.880544217687074,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F1F.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd1F/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 52644,
+      "bytes": 105288,
+      "loop": false,
+      "block_align": 0,
+      "duration": 1.1937414965986395,
+      "sha256": "22674c90b0cd014f7809a2ec744805d8ef788c33acf7a1548825e76c7f0bb986",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "resample_roundtrip_snr_db": null,
+      "resident_bytes": 0,
+      "aligned_bytes": 105312,
+      "cache_allocation_bytes": 105320,
+      "cache_heap_upper_bytes": 105328
+    },
+    {
       "command": 32,
       "hex": "20",
       "pointer": 45249,
@@ -1846,6 +1892,52 @@
       "cache_heap_upper_bytes": 4016
     },
     {
+      "command": 38,
+      "hex": "26",
+      "pointer": 43948,
+      "voice_mask": 8192,
+      "label": "F_jimen",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd26/out.wav",
+      "source_sha256": "7bcf3ebc40463c45285eabd56ccddbf75ea7bbf5938d64f828849065151dd065",
+      "receipt_member": "masters/cmd26/receipt.json",
+      "receipt_sha256": "25ae9f23449b06152ddbbe21961a7536509aff3e28f505f85fb96ae5f1991287",
+      "commands_sha256": "66e8ad48c0bde0167765b5ee09b5e01290e09e2b4c6c65ea9e3da7031d5b71e5",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 38,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 100602,
+      "observed_silent_tail_seconds": 18.33877551020408,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F26.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd26/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 32000,
+      "bits": 16,
+      "frames": 23537,
+      "bytes": 47074,
+      "loop": false,
+      "block_align": 0,
+      "duration": 0.73553125,
+      "sha256": "ddfbd7203a57f20d1d0e2e0a9a213ed66b46a7a1bb9e829b1523648e0fd6a0e2",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 0.04262002930622938,
+      "resample_roundtrip_snr_db": 33.63246494111031,
+      "resident_bytes": 0,
+      "aligned_bytes": 47104,
+      "cache_allocation_bytes": 47112,
+      "cache_heap_upper_bytes": 47120
+    },
+    {
       "command": 39,
       "hex": "27",
       "pointer": 43848,
@@ -1888,6 +1980,52 @@
       "aligned_bytes": 40608,
       "cache_allocation_bytes": 40616,
       "cache_heap_upper_bytes": 40624
+    },
+    {
+      "command": 41,
+      "hex": "29",
+      "pointer": 45294,
+      "voice_mask": 4096,
+      "label": "",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd29/out.wav",
+      "source_sha256": "eaa60cabe114405b2a3ebc3cb0945f15deb20aa0e9510b623187411e27fbbb60",
+      "receipt_member": "masters/cmd29/receipt.json",
+      "receipt_sha256": "0043d28b09921e763a6df17546cc822092b0f8694947844baa4857a918c5afe1",
+      "commands_sha256": "2ac3c0c9b871e644b434440ca40c1aa747432a7150ec118532670d16a3dccbf8",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 41,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 115039,
+      "observed_silent_tail_seconds": 18.01140589569161,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F29.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd29/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 46873,
+      "bytes": 93746,
+      "loop": false,
+      "block_align": 0,
+      "duration": 1.0628798185941044,
+      "sha256": "6d77523bfe8f601ca2caaf4670cdc0260e31e7e3cebb90043b0450fa7db4a9fd",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "resample_roundtrip_snr_db": null,
+      "resident_bytes": 0,
+      "aligned_bytes": 93760,
+      "cache_allocation_bytes": 93768,
+      "cache_heap_upper_bytes": 93776
     },
     {
       "command": 42,
@@ -2044,6 +2182,52 @@
       "aligned_bytes": 52128,
       "cache_allocation_bytes": 52136,
       "cache_heap_upper_bytes": 52144
+    },
+    {
+      "command": 48,
+      "hex": "30",
+      "pointer": 45339,
+      "voice_mask": 4096,
+      "label": "",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd30/out.wav",
+      "source_sha256": "8af5f2eaa0d997a194cbd6a4881474f02b1a08317e1251027e5165fe8107558a",
+      "receipt_member": "masters/cmd30/receipt.json",
+      "receipt_sha256": "6886ef43b66b99ff7d1855a5fd06fe137be4f4232d9314f708315f065b600f7c",
+      "commands_sha256": "b159bd938953f52357256b30c68614afa6f448165c99f6d890dac990f0e994ed",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 48,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 95039,
+      "observed_silent_tail_seconds": 18.464920634920635,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F30.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd30/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 26873,
+      "bytes": 53746,
+      "loop": false,
+      "block_align": 0,
+      "duration": 0.6093650793650793,
+      "sha256": "71fcf76d9cdc9776d548572b966d89f1519dc108e9c97ed8e7318ccc19ed5d3a",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "resample_roundtrip_snr_db": null,
+      "resident_bytes": 0,
+      "aligned_bytes": 53760,
+      "cache_allocation_bytes": 53768,
+      "cache_heap_upper_bytes": 53776
     },
     {
       "command": 52,
@@ -2310,6 +2494,98 @@
       "cache_heap_upper_bytes": 74352
     },
     {
+      "command": 60,
+      "hex": "3C",
+      "pointer": 45447,
+      "voice_mask": 4096,
+      "label": "",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd3C/out.wav",
+      "source_sha256": "c0abcd9ea525081d60aa90a42673326598fa39defe9510730411b2dd72554dd5",
+      "receipt_member": "masters/cmd3C/receipt.json",
+      "receipt_sha256": "b77531ce3b240646cd246ac83c2bf8233bfd0fe7c7f124e42c44d982bf43f999",
+      "commands_sha256": "ad1bd12d222e3ad32ec7d3a91c58111a013487ef8ab2d5d29857043cb9129af3",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 60,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 152045,
+      "observed_silent_tail_seconds": 17.172267573696146,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F3C.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd3C/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 22050,
+      "bits": 16,
+      "frames": 41940,
+      "bytes": 83880,
+      "loop": false,
+      "block_align": 0,
+      "duration": 1.9020408163265305,
+      "sha256": "af5e8fc827a11fc67345f4b02f24fe75a780e00dce5ea2cd621b9ea907786819",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 0.7188265165762463,
+      "resample_roundtrip_snr_db": 21.3180155784959,
+      "resident_bytes": 0,
+      "aligned_bytes": 83904,
+      "cache_allocation_bytes": 83912,
+      "cache_heap_upper_bytes": 83920
+    },
+    {
+      "command": 61,
+      "hex": "3D",
+      "pointer": 45544,
+      "voice_mask": 4096,
+      "label": "",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd3D/out.wav",
+      "source_sha256": "0d3b719980ee4d0c0cf50e31818dcd4849ce1a84e561accf096269be7be6c852",
+      "receipt_member": "masters/cmd3D/receipt.json",
+      "receipt_sha256": "fc34a7e15dfcce0cfa6651c467fcc640f5a920f7e61784eb18ad118e6cb03739",
+      "commands_sha256": "2e859ede6d719e8850819bac9e446027a8f9eab1b0c5fe3771e8a7f3bd0c086b",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 61,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 134282,
+      "observed_silent_tail_seconds": 17.575056689342404,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F3D.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd3D/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 32000,
+      "bits": 16,
+      "frames": 47976,
+      "bytes": 95952,
+      "loop": false,
+      "block_align": 0,
+      "duration": 1.49925,
+      "sha256": "7120eafbaf9634926c95e00f98a0aaaeab1bd78352eb3ce062df7b945b4b60a7",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 0.35202416105504547,
+      "resample_roundtrip_snr_db": 24.948721082377844,
+      "resident_bytes": 0,
+      "aligned_bytes": 95968,
+      "cache_allocation_bytes": 95976,
+      "cache_heap_upper_bytes": 95984
+    },
+    {
       "command": 62,
       "hex": "3E",
       "pointer": 45465,
@@ -2430,6 +2706,52 @@
       "aligned_bytes": 32704,
       "cache_allocation_bytes": 32712,
       "cache_heap_upper_bytes": 32720
+    },
+    {
+      "command": 67,
+      "hex": "43",
+      "pointer": 45483,
+      "voice_mask": 4096,
+      "label": "",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd43/out.wav",
+      "source_sha256": "e6a1eed2b2d9afda33e2bfc2a8f52520a23abc266497073fb17d59493590b950",
+      "receipt_member": "masters/cmd43/receipt.json",
+      "receipt_sha256": "a096d009fc39bda13beaa6290a1343914b8350ef5f5f9b65cee95d8af125cb24",
+      "commands_sha256": "6381b5c3c3e35b8b8fa55d7a8216895b92779a9647b938935582b9a0e80e92cf",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 67,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 152045,
+      "observed_silent_tail_seconds": 17.172267573696146,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F43.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd43/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 22050,
+      "bits": 16,
+      "frames": 41940,
+      "bytes": 83880,
+      "loop": false,
+      "block_align": 0,
+      "duration": 1.9020408163265305,
+      "sha256": "51c962780fcbc12eaad8d6d50a93287c4c66cb0bd3ee0a410b22fa8a0a55e2a0",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 0.94741300296676,
+      "resample_roundtrip_snr_db": 20.104365958669263,
+      "resident_bytes": 0,
+      "aligned_bytes": 83904,
+      "cache_allocation_bytes": 83912,
+      "cache_heap_upper_bytes": 83920
     },
     {
       "command": 68,
@@ -2788,6 +3110,144 @@
       "cache_heap_upper_bytes": 33360
     },
     {
+      "command": 82,
+      "hex": "52",
+      "pointer": 44495,
+      "voice_mask": 49152,
+      "label": "t_maru",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd52/out.wav",
+      "source_sha256": "f84feb0b061bbd32c4e1ee63cfc4ffeb087b1f1de7e8aa93b61fcc6e4f4f0572",
+      "receipt_member": "masters/cmd52/receipt.json",
+      "receipt_sha256": "441d758370e74eccf3a3606c7de68016da8f945e30ae54678b069b0e022f9ee1",
+      "commands_sha256": "dd4432f7d3bae3d1c7d247774c62ac1e8f0c03d1d872bfd7aded58266e65fa08",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 82,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 104143,
+      "observed_silent_tail_seconds": 18.25848072562358,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F52.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd52/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 35977,
+      "bytes": 71954,
+      "loop": false,
+      "block_align": 0,
+      "duration": 0.8158049886621315,
+      "sha256": "868e6e3ea0b4057a27e1bedf0561922c01d87ceb8051a3c55b9b6159ffc8126c",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "resample_roundtrip_snr_db": null,
+      "resident_bytes": 0,
+      "aligned_bytes": 71968,
+      "cache_allocation_bytes": 71976,
+      "cache_heap_upper_bytes": 71984
+    },
+    {
+      "command": 83,
+      "hex": "53",
+      "pointer": 45571,
+      "voice_mask": 4096,
+      "label": "",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd53/out.wav",
+      "source_sha256": "223b159e4f4953c9e73311c508b7b126f5f802e02c8cb073f7344eaa2737a991",
+      "receipt_member": "masters/cmd53/receipt.json",
+      "receipt_sha256": "d21be056dfc83acdf1478980a4d08abe84ab66cca7341d5e34647adf76ef5c06",
+      "commands_sha256": "2099e9829fe487fe46700ff797aabfd4778ffec541e59f4b93a4cf73a524709a",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 83,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 102457,
+      "observed_silent_tail_seconds": 18.29671201814059,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F53.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd53/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 34291,
+      "bytes": 68582,
+      "loop": false,
+      "block_align": 0,
+      "duration": 0.7775736961451247,
+      "sha256": "1852445f4367f4615a728f550a7caa3750394787cba26a8ea35fcd05cd4669ed",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "resample_roundtrip_snr_db": null,
+      "resident_bytes": 0,
+      "aligned_bytes": 68608,
+      "cache_allocation_bytes": 68616,
+      "cache_heap_upper_bytes": 68624
+    },
+    {
+      "command": 84,
+      "hex": "54",
+      "pointer": 44692,
+      "voice_mask": 16384,
+      "label": "b_haku",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd54/out.wav",
+      "source_sha256": "7c85961d38c74d197277ec4e2f3517444f80458daa78c8642dffe4f08b218149",
+      "receipt_member": "masters/cmd54/receipt.json",
+      "receipt_sha256": "0edb94e11401a333560ea71de57a486fb9179ff6cd7901bedd7f33032e094df6",
+      "commands_sha256": "990b6d99708d10759c386270e06475dfd05ff1f1d98956edf9a75dc0bdd5d52f",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 84,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 82563,
+      "observed_silent_tail_seconds": 18.7478231292517,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F54.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd54/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 14397,
+      "bytes": 28794,
+      "loop": false,
+      "block_align": 0,
+      "duration": 0.3264625850340136,
+      "sha256": "d5e10f1a969f025d6691cc22d585562b28780b69ce44b0d4c13257689c8a7de1",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "resample_roundtrip_snr_db": null,
+      "resident_bytes": 0,
+      "aligned_bytes": 28800,
+      "cache_allocation_bytes": 28808,
+      "cache_heap_upper_bytes": 28816
+    },
+    {
       "command": 86,
       "hex": "56",
       "pointer": 44857,
@@ -2876,6 +3336,282 @@
       "cache_heap_upper_bytes": 54928
     },
     {
+      "command": 90,
+      "hex": "5A",
+      "pointer": 44954,
+      "voice_mask": 8192,
+      "label": "kamina",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd5A/out.wav",
+      "source_sha256": "85dc4cee26ac6ce27e9f91ba5acfe12b19dd6417a188a4de645288fac2ab8efa",
+      "receipt_member": "masters/cmd5A/receipt.json",
+      "receipt_sha256": "d09a0681a0b43a8f9dc915f6737ee2534462fe090e482c2d194dcecb8d1037f6",
+      "commands_sha256": "0b563bb4a27c2afdd7cfbce4882606f3ffa19f3a0ecd56e36df8c027cefed27f",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 90,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 147921,
+      "observed_silent_tail_seconds": 17.26578231292517,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F5A.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd5A/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 16000,
+      "bits": 16,
+      "frames": 28937,
+      "bytes": 57874,
+      "loop": false,
+      "block_align": 0,
+      "duration": 1.8085625,
+      "sha256": "7d9a7fcfe2f9d1d1ffc00741bf1ebc6dab3ba71e0c298b68df715a7bb185ba8c",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 4.810874427895788,
+      "resample_roundtrip_snr_db": 13.030664418991723,
+      "resident_bytes": 0,
+      "aligned_bytes": 57888,
+      "cache_allocation_bytes": 57896,
+      "cache_heap_upper_bytes": 57904
+    },
+    {
+      "command": 91,
+      "hex": "5B",
+      "pointer": 44992,
+      "voice_mask": 8192,
+      "label": "b_hit",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd5B/out.wav",
+      "source_sha256": "b061508b9f90402ea56f8cef8fb7360062ad8ff049975bdf8a2518ee35fadaa5",
+      "receipt_member": "masters/cmd5B/receipt.json",
+      "receipt_sha256": "fd64467ac2e799d0f95e3e0402f5fb7b5c306326b30222e517e3e283304a6b33",
+      "commands_sha256": "910cd5398b1f1af3687337ec3a5be9934ca70570a8caa2602e86b702d08604ab",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 91,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 81591,
+      "observed_silent_tail_seconds": 18.76986394557823,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F5B.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd5B/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 13425,
+      "bytes": 26850,
+      "loop": false,
+      "block_align": 0,
+      "duration": 0.304421768707483,
+      "sha256": "4784376cc913c6690cca7ef61767422d48507178fb4a4e09fad5aa61200f88e1",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "resample_roundtrip_snr_db": null,
+      "resident_bytes": 0,
+      "aligned_bytes": 26880,
+      "cache_allocation_bytes": 26888,
+      "cache_heap_upper_bytes": 26896
+    },
+    {
+      "command": 93,
+      "hex": "5D",
+      "pointer": 44198,
+      "voice_mask": 24576,
+      "label": "buki",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd5D/out.wav",
+      "source_sha256": "11b34e911d990bd4936e8e5ef6201c58aded155414e606caaecb2ac0543ea174",
+      "receipt_member": "masters/cmd5D/receipt.json",
+      "receipt_sha256": "2297705894ac4e0f337785cda3a7a78381496dac9f0272bf41519c84f96d0e81",
+      "commands_sha256": "474515181f14f614ed0e6ad808cb3bedc942297f94520640784d883363fc799b",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 93,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 100932,
+      "observed_silent_tail_seconds": 18.3312925170068,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F5D.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd5D/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 32766,
+      "bytes": 65532,
+      "loop": false,
+      "block_align": 0,
+      "duration": 0.7429931972789116,
+      "sha256": "3b5e5ebf3fbc0b6ea4280eb4c55ce8381d007572708addf2737ddf31eafc8132",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "resample_roundtrip_snr_db": null,
+      "resident_bytes": 0,
+      "aligned_bytes": 65536,
+      "cache_allocation_bytes": 65544,
+      "cache_heap_upper_bytes": 65552
+    },
+    {
+      "command": 94,
+      "hex": "5E",
+      "pointer": 45526,
+      "voice_mask": 4096,
+      "label": "",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd5E/out.wav",
+      "source_sha256": "f3756cdf7c6b6ac5c7644db9723b3d65dd3de1bca4f1872f7ee993354b56ac6b",
+      "receipt_member": "masters/cmd5E/receipt.json",
+      "receipt_sha256": "104fa0e043f04463aa8c5f14f81abd068b8b9a6e56095d00d76eacfc398bf6e8",
+      "commands_sha256": "064b0940c47a76946638c32b87a9f65137f1e3f39829de463766f846915963b3",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 94,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 125389,
+      "observed_silent_tail_seconds": 17.77671201814059,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F5E.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd5E/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 32000,
+      "bits": 16,
+      "frames": 41523,
+      "bytes": 83046,
+      "loop": false,
+      "block_align": 0,
+      "duration": 1.29759375,
+      "sha256": "975c2b3b9dc8325d210c9ecf5921e08ea2fe7944e1cabed96655d581fe4960ee",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 0.2579015093824355,
+      "resample_roundtrip_snr_db": 25.65748274607957,
+      "resident_bytes": 0,
+      "aligned_bytes": 83072,
+      "cache_allocation_bytes": 83080,
+      "cache_heap_upper_bytes": 83088
+    },
+    {
+      "command": 95,
+      "hex": "5F",
+      "pointer": 45535,
+      "voice_mask": 4096,
+      "label": "",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd5F/out.wav",
+      "source_sha256": "f23b5da65ef0175a13bbc7ca538757f42d08bc1bae60d024bd090a1534a431e9",
+      "receipt_member": "masters/cmd5F/receipt.json",
+      "receipt_sha256": "dd564251d663143f011f00260997a01fb4d784f881a54f000567e4cd2384e57c",
+      "commands_sha256": "c4fe931892351cd1dc9359cfd471e719dabac650dab6e68001ad1bea02003192",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 95,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 106898,
+      "observed_silent_tail_seconds": 18.196009070294785,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F5F.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd5F/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 38732,
+      "bytes": 77464,
+      "loop": false,
+      "block_align": 0,
+      "duration": 0.8782766439909298,
+      "sha256": "d627a8054a4298d02c2ff8b59d56d1de379c9713ce2a2ab1e40b35effaff12ee",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "resample_roundtrip_snr_db": null,
+      "resident_bytes": 0,
+      "aligned_bytes": 77472,
+      "cache_allocation_bytes": 77480,
+      "cache_heap_upper_bytes": 77488
+    },
+    {
+      "command": 96,
+      "hex": "60",
+      "pointer": 45562,
+      "voice_mask": 4096,
+      "label": "",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd60/out.wav",
+      "source_sha256": "4c9ab7a1731352fc3a934efbdc3644534e47b9337d14ce76334f4361ecf98ae2",
+      "receipt_member": "masters/cmd60/receipt.json",
+      "receipt_sha256": "7b94e5a4d1b78e32a799b7fdc6227f52bb2286afb037a2d343c6d1cbc6fac87a",
+      "commands_sha256": "fcee6099326db74f43399d989507f29587ced17634ba4693fab29a73509239ce",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 96,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 89136,
+      "observed_silent_tail_seconds": 18.59877551020408,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F60.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd60/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 20970,
+      "bytes": 41940,
+      "loop": false,
+      "block_align": 0,
+      "duration": 0.47551020408163264,
+      "sha256": "84feb6b7d3917cb8880c505eff93e11bc2b8b1a4a375ada7d2de3e13b7ef93aa",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "resample_roundtrip_snr_db": null,
+      "resident_bytes": 0,
+      "aligned_bytes": 41952,
+      "cache_allocation_bytes": 41960,
+      "cache_heap_upper_bytes": 41968
+    },
+    {
       "command": 97,
       "hex": "61",
       "pointer": 45049,
@@ -2908,70 +3644,144 @@
       "aligned_bytes": 11360,
       "cache_allocation_bytes": 11368,
       "cache_heap_upper_bytes": 11376
+    },
+    {
+      "command": 99,
+      "hex": "63",
+      "pointer": 45101,
+      "voice_mask": 16384,
+      "label": "attack",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd63/out.wav",
+      "source_sha256": "40c7d06b983bba853a2a007480c57eda49fbf17233881295b5db6351cb54130f",
+      "receipt_member": "masters/cmd63/receipt.json",
+      "receipt_sha256": "c8b71ddc3ec139b5f7a3b93b767d33b8f815e550a4c2f2fb72b6fad08512120e",
+      "commands_sha256": "93bfcee68d8a3aff731cb862ba6d19f8f6540c7baa558a0d7568704ffb6bb76a",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 99,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 101201,
+      "observed_silent_tail_seconds": 18.325192743764173,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F63.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd63/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 33035,
+      "bytes": 66070,
+      "loop": false,
+      "block_align": 0,
+      "duration": 0.749092970521542,
+      "sha256": "4dca9622b68b368b16045263314aabed9e82ead3e7d961eb0dc2ff680fdb6fd6",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "resample_roundtrip_snr_db": null,
+      "resident_bytes": 0,
+      "aligned_bytes": 66080,
+      "cache_allocation_bytes": 66088,
+      "cache_heap_upper_bytes": 66096
+    },
+    {
+      "command": 100,
+      "hex": "64",
+      "pointer": 45553,
+      "voice_mask": 4096,
+      "label": "",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd64/out.wav",
+      "source_sha256": "eaa4d2d1520f572f31b1f2bca3c41509fdb07d0759d4e5c88c3e284d8fbe6a53",
+      "receipt_member": "masters/cmd64/receipt.json",
+      "receipt_sha256": "f94c7c69047823fb01db2796d73617d899a33db184b6d230ba6f0c411c4b46bd",
+      "commands_sha256": "5b52dcac48c0d1736344d140a45254a7b046e15947cadce2a10db1c54c28843f",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 100,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 98757,
+      "observed_silent_tail_seconds": 18.38061224489796,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F64.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd64/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 30591,
+      "bytes": 61182,
+      "loop": false,
+      "block_align": 0,
+      "duration": 0.6936734693877551,
+      "sha256": "13a040bdfef11df4b4b8a5c97fa1e2e1023a48bb62e8bfffdd27c93cce45393b",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "resample_roundtrip_snr_db": null,
+      "resident_bytes": 0,
+      "aligned_bytes": 61184,
+      "cache_allocation_bytes": 61192,
+      "cache_heap_upper_bytes": 61200
     }
   ],
-  "fx_count": 42,
+  "fx_count": 60,
   "music_count": 12,
   "resident_fx_bytes": 0,
   "stream_sound_ram_bytes_with_alignment": 65568,
   "sound_ram_remaining": 454624,
   "recommended_work_buffer_bytes": 262144,
   "min_stream_buffer_seconds": 22.176842839699983,
-  "total_disc_payload_bytes": 16279857,
-  "conversion": "R05 payloads byte-identical. New FX are original mono PCM16 big endian; 19 at 44100 Hz, 38 at 32000 Hz, 4A/4C at 22050 Hz, scipy resample_poly FIR with nearest rounding; complete finite tails plus 20ms observed silence. Music remains mono IMA WAV at 22050 Hz.",
+  "total_disc_payload_bytes": 17492711,
+  "conversion": "R07 payloads byte-identical. All18 phase FX use original-driver mono PCM16 big endian:12 at44100Hz,3 at32000Hz,2 at22050Hz and5A at16000Hz. A PCM8 candidate for5A was rejected by native original-decay checks. Complete finite tails plus20ms silence, measured polyphase FIR where required. Existing IMA music unchanged.",
   "cadence_policy": "Music and effects play at original recorded tempo; command changes occur after each completed arcade tick. Arcade and Saturn elapsed time are not claimed synchronized.",
   "known_missing_effects": [
     "16",
-    "1F",
     "25",
-    "26",
     "28",
-    "29",
     "2B",
     "2F",
-    "30",
     "31",
     "32",
     "33",
     "35",
-    "3C",
-    "3D",
     "41",
     "42",
-    "43",
     "47",
     "4D",
     "4F",
     "50",
-    "52",
-    "53",
-    "54",
     "55",
     "57",
     "59",
-    "5A",
-    "5B",
     "5C",
-    "5D",
-    "5E",
-    "5F",
-    "60",
-    "62",
-    "63",
-    "64"
+    "62"
   ],
   "scsp_driver_bytes": 4096,
   "copied_pcm_pool_bytes": 454624,
   "fragmented_scsp_proof": {
     "copied_pool_bytes": 454624,
-    "worst_required_bytes": 447872,
-    "headroom_bytes": 6752,
-    "subsets_enumerated": 2299,
-    "max_live_aligned_bytes": 238784,
+    "worst_required_bytes": 452544,
+    "headroom_bytes": 2080,
+    "subsets_enumerated": 6090,
+    "max_live_aligned_bytes": 241920,
     "max_live_commands": [
-      56,
+      31,
       74,
-      76
+      90
     ],
     "max_simultaneous_channels": 3,
     "per_asset": [
@@ -2979,461 +3789,658 @@
         "command": 18,
         "incoming_aligned_bytes": 26976,
         "other_commands": [
-          56,
+          31,
           74
         ],
-        "other_active_bytes": 183264,
-        "required_pool_bytes": 264192,
-        "headroom_bytes": 190432
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 264960,
+        "headroom_bytes": 189664
       },
       {
         "command": 19,
         "incoming_aligned_bytes": 9888,
         "other_commands": [
-          56,
+          31,
           74
         ],
-        "other_active_bytes": 183264,
-        "required_pool_bytes": 212928,
-        "headroom_bytes": 241696
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 213696,
+        "headroom_bytes": 240928
       },
       {
         "command": 20,
         "incoming_aligned_bytes": 10080,
         "other_commands": [
-          56,
+          31,
           74
         ],
-        "other_active_bytes": 183264,
-        "required_pool_bytes": 213504,
-        "headroom_bytes": 241120
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 214272,
+        "headroom_bytes": 240352
       },
       {
         "command": 23,
         "incoming_aligned_bytes": 27488,
         "other_commands": [
-          56,
+          31,
           74
         ],
-        "other_active_bytes": 183264,
-        "required_pool_bytes": 265728,
-        "headroom_bytes": 188896
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 266496,
+        "headroom_bytes": 188128
       },
       {
         "command": 24,
         "incoming_aligned_bytes": 3744,
         "other_commands": [
-          56,
+          31,
           74
         ],
-        "other_active_bytes": 183264,
-        "required_pool_bytes": 194496,
-        "headroom_bytes": 260128
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 195264,
+        "headroom_bytes": 259360
       },
       {
         "command": 25,
         "incoming_aligned_bytes": 49248,
         "other_commands": [
-          56,
-          76
+          31,
+          90
         ],
-        "other_active_bytes": 160064,
-        "required_pool_bytes": 307808,
-        "headroom_bytes": 146816
+        "other_active_bytes": 163200,
+        "required_pool_bytes": 310944,
+        "headroom_bytes": 143680
       },
       {
         "command": 26,
         "incoming_aligned_bytes": 37728,
         "other_commands": [
-          56
+          31
         ],
-        "other_active_bytes": 104544,
-        "required_pool_bytes": 180000,
-        "headroom_bytes": 274624
+        "other_active_bytes": 105312,
+        "required_pool_bytes": 180768,
+        "headroom_bytes": 273856
       },
       {
         "command": 27,
         "incoming_aligned_bytes": 8960,
         "other_commands": [
-          56,
-          76
+          31,
+          90
         ],
-        "other_active_bytes": 160064,
-        "required_pool_bytes": 186944,
-        "headroom_bytes": 267680
+        "other_active_bytes": 163200,
+        "required_pool_bytes": 190080,
+        "headroom_bytes": 264544
       },
       {
         "command": 28,
         "incoming_aligned_bytes": 20320,
         "other_commands": [
-          56,
+          31,
           74
         ],
-        "other_active_bytes": 183264,
-        "required_pool_bytes": 244224,
-        "headroom_bytes": 210400
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 244992,
+        "headroom_bytes": 209632
       },
       {
         "command": 29,
         "incoming_aligned_bytes": 19936,
         "other_commands": [
-          56,
-          76
+          31,
+          90
         ],
-        "other_active_bytes": 160064,
-        "required_pool_bytes": 219872,
-        "headroom_bytes": 234752
+        "other_active_bytes": 163200,
+        "required_pool_bytes": 223008,
+        "headroom_bytes": 231616
       },
       {
         "command": 30,
         "incoming_aligned_bytes": 16544,
         "other_commands": [
           74,
-          76
+          90
         ],
-        "other_active_bytes": 134240,
-        "required_pool_bytes": 183872,
-        "headroom_bytes": 270752
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 186240,
+        "headroom_bytes": 268384
+      },
+      {
+        "command": 31,
+        "incoming_aligned_bytes": 105312,
+        "other_commands": [
+          74,
+          90
+        ],
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 452544,
+        "headroom_bytes": 2080
       },
       {
         "command": 32,
         "incoming_aligned_bytes": 20192,
         "other_commands": [
           74,
-          76
+          90
         ],
-        "other_active_bytes": 134240,
-        "required_pool_bytes": 194816,
-        "headroom_bytes": 259808
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 197184,
+        "headroom_bytes": 257440
       },
       {
         "command": 33,
         "incoming_aligned_bytes": 28640,
         "other_commands": [
           74,
-          76
+          90
         ],
-        "other_active_bytes": 134240,
-        "required_pool_bytes": 220160,
-        "headroom_bytes": 234464
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 222528,
+        "headroom_bytes": 232096
       },
       {
         "command": 34,
         "incoming_aligned_bytes": 93760,
         "other_commands": [
           74,
-          76
+          90
         ],
-        "other_active_bytes": 134240,
-        "required_pool_bytes": 415520,
-        "headroom_bytes": 39104
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 417888,
+        "headroom_bytes": 36736
       },
       {
         "command": 35,
         "incoming_aligned_bytes": 73472,
         "other_commands": [
           74,
-          76
+          90
         ],
-        "other_active_bytes": 134240,
-        "required_pool_bytes": 354656,
-        "headroom_bytes": 99968
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 357024,
+        "headroom_bytes": 97600
       },
       {
         "command": 36,
         "incoming_aligned_bytes": 4000,
         "other_commands": [
-          56,
+          31,
           74
         ],
-        "other_active_bytes": 183264,
-        "required_pool_bytes": 195264,
-        "headroom_bytes": 259360
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 196032,
+        "headroom_bytes": 258592
+      },
+      {
+        "command": 38,
+        "incoming_aligned_bytes": 47104,
+        "other_commands": [
+          31,
+          74
+        ],
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 325344,
+        "headroom_bytes": 129280
       },
       {
         "command": 39,
         "incoming_aligned_bytes": 40608,
         "other_commands": [
-          56,
+          31,
           74
         ],
-        "other_active_bytes": 183264,
-        "required_pool_bytes": 305088,
-        "headroom_bytes": 149536
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 305856,
+        "headroom_bytes": 148768
+      },
+      {
+        "command": 41,
+        "incoming_aligned_bytes": 93760,
+        "other_commands": [
+          74,
+          90
+        ],
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 417888,
+        "headroom_bytes": 36736
       },
       {
         "command": 42,
         "incoming_aligned_bytes": 49344,
         "other_commands": [
           74,
-          76
+          90
         ],
-        "other_active_bytes": 134240,
-        "required_pool_bytes": 282272,
-        "headroom_bytes": 172352
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 284640,
+        "headroom_bytes": 169984
       },
       {
         "command": 44,
         "incoming_aligned_bytes": 30304,
         "other_commands": [
-          56,
+          31,
           74
         ],
-        "other_active_bytes": 183264,
-        "required_pool_bytes": 274176,
-        "headroom_bytes": 180448
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 274944,
+        "headroom_bytes": 179680
       },
       {
         "command": 45,
         "incoming_aligned_bytes": 18656,
         "other_commands": [
           74,
-          76
+          90
         ],
-        "other_active_bytes": 134240,
-        "required_pool_bytes": 190208,
-        "headroom_bytes": 264416
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 192576,
+        "headroom_bytes": 262048
       },
       {
         "command": 46,
         "incoming_aligned_bytes": 52128,
         "other_commands": [
           74,
-          76
+          90
         ],
-        "other_active_bytes": 134240,
-        "required_pool_bytes": 290624,
-        "headroom_bytes": 164000
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 292992,
+        "headroom_bytes": 161632
+      },
+      {
+        "command": 48,
+        "incoming_aligned_bytes": 53760,
+        "other_commands": [
+          74,
+          90
+        ],
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 297888,
+        "headroom_bytes": 156736
       },
       {
         "command": 52,
         "incoming_aligned_bytes": 34560,
         "other_commands": [
           74,
-          76
+          90
         ],
-        "other_active_bytes": 134240,
-        "required_pool_bytes": 237920,
-        "headroom_bytes": 216704
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 240288,
+        "headroom_bytes": 214336
       },
       {
         "command": 54,
         "incoming_aligned_bytes": 102656,
         "other_commands": [
           74,
-          76
+          90
         ],
-        "other_active_bytes": 134240,
-        "required_pool_bytes": 442208,
-        "headroom_bytes": 12416
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 444576,
+        "headroom_bytes": 10048
       },
       {
         "command": 55,
         "incoming_aligned_bytes": 55264,
         "other_commands": [
           74,
-          76
+          90
         ],
-        "other_active_bytes": 134240,
-        "required_pool_bytes": 300032,
-        "headroom_bytes": 154592
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 302400,
+        "headroom_bytes": 152224
       },
       {
         "command": 56,
         "incoming_aligned_bytes": 104544,
         "other_commands": [
           74,
-          76
+          90
         ],
-        "other_active_bytes": 134240,
-        "required_pool_bytes": 447872,
-        "headroom_bytes": 6752
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 450240,
+        "headroom_bytes": 4384
       },
       {
         "command": 58,
         "incoming_aligned_bytes": 85440,
         "other_commands": [
           74,
-          76
+          90
         ],
-        "other_active_bytes": 134240,
-        "required_pool_bytes": 390560,
-        "headroom_bytes": 64064
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 392928,
+        "headroom_bytes": 61696
       },
       {
         "command": 59,
         "incoming_aligned_bytes": 74336,
         "other_commands": [
           74,
-          76
+          90
         ],
-        "other_active_bytes": 134240,
-        "required_pool_bytes": 357248,
-        "headroom_bytes": 97376
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 359616,
+        "headroom_bytes": 95008
+      },
+      {
+        "command": 60,
+        "incoming_aligned_bytes": 83904,
+        "other_commands": [
+          74,
+          90
+        ],
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 388320,
+        "headroom_bytes": 66304
+      },
+      {
+        "command": 61,
+        "incoming_aligned_bytes": 95968,
+        "other_commands": [
+          74,
+          90
+        ],
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 424512,
+        "headroom_bytes": 30112
       },
       {
         "command": 62,
         "incoming_aligned_bytes": 27040,
         "other_commands": [
           74,
-          76
+          90
         ],
-        "other_active_bytes": 134240,
-        "required_pool_bytes": 215360,
-        "headroom_bytes": 239264
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 217728,
+        "headroom_bytes": 236896
       },
       {
         "command": 63,
         "incoming_aligned_bytes": 70240,
         "other_commands": [
-          56,
-          76
+          31,
+          90
         ],
-        "other_active_bytes": 160064,
-        "required_pool_bytes": 370784,
-        "headroom_bytes": 83840
+        "other_active_bytes": 163200,
+        "required_pool_bytes": 373920,
+        "headroom_bytes": 80704
       },
       {
         "command": 64,
         "incoming_aligned_bytes": 32704,
         "other_commands": [
-          56,
+          31,
           74
         ],
-        "other_active_bytes": 183264,
-        "required_pool_bytes": 281376,
-        "headroom_bytes": 173248
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 282144,
+        "headroom_bytes": 172480
+      },
+      {
+        "command": 67,
+        "incoming_aligned_bytes": 83904,
+        "other_commands": [
+          74,
+          90
+        ],
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 388320,
+        "headroom_bytes": 66304
       },
       {
         "command": 68,
         "incoming_aligned_bytes": 8288,
         "other_commands": [
           74,
-          76
+          90
         ],
-        "other_active_bytes": 134240,
-        "required_pool_bytes": 159104,
-        "headroom_bytes": 295520
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 161472,
+        "headroom_bytes": 293152
       },
       {
         "command": 69,
         "incoming_aligned_bytes": 10880,
         "other_commands": [
           74,
-          76
+          90
         ],
-        "other_active_bytes": 134240,
-        "required_pool_bytes": 166880,
-        "headroom_bytes": 287744
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 169248,
+        "headroom_bytes": 285376
       },
       {
         "command": 70,
         "incoming_aligned_bytes": 58240,
         "other_commands": [
           74,
-          76
+          90
         ],
-        "other_active_bytes": 134240,
-        "required_pool_bytes": 308960,
-        "headroom_bytes": 145664
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 311328,
+        "headroom_bytes": 143296
       },
       {
         "command": 72,
         "incoming_aligned_bytes": 48192,
         "other_commands": [
-          56
+          31
         ],
-        "other_active_bytes": 104544,
-        "required_pool_bytes": 200928,
-        "headroom_bytes": 253696
+        "other_active_bytes": 105312,
+        "required_pool_bytes": 201696,
+        "headroom_bytes": 252928
       },
       {
         "command": 73,
         "incoming_aligned_bytes": 28768,
         "other_commands": [
-          56,
+          31,
           74
         ],
-        "other_active_bytes": 183264,
-        "required_pool_bytes": 269568,
-        "headroom_bytes": 185056
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 270336,
+        "headroom_bytes": 184288
       },
       {
         "command": 74,
         "incoming_aligned_bytes": 78720,
         "other_commands": [
-          56,
-          76
+          31,
+          90
         ],
-        "other_active_bytes": 160064,
-        "required_pool_bytes": 396224,
-        "headroom_bytes": 58400
+        "other_active_bytes": 163200,
+        "required_pool_bytes": 399360,
+        "headroom_bytes": 55264
       },
       {
         "command": 76,
         "incoming_aligned_bytes": 55520,
         "other_commands": [
-          56,
+          31,
           74
         ],
-        "other_active_bytes": 183264,
-        "required_pool_bytes": 349824,
-        "headroom_bytes": 104800
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 350592,
+        "headroom_bytes": 104032
       },
       {
         "command": 78,
         "incoming_aligned_bytes": 5440,
         "other_commands": [
-          56,
+          31,
           74
         ],
-        "other_active_bytes": 183264,
-        "required_pool_bytes": 199584,
-        "headroom_bytes": 255040
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 200352,
+        "headroom_bytes": 254272
       },
       {
         "command": 81,
         "incoming_aligned_bytes": 33344,
         "other_commands": [
-          56,
+          31,
           74
         ],
-        "other_active_bytes": 183264,
-        "required_pool_bytes": 283296,
-        "headroom_bytes": 171328
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 284064,
+        "headroom_bytes": 170560
+      },
+      {
+        "command": 82,
+        "incoming_aligned_bytes": 71968,
+        "other_commands": [
+          31,
+          90
+        ],
+        "other_active_bytes": 163200,
+        "required_pool_bytes": 379104,
+        "headroom_bytes": 75520
+      },
+      {
+        "command": 83,
+        "incoming_aligned_bytes": 68608,
+        "other_commands": [
+          74,
+          90
+        ],
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 342432,
+        "headroom_bytes": 112192
+      },
+      {
+        "command": 84,
+        "incoming_aligned_bytes": 28800,
+        "other_commands": [
+          31,
+          90
+        ],
+        "other_active_bytes": 163200,
+        "required_pool_bytes": 249600,
+        "headroom_bytes": 205024
       },
       {
         "command": 86,
         "incoming_aligned_bytes": 47520,
         "other_commands": [
-          56,
-          76
+          31,
+          90
         ],
-        "other_active_bytes": 160064,
-        "required_pool_bytes": 302624,
-        "headroom_bytes": 152000
+        "other_active_bytes": 163200,
+        "required_pool_bytes": 305760,
+        "headroom_bytes": 148864
       },
       {
         "command": 88,
         "incoming_aligned_bytes": 54912,
         "other_commands": [
-          56,
+          31,
           74
         ],
-        "other_active_bytes": 183264,
-        "required_pool_bytes": 348000,
-        "headroom_bytes": 106624
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 348768,
+        "headroom_bytes": 105856
+      },
+      {
+        "command": 90,
+        "incoming_aligned_bytes": 57888,
+        "other_commands": [
+          31,
+          74
+        ],
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 357696,
+        "headroom_bytes": 96928
+      },
+      {
+        "command": 91,
+        "incoming_aligned_bytes": 26880,
+        "other_commands": [
+          31,
+          74
+        ],
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 264672,
+        "headroom_bytes": 189952
+      },
+      {
+        "command": 93,
+        "incoming_aligned_bytes": 65536,
+        "other_commands": [
+          31
+        ],
+        "other_active_bytes": 105312,
+        "required_pool_bytes": 236384,
+        "headroom_bytes": 218240
+      },
+      {
+        "command": 94,
+        "incoming_aligned_bytes": 83072,
+        "other_commands": [
+          74,
+          90
+        ],
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 385824,
+        "headroom_bytes": 68800
+      },
+      {
+        "command": 95,
+        "incoming_aligned_bytes": 77472,
+        "other_commands": [
+          74,
+          90
+        ],
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 369024,
+        "headroom_bytes": 85600
+      },
+      {
+        "command": 96,
+        "incoming_aligned_bytes": 41952,
+        "other_commands": [
+          74,
+          90
+        ],
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 262464,
+        "headroom_bytes": 192160
       },
       {
         "command": 97,
         "incoming_aligned_bytes": 11360,
         "other_commands": [
-          56,
+          31,
           74
         ],
-        "other_active_bytes": 183264,
-        "required_pool_bytes": 217344,
-        "headroom_bytes": 237280
+        "other_active_bytes": 184032,
+        "required_pool_bytes": 218112,
+        "headroom_bytes": 236512
+      },
+      {
+        "command": 99,
+        "incoming_aligned_bytes": 66080,
+        "other_commands": [
+          31,
+          90
+        ],
+        "other_active_bytes": 163200,
+        "required_pool_bytes": 361440,
+        "headroom_bytes": 93184
+      },
+      {
+        "command": 100,
+        "incoming_aligned_bytes": 61184,
+        "other_commands": [
+          74,
+          90
+        ],
+        "other_active_bytes": 136608,
+        "required_pool_bytes": 320160,
+        "headroom_bytes": 134464
       }
     ]
   },
@@ -3605,6 +4612,299 @@
     }
   ],
   "new_effects": [
+    "1F",
+    "26",
+    "29",
+    "30",
+    "3C",
+    "3D",
+    "43",
+    "52",
+    "53",
+    "54",
+    "5A",
+    "5B",
+    "5D",
+    "5E",
+    "5F",
+    "60",
+    "63",
+    "64"
+  ],
+  "preserved_r07_manifest_sha256": "906052f1e264691ea437c01aca54234a48231905789add0ffa84e9f7f4ea6ed9",
+  "preserved_r07_payloads": [
+    {
+      "filename": "M04.WAV",
+      "bytes": 942708,
+      "sha256": "d63088763f64d792baa5b85446b52cc7582371df95b3c57248e4d2d3025ec4ed"
+    },
+    {
+      "filename": "M05.WAV",
+      "bytes": 1570980,
+      "sha256": "9092b1af2df81d0caf8c0b0679b096e89c6085c7b48ac933fc5ab13d5cb25f5b"
+    },
+    {
+      "filename": "M06.WAV",
+      "bytes": 1606060,
+      "sha256": "b0322e8b2bcf21f165973b43ee89e2139122bf7ffb0ca48423c68fde008f10fb"
+    },
+    {
+      "filename": "M07.WAV",
+      "bytes": 1606060,
+      "sha256": "72475a6d369112e549f564090b9d63bed85ead767810c32d8e7f3f5b8e56a1ae"
+    },
+    {
+      "filename": "M09.WAV",
+      "bytes": 1606060,
+      "sha256": "c153dd609a8fff9d0e92ff04bb491c3f8c7a6697ce25cfb8bdf1b1ba5a250fc4"
+    },
+    {
+      "filename": "M0A.WAV",
+      "bytes": 74060,
+      "sha256": "38204de79f8a0d842477195c38ac0183dfb466bdb19aebae02be02e69c64b07e"
+    },
+    {
+      "filename": "M0B.WAV",
+      "bytes": 68100,
+      "sha256": "424a740504b394d254adcb9bccac91a374b6563880bd3ca48249ad246d4f5175"
+    },
+    {
+      "filename": "M0C.WAV",
+      "bytes": 1606060,
+      "sha256": "eec19295415dbcf16d98b725b2b52d45d128b7658ea3705abbe308255f9c8a78"
+    },
+    {
+      "filename": "M0D.WAV",
+      "bytes": 1606060,
+      "sha256": "2e8c322199485eb833f0aa409c0a2bd557e8fe4a98fa1fde08c74098b2e447a5"
+    },
+    {
+      "filename": "M0E.WAV",
+      "bytes": 1606060,
+      "sha256": "58e7a6fc98bf5bb2e3f4d836af92c3cfbc92a34a19efd9b252791b590b70848b"
+    },
+    {
+      "filename": "M0F.WAV",
+      "bytes": 712304,
+      "sha256": "aacf72c002319a6a59158b66ef9f81a3b8f4e30ddaf6de3a12c9b90a2dc5f8a3"
+    },
+    {
+      "filename": "M10.WAV",
+      "bytes": 1606060,
+      "sha256": "5751d902983acd50ea69e04aa14977cd8dcacba7b611495d41ee5fdd1716dd53"
+    },
+    {
+      "filename": "F12.PCM",
+      "bytes": 26954,
+      "sha256": "ca19d9ba885ed66489178d67240b9e65e67f6c2422f76539d967f2c055e6ac5e"
+    },
+    {
+      "filename": "F13.PCM",
+      "bytes": 9884,
+      "sha256": "49d6cc2055637ed6032423b7e41fbeaecc93036a67ab9c58c1db42061a42896f"
+    },
+    {
+      "filename": "F14.PCM",
+      "bytes": 10060,
+      "sha256": "7f76b200651f51ee855b09815c123deaa9f3ad4cfeb59ac4fd3cf225f9f4d5bb"
+    },
+    {
+      "filename": "F17.PCM",
+      "bytes": 27466,
+      "sha256": "cd00d3fc0c4c9b9e36750f7a1789517096d86a5b27550b75423fed689a070aaa"
+    },
+    {
+      "filename": "F18.PCM",
+      "bytes": 3724,
+      "sha256": "a2bfb1ac92fbd364b973e2d5955f69bed952f5272d1fb9cfcf8ea53193075d03"
+    },
+    {
+      "filename": "F19.PCM",
+      "bytes": 49239,
+      "sha256": "3f33046e94134db5dbfdcc02e4b2ab64e97817139421c217025b690533569fe9"
+    },
+    {
+      "filename": "F1A.PCM",
+      "bytes": 37716,
+      "sha256": "30d7421cdf81c9633209b308b69b34687e24ae6bf4576296f8ec0505061526de"
+    },
+    {
+      "filename": "F1B.PCM",
+      "bytes": 8930,
+      "sha256": "c4d7256325d749435611727f25ca182474796047972d2a9dde733d4808bb54af"
+    },
+    {
+      "filename": "F1C.PCM",
+      "bytes": 20292,
+      "sha256": "80d8190912d5e2360199d433d48ff1fffc502c4ea46e692e2fcf3ed2c6df649b"
+    },
+    {
+      "filename": "F1D.PCM",
+      "bytes": 19914,
+      "sha256": "0b333b029697976e7482e353f227da7f801b1b84000e1ee27793600e403c1dda"
+    },
+    {
+      "filename": "F1E.PCM",
+      "bytes": 16530,
+      "sha256": "7677ed207a0a23f79c6accebe28dec95e13fca03516a6a6641047e66d967dd0a"
+    },
+    {
+      "filename": "F20.PCM",
+      "bytes": 20178,
+      "sha256": "f6333bb1cdc2376dc00ad5e391f5a28a3d6eb36d44e7cae3328f6b3137ee780e"
+    },
+    {
+      "filename": "F21.PCM",
+      "bytes": 28618,
+      "sha256": "34f6345b855a60fd7a806849a5819ecadbfd2eb8e2f7e98bddd2d70eb0309cac"
+    },
+    {
+      "filename": "F22.PCM",
+      "bytes": 93746,
+      "sha256": "b2477cb9e02856b710096e8ff2c086d6087cd63d9c8a3fc824e32d1bac899dd5"
+    },
+    {
+      "filename": "F23.PCM",
+      "bytes": 73452,
+      "sha256": "ec711b203c644ab590dd100f8d8d823e4801048bf8071d96e2f18db40f24db34"
+    },
+    {
+      "filename": "F24.PCM",
+      "bytes": 4000,
+      "sha256": "866390bd1558d115fad500098b6a0b680eeb6107721213a6190eea883e706061"
+    },
+    {
+      "filename": "F27.PCM",
+      "bytes": 40596,
+      "sha256": "ed0c5c37ea2b0644ba86ee9d1c32ca9e348a7935a1fd67d7ec6c9b5456348666"
+    },
+    {
+      "filename": "F2A.PCM",
+      "bytes": 49340,
+      "sha256": "30b5b791d822200cfbd5beaf0eaeff76757b621721e19b46a0fe996ee986da7b"
+    },
+    {
+      "filename": "F2C.PCM",
+      "bytes": 30278,
+      "sha256": "0a49bf013c754e5e6470881b9f05020b6c266fa9cd94c408cb3ea3482ff2def0"
+    },
+    {
+      "filename": "F2D.PCM",
+      "bytes": 18626,
+      "sha256": "61de4f06743cee089357a01148c6aef15f2734fa268f7b81ce30926158be1fa8"
+    },
+    {
+      "filename": "F2E.PCM",
+      "bytes": 52104,
+      "sha256": "d96430b79f96f62680c02f3ea1e6845c9a707a1229ccf1ab9e237e0ef3ff6550"
+    },
+    {
+      "filename": "F34.PCM",
+      "bytes": 34538,
+      "sha256": "d31eb31b0029266164ba93c1bcc017d5100aa3391e9613fcf722b22155b95b8d"
+    },
+    {
+      "filename": "F36.PCM",
+      "bytes": 102628,
+      "sha256": "c25220a88a5127681312b519b91a3dcd6d74ecf00ad9a7f3e4ee54d1da1919d6"
+    },
+    {
+      "filename": "F37.PCM",
+      "bytes": 55260,
+      "sha256": "ad2f34ab663e89cb5e33a8241f50bd62755a0aef617da36b9eef62b014d49715"
+    },
+    {
+      "filename": "F38.PCM",
+      "bytes": 104544,
+      "sha256": "17dc8d04f40904ca8472a8c4cff1c11110bf35e05e5415a4e5d49d0bb53dbbb7"
+    },
+    {
+      "filename": "F3A.PCM",
+      "bytes": 85420,
+      "sha256": "232d2f5a3cb90b960cf6c7c0ac8bc8e885b71b40edc33a2dac1e91736cdc35c5"
+    },
+    {
+      "filename": "F3B.PCM",
+      "bytes": 74318,
+      "sha256": "dc1c9aaafdcbe4aa36227ef4ea31677088085a5f77ac3138a47de003607bd5b2"
+    },
+    {
+      "filename": "F3E.PCM",
+      "bytes": 27032,
+      "sha256": "3639ff03ff8ff90cbdfdcc1da0f241caa2e19000911b8aa8bdfce8a3f9975f40"
+    },
+    {
+      "filename": "F3F.PCM",
+      "bytes": 70238,
+      "sha256": "8b031ac513228b4088fd646bd9022c404528e990fcccc3d98df79fab9feeb37d"
+    },
+    {
+      "filename": "F40.PCM",
+      "bytes": 32698,
+      "sha256": "d9c7fe8c7245e08896541bdec6c9e03da2939d8f6348456f17aa8a200bed1a02"
+    },
+    {
+      "filename": "F44.PCM",
+      "bytes": 8266,
+      "sha256": "b6f159c2f1b777510a72e0c50837bf3eada0ae136416d9c47226a6203735689e"
+    },
+    {
+      "filename": "F45.PCM",
+      "bytes": 10856,
+      "sha256": "4b94b108718cf4259e0519f07923a646c5f644f2fc4d24ec8428c15e4d8154d5"
+    },
+    {
+      "filename": "F46.PCM",
+      "bytes": 58222,
+      "sha256": "1f1986cbf6f53ab1869cc9f07af5d4566cd26843816e8cf61faf536d65bc3542"
+    },
+    {
+      "filename": "F48.PCM",
+      "bytes": 48190,
+      "sha256": "a9337ae23e20784db6f16f2f910927087703b64455d3a66b7dbc36e58da7f912"
+    },
+    {
+      "filename": "F49.PCM",
+      "bytes": 28742,
+      "sha256": "2934ff0b7e7191cf11a0acbad0ac41ded99b13e6295c9b18c8d070fd5f611667"
+    },
+    {
+      "filename": "F4A.PCM",
+      "bytes": 78690,
+      "sha256": "c33693ec9f7e3a16db3e151a33fa808062fdad55cf0752482feeadb2057252da"
+    },
+    {
+      "filename": "F4C.PCM",
+      "bytes": 55494,
+      "sha256": "de77f3469e491691f064daf9d5004e1af39418a47d1c0feecd25ebbb0ec05722"
+    },
+    {
+      "filename": "F4E.PCM",
+      "bytes": 5412,
+      "sha256": "1062924b3a8a41a659a1113cc551dcff453b55705cf727b7260bcac7c9dab789"
+    },
+    {
+      "filename": "F51.PCM",
+      "bytes": 33322,
+      "sha256": "fae57fa2cd3722cda8a51f62a3bbbd0a3e06e8eb4f584b0ed9e606130b647b64"
+    },
+    {
+      "filename": "F56.PCM",
+      "bytes": 47516,
+      "sha256": "ca01fd8ad47d973c74c1eace2e43d7909b4cf06f309aecc978a5b7629190b240"
+    },
+    {
+      "filename": "F58.PCM",
+      "bytes": 54892,
+      "sha256": "b93bbff2461941aee5e45e07e04769dc4976674c621ab3989ec40708ac691355"
+    },
+    {
+      "filename": "F61.PCM",
+      "bytes": 11360,
+      "sha256": "8d6359f5eaeac5193d8fcf28191c91c74ada7e781b357e0aec2c11c2e60145d8"
+    }
+  ],
+  "r06_new_effects": [
     "17",
     "21",
     "22",
@@ -3627,5 +4927,25 @@
     "51",
     "56",
     "58"
+  ],
+  "phase_effects": [
+    "1F",
+    "26",
+    "29",
+    "30",
+    "3C",
+    "3D",
+    "43",
+    "52",
+    "53",
+    "54",
+    "5A",
+    "5B",
+    "5D",
+    "5E",
+    "5F",
+    "60",
+    "63",
+    "64"
   ]
 }

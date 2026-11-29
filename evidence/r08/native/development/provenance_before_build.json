@@ -1,0 +1,575 @@
+{
+  "scope": "Normal development disc built from exact current application sources; brief native-emulator boot validation only.",
+  "capture_utc": "2026-11-29T14:01:31.643480+00:00",
+  "source_sha256": {
+    "src/assets.c": "e5cf5a4c314ff1c5e37f6491b9ff959757fad77389cb9007b13d6f595f056c92",
+    "src/assets.h": "215ae37f06dc4cdc6d5fdec6507e1895ff9d47b163d74e0506c0b935fe356d02",
+    "src/board.c": "b1b40d9ac032f104432e46c730a2a6d634994f48253c59a08a274c11fc383373",
+    "src/board.h": "fa329770e3ae5f171c997ebb18c9382c41f3c71356fabede5cce9d324db6d603",
+    "src/cadence.h": "dc36d1e98ca7f8a332ab1f76e1f1b6997251d3781d6fea6aa3960dbc61743f0f",
+    "src/core/include/m68k.h": "7cfa9b375263cb2bcbf78e884bf34527eb9caf642c0faaf767c74b33659c1c94",
+    "src/core/src/m68k/m68k.c": "2dbc31d546c062efc804553ca332d9091d6588acd8ff55c16067468ced7f9f35",
+    "src/core/src/m68k/m68k_internal.h": "90be1b52d99224cbbfd16d33645696758198d3fe0c45e3bc6dba1b1365f5ffd8",
+    "src/core/src/m68k/ops_arith.c": "0a331a6e6fc3778be6ad689f822c0d54420663c693989d37afa3d5cb3404e99e",
+    "src/core/src/m68k/ops_bit.c": "7a0cf826822a9f51727ec4c4660b4f68189c5fbe57c0a7a635896eb3103b33ee",
+    "src/core/src/m68k/ops_control.c": "dfc5efb985ef22d0ef07a645660ee9e4518f84e18eb71df7cf89d384379cbff2",
+    "src/core/src/m68k/ops_logic.c": "1912091e26208ae7fd2151dc24934093f8f2af79fc534a09fd3905aafdecc0bd",
+    "src/core/src/m68k/ops_move.c": "e36c29f4051de06154103dc36c4b1b8b07cad060b3a53d8de4c13b38a7be73f0",
+    "src/deco104_table.inc": "e2a5ed57f03451d14fc69f5164a357db9c9c067b27c79edaf5a7b72374aa4805",
+    "src/disc.c": "78f187415e5fb5770f21e87cc298a0088487d3b99a01b0e81900aff596ef4151",
+    "src/disc.h": "a82b79b1b51558aa8f6d629cb1e9a8bf103412c5e6d458087aff41c8a1dcd312",
+    "src/main.c": "6d13b42a9f6926b17df92aee549f4d0c9993f6c30a3a9ddaeb5406a20d5c482c",
+    "src/native_object_scan.inc": "ce80cbb4136e2812045138b87372bb3a5be19b852d7c76fbe20dbfc92bb4cd64",
+    "src/native_sort.inc": "9183516f74d9c861e9a5ee8a9d665b2d5572ff80634d052214c093cfe6b329e6",
+    "src/native_sprite.inc": "788e313d3276a51f729a887ff832de6cd1369a704ab7526151c10ddb0c028bb2",
+    "src/native_stage.inc": "d3bcb91a15e1b1a4efa19a75bb573f3a7c59e971b3ec5773f6e0643fa57ec708",
+    "src/sound.c": "731a915dd0b2c571e60bc6d4c0e5528d8c80001dcda5bb1e92758647bde2ed5e",
+    "src/sound.h": "4da894c8e7b5a43f8407b3287cc1dc7d658d86f7504b4087199d344887864a69",
+    "src/video.c": "bee3bf3fc12408dc4ac62b12f730d2ef9796cfbbd5b565dc8e1c9938057879b3",
+    "src/video.h": "96bee36d2be9d175296c1291c0583511558fe71723ea17649bbbfe6b3e95d029",
+    "tools/audio/build_assets.py": "8e6bad5026bfaccbedb697573d7ce65abe713f1935ff4d2c665f7029b1c34090",
+    "tools/audio/capture.py": "5dae3d9f31aa070b2b792921393b3ff897deb72215ecfbfb7dd3a4df84e66553",
+    "tools/audio/compare_native.py": "7e163006c35dcf37b5367d7d414f707c86935a2eb130a3821b07418da15e7f8e",
+    "tools/audio/extend_assets.py": "f706b706514c5154adb9501a99ee23adfbd2c1dc85929984fa3e8e85fbafec14",
+    "tools/audio/fx_budget.py": "37a0825fc5b2d3c448897d4d109d7b3305478813773027480b0aed13b6df247d",
+    "tools/audio/ima.py": "d78b837c152636da429cb2c4acd31a16668ae5738b909f26e55be13923bf4ab5",
+    "tools/audio/phase_assets.py": "bfb1fcdcc18cb0e0eed232c08976497b55c8b3e653a400c28a52160602e8915d",
+    "tools/audio/probe_cache.py": "b30d7c10cc2733967e5fb920ff7bdf0ce78661cdd60a8e162ff614d6b215189c",
+    "tools/audio/probe_cache_fixture.inc": "cfb16e7f8885274454f9b085c5d6efd9a7aee94cfeecce61f41499f7d46fbc88",
+    "tools/audio/probe_failure.py": "dad48bc7d2338237df83cb1b01324a3bcd3746bf9b4110b4cc256d57f62a7a36",
+    "tools/audio/probe_failure_fixture.inc": "1d928a3c2b0d351a0e313a600998e2c27c1a434a4e3a5bfb681949d4f6dba058",
+    "tools/audio/probe_fixture.inc": "436b5d614415d7f047fa90db4464e4e50b0468ace5ec34b7d4ad33a987164cbe",
+    "tools/audio/probe_native.py": "7d75197144def7a5d83e1082805ee1c9588240a273cd305042c138cd39d820b8",
+    "tools/audio/spectral_budget.py": "7949fc34853e0bd7fb47a49d453c0ef78378e66fe602087cc68d5c0fa476171d",
+    "tools/audio/trace_board.c": "8d4f03a3652fe6f26ba60be45f03b3acb2e52692a67359656dee94bbfecb2dcc",
+    "tools/audio/validate_cache.py": "8856e6a31724e1f97bde1469f04567ff5cbc309212ec161aca57c308153b900e",
+    "tools/audio/validate_failure.py": "3abd7fbf354aca837ee89643a24c2e798ae7a165e4fe23c587590c63afbadc33",
+    "tools/audio/validate_native.py": "3b41685ae2d3214cb9e85496fb0b46db17213afffe088f7c896687377596933c",
+    "tools/audio/verify.py": "8aa50edb487be3f915ccb6d88c50a1dabeedee5de039b8298acdf49f80809a76",
+    "tools/benchmark/fixed_input.py": "10d2af32574c0e06a5ac921893dfc990ae72902d606bee973931857c9344e936",
+    "tools/build_saturn.py": "aca225b05d7e9a7148be8cc813e39de1b199cfd4c6552f5d09a68669e5b77fcd",
+    "tools/compare_native_blocks.py": "23cb466ab812c799e257658e27c674f2263b22fccf830b2d84b8ab140c997a94",
+    "tools/ghidra/run_analysis.py": "25c7de360d4fad1dfa431c6a872d4d6f853a33f8699b1eb916b5ad97006c480e",
+    "tools/graphics/build_fixture.py": "b72803adb9c301ff09583ac9b6e92a10b502efa39f014749c777473435ceb4f0",
+    "tools/graphics/compare_frozen.py": "e1a2901fe5ff14a5829a2cb12ae3eef50aa534de05f01422aefb63cee7110c3c",
+    "tools/graphics/freeze_snapshot.py": "f06fd2c4e88a84412bf49679cf4bfbde70565b33034baf1d75fa49577d51f401",
+    "tools/graphics/pack_stream.py": "4e3de909313b31b7e04b1dfa8d1d9c1b32f3ce0acf5189fbfc92639805eebd85",
+    "tools/graphics/replay.c": "767b4e9a38b397d43d3ddc689b7e7aa3a66feaa00610ec10bdbf9b92c736b8af",
+    "tools/graphics/run_replay.py": "22e739b213c018926133f75be1999f69ccbe1972ce95154b22215ddb8e933e7d",
+    "tools/host_runner.c": "728be8f7916587449f2969b9919da389c7922165e02af5d79eae98e5f63fefc0",
+    "tools/import_rom.py": "ea208bee7af9871e5a57969239f5d805b6826d8b3e97f903a6842578afa07028",
+    "tools/native_keys.c": "c3c30c648278b71bb8baf4278a23e66603892f615002d756339d4471b295d4df",
+    "tools/native_state.py": "d01f71006cb88fd6e379566b8db8f976ba5d365e2d08b5495309f0d9619c5842",
+    "tools/pack_assets.py": "8ca78d69361efb0ee1020253357620c859759c0c6d505b2ce043dd6b573213e5",
+    "tools/package_r03.py": "b7c24ea3a97dc92d576aea96813136ee1bc689884729c0f7b43af58ad5e9cf3f",
+    "tools/package_r04.py": "fa0407934ca0921883c6fa7feb2548c7b5d15a01e1a182989c6e6ecb197680c7",
+    "tools/package_r05.py": "3a2729d49b187830c8dd548be99e129dca8aaacf37f1139438c5c7afa2c96e1a",
+    "tools/package_r06.py": "d3382758833dd4d285b5c4a579d4e3935846d5b34bb570bff2ec35ac39a97ce1",
+    "tools/reference_video.py": "f8b0e096a950fe51b23517fe8760d96de5d07a14091218ce26f846fa10f3e56b",
+    "tools/run_mednafen.py": "1d064c7e043466a6e5247ab3f403d684c3987122a6bb6884d16216162aecdc70",
+    "tools/stages/campaign_tape.py": "db97702460bb8b020152d2196b3fe333d3b267f0bbdb59f6e65e12b3f93cc9ef",
+    "tools/stages/inspect_tables.py": "5ef08835620656e8bb6a8ff3e8997105a3bc76dee70e8200fad84ae6d5ff521a",
+    "tools/stages/probe_scenes.py": "40c60db632f39eac3caa51c1254901d650eb32994865c575b83bd9e6e9af49e5",
+    "tools/verify_disc.py": "fc1ee020ba4771cb05d3c0168bd0081d619bcfe2262128ea53e054ede979100b",
+    "tools/verify_elf.py": "68d38c944b5516202c9495ee44ec4b2089af443f51041bf16b5fdb66ab9767c6",
+    "data/audio/catalog.inc": "dff55ffaa93e16bd72522de279b399fa8bfae5f6e510efadb153e28c117ab874",
+    "data/audio/manifest.json": "81d3809984d3b2074f45e5b42fe3a1b3149d56e03368d3781555184bbdb85150"
+  },
+  "normal_main": {
+    "path": "/tmp/cninja_r06_20261129/r08-development-disc/source/src/main.c",
+    "bytes": 6769,
+    "sha256": "6d13b42a9f6926b17df92aee549f4d0c9993f6c30a3a9ddaeb5406a20d5c482c"
+  },
+  "normal_main_matches_current_repository": true,
+  "production_source_modified": false,
+  "sdk_modified": false,
+  "audio_fixture": false,
+  "frozen_scene": false,
+  "autoplay": false,
+  "benchmark": false,
+  "historical_revision_label": "R06 is retained by the existing build tool; this is a current R08 work-in-progress development disc, not a retail release.",
+  "input_method": "Normal gamepad polling; no --play option. Optional individual manual keyboard pulses only.",
+  "resources": {
+    "total": 72,
+    "fx": 60,
+    "music": 12,
+    "disc_payload_bytes": 17492711,
+    "effect_5a": {
+      "command": 90,
+      "hex": "5A",
+      "pointer": 44954,
+      "voice_mask": 8192,
+      "label": "kamina",
+      "priority_pointer": 45717,
+      "source_member": "masters/cmd5A/out.wav",
+      "source_sha256": "85dc4cee26ac6ce27e9f91ba5acfe12b19dd6417a188a4de645288fac2ab8efa",
+      "receipt_member": "masters/cmd5A/receipt.json",
+      "receipt_sha256": "d09a0681a0b43a8f9dc915f6737ee2534462fe090e482c2d194dcecb8d1037f6",
+      "commands_sha256": "0b563bb4a27c2afdd7cfbce4882606f3ffa19f3a0ecd56e36df8c027cefed27f",
+      "command_event": {
+        "frame": 90,
+        "time": 1.545716698,
+        "original": 30,
+        "delivered": 90,
+        "main_pc": "02B436"
+      },
+      "post_target_commands": 0,
+      "capture_start_sample": 68166,
+      "master_end_sample": 147921,
+      "observed_silent_tail_seconds": 17.26578231292517,
+      "retained_tail_samples": 882,
+      "kind": "fx",
+      "filename": "F5A.PCM",
+      "source": "evidence/r08/audio/original_driver_captures.zip!masters/cmd5A/out.wav",
+      "source_archive": "evidence/r08/audio/original_driver_captures.zip",
+      "source_archive_sha256": "186d6f83e8a3f59ba404facceac24e396f4cb134288c284923eacfa480571be3",
+      "capture_index_sha256": "75103ce3467497fa9a9d3e31e880e31d3365ebcb81e07d8dcbcb0af436e6fed5",
+      "rate": 16000,
+      "bits": 16,
+      "frames": 28937,
+      "bytes": 57874,
+      "loop": false,
+      "block_align": 0,
+      "duration": 1.8085625,
+      "sha256": "7d9a7fcfe2f9d1d1ffc00741bf1ebc6dab3ba71e0c298b68df715a7bb185ba8c",
+      "quantization_snr_db": null,
+      "source_spectral_energy_above_nyquist_percent": 4.810874427895788,
+      "resample_roundtrip_snr_db": 13.030664418991723,
+      "resident_bytes": 0,
+      "aligned_bytes": 57888,
+      "cache_allocation_bytes": 57896,
+      "cache_heap_upper_bytes": 57904
+    },
+    "payloads": {
+      "M04.WAV": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/M04.WAV",
+        "bytes": 942708,
+        "sha256": "d63088763f64d792baa5b85446b52cc7582371df95b3c57248e4d2d3025ec4ed"
+      },
+      "M05.WAV": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/M05.WAV",
+        "bytes": 1570980,
+        "sha256": "9092b1af2df81d0caf8c0b0679b096e89c6085c7b48ac933fc5ab13d5cb25f5b"
+      },
+      "M06.WAV": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/M06.WAV",
+        "bytes": 1606060,
+        "sha256": "b0322e8b2bcf21f165973b43ee89e2139122bf7ffb0ca48423c68fde008f10fb"
+      },
+      "M07.WAV": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/M07.WAV",
+        "bytes": 1606060,
+        "sha256": "72475a6d369112e549f564090b9d63bed85ead767810c32d8e7f3f5b8e56a1ae"
+      },
+      "M09.WAV": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/M09.WAV",
+        "bytes": 1606060,
+        "sha256": "c153dd609a8fff9d0e92ff04bb491c3f8c7a6697ce25cfb8bdf1b1ba5a250fc4"
+      },
+      "M0A.WAV": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/M0A.WAV",
+        "bytes": 74060,
+        "sha256": "38204de79f8a0d842477195c38ac0183dfb466bdb19aebae02be02e69c64b07e"
+      },
+      "M0B.WAV": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/M0B.WAV",
+        "bytes": 68100,
+        "sha256": "424a740504b394d254adcb9bccac91a374b6563880bd3ca48249ad246d4f5175"
+      },
+      "M0C.WAV": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/M0C.WAV",
+        "bytes": 1606060,
+        "sha256": "eec19295415dbcf16d98b725b2b52d45d128b7658ea3705abbe308255f9c8a78"
+      },
+      "M0D.WAV": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/M0D.WAV",
+        "bytes": 1606060,
+        "sha256": "2e8c322199485eb833f0aa409c0a2bd557e8fe4a98fa1fde08c74098b2e447a5"
+      },
+      "M0E.WAV": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/M0E.WAV",
+        "bytes": 1606060,
+        "sha256": "58e7a6fc98bf5bb2e3f4d836af92c3cfbc92a34a19efd9b252791b590b70848b"
+      },
+      "M0F.WAV": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/M0F.WAV",
+        "bytes": 712304,
+        "sha256": "aacf72c002319a6a59158b66ef9f81a3b8f4e30ddaf6de3a12c9b90a2dc5f8a3"
+      },
+      "M10.WAV": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/M10.WAV",
+        "bytes": 1606060,
+        "sha256": "5751d902983acd50ea69e04aa14977cd8dcacba7b611495d41ee5fdd1716dd53"
+      },
+      "F12.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F12.PCM",
+        "bytes": 26954,
+        "sha256": "ca19d9ba885ed66489178d67240b9e65e67f6c2422f76539d967f2c055e6ac5e"
+      },
+      "F13.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F13.PCM",
+        "bytes": 9884,
+        "sha256": "49d6cc2055637ed6032423b7e41fbeaecc93036a67ab9c58c1db42061a42896f"
+      },
+      "F14.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F14.PCM",
+        "bytes": 10060,
+        "sha256": "7f76b200651f51ee855b09815c123deaa9f3ad4cfeb59ac4fd3cf225f9f4d5bb"
+      },
+      "F17.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F17.PCM",
+        "bytes": 27466,
+        "sha256": "cd00d3fc0c4c9b9e36750f7a1789517096d86a5b27550b75423fed689a070aaa"
+      },
+      "F18.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F18.PCM",
+        "bytes": 3724,
+        "sha256": "a2bfb1ac92fbd364b973e2d5955f69bed952f5272d1fb9cfcf8ea53193075d03"
+      },
+      "F19.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F19.PCM",
+        "bytes": 49239,
+        "sha256": "3f33046e94134db5dbfdcc02e4b2ab64e97817139421c217025b690533569fe9"
+      },
+      "F1A.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F1A.PCM",
+        "bytes": 37716,
+        "sha256": "30d7421cdf81c9633209b308b69b34687e24ae6bf4576296f8ec0505061526de"
+      },
+      "F1B.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F1B.PCM",
+        "bytes": 8930,
+        "sha256": "c4d7256325d749435611727f25ca182474796047972d2a9dde733d4808bb54af"
+      },
+      "F1C.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F1C.PCM",
+        "bytes": 20292,
+        "sha256": "80d8190912d5e2360199d433d48ff1fffc502c4ea46e692e2fcf3ed2c6df649b"
+      },
+      "F1D.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F1D.PCM",
+        "bytes": 19914,
+        "sha256": "0b333b029697976e7482e353f227da7f801b1b84000e1ee27793600e403c1dda"
+      },
+      "F1E.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F1E.PCM",
+        "bytes": 16530,
+        "sha256": "7677ed207a0a23f79c6accebe28dec95e13fca03516a6a6641047e66d967dd0a"
+      },
+      "F1F.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F1F.PCM",
+        "bytes": 105288,
+        "sha256": "22674c90b0cd014f7809a2ec744805d8ef788c33acf7a1548825e76c7f0bb986"
+      },
+      "F20.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F20.PCM",
+        "bytes": 20178,
+        "sha256": "f6333bb1cdc2376dc00ad5e391f5a28a3d6eb36d44e7cae3328f6b3137ee780e"
+      },
+      "F21.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F21.PCM",
+        "bytes": 28618,
+        "sha256": "34f6345b855a60fd7a806849a5819ecadbfd2eb8e2f7e98bddd2d70eb0309cac"
+      },
+      "F22.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F22.PCM",
+        "bytes": 93746,
+        "sha256": "b2477cb9e02856b710096e8ff2c086d6087cd63d9c8a3fc824e32d1bac899dd5"
+      },
+      "F23.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F23.PCM",
+        "bytes": 73452,
+        "sha256": "ec711b203c644ab590dd100f8d8d823e4801048bf8071d96e2f18db40f24db34"
+      },
+      "F24.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F24.PCM",
+        "bytes": 4000,
+        "sha256": "866390bd1558d115fad500098b6a0b680eeb6107721213a6190eea883e706061"
+      },
+      "F26.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F26.PCM",
+        "bytes": 47074,
+        "sha256": "ddfbd7203a57f20d1d0e2e0a9a213ed66b46a7a1bb9e829b1523648e0fd6a0e2"
+      },
+      "F27.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F27.PCM",
+        "bytes": 40596,
+        "sha256": "ed0c5c37ea2b0644ba86ee9d1c32ca9e348a7935a1fd67d7ec6c9b5456348666"
+      },
+      "F29.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F29.PCM",
+        "bytes": 93746,
+        "sha256": "6d77523bfe8f601ca2caaf4670cdc0260e31e7e3cebb90043b0450fa7db4a9fd"
+      },
+      "F2A.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F2A.PCM",
+        "bytes": 49340,
+        "sha256": "30b5b791d822200cfbd5beaf0eaeff76757b621721e19b46a0fe996ee986da7b"
+      },
+      "F2C.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F2C.PCM",
+        "bytes": 30278,
+        "sha256": "0a49bf013c754e5e6470881b9f05020b6c266fa9cd94c408cb3ea3482ff2def0"
+      },
+      "F2D.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F2D.PCM",
+        "bytes": 18626,
+        "sha256": "61de4f06743cee089357a01148c6aef15f2734fa268f7b81ce30926158be1fa8"
+      },
+      "F2E.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F2E.PCM",
+        "bytes": 52104,
+        "sha256": "d96430b79f96f62680c02f3ea1e6845c9a707a1229ccf1ab9e237e0ef3ff6550"
+      },
+      "F30.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F30.PCM",
+        "bytes": 53746,
+        "sha256": "71fcf76d9cdc9776d548572b966d89f1519dc108e9c97ed8e7318ccc19ed5d3a"
+      },
+      "F34.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F34.PCM",
+        "bytes": 34538,
+        "sha256": "d31eb31b0029266164ba93c1bcc017d5100aa3391e9613fcf722b22155b95b8d"
+      },
+      "F36.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F36.PCM",
+        "bytes": 102628,
+        "sha256": "c25220a88a5127681312b519b91a3dcd6d74ecf00ad9a7f3e4ee54d1da1919d6"
+      },
+      "F37.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F37.PCM",
+        "bytes": 55260,
+        "sha256": "ad2f34ab663e89cb5e33a8241f50bd62755a0aef617da36b9eef62b014d49715"
+      },
+      "F38.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F38.PCM",
+        "bytes": 104544,
+        "sha256": "17dc8d04f40904ca8472a8c4cff1c11110bf35e05e5415a4e5d49d0bb53dbbb7"
+      },
+      "F3A.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F3A.PCM",
+        "bytes": 85420,
+        "sha256": "232d2f5a3cb90b960cf6c7c0ac8bc8e885b71b40edc33a2dac1e91736cdc35c5"
+      },
+      "F3B.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F3B.PCM",
+        "bytes": 74318,
+        "sha256": "dc1c9aaafdcbe4aa36227ef4ea31677088085a5f77ac3138a47de003607bd5b2"
+      },
+      "F3C.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F3C.PCM",
+        "bytes": 83880,
+        "sha256": "af5e8fc827a11fc67345f4b02f24fe75a780e00dce5ea2cd621b9ea907786819"
+      },
+      "F3D.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F3D.PCM",
+        "bytes": 95952,
+        "sha256": "7120eafbaf9634926c95e00f98a0aaaeab1bd78352eb3ce062df7b945b4b60a7"
+      },
+      "F3E.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F3E.PCM",
+        "bytes": 27032,
+        "sha256": "3639ff03ff8ff90cbdfdcc1da0f241caa2e19000911b8aa8bdfce8a3f9975f40"
+      },
+      "F3F.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F3F.PCM",
+        "bytes": 70238,
+        "sha256": "8b031ac513228b4088fd646bd9022c404528e990fcccc3d98df79fab9feeb37d"
+      },
+      "F40.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F40.PCM",
+        "bytes": 32698,
+        "sha256": "d9c7fe8c7245e08896541bdec6c9e03da2939d8f6348456f17aa8a200bed1a02"
+      },
+      "F43.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F43.PCM",
+        "bytes": 83880,
+        "sha256": "51c962780fcbc12eaad8d6d50a93287c4c66cb0bd3ee0a410b22fa8a0a55e2a0"
+      },
+      "F44.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F44.PCM",
+        "bytes": 8266,
+        "sha256": "b6f159c2f1b777510a72e0c50837bf3eada0ae136416d9c47226a6203735689e"
+      },
+      "F45.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F45.PCM",
+        "bytes": 10856,
+        "sha256": "4b94b108718cf4259e0519f07923a646c5f644f2fc4d24ec8428c15e4d8154d5"
+      },
+      "F46.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F46.PCM",
+        "bytes": 58222,
+        "sha256": "1f1986cbf6f53ab1869cc9f07af5d4566cd26843816e8cf61faf536d65bc3542"
+      },
+      "F48.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F48.PCM",
+        "bytes": 48190,
+        "sha256": "a9337ae23e20784db6f16f2f910927087703b64455d3a66b7dbc36e58da7f912"
+      },
+      "F49.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F49.PCM",
+        "bytes": 28742,
+        "sha256": "2934ff0b7e7191cf11a0acbad0ac41ded99b13e6295c9b18c8d070fd5f611667"
+      },
+      "F4A.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F4A.PCM",
+        "bytes": 78690,
+        "sha256": "c33693ec9f7e3a16db3e151a33fa808062fdad55cf0752482feeadb2057252da"
+      },
+      "F4C.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F4C.PCM",
+        "bytes": 55494,
+        "sha256": "de77f3469e491691f064daf9d5004e1af39418a47d1c0feecd25ebbb0ec05722"
+      },
+      "F4E.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F4E.PCM",
+        "bytes": 5412,
+        "sha256": "1062924b3a8a41a659a1113cc551dcff453b55705cf727b7260bcac7c9dab789"
+      },
+      "F51.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F51.PCM",
+        "bytes": 33322,
+        "sha256": "fae57fa2cd3722cda8a51f62a3bbbd0a3e06e8eb4f584b0ed9e606130b647b64"
+      },
+      "F52.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F52.PCM",
+        "bytes": 71954,
+        "sha256": "868e6e3ea0b4057a27e1bedf0561922c01d87ceb8051a3c55b9b6159ffc8126c"
+      },
+      "F53.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F53.PCM",
+        "bytes": 68582,
+        "sha256": "1852445f4367f4615a728f550a7caa3750394787cba26a8ea35fcd05cd4669ed"
+      },
+      "F54.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F54.PCM",
+        "bytes": 28794,
+        "sha256": "d5e10f1a969f025d6691cc22d585562b28780b69ce44b0d4c13257689c8a7de1"
+      },
+      "F56.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F56.PCM",
+        "bytes": 47516,
+        "sha256": "ca01fd8ad47d973c74c1eace2e43d7909b4cf06f309aecc978a5b7629190b240"
+      },
+      "F58.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F58.PCM",
+        "bytes": 54892,
+        "sha256": "b93bbff2461941aee5e45e07e04769dc4976674c621ab3989ec40708ac691355"
+      },
+      "F5A.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F5A.PCM",
+        "bytes": 57874,
+        "sha256": "7d9a7fcfe2f9d1d1ffc00741bf1ebc6dab3ba71e0c298b68df715a7bb185ba8c"
+      },
+      "F5B.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F5B.PCM",
+        "bytes": 26850,
+        "sha256": "4784376cc913c6690cca7ef61767422d48507178fb4a4e09fad5aa61200f88e1"
+      },
+      "F5D.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F5D.PCM",
+        "bytes": 65532,
+        "sha256": "3b5e5ebf3fbc0b6ea4280eb4c55ce8381d007572708addf2737ddf31eafc8132"
+      },
+      "F5E.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F5E.PCM",
+        "bytes": 83046,
+        "sha256": "975c2b3b9dc8325d210c9ecf5921e08ea2fe7944e1cabed96655d581fe4960ee"
+      },
+      "F5F.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F5F.PCM",
+        "bytes": 77464,
+        "sha256": "d627a8054a4298d02c2ff8b59d56d1de379c9713ce2a2ab1e40b35effaff12ee"
+      },
+      "F60.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F60.PCM",
+        "bytes": 41940,
+        "sha256": "84feb6b7d3917cb8880c505eff93e11bc2b8b1a4a375ada7d2de3e13b7ef93aa"
+      },
+      "F61.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F61.PCM",
+        "bytes": 11360,
+        "sha256": "8d6359f5eaeac5193d8fcf28191c91c74ada7e781b357e0aec2c11c2e60145d8"
+      },
+      "F63.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F63.PCM",
+        "bytes": 66070,
+        "sha256": "4dca9622b68b368b16045263314aabed9e82ead3e7d961eb0dc2ff680fdb6fd6"
+      },
+      "F64.PCM": {
+        "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc/F64.PCM",
+        "bytes": 61182,
+        "sha256": "13a040bdfef11df4b4b8a5c97fa1e2e1023a48bb62e8bfffdd27c93cce45393b"
+      }
+    }
+  },
+  "maincpu": {
+    "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/regions/maincpu.bin",
+    "bytes": 786432,
+    "sha256": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1"
+  },
+  "graph": {
+    "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/graphics/GRAPH.BIN",
+    "bytes": 3803136,
+    "sha256": "81c833df8f0e0092b48fa8384a83ed05b12cf39c1a1652d1726b958eb9b214cf"
+  },
+  "build_command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/tmp/cninja_r06_20261129/r08-development-disc/source/tools/build_saturn.py",
+    "--sdk",
+    "/tmp/cninja_r06_20261129/sdk/joengine-2026.3",
+    "--sdk-zip",
+    "/tmp/cninja_r06_20261129/dependencies/joengine-2026.3(1).zip",
+    "--output",
+    "/tmp/cninja_r06_20261129/r08-development-disc/build",
+    "--program",
+    "/tmp/cninja_r06_20261129/r07-irq-work/data/regions/maincpu.bin",
+    "--stream-assets",
+    "/tmp/cninja_r06_20261129/r07-irq-work/data/graphics/GRAPH.BIN",
+    "--audio-dir",
+    "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/disc",
+    "--music-buffer",
+    "262144",
+    "--revision",
+    "R06",
+    "--fast-polls",
+    "--native-blocks",
+    "--slice-exec",
+    "--disc",
+    "--jobs",
+    "3",
+    "--iso-tool",
+    "/tmp/cninja_r06_20261129/runtime-tools/genisoimage"
+  ],
+  "boot_command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/tmp/cninja_r06_20261129/r08-development-disc/source/tools/run_mednafen.py",
+    "--runtime",
+    "/tmp/cliffhanger-runtime/AppDir",
+    "--bios",
+    "/workspace/scratch/acf88856286f/project_sources/02-mpr-17933-1-.bin",
+    "--cue",
+    "/tmp/cninja_r06_20261129/r08-development-disc/build/CNINJA_R06.cue",
+    "--elf",
+    "/tmp/cninja_r06_20261129/r08-development-disc/build/CNINJA_R06.elf",
+    "--output",
+    "/tmp/cninja_r06_20261129/r08-development-disc/native_run",
+    "--seconds",
+    "45",
+    "--fast-forward",
+    "4",
+    "--retain-every",
+    "10",
+    "--require-clean-video",
+    "--require-fx-cache"
+  ],
+  "known_audio_limit": "Original control0x9D remains unsupported; boot acceptance records it and does not require unsupported_controls==0.",
+  "performance_claim": false,
+  "campaign_claim": false,
+  "physical_console_claim": false,
+  "preparation_script": {
+    "path": "/tmp/cninja_r06_20261129/r08-development-disc/prepare_build.py",
+    "bytes": 7493,
+    "sha256": "0ac3b4a471f80d8c0343ada8de38ab60059076745bcd754654abd80e66e90ecc"
+  }
+}

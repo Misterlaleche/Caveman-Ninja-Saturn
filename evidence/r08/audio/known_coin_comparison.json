@@ -1,0 +1,20 @@
+{
+  "scope": "Exact fresh original-driver knowncoin crop and original conversion comparison, not whole runtime identity",
+  "checks": {
+    "capture_succeeded": true,
+    "stereo_is_mono_equivalent": true,
+    "expected_frames": true,
+    "exact_payload_bytes": true,
+    "manifest_hash": true
+  },
+  "passed": true,
+  "capture_receipt_sha256": "2e3ed5b0b1f16df7b3c857869a3f91755b7151a451b4cc15e9f1bed44dd76b1d",
+  "source_samples": [
+    68166,
+    84695
+  ],
+  "pcm_frames": 8265,
+  "pcm_sha256": "7677ed207a0a23f79c6accebe28dec95e13fca03516a6a6641047e66d967dd0a",
+  "expected_pcm_sha256": "7677ed207a0a23f79c6accebe28dec95e13fca03516a6a6641047e66d967dd0a",
+  "runtime_difference": "Host PortAudio19.7.0 built from unchanged officialsources withoutphysicalhostbackends; MAME uses-soundnone WAVrendering"
+}

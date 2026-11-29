@@ -123,7 +123,9 @@ int main(int argc, char **argv)
     unsigned int ticks = (unsigned int)strtoul(argv[3], 0, 10);
     unsigned int lag = (unsigned int)strtoul(argv[4], 0, 10);
     bool play = !strcmp(argv[5], "play");
-    if (!ticks || ticks > 100000 || lag > 2 || (!play && strcmp(argv[5], "attract")))
+    /* A complete ordinary-input campaign reaches its ending after124k ticks.
+       Keep a finite diagnostic bound while allowing that route and its tail. */
+    if (!ticks || ticks > 1000000 || lag > 2 || (!play && strcmp(argv[5], "attract")))
         return 2;
     unsigned char *program = read_file(argv[1], CN_PROGRAM_BYTES);
     test_source_bytes = 3803136;

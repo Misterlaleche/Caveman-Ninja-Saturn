@@ -1,0 +1,17 @@
+{
+  "ticks": 130000,
+  "bytes": 520000,
+  "sha256": "365f96a4e61761c0630e2ca95cd639703aa3fc9415907a954f3b22ce4439d2cc",
+  "prefix_ticks": 42000,
+  "prefix_sha256": "e700957c06c9f5f3f3ae64175ed8f436958cb6c029a9b8bc3842981815c28fd0",
+  "record_format": "big-endian active-low pad16,system16",
+  "extension_policy": {
+    "mode": 3,
+    "jump_period": 31,
+    "attack_period": 18,
+    "coin_period": 120,
+    "start_period": 60
+  },
+  "generator_sha256": "db97702460bb8b020152d2196b3fe333d3b267f0bbdb59f6e65e12b3f93cc9ef",
+  "scope": "Fixed ordinary inputs only; no scene or saved-state injection"
+}

@@ -1,0 +1,4033 @@
+{
+  "bandlimit_hz": 3500,
+  "effects": [
+    {
+      "anchor_correlation": 0.9999999068152214,
+      "anchor_native_sample": 902625,
+      "command": "1F",
+      "complete_native_frames": 52644,
+      "declared_rate": 44100,
+      "effective_scsp_rate": 44100.0,
+      "final_decay_bins": [
+        {
+          "decoded": {
+            "limit": 29.14986145019531,
+            "passed": true,
+            "reference_rms": 242.91551208496094,
+            "residual_rms": 0.4661239226726866
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 29.14986145019531,
+            "passed": true,
+            "reference_rms": 242.91551208496094,
+            "residual_rms": 0.4661239226726866
+          },
+          "source_offset": 37944
+        },
+        {
+          "decoded": {
+            "limit": 79.6462353515625,
+            "passed": true,
+            "reference_rms": 663.7186279296875,
+            "residual_rms": 0.48044549631286015
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 79.6462353515625,
+            "passed": true,
+            "reference_rms": 663.7186279296875,
+            "residual_rms": 0.48044549631286015
+          },
+          "source_offset": 40149
+        },
+        {
+          "decoded": {
+            "limit": 159.6068408203125,
+            "passed": true,
+            "reference_rms": 1330.0570068359375,
+            "residual_rms": 0.4970507418333716
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 159.6068408203125,
+            "passed": true,
+            "reference_rms": 1330.0570068359375,
+            "residual_rms": 0.4970507418333716
+          },
+          "source_offset": 42354
+        },
+        {
+          "decoded": {
+            "limit": 126.550517578125,
+            "passed": true,
+            "reference_rms": 1054.587646484375,
+            "residual_rms": 0.4829954472084209
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 126.550517578125,
+            "passed": true,
+            "reference_rms": 1054.587646484375,
+            "residual_rms": 0.4829954472084209
+          },
+          "source_offset": 44559
+        },
+        {
+          "decoded": {
+            "limit": 47.62001586914062,
+            "passed": true,
+            "reference_rms": 396.8334655761719,
+            "residual_rms": 0.479356524303274
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 47.62001586914062,
+            "passed": true,
+            "reference_rms": 396.8334655761719,
+            "residual_rms": 0.479356524303274
+          },
+          "source_offset": 46764
+        },
+        {
+          "decoded": {
+            "limit": 44.645789794921875,
+            "passed": true,
+            "reference_rms": 372.0482482910156,
+            "residual_rms": 0.49715185989674215
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 44.645789794921875,
+            "passed": true,
+            "reference_rms": 372.0482482910156,
+            "residual_rms": 0.49715185989674215
+          },
+          "source_offset": 48969
+        },
+        {
+          "decoded": {
+            "limit": 17.094506835937498,
+            "passed": true,
+            "reference_rms": 142.4542236328125,
+            "residual_rms": 0.3101986331633607
+          },
+          "samples": 1470,
+          "source": {
+            "limit": 17.094506835937498,
+            "passed": true,
+            "reference_rms": 142.4542236328125,
+            "residual_rms": 0.3101986331633607
+          },
+          "source_offset": 51174
+        }
+      ],
+      "following_silence": {
+        "end": 966294,
+        "maximum_100ms_rms": 0.0,
+        "maximum_peak": 0.0,
+        "passed": true,
+        "peak_ceiling": 16,
+        "rms_ceiling": 3,
+        "start": 959679
+      },
+      "full_waveform": {
+        "decoded": {
+          "correlation": 0.999999906815243,
+          "fitted_gain": 0.8371670821232642,
+          "native_rms": 680.2519885119948,
+          "passed": true,
+          "reference_rms": 812.5641101386717,
+          "residual_snr_db": 67.2962514738412,
+          "samples": 52644,
+          "start": 902625,
+          "threshold": 0.995
+        },
+        "source": {
+          "correlation": 0.999999906815243,
+          "fitted_gain": 0.8371670821232642,
+          "native_rms": 680.2519885119948,
+          "passed": true,
+          "reference_rms": 812.5641101386717,
+          "residual_snr_db": 67.2962514738412,
+          "samples": 52644,
+          "start": 902625,
+          "threshold": 0.99
+        }
+      },
+      "passed": true,
+      "payload_frames": 52644,
+      "payload_sha256": "22674c90b0cd014f7809a2ec744805d8ef788c33acf7a1548825e76c7f0bb986",
+      "pitch": {
+        "fns": 0,
+        "octave": 0
+      },
+      "predicted_native_sample": 902624,
+      "references_verified": [
+        "decoded",
+        "source"
+      ],
+      "search_radius_samples": 22050,
+      "source_frames": 52644,
+      "source_sha256": "d569f82fda5f22b8111f3b48edfd1dc3499fe03c61d98c13bef1140838415102"
+    },
+    {
+      "anchor_correlation": 0.9999997354412414,
+      "anchor_native_sample": 991881,
+      "command": "26",
+      "complete_native_frames": 32438,
+      "declared_rate": 32000,
+      "effective_scsp_rate": 31998.33984375,
+      "final_decay_bins": [
+        {
+          "decoded": {
+            "limit": 156.2255712890625,
+            "passed": true,
+            "reference_rms": 1301.8797607421875,
+            "residual_rms": 1.3343599795067653
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 156.2997509765625,
+            "passed": true,
+            "reference_rms": 1302.4979248046875,
+            "residual_rms": 3.556508201746575
+          },
+          "source_offset": 17738
+        },
+        {
+          "decoded": {
+            "limit": 110.388486328125,
+            "passed": true,
+            "reference_rms": 919.904052734375,
+            "residual_rms": 1.1247989796374638
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 110.43152343749999,
+            "passed": true,
+            "reference_rms": 920.2626953125,
+            "residual_rms": 2.4687588687265682
+          },
+          "source_offset": 19943
+        },
+        {
+          "decoded": {
+            "limit": 67.1286767578125,
+            "passed": true,
+            "reference_rms": 559.4056396484375,
+            "residual_rms": 0.9172423403736368
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 67.12982666015625,
+            "passed": true,
+            "reference_rms": 559.4152221679688,
+            "residual_rms": 1.464534705331577
+          },
+          "source_offset": 22148
+        },
+        {
+          "decoded": {
+            "limit": 41.903203125,
+            "passed": true,
+            "reference_rms": 349.193359375,
+            "residual_rms": 0.8720538899277309
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 41.902489013671875,
+            "passed": true,
+            "reference_rms": 349.1874084472656,
+            "residual_rms": 1.0584894687999191
+          },
+          "source_offset": 24353
+        },
+        {
+          "decoded": {
+            "limit": 28.157528686523438,
+            "passed": true,
+            "reference_rms": 234.6460723876953,
+            "residual_rms": 0.807968989954935
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 28.152755126953124,
+            "passed": true,
+            "reference_rms": 234.60629272460938,
+            "residual_rms": 0.8651311189003619
+          },
+          "source_offset": 26558
+        },
+        {
+          "decoded": {
+            "limit": 16.765746459960937,
+            "passed": true,
+            "reference_rms": 139.7145538330078,
+            "residual_rms": 0.8342794312912485
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 16.763990478515623,
+            "passed": true,
+            "reference_rms": 139.69992065429688,
+            "residual_rms": 0.8822958259365424
+          },
+          "source_offset": 28763
+        },
+        {
+          "decoded": {
+            "limit": 7.64437271118164,
+            "passed": true,
+            "reference_rms": 63.70310592651367,
+            "residual_rms": 0.48496899467941484
+          },
+          "samples": 1470,
+          "source": {
+            "limit": 7.642456970214844,
+            "passed": true,
+            "reference_rms": 63.68714141845703,
+            "residual_rms": 0.4974106404837382
+          },
+          "source_offset": 30968
+        }
+      ],
+      "following_silence": {
+        "end": 1035344,
+        "maximum_100ms_rms": 0.0,
+        "maximum_peak": 0.0,
+        "passed": true,
+        "peak_ceiling": 16,
+        "rms_ceiling": 3,
+        "start": 1028729
+      },
+      "full_waveform": {
+        "decoded": {
+          "correlation": 0.9999997354467344,
+          "fitted_gain": 0.8371602951875916,
+          "native_rms": 1287.3407676113477,
+          "passed": true,
+          "reference_rms": 1537.7466351920993,
+          "residual_snr_db": 62.76456934943801,
+          "samples": 32438,
+          "start": 991881,
+          "threshold": 0.995
+        },
+        "source": {
+          "correlation": 0.9999981496593118,
+          "fitted_gain": 0.8371124344167239,
+          "native_rms": 1287.3407676113477,
+          "passed": true,
+          "reference_rms": 1537.832115096136,
+          "residual_snr_db": 54.31718707239761,
+          "samples": 32438,
+          "start": 991881,
+          "threshold": 0.99
+        }
+      },
+      "passed": true,
+      "payload_frames": 23537,
+      "payload_sha256": "ddfbd7203a57f20d1d0e2e0a9a213ed66b46a7a1bb9e829b1523648e0fd6a0e2",
+      "pitch": {
+        "fns": 462,
+        "octave": -1
+      },
+      "predicted_native_sample": 991882,
+      "references_verified": [
+        "decoded",
+        "source"
+      ],
+      "search_radius_samples": 22050,
+      "source_frames": 32436,
+      "source_sha256": "7bcf3ebc40463c45285eabd56ccddbf75ea7bbf5938d64f828849065151dd065"
+    },
+    {
+      "anchor_correlation": 0.9999998719113526,
+      "anchor_native_sample": 1052305,
+      "command": "29",
+      "complete_native_frames": 46873,
+      "declared_rate": 44100,
+      "effective_scsp_rate": 44100.0,
+      "final_decay_bins": [
+        {
+          "decoded": {
+            "limit": 54.204287109374995,
+            "passed": true,
+            "reference_rms": 451.702392578125,
+            "residual_rms": 0.48197817702325496
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 54.204287109374995,
+            "passed": true,
+            "reference_rms": 451.702392578125,
+            "residual_rms": 0.48197817702325496
+          },
+          "source_offset": 32173
+        },
+        {
+          "decoded": {
+            "limit": 48.181724853515625,
+            "passed": true,
+            "reference_rms": 401.5143737792969,
+            "residual_rms": 0.486133723088516
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 48.181724853515625,
+            "passed": true,
+            "reference_rms": 401.5143737792969,
+            "residual_rms": 0.486133723088516
+          },
+          "source_offset": 34378
+        },
+        {
+          "decoded": {
+            "limit": 42.89222534179687,
+            "passed": true,
+            "reference_rms": 357.4352111816406,
+            "residual_rms": 0.48914872861668907
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 42.89222534179687,
+            "passed": true,
+            "reference_rms": 357.4352111816406,
+            "residual_rms": 0.48914872861668907
+          },
+          "source_offset": 36583
+        },
+        {
+          "decoded": {
+            "limit": 37.59980346679687,
+            "passed": true,
+            "reference_rms": 313.3316955566406,
+            "residual_rms": 0.47782615415248975
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 37.59980346679687,
+            "passed": true,
+            "reference_rms": 313.3316955566406,
+            "residual_rms": 0.47782615415248975
+          },
+          "source_offset": 38788
+        },
+        {
+          "decoded": {
+            "limit": 34.43938842773437,
+            "passed": true,
+            "reference_rms": 286.9949035644531,
+            "residual_rms": 0.5046826424766335
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 34.43938842773437,
+            "passed": true,
+            "reference_rms": 286.9949035644531,
+            "residual_rms": 0.5046826424766335
+          },
+          "source_offset": 40993
+        },
+        {
+          "decoded": {
+            "limit": 24.829476928710935,
+            "passed": true,
+            "reference_rms": 206.9123077392578,
+            "residual_rms": 0.4756982531135984
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 24.829476928710935,
+            "passed": true,
+            "reference_rms": 206.9123077392578,
+            "residual_rms": 0.4756982531135984
+          },
+          "source_offset": 43198
+        },
+        {
+          "decoded": {
+            "limit": 17.057594604492188,
+            "passed": true,
+            "reference_rms": 142.14662170410156,
+            "residual_rms": 0.33373949206584375
+          },
+          "samples": 1470,
+          "source": {
+            "limit": 17.057594604492188,
+            "passed": true,
+            "reference_rms": 142.14662170410156,
+            "residual_rms": 0.33373949206584375
+          },
+          "source_offset": 45403
+        }
+      ],
+      "following_silence": {
+        "end": 1110203,
+        "maximum_100ms_rms": 0.0,
+        "maximum_peak": 0.0,
+        "passed": true,
+        "peak_ceiling": 16,
+        "rms_ceiling": 3,
+        "start": 1103588
+      },
+      "full_waveform": {
+        "decoded": {
+          "correlation": 0.9999998719113703,
+          "fitted_gain": 0.8371676276056607,
+          "native_rms": 556.5487149728808,
+          "passed": true,
+          "reference_rms": 664.7995279954556,
+          "residual_snr_db": 65.91459452614906,
+          "samples": 46873,
+          "start": 1052305,
+          "threshold": 0.995
+        },
+        "source": {
+          "correlation": 0.9999998719113703,
+          "fitted_gain": 0.8371676276056607,
+          "native_rms": 556.5487149728808,
+          "passed": true,
+          "reference_rms": 664.7995279954556,
+          "residual_snr_db": 65.91459452614906,
+          "samples": 46873,
+          "start": 1052305,
+          "threshold": 0.99
+        }
+      },
+      "passed": true,
+      "payload_frames": 46873,
+      "payload_sha256": "6d77523bfe8f601ca2caaf4670cdc0260e31e7e3cebb90043b0450fa7db4a9fd",
+      "pitch": {
+        "fns": 0,
+        "octave": 0
+      },
+      "predicted_native_sample": 1052300,
+      "references_verified": [
+        "decoded",
+        "source"
+      ],
+      "search_radius_samples": 22050,
+      "source_frames": 46873,
+      "source_sha256": "eaa60cabe114405b2a3ebc3cb0945f15deb20aa0e9510b623187411e27fbbb60"
+    },
+    {
+      "anchor_correlation": 0.9999999252613752,
+      "anchor_native_sample": 1136446,
+      "command": "30",
+      "complete_native_frames": 26873,
+      "declared_rate": 44100,
+      "effective_scsp_rate": 44100.0,
+      "final_decay_bins": [
+        {
+          "decoded": {
+            "limit": 125.3891748046875,
+            "passed": true,
+            "reference_rms": 1044.9097900390625,
+            "residual_rms": 0.4989873444383153
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 125.3891748046875,
+            "passed": true,
+            "reference_rms": 1044.9097900390625,
+            "residual_rms": 0.4989873444383153
+          },
+          "source_offset": 12173
+        },
+        {
+          "decoded": {
+            "limit": 88.9878076171875,
+            "passed": true,
+            "reference_rms": 741.5650634765625,
+            "residual_rms": 0.48626173706513
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 88.9878076171875,
+            "passed": true,
+            "reference_rms": 741.5650634765625,
+            "residual_rms": 0.48626173706513
+          },
+          "source_offset": 14378
+        },
+        {
+          "decoded": {
+            "limit": 91.9009423828125,
+            "passed": true,
+            "reference_rms": 765.8411865234375,
+            "residual_rms": 0.5043882957495969
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 91.9009423828125,
+            "passed": true,
+            "reference_rms": 765.8411865234375,
+            "residual_rms": 0.5043882957495969
+          },
+          "source_offset": 16583
+        },
+        {
+          "decoded": {
+            "limit": 59.999329833984376,
+            "passed": true,
+            "reference_rms": 499.9944152832031,
+            "residual_rms": 0.47087990502020205
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 59.999329833984376,
+            "passed": true,
+            "reference_rms": 499.9944152832031,
+            "residual_rms": 0.47087990502020205
+          },
+          "source_offset": 18788
+        },
+        {
+          "decoded": {
+            "limit": 43.78822265625,
+            "passed": true,
+            "reference_rms": 364.90185546875,
+            "residual_rms": 0.461899936601817
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 43.78822265625,
+            "passed": true,
+            "reference_rms": 364.90185546875,
+            "residual_rms": 0.461899936601817
+          },
+          "source_offset": 20993
+        },
+        {
+          "decoded": {
+            "limit": 17.275052490234373,
+            "passed": true,
+            "reference_rms": 143.95877075195312,
+            "residual_rms": 0.4713373956936673
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 17.275052490234373,
+            "passed": true,
+            "reference_rms": 143.95877075195312,
+            "residual_rms": 0.4713373956936673
+          },
+          "source_offset": 23198
+        },
+        {
+          "decoded": {
+            "limit": 3.0,
+            "passed": true,
+            "reference_rms": 14.549521446228027,
+            "residual_rms": 0.28650822631569156
+          },
+          "samples": 1470,
+          "source": {
+            "limit": 3.0,
+            "passed": true,
+            "reference_rms": 14.549521446228027,
+            "residual_rms": 0.28650822631569156
+          },
+          "source_offset": 25403
+        }
+      ],
+      "following_silence": {
+        "end": 1174344,
+        "maximum_100ms_rms": 0.0,
+        "maximum_peak": 0.0,
+        "passed": true,
+        "peak_ceiling": 16,
+        "rms_ceiling": 3,
+        "start": 1167729
+      },
+      "full_waveform": {
+        "decoded": {
+          "correlation": 0.9999999252613873,
+          "fitted_gain": 0.8371696010595178,
+          "native_rms": 734.4924582647903,
+          "passed": true,
+          "reference_rms": 877.3519755617892,
+          "residual_snr_db": 68.25424988010533,
+          "samples": 26873,
+          "start": 1136446,
+          "threshold": 0.995
+        },
+        "source": {
+          "correlation": 0.9999999252613873,
+          "fitted_gain": 0.8371696010595178,
+          "native_rms": 734.4924582647903,
+          "passed": true,
+          "reference_rms": 877.3519755617892,
+          "residual_snr_db": 68.25424988010533,
+          "samples": 26873,
+          "start": 1136446,
+          "threshold": 0.99
+        }
+      },
+      "passed": true,
+      "payload_frames": 26873,
+      "payload_sha256": "71fcf76d9cdc9776d548572b966d89f1519dc108e9c97ed8e7318ccc19ed5d3a",
+      "pitch": {
+        "fns": 0,
+        "octave": 0
+      },
+      "predicted_native_sample": 1136398,
+      "references_verified": [
+        "decoded",
+        "source"
+      ],
+      "search_radius_samples": 22050,
+      "source_frames": 26873,
+      "source_sha256": "8af5f2eaa0d997a194cbd6a4881474f02b1a08317e1251027e5165fe8107558a"
+    },
+    {
+      "anchor_correlation": 0.9999999838432566,
+      "anchor_native_sample": 1205646,
+      "command": "3C",
+      "complete_native_frames": 83879,
+      "declared_rate": 22050,
+      "effective_scsp_rate": 22050.0,
+      "final_decay_bins": [
+        {
+          "decoded": {
+            "limit": 32.35633666992187,
+            "passed": true,
+            "reference_rms": 269.6361389160156,
+            "residual_rms": 0.5353439717352849
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 32.30206787109375,
+            "passed": true,
+            "reference_rms": 269.18389892578125,
+            "residual_rms": 1.6967203431136633
+          },
+          "source_offset": 69179
+        },
+        {
+          "decoded": {
+            "limit": 36.185302734375,
+            "passed": true,
+            "reference_rms": 301.544189453125,
+            "residual_rms": 0.5337331031186104
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 36.129521484375,
+            "passed": true,
+            "reference_rms": 301.079345703125,
+            "residual_rms": 1.9817647372582532
+          },
+          "source_offset": 71384
+        },
+        {
+          "decoded": {
+            "limit": 26.492515869140625,
+            "passed": true,
+            "reference_rms": 220.77096557617188,
+            "residual_rms": 0.5357054770444404
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 26.51339904785156,
+            "passed": true,
+            "reference_rms": 220.9449920654297,
+            "residual_rms": 1.7950858392533011
+          },
+          "source_offset": 73589
+        },
+        {
+          "decoded": {
+            "limit": 22.94654296875,
+            "passed": true,
+            "reference_rms": 191.22119140625,
+            "residual_rms": 0.54184707212926
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 22.933612060546874,
+            "passed": true,
+            "reference_rms": 191.11343383789062,
+            "residual_rms": 1.5134098659809596
+          },
+          "source_offset": 75794
+        },
+        {
+          "decoded": {
+            "limit": 18.714114990234375,
+            "passed": true,
+            "reference_rms": 155.95095825195312,
+            "residual_rms": 0.5451360191493728
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 18.717454833984373,
+            "passed": true,
+            "reference_rms": 155.97879028320312,
+            "residual_rms": 1.2975210048304333
+          },
+          "source_offset": 77999
+        },
+        {
+          "decoded": {
+            "limit": 14.804302368164063,
+            "passed": true,
+            "reference_rms": 123.36918640136719,
+            "residual_rms": 0.5289446006180151
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 14.829773254394532,
+            "passed": true,
+            "reference_rms": 123.5814437866211,
+            "residual_rms": 0.991720842200316
+          },
+          "source_offset": 80204
+        },
+        {
+          "decoded": {
+            "limit": 6.647548370361328,
+            "passed": true,
+            "reference_rms": 55.396236419677734,
+            "residual_rms": 0.3644623704433713
+          },
+          "samples": 1470,
+          "source": {
+            "limit": 6.651795959472656,
+            "passed": true,
+            "reference_rms": 55.43163299560547,
+            "residual_rms": 0.5052454598196947
+          },
+          "source_offset": 82409
+        }
+      ],
+      "following_silence": {
+        "end": 1300550,
+        "maximum_100ms_rms": 0.0,
+        "maximum_peak": 0.0,
+        "passed": true,
+        "peak_ceiling": 16,
+        "rms_ceiling": 3,
+        "start": 1293935
+      },
+      "full_waveform": {
+        "decoded": {
+          "correlation": 0.9999999838449454,
+          "fitted_gain": 0.8371582891549251,
+          "native_rms": 950.5406351106398,
+          "passed": true,
+          "reference_rms": 1135.4371473931571,
+          "residual_snr_db": 74.90661576422988,
+          "samples": 83879,
+          "start": 1205646,
+          "threshold": 0.995
+        },
+        "source": {
+          "correlation": 0.9999833425056563,
+          "fitted_gain": 0.8338982675275197,
+          "native_rms": 950.5406351106398,
+          "passed": true,
+          "reference_rms": 1139.8570287280497,
+          "residual_snr_db": 44.773639470127115,
+          "samples": 83879,
+          "start": 1205646,
+          "threshold": 0.99
+        }
+      },
+      "passed": true,
+      "payload_frames": 41940,
+      "payload_sha256": "af5e8fc827a11fc67345f4b02f24fe75a780e00dce5ea2cd621b9ea907786819",
+      "pitch": {
+        "fns": 0,
+        "octave": -1
+      },
+      "predicted_native_sample": 1205635,
+      "references_verified": [
+        "decoded",
+        "source"
+      ],
+      "search_radius_samples": 22050,
+      "source_frames": 83879,
+      "source_sha256": "c0abcd9ea525081d60aa90a42673326598fa39defe9510730411b2dd72554dd5"
+    },
+    {
+      "anchor_correlation": 0.999998867227676,
+      "anchor_native_sample": 1316755,
+      "command": "3D",
+      "complete_native_frames": 66120,
+      "declared_rate": 32000,
+      "effective_scsp_rate": 31998.33984375,
+      "final_decay_bins": [
+        {
+          "decoded": {
+            "limit": 55.73056274414062,
+            "passed": true,
+            "reference_rms": 464.4213562011719,
+            "residual_rms": 1.0836819131201847
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 55.69898803710937,
+            "passed": true,
+            "reference_rms": 464.1582336425781,
+            "residual_rms": 2.5093575103697954
+          },
+          "source_offset": 51420
+        },
+        {
+          "decoded": {
+            "limit": 58.55239379882812,
+            "passed": true,
+            "reference_rms": 487.9366149902344,
+            "residual_rms": 1.0531273565909183
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 58.55897827148437,
+            "passed": true,
+            "reference_rms": 487.9914855957031,
+            "residual_rms": 2.472502316311952
+          },
+          "source_offset": 53625
+        },
+        {
+          "decoded": {
+            "limit": 46.712691650390624,
+            "passed": true,
+            "reference_rms": 389.2724304199219,
+            "residual_rms": 1.031147781522029
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 46.764891357421874,
+            "passed": true,
+            "reference_rms": 389.7074279785156,
+            "residual_rms": 2.520191184283883
+          },
+          "source_offset": 55830
+        },
+        {
+          "decoded": {
+            "limit": 38.347353515624995,
+            "passed": true,
+            "reference_rms": 319.561279296875,
+            "residual_rms": 0.9486398333192706
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 38.37703857421875,
+            "passed": true,
+            "reference_rms": 319.80865478515625,
+            "residual_rms": 1.8932327428268292
+          },
+          "source_offset": 58035
+        },
+        {
+          "decoded": {
+            "limit": 33.6625634765625,
+            "passed": true,
+            "reference_rms": 280.5213623046875,
+            "residual_rms": 0.9042838098086383
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 33.6522802734375,
+            "passed": true,
+            "reference_rms": 280.4356689453125,
+            "residual_rms": 1.5755050434243707
+          },
+          "source_offset": 60240
+        },
+        {
+          "decoded": {
+            "limit": 32.38694091796875,
+            "passed": true,
+            "reference_rms": 269.89117431640625,
+            "residual_rms": 0.9015747266045847
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 32.361566162109376,
+            "passed": true,
+            "reference_rms": 269.6797180175781,
+            "residual_rms": 1.3133097067792898
+          },
+          "source_offset": 62445
+        },
+        {
+          "decoded": {
+            "limit": 12.63813720703125,
+            "passed": true,
+            "reference_rms": 105.31781005859375,
+            "residual_rms": 0.5278006750448315
+          },
+          "samples": 1470,
+          "source": {
+            "limit": 12.625968933105469,
+            "passed": true,
+            "reference_rms": 105.2164077758789,
+            "residual_rms": 0.7305862235384654
+          },
+          "source_offset": 64650
+        }
+      ],
+      "following_silence": {
+        "end": 1393900,
+        "maximum_100ms_rms": 0.0,
+        "maximum_peak": 0.0,
+        "passed": true,
+        "peak_ceiling": 16,
+        "rms_ceiling": 3,
+        "start": 1387285
+      },
+      "full_waveform": {
+        "decoded": {
+          "correlation": 0.999998867231932,
+          "fitted_gain": 0.837163321751429,
+          "native_rms": 1053.8881313268505,
+          "passed": true,
+          "reference_rms": 1258.878536760535,
+          "residual_snr_db": 56.44829252277418,
+          "samples": 66120,
+          "start": 1316755,
+          "threshold": 0.995
+        },
+        "source": {
+          "correlation": 0.9999896403127124,
+          "fitted_gain": 0.8363223064365597,
+          "native_rms": 1053.8881313268505,
+          "passed": true,
+          "reference_rms": 1260.1328522083572,
+          "residual_snr_db": 46.83625607712511,
+          "samples": 66120,
+          "start": 1316755,
+          "threshold": 0.99
+        }
+      },
+      "passed": true,
+      "payload_frames": 47976,
+      "payload_sha256": "7120eafbaf9634926c95e00f98a0aaaeab1bd78352eb3ce062df7b945b4b60a7",
+      "pitch": {
+        "fns": 462,
+        "octave": -1
+      },
+      "predicted_native_sample": 1316723,
+      "references_verified": [
+        "decoded",
+        "source"
+      ],
+      "search_radius_samples": 22050,
+      "source_frames": 66116,
+      "source_sha256": "0d3b719980ee4d0c0cf50e31818dcd4849ce1a84e561accf096269be7be6c852"
+    },
+    {
+      "anchor_correlation": 0.9999999542638969,
+      "anchor_native_sample": 1424566,
+      "command": "43",
+      "complete_native_frames": 83879,
+      "declared_rate": 22050,
+      "effective_scsp_rate": 22050.0,
+      "final_decay_bins": [
+        {
+          "decoded": {
+            "limit": 7.607318572998047,
+            "passed": true,
+            "reference_rms": 63.39432144165039,
+            "residual_rms": 0.5312212000868597
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 7.5700927734375,
+            "passed": true,
+            "reference_rms": 63.0841064453125,
+            "residual_rms": 0.862212343132619
+          },
+          "source_offset": 69179
+        },
+        {
+          "decoded": {
+            "limit": 9.500209350585937,
+            "passed": true,
+            "reference_rms": 79.16841125488281,
+            "residual_rms": 0.5351116909600371
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 9.4546435546875,
+            "passed": true,
+            "reference_rms": 78.7886962890625,
+            "residual_rms": 0.8912209810302408
+          },
+          "source_offset": 71384
+        },
+        {
+          "decoded": {
+            "limit": 9.408241882324218,
+            "passed": true,
+            "reference_rms": 78.40201568603516,
+            "residual_rms": 0.5569821553873472
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 9.3602197265625,
+            "passed": true,
+            "reference_rms": 78.0018310546875,
+            "residual_rms": 0.9203816263545772
+          },
+          "source_offset": 73589
+        },
+        {
+          "decoded": {
+            "limit": 6.669968719482422,
+            "passed": true,
+            "reference_rms": 55.583072662353516,
+            "residual_rms": 0.5364684019196247
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 6.634339599609374,
+            "passed": true,
+            "reference_rms": 55.286163330078125,
+            "residual_rms": 0.8534224242968513
+          },
+          "source_offset": 75794
+        },
+        {
+          "decoded": {
+            "limit": 6.830057830810547,
+            "passed": true,
+            "reference_rms": 56.91714859008789,
+            "residual_rms": 0.5340350192613363
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 6.794100952148438,
+            "passed": true,
+            "reference_rms": 56.61750793457031,
+            "residual_rms": 0.8510941184748627
+          },
+          "source_offset": 77999
+        },
+        {
+          "decoded": {
+            "limit": 6.632557983398438,
+            "passed": true,
+            "reference_rms": 55.27131652832031,
+            "residual_rms": 0.5267872185590049
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 6.597431945800781,
+            "passed": true,
+            "reference_rms": 54.978599548339844,
+            "residual_rms": 0.8467029566392434
+          },
+          "source_offset": 80204
+        },
+        {
+          "decoded": {
+            "limit": 3.808391876220703,
+            "passed": true,
+            "reference_rms": 31.73659896850586,
+            "residual_rms": 0.3378619710043925
+          },
+          "samples": 1470,
+          "source": {
+            "limit": 3.785449447631836,
+            "passed": true,
+            "reference_rms": 31.545412063598633,
+            "residual_rms": 0.5411185886715236
+          },
+          "source_offset": 82409
+        }
+      ],
+      "following_silence": {
+        "end": 1519470,
+        "maximum_100ms_rms": 0.0,
+        "maximum_peak": 0.0,
+        "passed": true,
+        "peak_ceiling": 16,
+        "rms_ceiling": 3,
+        "start": 1512855
+      },
+      "full_waveform": {
+        "decoded": {
+          "correlation": 0.9999999542674468,
+          "fitted_gain": 0.837159997706665,
+          "native_rms": 640.5595834542924,
+          "passed": true,
+          "reference_rms": 765.15786219436,
+          "residual_snr_db": 70.38744566199482,
+          "samples": 83879,
+          "start": 1424566,
+          "threshold": 0.995
+        },
+        "source": {
+          "correlation": 0.9999733146396903,
+          "fitted_gain": 0.8322844781948379,
+          "native_rms": 640.5595834542924,
+          "passed": true,
+          "reference_rms": 769.619651300354,
+          "residual_snr_db": 42.72702727939499,
+          "samples": 83879,
+          "start": 1424566,
+          "threshold": 0.99
+        }
+      },
+      "passed": true,
+      "payload_frames": 41940,
+      "payload_sha256": "51c962780fcbc12eaad8d6d50a93287c4c66cb0bd3ee0a410b22fa8a0a55e2a0",
+      "pitch": {
+        "fns": 0,
+        "octave": -1
+      },
+      "predicted_native_sample": 1424504,
+      "references_verified": [
+        "decoded",
+        "source"
+      ],
+      "search_radius_samples": 22050,
+      "source_frames": 83879,
+      "source_sha256": "e6a1eed2b2d9afda33e2bfc2a8f52520a23abc266497073fb17d59493590b950"
+    },
+    {
+      "anchor_correlation": 0.9999999962127456,
+      "anchor_native_sample": 1549867,
+      "command": "52",
+      "complete_native_frames": 35977,
+      "declared_rate": 44100,
+      "effective_scsp_rate": 44100.0,
+      "final_decay_bins": [
+        {
+          "decoded": {
+            "limit": 277.114013671875,
+            "passed": true,
+            "reference_rms": 2309.283447265625,
+            "residual_rms": 0.4189001469333882
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 277.114013671875,
+            "passed": true,
+            "reference_rms": 2309.283447265625,
+            "residual_rms": 0.4189001469333882
+          },
+          "source_offset": 21277
+        },
+        {
+          "decoded": {
+            "limit": 262.672060546875,
+            "passed": true,
+            "reference_rms": 2188.933837890625,
+            "residual_rms": 0.4350716606117709
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 262.672060546875,
+            "passed": true,
+            "reference_rms": 2188.933837890625,
+            "residual_rms": 0.4350716606117709
+          },
+          "source_offset": 23482
+        },
+        {
+          "decoded": {
+            "limit": 239.1266162109375,
+            "passed": true,
+            "reference_rms": 1992.7218017578125,
+            "residual_rms": 0.4306349417860518
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 239.1266162109375,
+            "passed": true,
+            "reference_rms": 1992.7218017578125,
+            "residual_rms": 0.4306349417860518
+          },
+          "source_offset": 25687
+        },
+        {
+          "decoded": {
+            "limit": 303.21521484375,
+            "passed": true,
+            "reference_rms": 2526.79345703125,
+            "residual_rms": 0.44629416289250273
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 303.21521484375,
+            "passed": true,
+            "reference_rms": 2526.79345703125,
+            "residual_rms": 0.44629416289250273
+          },
+          "source_offset": 27892
+        },
+        {
+          "decoded": {
+            "limit": 189.7656591796875,
+            "passed": true,
+            "reference_rms": 1581.3804931640625,
+            "residual_rms": 0.4447417273529447
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 189.7656591796875,
+            "passed": true,
+            "reference_rms": 1581.3804931640625,
+            "residual_rms": 0.4447417273529447
+          },
+          "source_offset": 30097
+        },
+        {
+          "decoded": {
+            "limit": 168.69770507812498,
+            "passed": true,
+            "reference_rms": 1405.814208984375,
+            "residual_rms": 0.42491673159454973
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 168.69770507812498,
+            "passed": true,
+            "reference_rms": 1405.814208984375,
+            "residual_rms": 0.42491673159454973
+          },
+          "source_offset": 32302
+        },
+        {
+          "decoded": {
+            "limit": 3.0,
+            "passed": true,
+            "reference_rms": 5.550406455993652,
+            "residual_rms": 0.3985021516991678
+          },
+          "samples": 1470,
+          "source": {
+            "limit": 3.0,
+            "passed": true,
+            "reference_rms": 5.550406455993652,
+            "residual_rms": 0.3985021516991678
+          },
+          "source_offset": 34507
+        }
+      ],
+      "following_silence": {
+        "end": 1596869,
+        "maximum_100ms_rms": 0.0,
+        "maximum_peak": 0.0,
+        "passed": true,
+        "peak_ceiling": 16,
+        "rms_ceiling": 3,
+        "start": 1590254
+      },
+      "full_waveform": {
+        "decoded": {
+          "correlation": 0.9999999962127648,
+          "fitted_gain": 0.837157599506289,
+          "native_rms": 2018.716139768085,
+          "passed": true,
+          "reference_rms": 2411.3931872723415,
+          "residual_snr_db": 81.20647728138186,
+          "samples": 35977,
+          "start": 1549867,
+          "threshold": 0.995
+        },
+        "source": {
+          "correlation": 0.9999999962127648,
+          "fitted_gain": 0.837157599506289,
+          "native_rms": 2018.716139768085,
+          "passed": true,
+          "reference_rms": 2411.3931872723415,
+          "residual_snr_db": 81.20647728138186,
+          "samples": 35977,
+          "start": 1549867,
+          "threshold": 0.99
+        }
+      },
+      "passed": true,
+      "payload_frames": 35977,
+      "payload_sha256": "868e6e3ea0b4057a27e1bedf0561922c01d87ceb8051a3c55b9b6159ffc8126c",
+      "pitch": {
+        "fns": 0,
+        "octave": 0
+      },
+      "predicted_native_sample": 1549836,
+      "references_verified": [
+        "decoded",
+        "source"
+      ],
+      "search_radius_samples": 22050,
+      "source_frames": 35977,
+      "source_sha256": "f84feb0b061bbd32c4e1ee63cfc4ffeb087b1f1de7e8aa93b61fcc6e4f4f0572"
+    },
+    {
+      "anchor_correlation": 0.99999970781171,
+      "anchor_native_sample": 1609171,
+      "command": "53",
+      "complete_native_frames": 34291,
+      "declared_rate": 44100,
+      "effective_scsp_rate": 44100.0,
+      "final_decay_bins": [
+        {
+          "decoded": {
+            "limit": 26.675117797851563,
+            "passed": true,
+            "reference_rms": 222.2926483154297,
+            "residual_rms": 0.49071586963497293
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 26.675117797851563,
+            "passed": true,
+            "reference_rms": 222.2926483154297,
+            "residual_rms": 0.49071586963497293
+          },
+          "source_offset": 19591
+        },
+        {
+          "decoded": {
+            "limit": 30.584381103515625,
+            "passed": true,
+            "reference_rms": 254.86984252929688,
+            "residual_rms": 0.4767321144760858
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 30.584381103515625,
+            "passed": true,
+            "reference_rms": 254.86984252929688,
+            "residual_rms": 0.4767321144760858
+          },
+          "source_offset": 21796
+        },
+        {
+          "decoded": {
+            "limit": 48.24211669921875,
+            "passed": true,
+            "reference_rms": 402.01763916015625,
+            "residual_rms": 0.49517132960273563
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 48.24211669921875,
+            "passed": true,
+            "reference_rms": 402.01763916015625,
+            "residual_rms": 0.49517132960273563
+          },
+          "source_offset": 24001
+        },
+        {
+          "decoded": {
+            "limit": 33.98256591796875,
+            "passed": true,
+            "reference_rms": 283.18804931640625,
+            "residual_rms": 0.4688848193326122
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 33.98256591796875,
+            "passed": true,
+            "reference_rms": 283.18804931640625,
+            "residual_rms": 0.4688848193326122
+          },
+          "source_offset": 26206
+        },
+        {
+          "decoded": {
+            "limit": 47.325849609375,
+            "passed": true,
+            "reference_rms": 394.382080078125,
+            "residual_rms": 0.48273984560404637
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 47.325849609375,
+            "passed": true,
+            "reference_rms": 394.382080078125,
+            "residual_rms": 0.48273984560404637
+          },
+          "source_offset": 28411
+        },
+        {
+          "decoded": {
+            "limit": 80.827880859375,
+            "passed": true,
+            "reference_rms": 673.565673828125,
+            "residual_rms": 0.5039105317975626
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 80.827880859375,
+            "passed": true,
+            "reference_rms": 673.565673828125,
+            "residual_rms": 0.5039105317975626
+          },
+          "source_offset": 30616
+        },
+        {
+          "decoded": {
+            "limit": 44.445864257812495,
+            "passed": true,
+            "reference_rms": 370.3822021484375,
+            "residual_rms": 0.2920514246895594
+          },
+          "samples": 1470,
+          "source": {
+            "limit": 44.445864257812495,
+            "passed": true,
+            "reference_rms": 370.3822021484375,
+            "residual_rms": 0.2920514246895594
+          },
+          "source_offset": 32821
+        }
+      ],
+      "following_silence": {
+        "end": 1654487,
+        "maximum_100ms_rms": 0.0,
+        "maximum_peak": 0.0,
+        "passed": true,
+        "peak_ceiling": 16,
+        "rms_ceiling": 3,
+        "start": 1647872
+      },
+      "full_waveform": {
+        "decoded": {
+          "correlation": 0.9999997078117195,
+          "fitted_gain": 0.8371568231578925,
+          "native_rms": 365.69638023159854,
+          "passed": true,
+          "reference_rms": 436.83126418289925,
+          "residual_snr_db": 62.333072751940286,
+          "samples": 34291,
+          "start": 1609171,
+          "threshold": 0.995
+        },
+        "source": {
+          "correlation": 0.9999997078117195,
+          "fitted_gain": 0.8371568231578925,
+          "native_rms": 365.69638023159854,
+          "passed": true,
+          "reference_rms": 436.83126418289925,
+          "residual_snr_db": 62.333072751940286,
+          "samples": 34291,
+          "start": 1609171,
+          "threshold": 0.99
+        }
+      },
+      "passed": true,
+      "payload_frames": 34291,
+      "payload_sha256": "1852445f4367f4615a728f550a7caa3750394787cba26a8ea35fcd05cd4669ed",
+      "pitch": {
+        "fns": 0,
+        "octave": 0
+      },
+      "predicted_native_sample": 1609106,
+      "references_verified": [
+        "decoded",
+        "source"
+      ],
+      "search_radius_samples": 22050,
+      "source_frames": 34291,
+      "source_sha256": "223b159e4f4953c9e73311c508b7b126f5f802e02c8cb073f7344eaa2737a991"
+    },
+    {
+      "anchor_correlation": 0.9999999966662361,
+      "anchor_native_sample": 1667461,
+      "command": "54",
+      "complete_native_frames": 14397,
+      "declared_rate": 44100,
+      "effective_scsp_rate": 44100.0,
+      "final_decay_bins": [
+        {
+          "decoded": {
+            "limit": 263.626201171875,
+            "passed": true,
+            "reference_rms": 2196.885009765625,
+            "residual_rms": 0.41491269999311203
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 263.626201171875,
+            "passed": true,
+            "reference_rms": 2196.885009765625,
+            "residual_rms": 0.41491269999311203
+          },
+          "source_offset": 0
+        },
+        {
+          "decoded": {
+            "limit": 344.248359375,
+            "passed": true,
+            "reference_rms": 2868.736328125,
+            "residual_rms": 0.43865621629704704
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 344.248359375,
+            "passed": true,
+            "reference_rms": 2868.736328125,
+            "residual_rms": 0.43865621629704704
+          },
+          "source_offset": 2205
+        },
+        {
+          "decoded": {
+            "limit": 276.23783203125,
+            "passed": true,
+            "reference_rms": 2301.98193359375,
+            "residual_rms": 0.43735086108160304
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 276.23783203125,
+            "passed": true,
+            "reference_rms": 2301.98193359375,
+            "residual_rms": 0.43735086108160304
+          },
+          "source_offset": 4410
+        },
+        {
+          "decoded": {
+            "limit": 315.050302734375,
+            "passed": true,
+            "reference_rms": 2625.419189453125,
+            "residual_rms": 0.43130919616033997
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 315.050302734375,
+            "passed": true,
+            "reference_rms": 2625.419189453125,
+            "residual_rms": 0.43130919616033997
+          },
+          "source_offset": 6615
+        },
+        {
+          "decoded": {
+            "limit": 303.762978515625,
+            "passed": true,
+            "reference_rms": 2531.358154296875,
+            "residual_rms": 0.4331860546455052
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 303.762978515625,
+            "passed": true,
+            "reference_rms": 2531.358154296875,
+            "residual_rms": 0.4331860546455052
+          },
+          "source_offset": 8820
+        },
+        {
+          "decoded": {
+            "limit": 250.767626953125,
+            "passed": true,
+            "reference_rms": 2089.730224609375,
+            "residual_rms": 0.4362911108433379
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 250.767626953125,
+            "passed": true,
+            "reference_rms": 2089.730224609375,
+            "residual_rms": 0.4362911108433379
+          },
+          "source_offset": 11025
+        },
+        {
+          "decoded": {
+            "limit": 3.0,
+            "passed": true,
+            "reference_rms": 1.6359878778457642,
+            "residual_rms": 0.24291068148777542
+          },
+          "samples": 1167,
+          "source": {
+            "limit": 3.0,
+            "passed": true,
+            "reference_rms": 1.6359878778457642,
+            "residual_rms": 0.24291068148777542
+          },
+          "source_offset": 13230
+        }
+      ],
+      "following_silence": {
+        "end": 1692883,
+        "maximum_100ms_rms": 0.0,
+        "maximum_peak": 0.0,
+        "passed": true,
+        "peak_ceiling": 16,
+        "rms_ceiling": 3,
+        "start": 1686268
+      },
+      "full_waveform": {
+        "decoded": {
+          "correlation": 0.9999999966662458,
+          "fitted_gain": 0.8371576691936882,
+          "native_rms": 2348.484432443761,
+          "passed": true,
+          "reference_rms": 2805.307185295744,
+          "residual_snr_db": 81.76036433496094,
+          "samples": 14397,
+          "start": 1667461,
+          "threshold": 0.995
+        },
+        "source": {
+          "correlation": 0.9999999966662458,
+          "fitted_gain": 0.8371576691936882,
+          "native_rms": 2348.484432443761,
+          "passed": true,
+          "reference_rms": 2805.307185295744,
+          "residual_snr_db": 81.76036433496094,
+          "samples": 14397,
+          "start": 1667461,
+          "threshold": 0.99
+        }
+      },
+      "passed": true,
+      "payload_frames": 14397,
+      "payload_sha256": "d5e10f1a969f025d6691cc22d585562b28780b69ce44b0d4c13257689c8a7de1",
+      "pitch": {
+        "fns": 0,
+        "octave": 0
+      },
+      "predicted_native_sample": 1667406,
+      "references_verified": [
+        "decoded",
+        "source"
+      ],
+      "search_radius_samples": 22050,
+      "source_frames": 14397,
+      "source_sha256": "7c85961d38c74d197277ec4e2f3517444f80458daa78c8642dffe4f08b218149"
+    },
+    {
+      "anchor_correlation": 0.9999910705493084,
+      "anchor_native_sample": 1720322,
+      "command": "5A",
+      "complete_native_frames": 79760,
+      "declared_rate": 16000,
+      "effective_scsp_rate": 15999.169921875,
+      "final_decay_bins": [
+        {
+          "decoded": {
+            "limit": 5.51065200805664,
+            "passed": true,
+            "reference_rms": 45.92210006713867,
+            "residual_rms": 0.8251291095804936
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 5.50701187133789,
+            "passed": true,
+            "reference_rms": 45.89176559448242,
+            "residual_rms": 1.475302406164623
+          },
+          "source_offset": 65060
+        },
+        {
+          "decoded": {
+            "limit": 4.805795288085937,
+            "passed": true,
+            "reference_rms": 40.04829406738281,
+            "residual_rms": 0.8535245143769505
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 4.777503204345703,
+            "passed": true,
+            "reference_rms": 39.81252670288086,
+            "residual_rms": 1.2308287598940146
+          },
+          "source_offset": 67265
+        },
+        {
+          "decoded": {
+            "limit": 4.227272644042968,
+            "passed": true,
+            "reference_rms": 35.227272033691406,
+            "residual_rms": 0.8431226301957736
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 4.192011108398438,
+            "passed": true,
+            "reference_rms": 34.93342590332031,
+            "residual_rms": 1.0366422329929985
+          },
+          "source_offset": 69470
+        },
+        {
+          "decoded": {
+            "limit": 3.678314666748047,
+            "passed": true,
+            "reference_rms": 30.65262222290039,
+            "residual_rms": 0.8168636071479117
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 3.6521923828125,
+            "passed": true,
+            "reference_rms": 30.4349365234375,
+            "residual_rms": 1.0396396757488608
+          },
+          "source_offset": 71675
+        },
+        {
+          "decoded": {
+            "limit": 3.0831152343749997,
+            "passed": true,
+            "reference_rms": 25.692626953125,
+            "residual_rms": 0.8139716959002876
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 3.0607369995117186,
+            "passed": true,
+            "reference_rms": 25.506141662597656,
+            "residual_rms": 0.9889197983332928
+          },
+          "source_offset": 73880
+        },
+        {
+          "decoded": {
+            "limit": 3.0,
+            "passed": true,
+            "reference_rms": 21.09234619140625,
+            "residual_rms": 0.8586803104245354
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 3.0,
+            "passed": true,
+            "reference_rms": 20.9890079498291,
+            "residual_rms": 0.9911675026595536
+          },
+          "source_offset": 76085
+        },
+        {
+          "decoded": {
+            "limit": 3.0,
+            "passed": true,
+            "reference_rms": 10.497187614440918,
+            "residual_rms": 0.5145134653526697
+          },
+          "samples": 1470,
+          "source": {
+            "limit": 3.0,
+            "passed": true,
+            "reference_rms": 10.421929359436035,
+            "residual_rms": 0.5740266123353283
+          },
+          "source_offset": 78290
+        }
+      ],
+      "following_silence": {
+        "end": 1811107,
+        "maximum_100ms_rms": 0.0,
+        "maximum_peak": 0.0,
+        "passed": true,
+        "peak_ceiling": 16,
+        "rms_ceiling": 3,
+        "start": 1804492
+      },
+      "full_waveform": {
+        "decoded": {
+          "correlation": 0.9999910705566368,
+          "fitted_gain": 0.8371543872365352,
+          "native_rms": 1012.6074690546251,
+          "passed": true,
+          "reference_rms": 1209.5719051012686,
+          "residual_snr_db": 47.48147556331085,
+          "samples": 79760,
+          "start": 1720322,
+          "threshold": 0.995
+        },
+        "source": {
+          "correlation": 0.9996519328565598,
+          "fitted_gain": 0.8205417742499701,
+          "native_rms": 1012.6074690546251,
+          "passed": true,
+          "reference_rms": 1233.6422659171908,
+          "residual_snr_db": 31.573825636925875,
+          "samples": 79760,
+          "start": 1720322,
+          "threshold": 0.99
+        }
+      },
+      "passed": true,
+      "payload_frames": 28937,
+      "payload_sha256": "7d9a7fcfe2f9d1d1ffc00741bf1ebc6dab3ba71e0c298b68df715a7bb185ba8c",
+      "pitch": {
+        "fns": 462,
+        "octave": -2
+      },
+      "predicted_native_sample": 1720282,
+      "references_verified": [
+        "decoded",
+        "source"
+      ],
+      "search_radius_samples": 22050,
+      "source_frames": 79755,
+      "source_sha256": "85dc4cee26ac6ce27e9f91ba5acfe12b19dd6417a188a4de645288fac2ab8efa"
+    },
+    {
+      "anchor_correlation": 0.9999999948553164,
+      "anchor_native_sample": 1823296,
+      "command": "5B",
+      "complete_native_frames": 13425,
+      "declared_rate": 44100,
+      "effective_scsp_rate": 44100.0,
+      "final_decay_bins": [
+        {
+          "decoded": {
+            "limit": 194.96953125,
+            "passed": true,
+            "reference_rms": 1624.74609375,
+            "residual_rms": 0.4106012562621869
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 194.96953125,
+            "passed": true,
+            "reference_rms": 1624.74609375,
+            "residual_rms": 0.4106012562621869
+          },
+          "source_offset": 0
+        },
+        {
+          "decoded": {
+            "limit": 253.2890625,
+            "passed": true,
+            "reference_rms": 2110.7421875,
+            "residual_rms": 0.4178734740585829
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 253.2890625,
+            "passed": true,
+            "reference_rms": 2110.7421875,
+            "residual_rms": 0.4178734740585829
+          },
+          "source_offset": 2205
+        },
+        {
+          "decoded": {
+            "limit": 305.631533203125,
+            "passed": true,
+            "reference_rms": 2546.929443359375,
+            "residual_rms": 0.43412350626979984
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 305.631533203125,
+            "passed": true,
+            "reference_rms": 2546.929443359375,
+            "residual_rms": 0.43412350626979984
+          },
+          "source_offset": 4410
+        },
+        {
+          "decoded": {
+            "limit": 255.0087890625,
+            "passed": true,
+            "reference_rms": 2125.0732421875,
+            "residual_rms": 0.42904692181423826
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 255.0087890625,
+            "passed": true,
+            "reference_rms": 2125.0732421875,
+            "residual_rms": 0.42904692181423826
+          },
+          "source_offset": 6615
+        },
+        {
+          "decoded": {
+            "limit": 134.79521484375,
+            "passed": true,
+            "reference_rms": 1123.29345703125,
+            "residual_rms": 0.4339919643933213
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 134.79521484375,
+            "passed": true,
+            "reference_rms": 1123.29345703125,
+            "residual_rms": 0.4339919643933213
+          },
+          "source_offset": 8820
+        },
+        {
+          "decoded": {
+            "limit": 47.61616333007812,
+            "passed": true,
+            "reference_rms": 396.8013610839844,
+            "residual_rms": 0.3500525166435379
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 47.61616333007812,
+            "passed": true,
+            "reference_rms": 396.8013610839844,
+            "residual_rms": 0.3500525166435379
+          },
+          "source_offset": 11025
+        },
+        {
+          "decoded": {
+            "limit": 3.0,
+            "passed": true,
+            "reference_rms": 0.0,
+            "residual_rms": 0.0
+          },
+          "samples": 195,
+          "source": {
+            "limit": 3.0,
+            "passed": true,
+            "reference_rms": 0.0,
+            "residual_rms": 0.0
+          },
+          "source_offset": 13230
+        }
+      ],
+      "following_silence": {
+        "end": 1847746,
+        "maximum_100ms_rms": 0.0,
+        "maximum_peak": 0.0,
+        "passed": true,
+        "peak_ceiling": 16,
+        "rms_ceiling": 3,
+        "start": 1841131
+      },
+      "full_waveform": {
+        "decoded": {
+          "correlation": 0.9999999948553261,
+          "fitted_gain": 0.8371567385804031,
+          "native_rms": 1789.578420255563,
+          "passed": true,
+          "reference_rms": 2137.686204477573,
+          "residual_snr_db": 79.87612151761039,
+          "samples": 13425,
+          "start": 1823296,
+          "threshold": 0.995
+        },
+        "source": {
+          "correlation": 0.9999999948553261,
+          "fitted_gain": 0.8371567385804031,
+          "native_rms": 1789.578420255563,
+          "passed": true,
+          "reference_rms": 2137.686204477573,
+          "residual_snr_db": 79.87612151761039,
+          "samples": 13425,
+          "start": 1823296,
+          "threshold": 0.99
+        }
+      },
+      "passed": true,
+      "payload_frames": 13425,
+      "payload_sha256": "4784376cc913c6690cca7ef61767422d48507178fb4a4e09fad5aa61200f88e1",
+      "pitch": {
+        "fns": 0,
+        "octave": 0
+      },
+      "predicted_native_sample": 1823212,
+      "references_verified": [
+        "decoded",
+        "source"
+      ],
+      "search_radius_samples": 22050,
+      "source_frames": 13425,
+      "source_sha256": "b061508b9f90402ea56f8cef8fb7360062ad8ff049975bdf8a2518ee35fadaa5"
+    },
+    {
+      "anchor_correlation": 0.9999999854514097,
+      "anchor_native_sample": 1863370,
+      "command": "5D",
+      "complete_native_frames": 32766,
+      "declared_rate": 44100,
+      "effective_scsp_rate": 44100.0,
+      "final_decay_bins": [
+        {
+          "decoded": {
+            "limit": 97.54270751953125,
+            "passed": true,
+            "reference_rms": 812.8558959960938,
+            "residual_rms": 0.44225186296671315
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 97.54270751953125,
+            "passed": true,
+            "reference_rms": 812.8558959960938,
+            "residual_rms": 0.44225186296671315
+          },
+          "source_offset": 18066
+        },
+        {
+          "decoded": {
+            "limit": 97.69839111328125,
+            "passed": true,
+            "reference_rms": 814.1532592773438,
+            "residual_rms": 0.4233775859755088
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 97.69839111328125,
+            "passed": true,
+            "reference_rms": 814.1532592773438,
+            "residual_rms": 0.4233775859755088
+          },
+          "source_offset": 20271
+        },
+        {
+          "decoded": {
+            "limit": 82.74006591796875,
+            "passed": true,
+            "reference_rms": 689.5005493164062,
+            "residual_rms": 0.4142398916734629
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 82.74006591796875,
+            "passed": true,
+            "reference_rms": 689.5005493164062,
+            "residual_rms": 0.4142398916734629
+          },
+          "source_offset": 22476
+        },
+        {
+          "decoded": {
+            "limit": 71.31563232421875,
+            "passed": true,
+            "reference_rms": 594.2969360351562,
+            "residual_rms": 0.429283043145394
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 71.31563232421875,
+            "passed": true,
+            "reference_rms": 594.2969360351562,
+            "residual_rms": 0.429283043145394
+          },
+          "source_offset": 24681
+        },
+        {
+          "decoded": {
+            "limit": 71.32095703125,
+            "passed": true,
+            "reference_rms": 594.34130859375,
+            "residual_rms": 0.4290636936976841
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 71.32095703125,
+            "passed": true,
+            "reference_rms": 594.34130859375,
+            "residual_rms": 0.4290636936976841
+          },
+          "source_offset": 26886
+        },
+        {
+          "decoded": {
+            "limit": 71.23187255859375,
+            "passed": true,
+            "reference_rms": 593.5989379882812,
+            "residual_rms": 0.4208689317078232
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 71.23187255859375,
+            "passed": true,
+            "reference_rms": 593.5989379882812,
+            "residual_rms": 0.4208689317078232
+          },
+          "source_offset": 29091
+        },
+        {
+          "decoded": {
+            "limit": 9.573690490722656,
+            "passed": true,
+            "reference_rms": 79.78075408935547,
+            "residual_rms": 0.2595876198238725
+          },
+          "samples": 1470,
+          "source": {
+            "limit": 9.573690490722656,
+            "passed": true,
+            "reference_rms": 79.78075408935547,
+            "residual_rms": 0.2595876198238725
+          },
+          "source_offset": 31296
+        }
+      ],
+      "following_silence": {
+        "end": 1907161,
+        "maximum_100ms_rms": 0.0,
+        "maximum_peak": 0.0,
+        "passed": true,
+        "peak_ceiling": 16,
+        "rms_ceiling": 3,
+        "start": 1900546
+      },
+      "full_waveform": {
+        "decoded": {
+          "correlation": 0.9999999854514332,
+          "fitted_gain": 0.8371609789497628,
+          "native_rms": 953.460843819831,
+          "passed": true,
+          "reference_rms": 1138.921729419926,
+          "residual_snr_db": 75.36149795315593,
+          "samples": 32766,
+          "start": 1863370,
+          "threshold": 0.995
+        },
+        "source": {
+          "correlation": 0.9999999854514332,
+          "fitted_gain": 0.8371609789497628,
+          "native_rms": 953.460843819831,
+          "passed": true,
+          "reference_rms": 1138.921729419926,
+          "residual_snr_db": 75.36149795315593,
+          "samples": 32766,
+          "start": 1863370,
+          "threshold": 0.99
+        }
+      },
+      "passed": true,
+      "payload_frames": 32766,
+      "payload_sha256": "3b5e5ebf3fbc0b6ea4280eb4c55ce8381d007572708addf2737ddf31eafc8132",
+      "pitch": {
+        "fns": 0,
+        "octave": 0
+      },
+      "predicted_native_sample": 1863298,
+      "references_verified": [
+        "decoded",
+        "source"
+      ],
+      "search_radius_samples": 22050,
+      "source_frames": 32766,
+      "source_sha256": "11b34e911d990bd4936e8e5ef6201c58aded155414e606caaecb2ac0543ea174"
+    },
+    {
+      "anchor_correlation": 0.9999990496964952,
+      "anchor_native_sample": 1923050,
+      "command": "5E",
+      "complete_native_frames": 57226,
+      "declared_rate": 32000,
+      "effective_scsp_rate": 31998.33984375,
+      "final_decay_bins": [
+        {
+          "decoded": {
+            "limit": 119.42326171875,
+            "passed": true,
+            "reference_rms": 995.19384765625,
+            "residual_rms": 1.6959532986726589
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 119.40872314453125,
+            "passed": true,
+            "reference_rms": 995.0726928710938,
+            "residual_rms": 4.495833093127109
+          },
+          "source_offset": 42526
+        },
+        {
+          "decoded": {
+            "limit": 118.88095458984374,
+            "passed": true,
+            "reference_rms": 990.6746215820312,
+            "residual_rms": 1.5661745496061936
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 118.81946044921875,
+            "passed": true,
+            "reference_rms": 990.1621704101562,
+            "residual_rms": 3.889496336529259
+          },
+          "source_offset": 44731
+        },
+        {
+          "decoded": {
+            "limit": 89.815107421875,
+            "passed": true,
+            "reference_rms": 748.459228515625,
+            "residual_rms": 1.332664434440082
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 89.758095703125,
+            "passed": true,
+            "reference_rms": 747.984130859375,
+            "residual_rms": 3.2099232869988925
+          },
+          "source_offset": 46936
+        },
+        {
+          "decoded": {
+            "limit": 81.06364013671875,
+            "passed": true,
+            "reference_rms": 675.5303344726562,
+            "residual_rms": 1.3316183281010787
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 81.00131835937499,
+            "passed": true,
+            "reference_rms": 675.010986328125,
+            "residual_rms": 2.991456147767331
+          },
+          "source_offset": 49141
+        },
+        {
+          "decoded": {
+            "limit": 83.94013183593749,
+            "passed": true,
+            "reference_rms": 699.5010986328125,
+            "residual_rms": 1.2730778929067987
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 83.91596191406249,
+            "passed": true,
+            "reference_rms": 699.2996826171875,
+            "residual_rms": 2.6661559855191204
+          },
+          "source_offset": 51346
+        },
+        {
+          "decoded": {
+            "limit": 56.135460205078125,
+            "passed": true,
+            "reference_rms": 467.7955017089844,
+            "residual_rms": 1.0283479557917685
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 56.1448828125,
+            "passed": true,
+            "reference_rms": 467.8740234375,
+            "residual_rms": 1.9603202701447984
+          },
+          "source_offset": 53551
+        },
+        {
+          "decoded": {
+            "limit": 21.06653869628906,
+            "passed": true,
+            "reference_rms": 175.5544891357422,
+            "residual_rms": 0.5812656286366406
+          },
+          "samples": 1470,
+          "source": {
+            "limit": 21.092783203125,
+            "passed": true,
+            "reference_rms": 175.773193359375,
+            "residual_rms": 1.0636451783224483
+          },
+          "source_offset": 55756
+        }
+      ],
+      "following_silence": {
+        "end": 1991301,
+        "maximum_100ms_rms": 0.0,
+        "maximum_peak": 0.0,
+        "passed": true,
+        "peak_ceiling": 16,
+        "rms_ceiling": 3,
+        "start": 1984686
+      },
+      "full_waveform": {
+        "decoded": {
+          "correlation": 0.9999990497005152,
+          "fitted_gain": 0.8371529794952417,
+          "native_rms": 1149.4942955496156,
+          "passed": true,
+          "reference_rms": 1373.0981449517883,
+          "residual_snr_db": 57.21109716887383,
+          "samples": 57226,
+          "start": 1923050,
+          "threshold": 0.995
+        },
+        "source": {
+          "correlation": 0.9999915496595383,
+          "fitted_gain": 0.8366407242749746,
+          "native_rms": 1149.4942955496156,
+          "passed": true,
+          "reference_rms": 1373.9285556863044,
+          "residual_snr_db": 47.72097632409068,
+          "samples": 57226,
+          "start": 1923050,
+          "threshold": 0.99
+        }
+      },
+      "passed": true,
+      "payload_frames": 41523,
+      "payload_sha256": "975c2b3b9dc8325d210c9ecf5921e08ea2fe7944e1cabed96655d581fe4960ee",
+      "pitch": {
+        "fns": 462,
+        "octave": -1
+      },
+      "predicted_native_sample": 1922966,
+      "references_verified": [
+        "decoded",
+        "source"
+      ],
+      "search_radius_samples": 22050,
+      "source_frames": 57223,
+      "source_sha256": "f3756cdf7c6b6ac5c7644db9723b3d65dd3de1bca4f1872f7ee993354b56ac6b"
+    },
+    {
+      "anchor_correlation": 0.9999999641922651,
+      "anchor_native_sample": 2008139,
+      "command": "5F",
+      "complete_native_frames": 38732,
+      "declared_rate": 44100,
+      "effective_scsp_rate": 44100.0,
+      "final_decay_bins": [
+        {
+          "decoded": {
+            "limit": 122.9396044921875,
+            "passed": true,
+            "reference_rms": 1024.4967041015625,
+            "residual_rms": 0.4705195395172581
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 122.9396044921875,
+            "passed": true,
+            "reference_rms": 1024.4967041015625,
+            "residual_rms": 0.4705195395172581
+          },
+          "source_offset": 24032
+        },
+        {
+          "decoded": {
+            "limit": 99.14247802734374,
+            "passed": true,
+            "reference_rms": 826.1873168945312,
+            "residual_rms": 0.4990298180464925
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 99.14247802734374,
+            "passed": true,
+            "reference_rms": 826.1873168945312,
+            "residual_rms": 0.4990298180464925
+          },
+          "source_offset": 26237
+        },
+        {
+          "decoded": {
+            "limit": 101.435830078125,
+            "passed": true,
+            "reference_rms": 845.298583984375,
+            "residual_rms": 0.49201880334497367
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 101.435830078125,
+            "passed": true,
+            "reference_rms": 845.298583984375,
+            "residual_rms": 0.49201880334497367
+          },
+          "source_offset": 28442
+        },
+        {
+          "decoded": {
+            "limit": 82.27280273437499,
+            "passed": true,
+            "reference_rms": 685.606689453125,
+            "residual_rms": 0.48815278934436046
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 82.27280273437499,
+            "passed": true,
+            "reference_rms": 685.606689453125,
+            "residual_rms": 0.48815278934436046
+          },
+          "source_offset": 30647
+        },
+        {
+          "decoded": {
+            "limit": 75.41020751953124,
+            "passed": true,
+            "reference_rms": 628.4183959960938,
+            "residual_rms": 0.48525712969780327
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 75.41020751953124,
+            "passed": true,
+            "reference_rms": 628.4183959960938,
+            "residual_rms": 0.48525712969780327
+          },
+          "source_offset": 32852
+        },
+        {
+          "decoded": {
+            "limit": 69.8293798828125,
+            "passed": true,
+            "reference_rms": 581.9114990234375,
+            "residual_rms": 0.4725579128833131
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 69.8293798828125,
+            "passed": true,
+            "reference_rms": 581.9114990234375,
+            "residual_rms": 0.4725579128833131
+          },
+          "source_offset": 35057
+        },
+        {
+          "decoded": {
+            "limit": 23.558726806640625,
+            "passed": true,
+            "reference_rms": 196.32272338867188,
+            "residual_rms": 0.2674810111901304
+          },
+          "samples": 1470,
+          "source": {
+            "limit": 23.558726806640625,
+            "passed": true,
+            "reference_rms": 196.32272338867188,
+            "residual_rms": 0.2674810111901304
+          },
+          "source_offset": 37262
+        }
+      ],
+      "following_silence": {
+        "end": 2057896,
+        "maximum_100ms_rms": 0.0,
+        "maximum_peak": 0.0,
+        "passed": true,
+        "peak_ceiling": 16,
+        "rms_ceiling": 3,
+        "start": 2051281
+      },
+      "full_waveform": {
+        "decoded": {
+          "correlation": 0.9999999641922794,
+          "fitted_gain": 0.8371628493046613,
+          "native_rms": 1034.1385548133596,
+          "passed": true,
+          "reference_rms": 1235.2895480755744,
+          "residual_snr_db": 71.44993336667939,
+          "samples": 38732,
+          "start": 2008139,
+          "threshold": 0.995
+        },
+        "source": {
+          "correlation": 0.9999999641922794,
+          "fitted_gain": 0.8371628493046613,
+          "native_rms": 1034.1385548133596,
+          "passed": true,
+          "reference_rms": 1235.2895480755744,
+          "residual_snr_db": 71.44993336667939,
+          "samples": 38732,
+          "start": 2008139,
+          "threshold": 0.99
+        }
+      },
+      "passed": true,
+      "payload_frames": 38732,
+      "payload_sha256": "d627a8054a4298d02c2ff8b59d56d1de379c9713ce2a2ab1e40b35effaff12ee",
+      "pitch": {
+        "fns": 0,
+        "octave": 0
+      },
+      "predicted_native_sample": 2008079,
+      "references_verified": [
+        "decoded",
+        "source"
+      ],
+      "search_radius_samples": 22050,
+      "source_frames": 38732,
+      "source_sha256": "f23b5da65ef0175a13bbc7ca538757f42d08bc1bae60d024bd090a1534a431e9"
+    },
+    {
+      "anchor_correlation": 0.9999999462925522,
+      "anchor_native_sample": 2073135,
+      "command": "60",
+      "complete_native_frames": 20970,
+      "declared_rate": 44100,
+      "effective_scsp_rate": 44100.0,
+      "final_decay_bins": [
+        {
+          "decoded": {
+            "limit": 132.1918359375,
+            "passed": true,
+            "reference_rms": 1101.5986328125,
+            "residual_rms": 0.48292425360243263
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 132.1918359375,
+            "passed": true,
+            "reference_rms": 1101.5986328125,
+            "residual_rms": 0.48292425360243263
+          },
+          "source_offset": 6270
+        },
+        {
+          "decoded": {
+            "limit": 150.858369140625,
+            "passed": true,
+            "reference_rms": 1257.153076171875,
+            "residual_rms": 0.4716693263344503
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 150.858369140625,
+            "passed": true,
+            "reference_rms": 1257.153076171875,
+            "residual_rms": 0.4716693263344503
+          },
+          "source_offset": 8475
+        },
+        {
+          "decoded": {
+            "limit": 144.519375,
+            "passed": true,
+            "reference_rms": 1204.328125,
+            "residual_rms": 0.47692364290822126
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 144.519375,
+            "passed": true,
+            "reference_rms": 1204.328125,
+            "residual_rms": 0.47692364290822126
+          },
+          "source_offset": 10680
+        },
+        {
+          "decoded": {
+            "limit": 129.42374999999998,
+            "passed": true,
+            "reference_rms": 1078.53125,
+            "residual_rms": 0.48082005261905153
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 129.42374999999998,
+            "passed": true,
+            "reference_rms": 1078.53125,
+            "residual_rms": 0.48082005261905153
+          },
+          "source_offset": 12885
+        },
+        {
+          "decoded": {
+            "limit": 122.05562255859374,
+            "passed": true,
+            "reference_rms": 1017.1301879882812,
+            "residual_rms": 0.4743770961284233
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 122.05562255859374,
+            "passed": true,
+            "reference_rms": 1017.1301879882812,
+            "residual_rms": 0.4743770961284233
+          },
+          "source_offset": 15090
+        },
+        {
+          "decoded": {
+            "limit": 132.6009375,
+            "passed": true,
+            "reference_rms": 1105.0078125,
+            "residual_rms": 0.469083645572291
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 132.6009375,
+            "passed": true,
+            "reference_rms": 1105.0078125,
+            "residual_rms": 0.469083645572291
+          },
+          "source_offset": 17295
+        },
+        {
+          "decoded": {
+            "limit": 58.59136962890625,
+            "passed": true,
+            "reference_rms": 488.26141357421875,
+            "residual_rms": 0.28950297828189603
+          },
+          "samples": 1470,
+          "source": {
+            "limit": 58.59136962890625,
+            "passed": true,
+            "reference_rms": 488.26141357421875,
+            "residual_rms": 0.28950297828189603
+          },
+          "source_offset": 19500
+        }
+      ],
+      "following_silence": {
+        "end": 2105130,
+        "maximum_100ms_rms": 0.0,
+        "maximum_peak": 0.0,
+        "passed": true,
+        "peak_ceiling": 16,
+        "rms_ceiling": 3,
+        "start": 2098515
+      },
+      "full_waveform": {
+        "decoded": {
+          "correlation": 0.9999999462925633,
+          "fitted_gain": 0.8371676177490827,
+          "native_rms": 851.9935268579759,
+          "passed": true,
+          "reference_rms": 1017.7095518701112,
+          "residual_snr_db": 69.68935590588177,
+          "samples": 20970,
+          "start": 2073135,
+          "threshold": 0.995
+        },
+        "source": {
+          "correlation": 0.9999999462925633,
+          "fitted_gain": 0.8371676177490827,
+          "native_rms": 851.9935268579759,
+          "passed": true,
+          "reference_rms": 1017.7095518701112,
+          "residual_snr_db": 69.68935590588177,
+          "samples": 20970,
+          "start": 2073135,
+          "threshold": 0.99
+        }
+      },
+      "passed": true,
+      "payload_frames": 20970,
+      "payload_sha256": "84feb6b7d3917cb8880c505eff93e11bc2b8b1a4a375ada7d2de3e13b7ef93aa",
+      "pitch": {
+        "fns": 0,
+        "octave": 0
+      },
+      "predicted_native_sample": 2073038,
+      "references_verified": [
+        "decoded",
+        "source"
+      ],
+      "search_radius_samples": 22050,
+      "source_frames": 20970,
+      "source_sha256": "4c9ab7a1731352fc3a934efbdc3644534e47b9337d14ce76334f4361ecf98ae2"
+    },
+    {
+      "anchor_correlation": 0.9999999816719312,
+      "anchor_native_sample": 2119730,
+      "command": "63",
+      "complete_native_frames": 33035,
+      "declared_rate": 44100,
+      "effective_scsp_rate": 44100.0,
+      "final_decay_bins": [
+        {
+          "decoded": {
+            "limit": 121.9026416015625,
+            "passed": true,
+            "reference_rms": 1015.8553466796875,
+            "residual_rms": 0.424030425220956
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 121.9026416015625,
+            "passed": true,
+            "reference_rms": 1015.8553466796875,
+            "residual_rms": 0.424030425220956
+          },
+          "source_offset": 18335
+        },
+        {
+          "decoded": {
+            "limit": 137.39982421874998,
+            "passed": true,
+            "reference_rms": 1144.99853515625,
+            "residual_rms": 0.4377429861763294
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 137.39982421874998,
+            "passed": true,
+            "reference_rms": 1144.99853515625,
+            "residual_rms": 0.4377429861763294
+          },
+          "source_offset": 20540
+        },
+        {
+          "decoded": {
+            "limit": 115.340712890625,
+            "passed": true,
+            "reference_rms": 961.172607421875,
+            "residual_rms": 0.4366384272722331
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 115.340712890625,
+            "passed": true,
+            "reference_rms": 961.172607421875,
+            "residual_rms": 0.4366384272722331
+          },
+          "source_offset": 22745
+        },
+        {
+          "decoded": {
+            "limit": 119.06782470703125,
+            "passed": true,
+            "reference_rms": 992.2318725585938,
+            "residual_rms": 0.44033841696645776
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 119.06782470703125,
+            "passed": true,
+            "reference_rms": 992.2318725585938,
+            "residual_rms": 0.44033841696645776
+          },
+          "source_offset": 24950
+        },
+        {
+          "decoded": {
+            "limit": 100.99585693359374,
+            "passed": true,
+            "reference_rms": 841.6321411132812,
+            "residual_rms": 0.44676154344055513
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 100.99585693359374,
+            "passed": true,
+            "reference_rms": 841.6321411132812,
+            "residual_rms": 0.44676154344055513
+          },
+          "source_offset": 27155
+        },
+        {
+          "decoded": {
+            "limit": 82.61751708984374,
+            "passed": true,
+            "reference_rms": 688.4793090820312,
+            "residual_rms": 0.46662065920655393
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 82.61751708984374,
+            "passed": true,
+            "reference_rms": 688.4793090820312,
+            "residual_rms": 0.46662065920655393
+          },
+          "source_offset": 29360
+        },
+        {
+          "decoded": {
+            "limit": 4.610794372558593,
+            "passed": true,
+            "reference_rms": 38.42328643798828,
+            "residual_rms": 0.2246989019482032
+          },
+          "samples": 1470,
+          "source": {
+            "limit": 4.610794372558593,
+            "passed": true,
+            "reference_rms": 38.42328643798828,
+            "residual_rms": 0.2246989019482032
+          },
+          "source_offset": 31565
+        }
+      ],
+      "following_silence": {
+        "end": 2163790,
+        "maximum_100ms_rms": 0.0,
+        "maximum_peak": 0.0,
+        "passed": true,
+        "peak_ceiling": 16,
+        "rms_ceiling": 3,
+        "start": 2157175
+      },
+      "full_waveform": {
+        "decoded": {
+          "correlation": 0.9999999816719509,
+          "fitted_gain": 0.8371594210947333,
+          "native_rms": 970.3563877117934,
+          "passed": true,
+          "reference_rms": 1159.1058351325034,
+          "residual_snr_db": 74.35853769155658,
+          "samples": 33035,
+          "start": 2119730,
+          "threshold": 0.995
+        },
+        "source": {
+          "correlation": 0.9999999816719509,
+          "fitted_gain": 0.8371594210947333,
+          "native_rms": 970.3563877117934,
+          "passed": true,
+          "reference_rms": 1159.1058351325034,
+          "residual_snr_db": 74.35853769155658,
+          "samples": 33035,
+          "start": 2119730,
+          "threshold": 0.99
+        }
+      },
+      "passed": true,
+      "payload_frames": 33035,
+      "payload_sha256": "4dca9622b68b368b16045263314aabed9e82ead3e7d961eb0dc2ff680fdb6fd6",
+      "pitch": {
+        "fns": 0,
+        "octave": 0
+      },
+      "predicted_native_sample": 2119652,
+      "references_verified": [
+        "decoded",
+        "source"
+      ],
+      "search_radius_samples": 22050,
+      "source_frames": 33035,
+      "source_sha256": "40c7d06b983bba853a2a007480c57eda49fbf17233881295b5db6351cb54130f"
+    },
+    {
+      "anchor_correlation": 0.9999998980567912,
+      "anchor_native_sample": 2180682,
+      "command": "64",
+      "complete_native_frames": 30591,
+      "declared_rate": 44100,
+      "effective_scsp_rate": 44100.0,
+      "final_decay_bins": [
+        {
+          "decoded": {
+            "limit": 94.10795654296875,
+            "passed": true,
+            "reference_rms": 784.2329711914062,
+            "residual_rms": 0.49407966075232473
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 94.10795654296875,
+            "passed": true,
+            "reference_rms": 784.2329711914062,
+            "residual_rms": 0.49407966075232473
+          },
+          "source_offset": 15891
+        },
+        {
+          "decoded": {
+            "limit": 101.30477050781249,
+            "passed": true,
+            "reference_rms": 844.2064208984375,
+            "residual_rms": 0.47696398280955316
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 101.30477050781249,
+            "passed": true,
+            "reference_rms": 844.2064208984375,
+            "residual_rms": 0.47696398280955316
+          },
+          "source_offset": 18096
+        },
+        {
+          "decoded": {
+            "limit": 91.165341796875,
+            "passed": true,
+            "reference_rms": 759.711181640625,
+            "residual_rms": 0.4998472574248703
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 91.165341796875,
+            "passed": true,
+            "reference_rms": 759.711181640625,
+            "residual_rms": 0.4998472574248703
+          },
+          "source_offset": 20301
+        },
+        {
+          "decoded": {
+            "limit": 82.90478759765625,
+            "passed": true,
+            "reference_rms": 690.8732299804688,
+            "residual_rms": 0.4830314397583363
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 82.90478759765625,
+            "passed": true,
+            "reference_rms": 690.8732299804688,
+            "residual_rms": 0.4830314397583363
+          },
+          "source_offset": 22506
+        },
+        {
+          "decoded": {
+            "limit": 57.13515380859375,
+            "passed": true,
+            "reference_rms": 476.12628173828125,
+            "residual_rms": 0.4892887009532154
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 57.13515380859375,
+            "passed": true,
+            "reference_rms": 476.12628173828125,
+            "residual_rms": 0.4892887009532154
+          },
+          "source_offset": 24711
+        },
+        {
+          "decoded": {
+            "limit": 18.29726806640625,
+            "passed": true,
+            "reference_rms": 152.47723388671875,
+            "residual_rms": 0.45466839487802974
+          },
+          "samples": 2205,
+          "source": {
+            "limit": 18.29726806640625,
+            "passed": true,
+            "reference_rms": 152.47723388671875,
+            "residual_rms": 0.45466839487802974
+          },
+          "source_offset": 26916
+        },
+        {
+          "decoded": {
+            "limit": 3.1281690216064453,
+            "passed": true,
+            "reference_rms": 26.06807518005371,
+            "residual_rms": 0.3319302667060295
+          },
+          "samples": 1470,
+          "source": {
+            "limit": 3.1281690216064453,
+            "passed": true,
+            "reference_rms": 26.06807518005371,
+            "residual_rms": 0.3319302667060295
+          },
+          "source_offset": 29121
+        }
+      ],
+      "following_silence": {
+        "end": 2222298,
+        "maximum_100ms_rms": 0.0,
+        "maximum_peak": 0.0,
+        "passed": true,
+        "peak_ceiling": 16,
+        "rms_ceiling": 3,
+        "start": 2215683
+      },
+      "full_waveform": {
+        "decoded": {
+          "correlation": 0.999999898056805,
+          "fitted_gain": 0.8371669669999586,
+          "native_rms": 627.580992160377,
+          "passed": true,
+          "reference_rms": 749.648460726708,
+          "residual_snr_db": 66.90611785897686,
+          "samples": 30591,
+          "start": 2180682,
+          "threshold": 0.995
+        },
+        "source": {
+          "correlation": 0.999999898056805,
+          "fitted_gain": 0.8371669669999586,
+          "native_rms": 627.580992160377,
+          "passed": true,
+          "reference_rms": 749.648460726708,
+          "residual_snr_db": 66.90611785897686,
+          "samples": 30591,
+          "start": 2180682,
+          "threshold": 0.99
+        }
+      },
+      "passed": true,
+      "payload_frames": 30591,
+      "payload_sha256": "13a040bdfef11df4b4b8a5c97fa1e2e1023a48bb62e8bfffdd27c93cce45393b",
+      "pitch": {
+        "fns": 0,
+        "octave": 0
+      },
+      "predicted_native_sample": 2180598,
+      "references_verified": [
+        "decoded",
+        "source"
+      ],
+      "search_radius_samples": 22050,
+      "source_frames": 30591,
+      "source_sha256": "eaa4d2d1520f572f31b1f2bca3c41509fdb07d0759d4e5c88c3e284d8fbe6a53"
+    }
+  ],
+  "first_fx_correlation": 0.9999999652722178,
+  "first_fx_native_sample": 848778,
+  "first_fx_reference": {
+    "complete_native_frames": 16530,
+    "declared_rate": 22050,
+    "effective_scsp_rate": 22050.0,
+    "payload_frames": 8265,
+    "payload_sha256": "7677ed207a0a23f79c6accebe28dec95e13fca03516a6a6641047e66d967dd0a",
+    "pitch": {
+      "fns": 0,
+      "octave": -1
+    },
+    "references_verified": [
+      "decoded"
+    ],
+    "source_frames": null,
+    "source_sha256": null
+  },
+  "fixture_sha256": "2e56fe2cb8fe2d802d744770f8bb99a302985613ce6ef534c078bcb40be95cfe",
+  "generator_sha256": "b30d7c10cc2733967e5fb920ff7bdf0ce78661cdd60a8e162ff614d6b215189c",
+  "limits": {
+    "decoded": 0.995,
+    "source": 0.99
+  },
+  "manifest_sha256": "81d3809984d3b2074f45e5b42fe3a1b3149d56e03368d3781555184bbdb85150",
+  "music": {
+    "after_stop": {
+      "end": 5946672,
+      "maximum_100ms_rms": 0.0,
+      "maximum_peak": 0.0,
+      "passed": true,
+      "peak_ceiling": 16,
+      "rms_ceiling": 3,
+      "start": 5929032
+    },
+    "anchor_native_sample": 2403898,
+    "command": "0F",
+    "decoded_pcm16le_sha256": "b8e7509b4b498d602c75c11ce8276131aa2814238ae04f9c7e68a6250da036e8",
+    "excerpt_native_frames": 2657218,
+    "passed": true,
+    "payload_sha256": "aacf72c002319a6a59158b66ef9f81a3b8f4e30ddaf6de3a12c9b90a2dc5f8a3",
+    "phase_candidates": [
+      {
+        "anchor": {
+          "correlation": 0.9936494119709377,
+          "fitted_gain": 0.8318266042000685,
+          "native_rms": 1928.719896337852,
+          "passed": false,
+          "reference_rms": 2303.9313496058976,
+          "samples": 35280,
+          "start": 2414480,
+          "threshold": 0.995
+        },
+        "cue_start": 2403896,
+        "phase": 0
+      },
+      {
+        "anchor": {
+          "correlation": 0.9983846321109334,
+          "fitted_gain": 0.8357974750606006,
+          "native_rms": 1928.7356223043405,
+          "passed": true,
+          "reference_rms": 2303.9313496058976,
+          "samples": 35280,
+          "start": 2414481,
+          "threshold": 0.995
+        },
+        "cue_start": 2403897,
+        "phase": 1
+      },
+      {
+        "anchor": {
+          "correlation": 0.9999999969450377,
+          "fitted_gain": 0.8371572439094687,
+          "native_rms": 1928.7528246849627,
+          "passed": true,
+          "reference_rms": 2303.9313496058976,
+          "samples": 35280,
+          "start": 2414482,
+          "threshold": 0.995
+        },
+        "cue_start": 2403898,
+        "phase": 2
+      },
+      {
+        "anchor": {
+          "correlation": 0.9983849568849625,
+          "fitted_gain": 0.8358134253905887,
+          "native_rms": 1928.7718027994567,
+          "passed": true,
+          "reference_rms": 2303.9313496058976,
+          "samples": 35280,
+          "start": 2414483,
+          "threshold": 0.995
+        },
+        "cue_start": 2403899,
+        "phase": 3
+      },
+      {
+        "anchor": {
+          "correlation": 0.9936502993070909,
+          "fitted_gain": 0.8318587079980572,
+          "native_rms": 1928.79261158162,
+          "passed": false,
+          "reference_rms": 2303.9313496058976,
+          "samples": 35280,
+          "start": 2414484,
+          "threshold": 0.995
+        },
+        "cue_start": 2403900,
+        "phase": 4
+      },
+      {
+        "anchor": {
+          "correlation": 0.9861109046094048,
+          "fitted_gain": 0.8255564811568984,
+          "native_rms": 1928.8149526762354,
+          "passed": false,
+          "reference_rms": 2303.9313496058976,
+          "samples": 35280,
+          "start": 2414485,
+          "threshold": 0.995
+        },
+        "cue_start": 2403901,
+        "phase": 5
+      },
+      {
+        "anchor": {
+          "correlation": 0.9762333662725806,
+          "fitted_gain": 0.817234746611813,
+          "native_rms": 1928.6912512478746,
+          "passed": false,
+          "reference_rms": 2303.9313496058976,
+          "samples": 35280,
+          "start": 2414478,
+          "threshold": 0.995
+        },
+        "cue_start": 2403894,
+        "phase": 6
+      },
+      {
+        "anchor": {
+          "correlation": 0.9861089412873054,
+          "fitted_gain": 0.825507877835142,
+          "native_rms": 1928.7052367745357,
+          "passed": false,
+          "reference_rms": 2303.9313496058976,
+          "samples": 35280,
+          "start": 2414479,
+          "threshold": 0.995
+        },
+        "cue_start": 2403895,
+        "phase": 7
+      }
+    ],
+    "quiet_start_second": 15,
+    "references_verified": [
+      "decoded"
+    ],
+    "source_pcm16le_sha256": null,
+    "windows": [
+      {
+        "decoded": {
+          "correlation": 0.9999999968308946,
+          "fitted_gain": 0.8371575762969865,
+          "native_rms": 1892.296407234873,
+          "passed": true,
+          "reference_rms": 2260.3825788786544,
+          "residual_snr_db": 81.98033317792883,
+          "samples": 77175,
+          "start": 2409190,
+          "threshold": 0.995
+        },
+        "label": "prefix",
+        "source_offset": 5292
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999963153096,
+          "fitted_gain": 0.8371589075439775,
+          "native_rms": 1779.1941689440341,
+          "passed": true,
+          "reference_rms": 2125.2765112515867,
+          "residual_snr_db": 81.32568996572273,
+          "samples": 44100,
+          "start": 3065398,
+          "threshold": 0.995
+        },
+        "label": "elapsed-15s",
+        "source_offset": 661500
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999971006653,
+          "fitted_gain": 0.8371587624937694,
+          "native_rms": 1993.0206997297678,
+          "passed": true,
+          "reference_rms": 2380.69621109194,
+          "residual_snr_db": 82.36671656817168,
+          "samples": 44100,
+          "start": 3109498,
+          "threshold": 0.995
+        },
+        "label": "elapsed-16s",
+        "source_offset": 705600
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999966801476,
+          "fitted_gain": 0.8371580809579098,
+          "native_rms": 1857.6343604208173,
+          "passed": true,
+          "reference_rms": 2218.976793639937,
+          "residual_snr_db": 81.77851229768888,
+          "samples": 44100,
+          "start": 3153598,
+          "threshold": 0.995
+        },
+        "label": "elapsed-17s",
+        "source_offset": 749700
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999966719875,
+          "fitted_gain": 0.8371570614290389,
+          "native_rms": 1831.5339418897302,
+          "passed": true,
+          "reference_rms": 2187.80205075008,
+          "residual_snr_db": 81.76785051301265,
+          "samples": 44100,
+          "start": 3197698,
+          "threshold": 0.995
+        },
+        "label": "elapsed-18s",
+        "source_offset": 793800
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999968399961,
+          "fitted_gain": 0.8371589284194897,
+          "native_rms": 1936.4888802743526,
+          "passed": true,
+          "reference_rms": 2313.1675580537917,
+          "residual_snr_db": 81.99282382258845,
+          "samples": 44100,
+          "start": 3241798,
+          "threshold": 0.995
+        },
+        "label": "elapsed-19s",
+        "source_offset": 837900
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999963429611,
+          "fitted_gain": 0.8371589801194288,
+          "native_rms": 1799.680361445897,
+          "passed": true,
+          "reference_rms": 2149.7474166826164,
+          "residual_snr_db": 81.35840425094217,
+          "samples": 44100,
+          "start": 3285898,
+          "threshold": 0.995
+        },
+        "label": "elapsed-20s",
+        "source_offset": 882000
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999970653689,
+          "fitted_gain": 0.8371583148069313,
+          "native_rms": 1969.7311444246116,
+          "passed": true,
+          "reference_rms": 2352.877709992577,
+          "residual_snr_db": 82.31416489568605,
+          "samples": 44100,
+          "start": 3329998,
+          "threshold": 0.995
+        },
+        "label": "elapsed-21s",
+        "source_offset": 926100
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999965391407,
+          "fitted_gain": 0.837158822080839,
+          "native_rms": 1831.5998595797832,
+          "passed": true,
+          "reference_rms": 2187.8761889987086,
+          "residual_snr_db": 81.59786065057378,
+          "samples": 44100,
+          "start": 3374098,
+          "threshold": 0.995
+        },
+        "label": "elapsed-22s",
+        "source_offset": 970200
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999965925249,
+          "fitted_gain": 0.8371587527894062,
+          "native_rms": 1865.3330876092496,
+          "passed": true,
+          "reference_rms": 2228.1712698313177,
+          "residual_snr_db": 81.66537315973778,
+          "samples": 44100,
+          "start": 3418198,
+          "threshold": 0.995
+        },
+        "label": "elapsed-23s",
+        "source_offset": 1014300
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999967044645,
+          "fitted_gain": 0.8371585839106083,
+          "native_rms": 1869.266374830792,
+          "passed": true,
+          "reference_rms": 2232.8700972504853,
+          "residual_snr_db": 81.8104400858035,
+          "samples": 44100,
+          "start": 3462298,
+          "threshold": 0.995
+        },
+        "label": "elapsed-24s",
+        "source_offset": 1058400
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999967023447,
+          "fitted_gain": 0.8371578892938116,
+          "native_rms": 1862.291531116911,
+          "passed": true,
+          "reference_rms": 2224.5403749902666,
+          "residual_snr_db": 81.80764752214314,
+          "samples": 44100,
+          "start": 3506398,
+          "threshold": 0.995
+        },
+        "label": "elapsed-25s",
+        "source_offset": 1102500
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999970664623,
+          "fitted_gain": 0.8371575608328321,
+          "native_rms": 1967.905168474042,
+          "passed": true,
+          "reference_rms": 2350.6986674567934,
+          "residual_snr_db": 82.31578323647682,
+          "samples": 44100,
+          "start": 3550498,
+          "threshold": 0.995
+        },
+        "label": "elapsed-26s",
+        "source_offset": 1146600
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999966987002,
+          "fitted_gain": 0.8371574488218785,
+          "native_rms": 1859.2400240514721,
+          "passed": true,
+          "reference_rms": 2220.8964640164754,
+          "residual_snr_db": 81.80285040188278,
+          "samples": 44100,
+          "start": 3594598,
+          "threshold": 0.995
+        },
+        "label": "elapsed-27s",
+        "source_offset": 1190700
+      },
+      {
+        "decoded": {
+          "correlation": 0.999999996561194,
+          "fitted_gain": 0.8371578065676255,
+          "native_rms": 1853.1383080537432,
+          "passed": true,
+          "reference_rms": 2213.6069055834146,
+          "residual_snr_db": 81.62562326277944,
+          "samples": 44100,
+          "start": 3638698,
+          "threshold": 0.995
+        },
+        "label": "elapsed-28s",
+        "source_offset": 1234800
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999966373043,
+          "fitted_gain": 0.8371579413891842,
+          "native_rms": 1845.5723906548076,
+          "passed": true,
+          "reference_rms": 2204.5689268457,
+          "residual_snr_db": 81.72282438709507,
+          "samples": 44100,
+          "start": 3682798,
+          "threshold": 0.995
+        },
+        "label": "elapsed-29s",
+        "source_offset": 1278900
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999964130869,
+          "fitted_gain": 0.8371572412102325,
+          "native_rms": 1784.2226023826365,
+          "passed": true,
+          "reference_rms": 2131.287299627764,
+          "residual_snr_db": 81.44249149182953,
+          "samples": 44100,
+          "start": 3726898,
+          "threshold": 0.995
+        },
+        "label": "elapsed-30s",
+        "source_offset": 1323000
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999970837751,
+          "fitted_gain": 0.8371583725757115,
+          "native_rms": 1989.1631642635869,
+          "passed": true,
+          "reference_rms": 2376.089427789653,
+          "residual_snr_db": 82.34148986297883,
+          "samples": 44100,
+          "start": 3770998,
+          "threshold": 0.995
+        },
+        "label": "elapsed-31s",
+        "source_offset": 1367100
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999967887088,
+          "fitted_gain": 0.8371565386596683,
+          "native_rms": 1885.6446306806781,
+          "passed": true,
+          "reference_rms": 2252.4397021903937,
+          "residual_snr_db": 81.92290310691403,
+          "samples": 44100,
+          "start": 3815098,
+          "threshold": 0.995
+        },
+        "label": "elapsed-32s",
+        "source_offset": 1411200
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999967419434,
+          "fitted_gain": 0.8371582149621086,
+          "native_rms": 1874.4521121095538,
+          "passed": true,
+          "reference_rms": 2239.0655344489737,
+          "residual_snr_db": 81.86011379291017,
+          "samples": 44100,
+          "start": 3859198,
+          "threshold": 0.995
+        },
+        "label": "elapsed-33s",
+        "source_offset": 1455300
+      },
+      {
+        "decoded": {
+          "correlation": 0.999999996546726,
+          "fitted_gain": 0.8371588770656951,
+          "native_rms": 1814.051592106645,
+          "passed": true,
+          "reference_rms": 2166.9143522680133,
+          "residual_snr_db": 81.60738965516018,
+          "samples": 44100,
+          "start": 3903298,
+          "threshold": 0.995
+        },
+        "label": "elapsed-34s",
+        "source_offset": 1499400
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999962447177,
+          "fitted_gain": 0.8371576103362822,
+          "native_rms": 1744.141619113808,
+          "passed": true,
+          "reference_rms": 2083.408895803325,
+          "residual_snr_db": 81.24327413219355,
+          "samples": 44100,
+          "start": 3947398,
+          "threshold": 0.995
+        },
+        "label": "elapsed-35s",
+        "source_offset": 1543500
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999968132478,
+          "fitted_gain": 0.837157119132992,
+          "native_rms": 1892.871639480591,
+          "passed": true,
+          "reference_rms": 2261.070938999892,
+          "residual_snr_db": 81.95621710654603,
+          "samples": 44100,
+          "start": 3991498,
+          "threshold": 0.995
+        },
+        "label": "elapsed-36s",
+        "source_offset": 1587600
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999970684184,
+          "fitted_gain": 0.8371583897165358,
+          "native_rms": 1993.4487363457972,
+          "passed": true,
+          "reference_rms": 2381.208568162145,
+          "residual_snr_db": 82.31868010611117,
+          "samples": 44100,
+          "start": 4035598,
+          "threshold": 0.995
+        },
+        "label": "elapsed-37s",
+        "source_offset": 1631700
+      },
+      {
+        "decoded": {
+          "correlation": 0.999999996858121,
+          "fitted_gain": 0.8371588142404074,
+          "native_rms": 1892.2036819154027,
+          "passed": true,
+          "reference_rms": 2260.2684744915587,
+          "residual_snr_db": 82.01780551727167,
+          "samples": 44100,
+          "start": 4079698,
+          "threshold": 0.995
+        },
+        "label": "elapsed-38s",
+        "source_offset": 1675800
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999965918368,
+          "fitted_gain": 0.8371600486852234,
+          "native_rms": 1864.0225487050263,
+          "passed": true,
+          "reference_rms": 2226.6023626899278,
+          "residual_snr_db": 81.66449622034987,
+          "samples": 44100,
+          "start": 4123798,
+          "threshold": 0.995
+        },
+        "label": "elapsed-39s",
+        "source_offset": 1719900
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999961772733,
+          "fitted_gain": 0.8371585086877645,
+          "native_rms": 1733.1964977659352,
+          "passed": true,
+          "reference_rms": 2070.332527417254,
+          "residual_snr_db": 81.16596755477931,
+          "samples": 44100,
+          "start": 4167898,
+          "threshold": 0.995
+        },
+        "label": "elapsed-40s",
+        "source_offset": 1764000
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999969367258,
+          "fitted_gain": 0.837157324922452,
+          "native_rms": 1918.761853050966,
+          "passed": true,
+          "reference_rms": 2291.9967251687276,
+          "residual_snr_db": 82.12784132630668,
+          "samples": 44100,
+          "start": 4211998,
+          "threshold": 0.995
+        },
+        "label": "elapsed-41s",
+        "source_offset": 1808100
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999969218099,
+          "fitted_gain": 0.8371594573407813,
+          "native_rms": 1931.3664849098411,
+          "passed": true,
+          "reference_rms": 2307.047315812057,
+          "residual_snr_db": 82.10674560595533,
+          "samples": 44100,
+          "start": 4256098,
+          "threshold": 0.995
+        },
+        "label": "elapsed-42s",
+        "source_offset": 1852200
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999971352409,
+          "fitted_gain": 0.8371588862089244,
+          "native_rms": 1994.5961965466097,
+          "passed": true,
+          "reference_rms": 2382.5778161002445,
+          "residual_snr_db": 82.41881897199002,
+          "samples": 44100,
+          "start": 4300198,
+          "threshold": 0.995
+        },
+        "label": "elapsed-43s",
+        "source_offset": 1896300
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999966243338,
+          "fitted_gain": 0.837158514394367,
+          "native_rms": 1818.6141945448862,
+          "passed": true,
+          "reference_rms": 2172.3653969182983,
+          "residual_snr_db": 81.70610510270475,
+          "samples": 44100,
+          "start": 4344298,
+          "threshold": 0.995
+        },
+        "label": "elapsed-44s",
+        "source_offset": 1940400
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999959921585,
+          "fitted_gain": 0.8371601022965275,
+          "native_rms": 1671.099949772499,
+          "passed": true,
+          "reference_rms": 1996.153350465191,
+          "residual_snr_db": 80.9605946604832,
+          "samples": 44100,
+          "start": 4388398,
+          "threshold": 0.995
+        },
+        "label": "elapsed-45s",
+        "source_offset": 1984500
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999967532208,
+          "fitted_gain": 0.8371576279555747,
+          "native_rms": 1885.0700263744848,
+          "passed": true,
+          "reference_rms": 2251.7503959888822,
+          "residual_snr_db": 81.87517252103714,
+          "samples": 44100,
+          "start": 4432498,
+          "threshold": 0.995
+        },
+        "label": "elapsed-46s",
+        "source_offset": 2028600
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999966412694,
+          "fitted_gain": 0.8371572113288458,
+          "native_rms": 1864.0992007853167,
+          "passed": true,
+          "reference_rms": 2226.7014717168436,
+          "residual_snr_db": 81.72794829883279,
+          "samples": 44100,
+          "start": 4476598,
+          "threshold": 0.995
+        },
+        "label": "elapsed-47s",
+        "source_offset": 2072700
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999971244383,
+          "fitted_gain": 0.8371569806549672,
+          "native_rms": 1995.3523050960712,
+          "passed": true,
+          "reference_rms": 2383.486425445807,
+          "residual_snr_db": 82.40247317159344,
+          "samples": 44100,
+          "start": 4520698,
+          "threshold": 0.995
+        },
+        "label": "elapsed-48s",
+        "source_offset": 2116800
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999966645985,
+          "fitted_gain": 0.8371563491436272,
+          "native_rms": 1854.4017129542835,
+          "passed": true,
+          "reference_rms": 2215.119921942989,
+          "residual_snr_db": 81.75821883230016,
+          "samples": 44100,
+          "start": 4564798,
+          "threshold": 0.995
+        },
+        "label": "elapsed-49s",
+        "source_offset": 2160900
+      },
+      {
+        "decoded": {
+          "correlation": 0.999999996088944,
+          "fitted_gain": 0.837158623482566,
+          "native_rms": 1729.9627851739708,
+          "passed": true,
+          "reference_rms": 2066.4695194936567,
+          "residual_snr_db": 81.06675966103538,
+          "samples": 44100,
+          "start": 4608898,
+          "threshold": 0.995
+        },
+        "label": "elapsed-50s",
+        "source_offset": 2205000
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999969592278,
+          "fitted_gain": 0.8371582232774116,
+          "native_rms": 1938.005176591991,
+          "passed": true,
+          "reference_rms": 2314.980748933952,
+          "residual_snr_db": 82.15986119708415,
+          "samples": 44100,
+          "start": 4652998,
+          "threshold": 0.995
+        },
+        "label": "elapsed-51s",
+        "source_offset": 2249100
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999966561801,
+          "fitted_gain": 0.837157369891758,
+          "native_rms": 1876.5137981426126,
+          "passed": true,
+          "reference_rms": 2241.5305166703797,
+          "residual_snr_db": 81.74727127885959,
+          "samples": 44100,
+          "start": 4697098,
+          "threshold": 0.995
+        },
+        "label": "elapsed-52s",
+        "source_offset": 2293200
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999968804384,
+          "fitted_gain": 0.8371574214669887,
+          "native_rms": 1925.4942120076375,
+          "passed": true,
+          "reference_rms": 2300.0383877942686,
+          "residual_snr_db": 82.04876437290353,
+          "samples": 44100,
+          "start": 4741198,
+          "threshold": 0.995
+        },
+        "label": "elapsed-53s",
+        "source_offset": 2337300
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999970421536,
+          "fitted_gain": 0.8371584306628959,
+          "native_rms": 1932.45738275592,
+          "passed": true,
+          "reference_rms": 2308.353241464474,
+          "residual_snr_db": 82.27994385062834,
+          "samples": 44100,
+          "start": 4785298,
+          "threshold": 0.995
+        },
+        "label": "elapsed-54s",
+        "source_offset": 2381400
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999962018622,
+          "fitted_gain": 0.8371584828078871,
+          "native_rms": 1761.1405259668043,
+          "passed": true,
+          "reference_rms": 2103.712206762528,
+          "residual_snr_db": 81.19399286550302,
+          "samples": 44100,
+          "start": 4829398,
+          "threshold": 0.995
+        },
+        "label": "elapsed-55s",
+        "source_offset": 2425500
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999968423138,
+          "fitted_gain": 0.837157338134649,
+          "native_rms": 1919.9824106873918,
+          "passed": true,
+          "reference_rms": 2293.454667557221,
+          "residual_snr_db": 81.99601031965001,
+          "samples": 44100,
+          "start": 4873498,
+          "threshold": 0.995
+        },
+        "label": "elapsed-56s",
+        "source_offset": 2469600
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999965892342,
+          "fitted_gain": 0.8371581653938219,
+          "native_rms": 1823.0609880601678,
+          "passed": true,
+          "reference_rms": 2177.6780747094745,
+          "residual_snr_db": 81.66118107135142,
+          "samples": 44100,
+          "start": 4917598,
+          "threshold": 0.995
+        },
+        "label": "elapsed-57s",
+        "source_offset": 2513700
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999969260873,
+          "fitted_gain": 0.8371576533605349,
+          "native_rms": 1946.845565337032,
+          "passed": true,
+          "reference_rms": 2325.5423294973557,
+          "residual_snr_db": 82.1127847791717,
+          "samples": 44100,
+          "start": 4961698,
+          "threshold": 0.995
+        },
+        "label": "elapsed-58s",
+        "source_offset": 2557800
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999966849444,
+          "fitted_gain": 0.8371570889090744,
+          "native_rms": 1854.6258589608049,
+          "passed": true,
+          "reference_rms": 2215.385711216324,
+          "residual_snr_db": 81.78479192357864,
+          "samples": 44100,
+          "start": 5005798,
+          "threshold": 0.995
+        },
+        "label": "elapsed-59s",
+        "source_offset": 2601900
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999962753976,
+          "fitted_gain": 0.8371570145668495,
+          "native_rms": 1906.382644859954,
+          "passed": true,
+          "reference_rms": 2277.2103734277507,
+          "residual_snr_db": 81.27890085062452,
+          "samples": 88200,
+          "start": 5017016,
+          "threshold": 0.995
+        },
+        "label": "cross-excerpt-wrap",
+        "source_offset": 2613118
+      },
+      {
+        "decoded": {
+          "correlation": 0.9999999966535049,
+          "fitted_gain": 0.8371586312779132,
+          "native_rms": 1845.075718851975,
+          "passed": true,
+          "reference_rms": 2203.9738273509174,
+          "residual_snr_db": 81.74379813357702,
+          "samples": 44100,
+          "start": 5149316,
+          "threshold": 0.995
+        },
+        "label": "post-wrap",
+        "source_offset": 2745418
+      }
+    ]
+  },
+  "native_minus_jo_clock_samples": 503519.1,
+  "overlap_scope": "Three active public FX channels and original mask replacement are checked in the bound transport record; no sample-exact mixed-waveform claim is made.",
+  "passed": true,
+  "payload_music_only": true,
+  "priming_and_initial_silence": {
+    "initial_quiet": {
+      "end": 829639,
+      "maximum_100ms_rms": 0.0,
+      "maximum_peak": 0.0,
+      "passed": true,
+      "peak_ceiling": 16,
+      "rms_ceiling": 3,
+      "start": 749641
+    },
+    "priming": {
+      "end": 699852,
+      "maximum_100ms_rms": 0.0,
+      "maximum_peak": 0.0,
+      "passed": true,
+      "peak_ceiling": 16,
+      "rms_ceiling": 3,
+      "start": 643051
+    }
+  },
+  "reference_scope": "All selected FX: original-driver master and decoded PCM. Music/coin anchor: pinned shipping payload only; original music master not revalidated.",
+  "run_identity": {
+    "bin_path": "/tmp/cninja_r06_20261129/r08-audio-native-final/build/CNINJA_R06.bin",
+    "bin_sha256": "6b387b34ea7a3bdab599ed3afa5c3703f64e0f1e84fde14028d5ef4a640992c3",
+    "build_receipt_sha256": "731072c7a81c5676ca0b8371520114080e41c4bfed78f0673b060f34520123bb",
+    "checkpoint_path": "/tmp/cninja_r06_20261129/r08-audio-native-final/native_run/checkpoints/096.mc0",
+    "checkpoint_sha256": "243e259f66c9593df96134ef5b25278d41dc8ceed5b118acb37d7e75214335f2",
+    "cue_path": "/tmp/cninja_r06_20261129/r08-audio-native-final/build/CNINJA_R06.cue",
+    "cue_sha256": "a668c89ae6fe31be7cd2410a55ff94b9e77cd34e717ef9e2cace4a2342a5a3bc",
+    "elf_path": "/tmp/cninja_r06_20261129/r08-audio-native-final/build/CNINJA_R06.elf",
+    "elf_sha256": "c6c2c205cad6ed3650516b673306169e53524c44c12cb3606bbc50f3bbc78224",
+    "plan_sha256": "ae74e9cdc40e67e9c4870425978397882c46b2c7d729472aa440b7fe3cb723de",
+    "report_sha256": "9b8811e43d2c77a5c6cbf5c6034ba57bb361fc2d15fc6800ff74ee40d70d5986",
+    "wav_path": "/tmp/cninja_r06_20261129/r08-audio-native-final/native_run/native/output.wav",
+    "wav_sha256": "65870a5bbf803b730dfc30c7a3ba9ecbd29d014c5f63b4e9e6788fcd5868cda1"
+  },
+  "sample_rate": 44100,
+  "scope": "Selected isolated full FX tails, cache/overlap transport and fixed-clock music wrap",
+  "state_json_sha256": "0f7246e9a45a2ef72b85472f4980cb664c8fa2e7b91725647ff533b0717d0525",
+  "time_stretch_fitted": false,
+  "transport": {
+    "all_disc_assets": true,
+    "all_targets_isolated": true,
+    "cache_accounting": true,
+    "cache_capacity": true,
+    "cache_identity": true,
+    "cache_no_failures": true,
+    "cache_primed": true,
+    "cache_reuse": true,
+    "catalogue_boundary": true,
+    "command_counts": true,
+    "command_hash": true,
+    "complete": true,
+    "copied_fx": true,
+    "dispatch_counts": true,
+    "final_off": true,
+    "fixture_binding": true,
+    "fixture_generator": true,
+    "fixture_main": true,
+    "fixture_profile": true,
+    "fixture_schedule": true,
+    "fixture_template": true,
+    "graph_and_music": true,
+    "graph_ok": true,
+    "initial_quiet": true,
+    "manifest": true,
+    "monotonic": true,
+    "music_buffer": true,
+    "music_survives_churn": true,
+    "music_wrap_elapsed": true,
+    "native_runtime": true,
+    "no_transport_losses": true,
+    "ordered_rows": true,
+    "overlap_transport": true,
+    "pre_music_fx": true,
+    "prime_window": true,
+    "rows_clean": true,
+    "sound_ready": true,
+    "warm_hits": true
+  },
+  "validator_sha256": "8856e6a31724e1f97bde1469f04567ff5cbc309212ec161aca57c308153b900e"
+}

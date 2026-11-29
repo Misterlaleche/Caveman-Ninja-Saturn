@@ -1,0 +1,74 @@
+{
+  "sdk_zip": {
+    "path": "/tmp/cninja_r06_20261129/dependencies/joengine-2026.3(1).zip",
+    "resolved_path": "/tmp/cninja_r06_20261129/dependencies/joengine-2026.3(1).zip",
+    "bytes": 141364905,
+    "sha256": "341209b0216f2e2247f26946a192cfe295d69a38df99c6639c86ee524eed5383"
+  },
+  "compiler": {
+    "path": "/tmp/cninja_r06_20261129/sdk/joengine-2026.3/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+    "resolved_path": "/tmp/cninja_r06_20261129/sdk/joengine-2026.3/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+    "bytes": 1220992,
+    "sha256": "02e24e5ebc1bed33b47138f51491812156c4fc66fd10b85ccd37485de48d75f1"
+  },
+  "iso_tool": {
+    "path": "/tmp/cninja_r06_20261129/runtime-tools/genisoimage",
+    "resolved_path": "/tmp/cninja_r06_20261129/runtime-tools/genisoimage",
+    "bytes": 646320,
+    "sha256": "fd29f111c051f915d74fe3481fc12f3de1fc6ce09c1a6f7ff3e2dad60ffd177a"
+  },
+  "mednafen": {
+    "path": "/tmp/cninja_r06_20261129/runtime-tools/Mednafen-AppDir/bin/mednafen",
+    "resolved_path": "/tmp/cliffhanger-runtime/AppDir/bin/mednafen",
+    "bytes": 312080,
+    "sha256": "b943527d09894d9e41da18d5d8b37ed4bdc1379ea1cb7f745853106aa61a3d25"
+  },
+  "bios": {
+    "path": "/workspace/scratch/acf88856286f/project_sources/02-mpr-17933-1-.bin",
+    "resolved_path": "/workspace/scratch/acf88856286f/project_sources/02-mpr-17933-1-.bin",
+    "bytes": 524288,
+    "sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f"
+  },
+  "program": {
+    "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/regions/maincpu.bin",
+    "resolved_path": "/tmp/cninja_r06_20261129/r07-irq-work/data/regions/maincpu.bin",
+    "bytes": 786432,
+    "sha256": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1"
+  },
+  "graphics": {
+    "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/graphics/GRAPH.BIN",
+    "resolved_path": "/tmp/cninja_r06_20261129/r07-irq-work/data/graphics/GRAPH.BIN",
+    "bytes": 3803136,
+    "sha256": "81c833df8f0e0092b48fa8384a83ed05b12cf39c1a1652d1726b958eb9b214cf"
+  },
+  "manifest": {
+    "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/manifest.json",
+    "resolved_path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/manifest.json",
+    "bytes": 154853,
+    "sha256": "81d3809984d3b2074f45e5b42fe3a1b3149d56e03368d3781555184bbdb85150"
+  },
+  "catalog": {
+    "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/catalog.inc",
+    "resolved_path": "/tmp/cninja_r06_20261129/r07-irq-work/data/audio/catalog.inc",
+    "bytes": 5682,
+    "sha256": "dff55ffaa93e16bd72522de279b399fa8bfae5f6e510efadb153e28c117ab874"
+  },
+  "generator": {
+    "path": "/tmp/cninja_r06_20261129/r07-irq-work/tools/audio/probe_cache.py",
+    "resolved_path": "/tmp/cninja_r06_20261129/r07-irq-work/tools/audio/probe_cache.py",
+    "bytes": 9036,
+    "sha256": "b30d7c10cc2733967e5fb920ff7bdf0ce78661cdd60a8e162ff614d6b215189c"
+  },
+  "validator": {
+    "path": "/tmp/cninja_r06_20261129/r07-irq-work/tools/audio/validate_cache.py",
+    "resolved_path": "/tmp/cninja_r06_20261129/r07-irq-work/tools/audio/validate_cache.py",
+    "bytes": 19979,
+    "sha256": "8856e6a31724e1f97bde1469f04567ff5cbc309212ec161aca57c308153b900e"
+  },
+  "launcher": {
+    "path": "/tmp/cninja_r06_20261129/r07-irq-work/tools/run_mednafen.py",
+    "resolved_path": "/tmp/cninja_r06_20261129/r07-irq-work/tools/run_mednafen.py",
+    "bytes": 17723,
+    "sha256": "1d064c7e043466a6e5247ab3f403d684c3987122a6bb6884d16216162aecdc70"
+  }
+}

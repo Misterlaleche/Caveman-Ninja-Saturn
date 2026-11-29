@@ -1,0 +1,103 @@
+{
+  "reviewed_head": "8e8819ec60cdcd5d9ff1f6dc58d6fb88d2621301",
+  "native_revalidation": {
+    "final": {
+      "passed": true,
+      "report_sha256": "eb7869344a8b5e569de20cf4c500f9e7ac340d6eb96fc7e4ba2f7563fe5cc570",
+      "original_report_sha256": "76e5932dc7e89f4eca567aa5d6fa5e08bc15398bae6d79418b6bfbedf28fd524",
+      "validator_sha256": "18042c62afcc8b5aedba6a1c6939e21683ad26f71d6623fe837782e148b06f88",
+      "fixture_regenerated": true,
+      "application_inputs_verified": true,
+      "native_state_reextracted": true,
+      "failed_effects": [],
+      "transport_checks_passed": 38,
+      "transport_checks": 38,
+      "full_source_minimum_correlation": 0.9996519328565598,
+      "full_decoded_minimum_correlation": 0.9999910705493413,
+      "effect_5a": {
+        "reference_native_frames": {
+          "decoded": 79762,
+          "source": 79760
+        },
+        "scored_frames": {
+          "decoded": 79762,
+          "source": 79760
+        },
+        "tail_source_passes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "tail_decoded_passes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "scope": "Reanalysis of retained native bytes; no new emulator or hardware run; original run receipts unchanged."
+    },
+    "rejected_pcm8": {
+      "passed": false,
+      "report_sha256": "d3ce1fdf3b1acfd4cf3ed81771432791fc0de7276422902830f199dcfb2cb598",
+      "original_report_sha256": "3c92e607815f05d5c3192341f8e75baa0d79eebee725356a01e0e65d9cda6107",
+      "validator_sha256": "18042c62afcc8b5aedba6a1c6939e21683ad26f71d6623fe837782e148b06f88",
+      "fixture_regenerated": true,
+      "application_inputs_verified": true,
+      "native_state_reextracted": true,
+      "failed_effects": [
+        "5A"
+      ],
+      "transport_checks_passed": 38,
+      "transport_checks": 38,
+      "full_source_minimum_correlation": 0.999355421166125,
+      "full_decoded_minimum_correlation": 0.9999974415434991,
+      "effect_5a": {
+        "reference_native_frames": {
+          "decoded": 79761,
+          "source": 79760
+        },
+        "scored_frames": {
+          "decoded": 79761,
+          "source": 79760
+        },
+        "tail_source_passes": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "tail_decoded_passes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "scope": "Reanalysis of retained native bytes; no new emulator or hardware run; original run receipts unchanged."
+    }
+  },
+  "preserved_manifest_sha256": "81d3809984d3b2074f45e5b42fe3a1b3149d56e03368d3781555184bbdb85150",
+  "preserved_catalog_sha256": "dff55ffaa93e16bd72522de279b399fa8bfae5f6e510efadb153e28c117ab874",
+  "preserved_probe_generator_sha256": "b30d7c10cc2733967e5fb920ff7bdf0ce78661cdd60a8e162ff614d6b215189c",
+  "new_validator_sha256": "18042c62afcc8b5aedba6a1c6939e21683ad26f71d6623fe837782e148b06f88",
+  "references": "Each complete source and decoded extent is independently scored; following silence starts after the longer extent.",
+  "deferred_coin_anchor_minimum_gate": {
+    "observed_correlation": 0.9999999652722183,
+    "existing_decoded_threshold": 0.995,
+    "explicit_acceptance_gate_added": false
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "passed": false,
+  "native_launcher_passed": true,
+  "transport_passed": true,
+  "transport_gate_count": 38,
+  "silence_passed": true,
+  "music_passed": true,
+  "effects_passed": [
+    "1F",
+    "26",
+    "29",
+    "30",
+    "3C",
+    "3D",
+    "43",
+    "52",
+    "53",
+    "54",
+    "5B",
+    "5D",
+    "5E",
+    "5F",
+    "60",
+    "63",
+    "64"
+  ],
+  "effects_failed": [
+    "5A"
+  ],
+  "failure": "PCM8 quantization removes the 5A decay: decoded payload and native output are zero during all seven checked final decay bins while the original source remains nonzero. Both complete-waveform correlations pass; the source-relative decay gates fail. Thresholds were not altered.",
+  "failed_effect": {
+    "anchor_correlation": 0.9999974415435083,
+    "anchor_native_sample": 1720322,
+    "command": "5A",
+    "complete_native_frames": 79760,
+    "declared_rate": 32000,
+    "effective_scsp_rate": 31998.33984375,
+    "final_decay_bins": [
+      {
+        "decoded": {
+          "limit": 3.0,
+          "passed": true,
+          "reference_rms": 0.0,
+          "residual_rms": 0.0
+        },
+        "samples": 2205,
+        "source": {
+          "limit": 5.607680969238281,
+          "passed": false,
+          "reference_rms": 46.730674743652344,
+          "residual_rms": 46.73067319977202
+        },
+        "source_offset": 65060
+      },
+      {
+        "decoded": {
+          "limit": 3.0,
+          "passed": true,
+          "reference_rms": 0.0,
+          "residual_rms": 0.0
+        },
+        "samples": 2205,
+        "source": {
+          "limit": 4.864836730957031,
+          "passed": false,
+          "reference_rms": 40.540306091308594,
+          "residual_rms": 40.540304453580134
+        },
+        "source_offset": 67265
+      },
+      {
+        "decoded": {
+          "limit": 3.0,
+          "passed": true,
+          "reference_rms": 0.0,
+          "residual_rms": 0.0
+        },
+        "samples": 2205,
+        "source": {
+          "limit": 4.268641662597656,
+          "passed": false,
+          "reference_rms": 35.57201385498047,
+          "residual_rms": 35.57201387032029
+        },
+        "source_offset": 69470
+      },
+      {
+        "decoded": {
+          "limit": 3.0,
+          "passed": true,
+          "reference_rms": 0.0,
+          "residual_rms": 0.0
+        },
+        "samples": 2205,
+        "source": {
+          "limit": 3.718955154418945,
+          "passed": false,
+          "reference_rms": 30.99129295349121,
+          "residual_rms": 30.991292742866325
+        },
+        "source_offset": 71675
+      },
+      {
+        "decoded": {
+          "limit": 3.0,
+          "passed": true,
+          "reference_rms": 0.0,
+          "residual_rms": 0.0
+        },
+        "samples": 2205,
+        "source": {
+          "limit": 3.116688079833984,
+          "passed": false,
+          "reference_rms": 25.972400665283203,
+          "residual_rms": 25.972399341101003
+        },
+        "source_offset": 73880
+      },
+      {
+        "decoded": {
+          "limit": 3.0,
+          "passed": true,
+          "reference_rms": 0.0,
+          "residual_rms": 0.0
+        },
+        "samples": 2205,
+        "source": {
+          "limit": 3.0,
+          "passed": false,
+          "reference_rms": 21.37268829345703,
+          "residual_rms": 21.37268911084087
+        },
+        "source_offset": 76085
+      },
+      {
+        "decoded": {
+          "limit": 3.0,
+          "passed": true,
+          "reference_rms": 0.0,
+          "residual_rms": 0.0
+        },
+        "samples": 1470,
+        "source": {
+          "limit": 3.0,
+          "passed": false,
+          "reference_rms": 10.612442970275879,
+          "residual_rms": 10.612443428742434
+        },
+        "source_offset": 78290
+      }
+    ],
+    "following_silence": {
+      "end": 1811107,
+      "maximum_100ms_rms": 0.0,
+      "maximum_peak": 0.0,
+      "passed": true,
+      "peak_ceiling": 16,
+      "rms_ceiling": 3,
+      "start": 1804492
+    },
+    "full_waveform": {
+      "decoded": {
+        "correlation": 0.9999974415436885,
+        "fitted_gain": 0.8371651750117849,
+        "native_rms": 1031.4240188381857,
+        "passed": true,
+        "reference_rms": 1232.0404751312972,
+        "residual_snr_db": 52.90992554590603,
+        "samples": 79760,
+        "start": 1720322,
+        "threshold": 0.995
+      },
+      "source": {
+        "correlation": 0.9993554211661262,
+        "fitted_gain": 0.8355413990137106,
+        "native_rms": 1031.4240188381857,
+        "passed": true,
+        "reference_rms": 1233.6422659171908,
+        "residual_snr_db": 28.898339549901944,
+        "samples": 79760,
+        "start": 1720322,
+        "threshold": 0.99
+      }
+    },
+    "passed": false,
+    "payload_frames": 57873,
+    "payload_sha256": "0b30aef633864b01e353b86684c9c10c299a0c758ead50f8acfd615dc9e87186",
+    "pitch": {
+      "fns": 462,
+      "octave": -1
+    },
+    "predicted_native_sample": 1720282,
+    "references_verified": [
+      "decoded",
+      "source"
+    ],
+    "search_radius_samples": 22050,
+    "source_frames": 79755,
+    "source_sha256": "85dc4cee26ac6ce27e9f91ba5acfe12b19dd6417a188a4de645288fac2ab8efa"
+  },
+  "fixture_binding": "87f2455d457af58fc3a408b9ccf4e23b8a676bceb1aca4c8683275bd3dafa82d",
+  "fixture_rows": 40,
+  "native_audio": {
+    "rate": 44100,
+    "channels": 2,
+    "frames": 19753041,
+    "seconds": 447.9147619047619
+  },
+  "reference_scope": "All selected FX: original-driver master and decoded PCM. Music/coin anchor: pinned shipping payload only; original music master not revalidated.",
+  "physical_saturn_tested": false,
+  "pins": {
+    "fixture": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native/generated_source/fixture.json",
+      "bytes": 8754,
+      "sha256": "d49d95000e6d42aec5d37d6e8a69f3fa67e4eed4c20a8f215f28b7808bcbb8a2"
+    },
+    "build_receipt": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native/build/build_receipt.json",
+      "bytes": 116365,
+      "sha256": "389ef3304aab61f0ed9c6c0359a40c734471e128a378734a06a6633eb1d55e8a"
+    },
+    "launch_plan": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native/native_run/plan.json",
+      "bytes": 2589,
+      "sha256": "d4c7ad776e5d89e5a5f74e638d2c5f0e4ce2227eac270f5d75148c3942aa56e8"
+    },
+    "native_report": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native/native_run/report.json",
+      "bytes": 15723,
+      "sha256": "0cf825022bbe54e5a6b6edbfba9ede0268963d4af7b4c9e7dd556621963fc42f"
+    },
+    "state": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native/native_run/checkpoints/096.mc0",
+      "bytes": 1504563,
+      "sha256": "d02a32c1dd051c982e3fa59771d2b6a6a093a821fcd83a02819d67975973bd25"
+    },
+    "cache_state": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native/cache_state.json",
+      "bytes": 29942,
+      "sha256": "f4d39e6d0bd0fb1252be713849ea24dbf998a9ef72ccb54314314592b5017064"
+    },
+    "validation": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native/validation.json",
+      "bytes": 120975,
+      "sha256": "3c92e607815f05d5c3192341f8e75baa0d79eebee725356a01e0e65d9cda6107"
+    },
+    "wav": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native/native_run/native/output.wav",
+      "bytes": 79012208,
+      "sha256": "1ca9221585103f5e05b3c8911b3b04bae15c97e47ea20467531295aa7262fbc2"
+    },
+    "elf": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native/build/CNINJA_R06.elf",
+      "bytes": 159644,
+      "sha256": "39c1f8802ac35ce75711210cf776bd9e49244a2ccaa6ed0f7153a6f21da72708"
+    },
+    "bin": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native/build/CNINJA_R06.bin",
+      "bytes": 25994304,
+      "sha256": "30cec30fb4c5adaa958c281d155dbdf73645af15587cb06de578c5cb9ca23b61"
+    },
+    "cue": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native/build/CNINJA_R06.cue",
+      "bytes": 73,
+      "sha256": "a668c89ae6fe31be7cd2410a55ff94b9e77cd34e717ef9e2cace4a2342a5a3bc"
+    }
+  }
+}

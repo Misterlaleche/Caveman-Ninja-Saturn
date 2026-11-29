@@ -4,13 +4,13 @@
 #include <string.h>
 
 static struct { char kind; unsigned value; } events[512];
-static unsigned event_count,index_command[64],owned[64],busy[4],loaded,fail_load,unloaded;
+static unsigned event_count,index_command[256],owned[256],busy[4],loaded,fail_load,unloaded;
 static unsigned playing,underruns,fail_music,volume=127;
 static void event(char kind,unsigned value)
 { assert(event_count<512);events[event_count].kind=kind;events[event_count++].value=value; }
 static int load(unsigned index,unsigned command,const char *name,unsigned rate,unsigned bits,unsigned frames,unsigned bytes)
 {
-    assert(index<64 && name[0]=='F' && rate>=8000 && rate<=44100);
+    assert(index<256 && name[0]=='F' && rate>=8000 && rate<=44100);
     assert(bits==8 || bits==16);
     assert(frames>0 && frames<=65535 && bytes==frames*bits/8);
     index_command[index]=command; ++loaded;
@@ -106,7 +106,8 @@ int main(void)
 
     reset();
     const unsigned char newly_observed[]={0x17,0x21,0x22,0x23,0x27,0x2a,0x2e,0x34,0x36,0x37,0x38,
-        0x3a,0x3b,0x3e,0x3f,0x46,0x4a,0x4c,0x4e,0x51,0x56,0x58};
+        0x3a,0x3b,0x3e,0x3f,0x46,0x4a,0x4c,0x4e,0x51,0x56,0x58,
+        0x1f,0x26,0x29,0x30,0x3c,0x3d,0x43,0x52,0x53,0x54,0x5a,0x5b,0x5d,0x5e,0x5f,0x60,0x63,0x64};
     for(unsigned i=0;i<sizeof(newly_observed);++i) {
         feed(i+1,newly_observed+i,1);
         assert(cn_sound_stats.active_fx<=4 && cn_sound_stats.unknown==0);
@@ -114,9 +115,9 @@ int main(void)
         assert(cn_fx_cache_stats.allocator_bytes==8*cn_fx_cache_stats.cached_assets);
         assert(cn_fx_cache_stats.current_bytes+cn_fx_cache_stats.allocator_bytes<=131072);
     }
-    assert(cn_sound_stats.effects==22 && cn_fx_cache_stats.evictions>0 && unloaded>0);
-    assert(cn_fx_cache_stats.loads==22 && cn_fx_cache_stats.failures==0);
-    assert(cn_fx_cache_stats.max_asset_bytes==104544 && cn_fx_cache_stats.peak_bytes<=131072);
+    assert(cn_sound_stats.effects==sizeof(newly_observed) && cn_fx_cache_stats.evictions>0 && unloaded>0);
+    assert(cn_fx_cache_stats.loads==sizeof(newly_observed) && cn_fx_cache_stats.failures==0);
+    assert(cn_fx_cache_stats.max_asset_bytes==105288 && cn_fx_cache_stats.peak_bytes<=131072);
     /* Priming failure leaves a disabled-ready state, restored volume and no PCM. */
     fail_music=1;assert(!sound_init());
     assert(!cn_sound_stats.ready && cn_sound_stats.error==0x60004 && !playing && volume==127);

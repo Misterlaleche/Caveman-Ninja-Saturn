@@ -1,6 +1,6 @@
 # Construcción y comprobación
 
-Las instrucciones se ejecutan desde la raíz del repositorio, en Linux. La revisión de referencia es **R06 en desarrollo** y usa **Jo Engine 2026.3**. Una compilación correcta no implica que el disco haya superado la aceptación final.
+Las instrucciones se ejecutan desde la raíz del repositorio, en Linux. Esta rama contiene **R08 en desarrollo** y usa **Jo Engine 2026.3**. El constructor conserva la etiqueta histórica R06 para sus discos de diagnóstico. Una compilación correcta no implica que el disco haya superado la aceptación final.
 
 ## Dependencias y recursos externos
 
@@ -10,8 +10,8 @@ Se necesitan Python 3, un compilador C y `make` para los ensayos del ordenador. 
 |---|---|
 | Archivo ROM de Caveman Ninja, World ver. 4 | Importar y verificar el programa y gráficos originales. |
 | ZIP Jo Engine 2026.3 | SDK, compilador, encabezados y herramientas de imagen compatibles con esta revisión. |
-| 54 archivos preparados de audio de R06 | Construir la versión con música y efectos. El catálogo está en `data/audio/manifest.json`. |
-| Capturas originales y recursos R05 | Regenerar audio y ejecutar verificaciones de procedencia. |
+| 72 archivos preparados de audio de R08 | Construir la versión con 60 efectos y 12 músicas. El catálogo está en `data/audio/manifest.json`. |
+| Capturas originales de R06/R08 y recursos anteriores | Regenerar audio y ejecutar verificaciones de procedencia. |
 | Mednafen y BIOS Saturn | Pruebas nativas de vídeo, audio, memoria y cadencia. |
 | Ghidra 12.2 y JDK compatible | Repetir el análisis dirigido y sus comprobaciones de perfil. |
 
@@ -32,9 +32,20 @@ python3 tools/graphics/pack_stream.py \
 
 El programa preparado queda en `data/regions/maincpu.bin`. `GRAPH.BIN` contiene todos los identificadores gráficos originales en el formato por sectores que utiliza el port. Preparar todos los gráficos no demuestra por sí mismo que todas las fases o modos gráficos se hayan probado.
 
-## 2. Proporcionar el audio de R06
+## 2. Proporcionar el audio de R08
 
-La ruta directa es colocar los **54 archivos preparados** que corresponden al manifiesto de R06 en `data/audio/disc/`: 42 PCM de efectos y 12 WAV IMA ADPCM musicales. Deben coincidir con los tamaños y hashes de `data/audio/manifest.json`.
+La ruta directa es colocar los **72 archivos preparados** que corresponden al manifiesto actual en `data/audio/disc/`: 60 PCM de efectos y 12 WAV IMA ADPCM musicales. Deben coincidir con los tamaños y hashes de `data/audio/manifest.json`.
+
+Partiendo de los **54 archivos de R06/R07**, se añaden los 18 efectos de las fases posteriores con:
+
+```sh
+python3 tools/audio/phase_assets.py \
+  --base /ruta/audio-r07 \
+  --captures /ruta/new_effects_original_driver.zip \
+  --output data/audio
+```
+
+La base contiene `disc/` con esos 54 archivos. El script comprueba sus bytes contra `evidence/r08/audio/r07_manifest.json`, valida el archivo original de capturas, conserva los metadatos anteriores y aplica la prueba completa de memoria antes de escribir los resultados. El índice de conversiones está en `evidence/r08/audio/captures.json`.
 
 Si se dispone de los **32 archivos preparados de R05** y del archivo de capturas de los **22 efectos nuevos**, la conversión incremental es:
 
@@ -45,9 +56,9 @@ python3 tools/audio/extend_assets.py \
   --output data/audio
 ```
 
-El directorio de base debe contener `disc/` con los 32 archivos originales. El script usa el manifiesto fijado en `evidence/r06/audio/r05_manifest.json`, verifica los recursos R05 y el ZIP de capturas y genera catálogo, manifiesto y recursos R06. No obtiene los maestros de Internet.
+El directorio de base debe contener `disc/` con los 32 archivos originales. Este paso histórico usa `evidence/r06/audio/r05_manifest.json` y genera los 54 recursos de R06. **Después hay que ejecutar `phase_assets.py`**, usando `--base data/audio`, para recuperar el catálogo actual de 72. Ningún constructor obtiene los maestros de Internet.
 
-`tools/audio/build_assets.py` pertenece a la preparación de la base de audio anterior y necesita las capturas completas originales. Ejecutarlo como último paso no genera el catálogo ampliado de R06; después se necesita `extend_assets.py`.
+`tools/audio/build_assets.py` pertenece a la preparación de la base de audio anterior y necesita las capturas completas originales. La cadena completa es `build_assets.py`, `extend_assets.py` y `phase_assets.py`; si ya se tienen los 54 archivos anteriores basta el último paso.
 
 ## 3. Construir BIN/CUE
 
@@ -128,3 +139,5 @@ El directorio de salida debe ser nuevo. El perfil instalado incluye semántica 6
 ## Empaquetado
 
 `tools/package_r06.py` exige recibos y resultados de integración, escena, imagen congelada, audio y arranque final vinculados a los archivos exactos. Parte de esa evidencia temporal se perdió durante el reinicio del entorno y debe regenerarse. El script se conserva para completar la entrega, pero este repositorio no afirma que exista un paquete R06 aceptado. [Estado y pendientes](STATUS_R06.md)
+
+Ese empaquetador histórico exige el catálogo R06 de 54 recursos y no es la puerta de publicación de R08. Los artefactos R08 se conservan como diagnósticos de desarrollo con sus propios manifiestos y límites de aceptación. [Estado de R08](STATUS_R08.md).

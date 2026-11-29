@@ -1,0 +1,170 @@
+{
+  "scope": "Frozen-frame renderer-only acceptance of the independently replayed original R05 state at completed tick115000 (original selector0x38, round5). No guest CPU/gameplay progression, sound waveform, throughput or physical-console claim.",
+  "passed": true,
+  "fixture_tick": 115000,
+  "selector": 56,
+  "round": 5,
+  "independent_snapshot": {
+    "file": "/tmp/cninja_r06_20261129/r08-late-snapshots/r05_generic_tick115000_board.json",
+    "sha256": "d461a6c117e4a6bcb86272b6d57eed18cf2e844c586f5950ee83e8a7da88d29f",
+    "matches_fixture_bytes": true
+  },
+  "render_fields_identical": {
+    "ctrl": true,
+    "map": true,
+    "row": true,
+    "pal": true,
+    "display": true,
+    "ticks": true
+  },
+  "viewport_differing_pixels": 0,
+  "center_differing_pixels": 0,
+  "maximum_channel_difference": 0,
+  "native_hardware_mode": {
+    "HRes": 0,
+    "VRes": 1,
+    "InterlaceMode": 0,
+    "Clock28M": 0,
+    "active_width": 320,
+    "active_height": 240
+  },
+  "native_acceptance": {
+    "passed": true,
+    "checks": {
+      "process_exited_cleanly": true,
+      "application_running_without_load_error": true,
+      "requested_tick_reached": true,
+      "native_320x240_noninterlaced": true,
+      "video_without_reported_losses": true,
+      "assets_without_reported_losses": true,
+      "stream_cache_without_failures": true,
+      "stream_disc_without_failures": true,
+      "launched_inputs_unchanged": true
+    },
+    "qualifications": {}
+  },
+  "ram_identity_pass": true,
+  "native_fused_iterations_all_zero": true,
+  "audio_disabled": true,
+  "cartridge_required": false,
+  "sdk_archive_verified": true,
+  "sdk_effective_inputs_match_archive": true,
+  "diagnostic_revision_label": "R06 retained intentionally by existing historical harness; not a retail release",
+  "raw_runner_cadence_is_invalid_for_performance": true,
+  "cadence_note": "Frozen Board assignment sets tick115000 without running guest logic. Retained generic runner cadence counters must not be interpreted as game speed.",
+  "preparation_manifest_note": "native_emulator_launched=false in the unchanged preparation record describes preparation time; execution_provenance.json and native_run bind the subsequent actual launch.",
+  "retained_native_state": "/tmp/cninja_r06_20261129/r08-frozen-late/native/native_run/checkpoints/013.mc0",
+  "retained_f9_screenshot": "/tmp/cninja_r06_20261129/r08-frozen-late/native/native_run/native/snaps/CNINJA_R06-0013.png",
+  "screenshot_count": 14,
+  "source_capture_count": 30,
+  "guest_and_renderer_sources_still_equal": {
+    "src/board.c": true,
+    "src/board.h": true,
+    "src/core/src/m68k/m68k.c": true,
+    "src/video.c": true,
+    "src/video.h": true,
+    "src/assets.c": true,
+    "src/assets.h": true
+  },
+  "decoded_graphics_sha256": {
+    "chars.4bpp": "5f18b2faa620ee5da85bee31b434e71f2dc9a2ab61546ad73e78b7bf064d53ec",
+    "sprites1.4bpp": "cd96432ec6d8a23a6c504ccb2416d8e3ce74a8496b243a5fd1724db3fce88bc5",
+    "tiles1.4bpp": "cad5360c3bcad349d5ce07e2c7a0b0ff010d7d63a423f88403197806e16d828c",
+    "tiles2.4bpp": "4b7665de329254dabe63f8d765c41910ddbc8f88c52b47776c6841ea256b3ab1"
+  },
+  "graph_sha256": "81c833df8f0e0092b48fa8384a83ed05b12cf39c1a1652d1726b958eb9b214cf",
+  "files": {
+    "fixture/board.json": {
+      "bytes": 73668,
+      "sha256": "d461a6c117e4a6bcb86272b6d57eed18cf2e844c586f5950ee83e8a7da88d29f"
+    },
+    "fixture/manifest.json": {
+      "bytes": 889,
+      "sha256": "5766a57566f7763d9284c4f68d6a1042b28476e4b04be410773ff20fe2edeab5"
+    },
+    "fixture/frozen_frame.inc": {
+      "bytes": 128993,
+      "sha256": "a523029daa9849b1c35d299cc478562be5ab5a0a8fc51c3bf493dd72d47480d3"
+    },
+    "native/source_main.diff": {
+      "bytes": 1006,
+      "sha256": "836f9f96d09f718408afd59578ea45df1ac9b0d5ee267a327e16d0eeb8e8f9b9"
+    },
+    "native/diagnostic_provenance.json": {
+      "bytes": 4846,
+      "sha256": "860388a8bc6181eafeb87e32f14775f1c1b729c84cc18c581035e1c8a60b74c7"
+    },
+    "native/native_command.json": {
+      "bytes": 636,
+      "sha256": "093a1f4009c3c94ef30c365c17799ab46b48388af0124398686cc18efc1df7da"
+    },
+    "execution_provenance.json": {
+      "bytes": 2024,
+      "sha256": "cf2974b310d69c932110b7679fa2798ece44c2595757e5796d5abc9fe1e46551"
+    },
+    "native_driver.log": {
+      "bytes": 6034,
+      "sha256": "ce579532dad4e4427dda988dfedff48f9a8985dd5d194e6639a17a3128bda3de"
+    },
+    "native/build/build_receipt.json": {
+      "bytes": 94473,
+      "sha256": "5ed99c35e52c35f4c8c5987d9bdb83fd537abf911f3f812a35b8b7c743f7277c"
+    },
+    "native/build/CNINJA_R06.elf": {
+      "bytes": 120464,
+      "sha256": "d9e871161273cb93db0309fb92c2dd2d7f66c7a3a442cbcaf917e727b2cbb7f9"
+    },
+    "native/build/CNINJA_R06.bin": {
+      "bytes": 5790624,
+      "sha256": "597c2ed8a4af81284fa8507aa555f7c5add4c744869847ac2d3b06dcb2afc75a"
+    },
+    "native/build/CNINJA_R06.cue": {
+      "bytes": 73,
+      "sha256": "a668c89ae6fe31be7cd2410a55ff94b9e77cd34e717ef9e2cace4a2342a5a3bc"
+    },
+    "native/native_run/report.json": {
+      "bytes": 6580,
+      "sha256": "87b0092df7f50532bfd9b28f07eee628bab48b337fb3e3d389830034af9ad363"
+    },
+    "native/native_run/run.log": {
+      "bytes": 7670,
+      "sha256": "82e8d24a5b06024d17d5640c3f28da48c90230d378893e5e57389a6e7555f296"
+    },
+    "native/native_run/plan.json": {
+      "bytes": 2357,
+      "sha256": "f01160819c8e3956d45ddcb28fdc607a365df63b9bb9e22675b2ead60414d55c"
+    },
+    "comparison/comparison.json": {
+      "bytes": 4671,
+      "sha256": "92caad68b5a0c52b70eb899775fa0cae123a4ea02de8e346027abd6f005da742"
+    },
+    "comparison/native_viewport.png": {
+      "bytes": 41458,
+      "sha256": "de2b06da34b985265de097f098fc513e25b3657f6f58f64b0d5f00cda2bd9dc2"
+    },
+    "comparison/reference_rgb555.png": {
+      "bytes": 41458,
+      "sha256": "de2b06da34b985265de097f098fc513e25b3657f6f58f64b0d5f00cda2bd9dc2"
+    },
+    "comparison/difference.png": {
+      "bytes": 302,
+      "sha256": "f8919e417f3af6aa277c1c6f802130118bd9ca3f43a3fbe95f0378872be6df12"
+    },
+    "ram_identity.json": {
+      "bytes": 12300,
+      "sha256": "8c28092e35a7a2ef152253f8206eb9b35504ea02915d958873d4b3e895ca160e"
+    },
+    "native/native_run/checkpoints/013.mc0": {
+      "bytes": 735043,
+      "sha256": "19b44ff008bcf9fd48746e25f51af55f003a161a4c23690ce9b086fdb9c56695"
+    },
+    "native/native_run/checkpoints/013_board.json": {
+      "bytes": 227594,
+      "sha256": "9fcb4fb2e2eceaf2035b1e76b40bcdd4ac1697e3c96f982400d31e7cb50d8e4f"
+    },
+    "native/native_run/native/snaps/CNINJA_R06-0013.png": {
+      "bytes": 28948,
+      "sha256": "1bde2930b473004f03bc7cd192a7106be3e021fb2da911af98aac4967cb21ddd"
+    }
+  }
+}

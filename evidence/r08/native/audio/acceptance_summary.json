@@ -1,0 +1,300 @@
+{
+  "passed": true,
+  "native_launcher_passed": true,
+  "transport_passed": true,
+  "transport_gate_count": 38,
+  "silence_passed": true,
+  "music_passed": true,
+  "effects_passed": [
+    "1F",
+    "26",
+    "29",
+    "30",
+    "3C",
+    "3D",
+    "43",
+    "52",
+    "53",
+    "54",
+    "5A",
+    "5B",
+    "5D",
+    "5E",
+    "5F",
+    "60",
+    "63",
+    "64"
+  ],
+  "validator_unchanged_from_failing_run": true,
+  "generator_unchanged_from_failing_run": true,
+  "changed_payloads_since_failing_run": [
+    "5A"
+  ],
+  "metadata_note": "The capture index hash changed for all 18 appended assets because the 5A selection changed. Other playback metadata and the other 71 payload hashes are unchanged.",
+  "fixed_5A": {
+    "anchor_correlation": 0.9999910705493084,
+    "anchor_native_sample": 1720322,
+    "command": "5A",
+    "complete_native_frames": 79760,
+    "declared_rate": 16000,
+    "effective_scsp_rate": 15999.169921875,
+    "final_decay_bins": [
+      {
+        "decoded": {
+          "limit": 5.51065200805664,
+          "passed": true,
+          "reference_rms": 45.92210006713867,
+          "residual_rms": 0.8251291095804936
+        },
+        "samples": 2205,
+        "source": {
+          "limit": 5.50701187133789,
+          "passed": true,
+          "reference_rms": 45.89176559448242,
+          "residual_rms": 1.475302406164623
+        },
+        "source_offset": 65060
+      },
+      {
+        "decoded": {
+          "limit": 4.805795288085937,
+          "passed": true,
+          "reference_rms": 40.04829406738281,
+          "residual_rms": 0.8535245143769505
+        },
+        "samples": 2205,
+        "source": {
+          "limit": 4.777503204345703,
+          "passed": true,
+          "reference_rms": 39.81252670288086,
+          "residual_rms": 1.2308287598940146
+        },
+        "source_offset": 67265
+      },
+      {
+        "decoded": {
+          "limit": 4.227272644042968,
+          "passed": true,
+          "reference_rms": 35.227272033691406,
+          "residual_rms": 0.8431226301957736
+        },
+        "samples": 2205,
+        "source": {
+          "limit": 4.192011108398438,
+          "passed": true,
+          "reference_rms": 34.93342590332031,
+          "residual_rms": 1.0366422329929985
+        },
+        "source_offset": 69470
+      },
+      {
+        "decoded": {
+          "limit": 3.678314666748047,
+          "passed": true,
+          "reference_rms": 30.65262222290039,
+          "residual_rms": 0.8168636071479117
+        },
+        "samples": 2205,
+        "source": {
+          "limit": 3.6521923828125,
+          "passed": true,
+          "reference_rms": 30.4349365234375,
+          "residual_rms": 1.0396396757488608
+        },
+        "source_offset": 71675
+      },
+      {
+        "decoded": {
+          "limit": 3.0831152343749997,
+          "passed": true,
+          "reference_rms": 25.692626953125,
+          "residual_rms": 0.8139716959002876
+        },
+        "samples": 2205,
+        "source": {
+          "limit": 3.0607369995117186,
+          "passed": true,
+          "reference_rms": 25.506141662597656,
+          "residual_rms": 0.9889197983332928
+        },
+        "source_offset": 73880
+      },
+      {
+        "decoded": {
+          "limit": 3.0,
+          "passed": true,
+          "reference_rms": 21.09234619140625,
+          "residual_rms": 0.8586803104245354
+        },
+        "samples": 2205,
+        "source": {
+          "limit": 3.0,
+          "passed": true,
+          "reference_rms": 20.9890079498291,
+          "residual_rms": 0.9911675026595536
+        },
+        "source_offset": 76085
+      },
+      {
+        "decoded": {
+          "limit": 3.0,
+          "passed": true,
+          "reference_rms": 10.497187614440918,
+          "residual_rms": 0.5145134653526697
+        },
+        "samples": 1470,
+        "source": {
+          "limit": 3.0,
+          "passed": true,
+          "reference_rms": 10.421929359436035,
+          "residual_rms": 0.5740266123353283
+        },
+        "source_offset": 78290
+      }
+    ],
+    "following_silence": {
+      "end": 1811107,
+      "maximum_100ms_rms": 0.0,
+      "maximum_peak": 0.0,
+      "passed": true,
+      "peak_ceiling": 16,
+      "rms_ceiling": 3,
+      "start": 1804492
+    },
+    "full_waveform": {
+      "decoded": {
+        "correlation": 0.9999910705566368,
+        "fitted_gain": 0.8371543872365352,
+        "native_rms": 1012.6074690546251,
+        "passed": true,
+        "reference_rms": 1209.5719051012686,
+        "residual_snr_db": 47.48147556331085,
+        "samples": 79760,
+        "start": 1720322,
+        "threshold": 0.995
+      },
+      "source": {
+        "correlation": 0.9996519328565598,
+        "fitted_gain": 0.8205417742499701,
+        "native_rms": 1012.6074690546251,
+        "passed": true,
+        "reference_rms": 1233.6422659171908,
+        "residual_snr_db": 31.573825636925875,
+        "samples": 79760,
+        "start": 1720322,
+        "threshold": 0.99
+      }
+    },
+    "passed": true,
+    "payload_frames": 28937,
+    "payload_sha256": "7d9a7fcfe2f9d1d1ffc00741bf1ebc6dab3ba71e0c298b68df715a7bb185ba8c",
+    "pitch": {
+      "fns": 462,
+      "octave": -2
+    },
+    "predicted_native_sample": 1720282,
+    "references_verified": [
+      "decoded",
+      "source"
+    ],
+    "search_radius_samples": 22050,
+    "source_frames": 79755,
+    "source_sha256": "85dc4cee26ac6ce27e9f91ba5acfe12b19dd6417a188a4de645288fac2ab8efa"
+  },
+  "minimum_fx_decoded_correlation": 0.9999910705566368,
+  "minimum_fx_source_correlation": 0.9996519328565598,
+  "fixture_binding": "a3340ffc57b1abe204e724416f66c96604c03c0a31eb41116ff572cbea405a27",
+  "fixture_rows": 40,
+  "native_audio": {
+    "rate": 44100,
+    "channels": 2,
+    "frames": 21343045,
+    "seconds": 483.9692743764172
+  },
+  "reference_scope": "All selected FX: original-driver master and decoded PCM. Music/coin anchor: pinned shipping payload only; original music master not revalidated.",
+  "native_cache": {
+    "allocator_bytes": 8,
+    "cached_assets": 1,
+    "capacity_bytes": 131072,
+    "current_bytes": 104552,
+    "evictions": 39,
+    "failures": 0,
+    "hits": 5,
+    "loads": 40,
+    "magic": 1128683587,
+    "max_asset_bytes": 105288,
+    "misses": 40,
+    "music_ring_primed": 1,
+    "payload_bytes": 104544,
+    "peak_allocator_bytes": 32,
+    "peak_bytes": 127280,
+    "peak_cached_assets": 4,
+    "peak_payload_bytes": 127264,
+    "prime_failures": 0,
+    "read_bytes": 2514563,
+    "version": 1
+  },
+  "physical_saturn_tested": false,
+  "pins": {
+    "fixture": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native-final/generated_source/fixture.json",
+      "bytes": 8754,
+      "sha256": "2e56fe2cb8fe2d802d744770f8bb99a302985613ce6ef534c078bcb40be95cfe"
+    },
+    "build_receipt": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native-final/build/build_receipt.json",
+      "bytes": 117181,
+      "sha256": "731072c7a81c5676ca0b8371520114080e41c4bfed78f0673b060f34520123bb"
+    },
+    "launch_plan": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native-final/native_run/plan.json",
+      "bytes": 2625,
+      "sha256": "ae74e9cdc40e67e9c4870425978397882c46b2c7d729472aa440b7fe3cb723de"
+    },
+    "native_report": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native-final/native_run/report.json",
+      "bytes": 16299,
+      "sha256": "9b8811e43d2c77a5c6cbf5c6034ba57bb361fc2d15fc6800ff74ee40d70d5986"
+    },
+    "state": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native-final/native_run/checkpoints/096.mc0",
+      "bytes": 1457392,
+      "sha256": "243e259f66c9593df96134ef5b25278d41dc8ceed5b118acb37d7e75214335f2"
+    },
+    "cache_state": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native-final/cache_state.json",
+      "bytes": 29940,
+      "sha256": "0f7246e9a45a2ef72b85472f4980cb664c8fa2e7b91725647ff533b0717d0525"
+    },
+    "validation": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native-final/validation.json",
+      "bytes": 121266,
+      "sha256": "76e5932dc7e89f4eca567aa5d6fa5e08bc15398bae6d79418b6bfbedf28fd524"
+    },
+    "wav": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native-final/native_run/native/output.wav",
+      "bytes": 85372224,
+      "sha256": "65870a5bbf803b730dfc30c7a3ba9ecbd29d014c5f63b4e9e6788fcd5868cda1"
+    },
+    "elf": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native-final/build/CNINJA_R06.elf",
+      "bytes": 159652,
+      "sha256": "c6c2c205cad6ed3650516b673306169e53524c44c12cb3606bbc50f3bbc78224"
+    },
+    "bin": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native-final/build/CNINJA_R06.bin",
+      "bytes": 25994304,
+      "sha256": "6b387b34ea7a3bdab599ed3afa5c3703f64e0f1e84fde14028d5ef4a640992c3"
+    },
+    "cue": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native-final/build/CNINJA_R06.cue",
+      "bytes": 73,
+      "sha256": "a668c89ae6fe31be7cd2410a55ff94b9e77cd34e717ef9e2cace4a2342a5a3bc"
+    },
+    "manifest": {
+      "path": "/tmp/cninja_r06_20261129/r08-audio-native-final/generated_source/data/audio/manifest.json",
+      "bytes": 154853,
+      "sha256": "81d3809984d3b2074f45e5b42fe3a1b3149d56e03368d3781555184bbdb85150"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-29T13:50:57.048698+00:00",
+  "executable": {
+    "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/renderer",
+    "bytes": 128552,
+    "sha256": "a7b76a92c5959e1448c7c4a78bcbf7f7a59a437fc5fd136e82d967c194f9aa04"
+  },
+  "manifest": {
+    "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/precompile_manifest.json",
+    "bytes": 32170,
+    "sha256": "0e2b832444c8b74ed036073d278537e73133eb72b979cef7fcefdc6adf02dc58"
+  }
+}

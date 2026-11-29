@@ -1,10 +1,12 @@
 # Caveman Ninja para Sega Saturn
 
-Port en desarrollo de **Caveman Ninja / Joe & Mac, World ver. 4**, a **320 × 240 NTSC**, con Jo Engine **2026.3**. Esta rama contiene dos avances de rendimiento de **R07** sobre R06: recorrido de objetos inactivos, filtro del selector de rutinas nativas y reducción del coste de preparar interrupciones.
+Port en desarrollo de **Caveman Ninja / Joe & Mac, World ver. 4**, a **320 × 240 NTSC**, con Jo Engine **2026.3**. Esta rama añade el avance de fases **R08** sobre las optimizaciones de R07.
 
-**Resultado acumulado medido frente a R06:** −10,15 % de tiempo de lógica y +9,73 % de actualizaciones por segundo en el ensayo fijo de Saturn emulada entre los ticks 600 y 1.200. El segundo avance aporta −3,73 % y +3,40 % adicionales respecto al primero. [Estado de R07, pruebas y alcance](docs/STATUS_R07.md).
+**R08:** un recorrido reproducible de 130.000 actualizaciones llega al desenlace original en el ejecutor de placa del ordenador. Se añaden los **18 efectos ausentes** que solicita esa ruta; el catálogo contiene **60 efectos y 12 músicas**, conservando los 54 recursos anteriores. [Estado, pruebas y límites de R08](docs/STATUS_R08.md).
 
-**R06 sigue pendiente de aceptación como entrega jugable.** La velocidad todavía es insuficiente para jugar con normalidad. La campaña completa y la ejecución en una Saturn física no están verificadas. [Estado técnico y pruebas pendientes](docs/STATUS_R06.md)
+**Resultado histórico de rendimiento de R07 frente a R06:** −10,15 % de tiempo de lógica y +9,73 % de actualizaciones por segundo en el ensayo fijo de Saturn emulada entre los ticks 600 y 1.200. R08 no aporta una nueva medición de velocidad. [Estado de R07, pruebas y alcance](docs/STATUS_R07.md).
+
+**La entrega jugable sigue pendiente de aceptación.** La velocidad todavía es insuficiente para jugar con normalidad. El recorrido completo comprobado en el ordenador no acredita una campaña completa ejecutada en Saturn ni una prueba en la consola física. [Estado técnico anterior](docs/STATUS_R06.md).
 
 ## Avances de R06
 
@@ -47,8 +49,10 @@ La asignación es la misma para ambos puertos. Pulsa **C** y después **Start**.
 - `evidence/r06/`: informes y material seleccionado de las comprobaciones de R06.
 - `evidence/r07/object_scan/`: equivalencia independiente, perfiles y comparación nativa de este avance.
 - `evidence/r07/irq_fastpath/`: pruebas independientes de interrupciones, recorridos y segunda comparación nativa.
-- [Estado de R07](docs/STATUS_R07.md), [estado de R06](docs/STATUS_R06.md), [construcción](docs/BUILD.md) y [atribuciones](THIRD_PARTY.md).
+- `evidence/r08/`: recorrido al desenlace, efectos originales, equivalencia y comprobaciones nativas de este avance.
+- [Estado de R08](docs/STATUS_R08.md), [R07](docs/STATUS_R07.md), [R06](docs/STATUS_R06.md), [construcción](docs/BUILD.md) y [atribuciones](THIRD_PARTY.md).
 - [Historial original R01–R05 y restauración de sus commits](docs/history/RESTORE.md).
+- [Historial original de R08 y restauración de sus commits](docs/history/R08_RESTORE.md).
 
 Los informes históricos conservan el alcance y la identidad de sus ensayos. El 29 de noviembre de 2026 se reconstruyó R06 y se repitió su ensayo fijo de rendimiento para compararlo con este avance de R07. Las compilaciones de diagnóstico y sus estados exactos se han conservado. Esta comparación y las pruebas de componentes no sustituyen la validación final de la campaña ni del disco jugable.
 

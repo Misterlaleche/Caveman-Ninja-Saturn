@@ -1,0 +1,672 @@
+{
+  "copied_pool_bytes": 454624,
+  "worst_required_bytes": 452544,
+  "headroom_bytes": 2080,
+  "subsets_enumerated": 6090,
+  "max_live_aligned_bytes": 241920,
+  "max_live_commands": [
+    31,
+    74,
+    90
+  ],
+  "max_simultaneous_channels": 3,
+  "per_asset": [
+    {
+      "command": 18,
+      "incoming_aligned_bytes": 26976,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 264960,
+      "headroom_bytes": 189664
+    },
+    {
+      "command": 19,
+      "incoming_aligned_bytes": 9888,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 213696,
+      "headroom_bytes": 240928
+    },
+    {
+      "command": 20,
+      "incoming_aligned_bytes": 10080,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 214272,
+      "headroom_bytes": 240352
+    },
+    {
+      "command": 23,
+      "incoming_aligned_bytes": 27488,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 266496,
+      "headroom_bytes": 188128
+    },
+    {
+      "command": 24,
+      "incoming_aligned_bytes": 3744,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 195264,
+      "headroom_bytes": 259360
+    },
+    {
+      "command": 25,
+      "incoming_aligned_bytes": 49248,
+      "other_commands": [
+        31,
+        90
+      ],
+      "other_active_bytes": 163200,
+      "required_pool_bytes": 310944,
+      "headroom_bytes": 143680
+    },
+    {
+      "command": 26,
+      "incoming_aligned_bytes": 37728,
+      "other_commands": [
+        31
+      ],
+      "other_active_bytes": 105312,
+      "required_pool_bytes": 180768,
+      "headroom_bytes": 273856
+    },
+    {
+      "command": 27,
+      "incoming_aligned_bytes": 8960,
+      "other_commands": [
+        31,
+        90
+      ],
+      "other_active_bytes": 163200,
+      "required_pool_bytes": 190080,
+      "headroom_bytes": 264544
+    },
+    {
+      "command": 28,
+      "incoming_aligned_bytes": 20320,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 244992,
+      "headroom_bytes": 209632
+    },
+    {
+      "command": 29,
+      "incoming_aligned_bytes": 19936,
+      "other_commands": [
+        31,
+        90
+      ],
+      "other_active_bytes": 163200,
+      "required_pool_bytes": 223008,
+      "headroom_bytes": 231616
+    },
+    {
+      "command": 30,
+      "incoming_aligned_bytes": 16544,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 186240,
+      "headroom_bytes": 268384
+    },
+    {
+      "command": 31,
+      "incoming_aligned_bytes": 105312,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 452544,
+      "headroom_bytes": 2080
+    },
+    {
+      "command": 32,
+      "incoming_aligned_bytes": 20192,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 197184,
+      "headroom_bytes": 257440
+    },
+    {
+      "command": 33,
+      "incoming_aligned_bytes": 28640,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 222528,
+      "headroom_bytes": 232096
+    },
+    {
+      "command": 34,
+      "incoming_aligned_bytes": 93760,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 417888,
+      "headroom_bytes": 36736
+    },
+    {
+      "command": 35,
+      "incoming_aligned_bytes": 73472,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 357024,
+      "headroom_bytes": 97600
+    },
+    {
+      "command": 36,
+      "incoming_aligned_bytes": 4000,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 196032,
+      "headroom_bytes": 258592
+    },
+    {
+      "command": 38,
+      "incoming_aligned_bytes": 47104,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 325344,
+      "headroom_bytes": 129280
+    },
+    {
+      "command": 39,
+      "incoming_aligned_bytes": 40608,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 305856,
+      "headroom_bytes": 148768
+    },
+    {
+      "command": 41,
+      "incoming_aligned_bytes": 93760,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 417888,
+      "headroom_bytes": 36736
+    },
+    {
+      "command": 42,
+      "incoming_aligned_bytes": 49344,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 284640,
+      "headroom_bytes": 169984
+    },
+    {
+      "command": 44,
+      "incoming_aligned_bytes": 30304,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 274944,
+      "headroom_bytes": 179680
+    },
+    {
+      "command": 45,
+      "incoming_aligned_bytes": 18656,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 192576,
+      "headroom_bytes": 262048
+    },
+    {
+      "command": 46,
+      "incoming_aligned_bytes": 52128,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 292992,
+      "headroom_bytes": 161632
+    },
+    {
+      "command": 48,
+      "incoming_aligned_bytes": 53760,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 297888,
+      "headroom_bytes": 156736
+    },
+    {
+      "command": 52,
+      "incoming_aligned_bytes": 34560,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 240288,
+      "headroom_bytes": 214336
+    },
+    {
+      "command": 54,
+      "incoming_aligned_bytes": 102656,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 444576,
+      "headroom_bytes": 10048
+    },
+    {
+      "command": 55,
+      "incoming_aligned_bytes": 55264,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 302400,
+      "headroom_bytes": 152224
+    },
+    {
+      "command": 56,
+      "incoming_aligned_bytes": 104544,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 450240,
+      "headroom_bytes": 4384
+    },
+    {
+      "command": 58,
+      "incoming_aligned_bytes": 85440,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 392928,
+      "headroom_bytes": 61696
+    },
+    {
+      "command": 59,
+      "incoming_aligned_bytes": 74336,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 359616,
+      "headroom_bytes": 95008
+    },
+    {
+      "command": 60,
+      "incoming_aligned_bytes": 83904,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 388320,
+      "headroom_bytes": 66304
+    },
+    {
+      "command": 61,
+      "incoming_aligned_bytes": 95968,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 424512,
+      "headroom_bytes": 30112
+    },
+    {
+      "command": 62,
+      "incoming_aligned_bytes": 27040,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 217728,
+      "headroom_bytes": 236896
+    },
+    {
+      "command": 63,
+      "incoming_aligned_bytes": 70240,
+      "other_commands": [
+        31,
+        90
+      ],
+      "other_active_bytes": 163200,
+      "required_pool_bytes": 373920,
+      "headroom_bytes": 80704
+    },
+    {
+      "command": 64,
+      "incoming_aligned_bytes": 32704,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 282144,
+      "headroom_bytes": 172480
+    },
+    {
+      "command": 67,
+      "incoming_aligned_bytes": 83904,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 388320,
+      "headroom_bytes": 66304
+    },
+    {
+      "command": 68,
+      "incoming_aligned_bytes": 8288,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 161472,
+      "headroom_bytes": 293152
+    },
+    {
+      "command": 69,
+      "incoming_aligned_bytes": 10880,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 169248,
+      "headroom_bytes": 285376
+    },
+    {
+      "command": 70,
+      "incoming_aligned_bytes": 58240,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 311328,
+      "headroom_bytes": 143296
+    },
+    {
+      "command": 72,
+      "incoming_aligned_bytes": 48192,
+      "other_commands": [
+        31
+      ],
+      "other_active_bytes": 105312,
+      "required_pool_bytes": 201696,
+      "headroom_bytes": 252928
+    },
+    {
+      "command": 73,
+      "incoming_aligned_bytes": 28768,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 270336,
+      "headroom_bytes": 184288
+    },
+    {
+      "command": 74,
+      "incoming_aligned_bytes": 78720,
+      "other_commands": [
+        31,
+        90
+      ],
+      "other_active_bytes": 163200,
+      "required_pool_bytes": 399360,
+      "headroom_bytes": 55264
+    },
+    {
+      "command": 76,
+      "incoming_aligned_bytes": 55520,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 350592,
+      "headroom_bytes": 104032
+    },
+    {
+      "command": 78,
+      "incoming_aligned_bytes": 5440,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 200352,
+      "headroom_bytes": 254272
+    },
+    {
+      "command": 81,
+      "incoming_aligned_bytes": 33344,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 284064,
+      "headroom_bytes": 170560
+    },
+    {
+      "command": 82,
+      "incoming_aligned_bytes": 71968,
+      "other_commands": [
+        31,
+        90
+      ],
+      "other_active_bytes": 163200,
+      "required_pool_bytes": 379104,
+      "headroom_bytes": 75520
+    },
+    {
+      "command": 83,
+      "incoming_aligned_bytes": 68608,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 342432,
+      "headroom_bytes": 112192
+    },
+    {
+      "command": 84,
+      "incoming_aligned_bytes": 28800,
+      "other_commands": [
+        31,
+        90
+      ],
+      "other_active_bytes": 163200,
+      "required_pool_bytes": 249600,
+      "headroom_bytes": 205024
+    },
+    {
+      "command": 86,
+      "incoming_aligned_bytes": 47520,
+      "other_commands": [
+        31,
+        90
+      ],
+      "other_active_bytes": 163200,
+      "required_pool_bytes": 305760,
+      "headroom_bytes": 148864
+    },
+    {
+      "command": 88,
+      "incoming_aligned_bytes": 54912,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 348768,
+      "headroom_bytes": 105856
+    },
+    {
+      "command": 90,
+      "incoming_aligned_bytes": 57888,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 357696,
+      "headroom_bytes": 96928
+    },
+    {
+      "command": 91,
+      "incoming_aligned_bytes": 26880,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 264672,
+      "headroom_bytes": 189952
+    },
+    {
+      "command": 93,
+      "incoming_aligned_bytes": 65536,
+      "other_commands": [
+        31
+      ],
+      "other_active_bytes": 105312,
+      "required_pool_bytes": 236384,
+      "headroom_bytes": 218240
+    },
+    {
+      "command": 94,
+      "incoming_aligned_bytes": 83072,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 385824,
+      "headroom_bytes": 68800
+    },
+    {
+      "command": 95,
+      "incoming_aligned_bytes": 77472,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 369024,
+      "headroom_bytes": 85600
+    },
+    {
+      "command": 96,
+      "incoming_aligned_bytes": 41952,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 262464,
+      "headroom_bytes": 192160
+    },
+    {
+      "command": 97,
+      "incoming_aligned_bytes": 11360,
+      "other_commands": [
+        31,
+        74
+      ],
+      "other_active_bytes": 184032,
+      "required_pool_bytes": 218112,
+      "headroom_bytes": 236512
+    },
+    {
+      "command": 99,
+      "incoming_aligned_bytes": 66080,
+      "other_commands": [
+        31,
+        90
+      ],
+      "other_active_bytes": 163200,
+      "required_pool_bytes": 361440,
+      "headroom_bytes": 93184
+    },
+    {
+      "command": 100,
+      "incoming_aligned_bytes": 61184,
+      "other_commands": [
+        74,
+        90
+      ],
+      "other_active_bytes": 136608,
+      "required_pool_bytes": 320160,
+      "headroom_bytes": 134464
+    }
+  ]
+}

@@ -1,0 +1,882 @@
+{
+  "scope": "Independent read-only audit of retained ordinary-input campaign, exact state/field/byte comparisons and source bindings; no ROM or snapshot array copied into audit output.",
+  "created_utc": "2026-11-29T13:55:43.986807+00:00",
+  "all_pass": true,
+  "checks": {
+    "canonical_tape": true,
+    "accepted_42000_tick_prefix": true,
+    "independent_pure_tick_extension_matches": true,
+    "root_generator_tape_matches": true,
+    "original_rom_identity": true,
+    "oracle_report_retained_identity": true,
+    "three_full_state_streams_identical": true,
+    "full_state_record_size": true,
+    "all_reports_share_tape_and_rom": true,
+    "oracle_verifier_files_unchanged": true,
+    "late_reference_report_identity": true,
+    "r05_late_source_set_matches_full_state_baseline": true,
+    "r05_late_captured_sources_retained": true,
+    "r05_late_driver_helper_executable_retained": true,
+    "r05_late_generic_compile_flags": true,
+    "r05_late_compiled_captured_sources": true,
+    "r05_observer_only_include_changed": true,
+    "r05_driver_has_no_emulated_write_callback_call": true,
+    "nine_full_snapshots_equal_in_four_runs": true,
+    "nine_snapshot_identities_match_prior_reference_report": true,
+    "bound_renderer_acceptance_pass": true,
+    "bound_renderer_manifest_identity": true,
+    "bound_renderer_executable_retained": true,
+    "bound_renderer_source_stubs_translations_retained": true,
+    "bound_renderer_project_dependencies_retained": true,
+    "bound_renderer_inputs_unchanged": true,
+    "bound_renderer_precompile_capture_precedes_run": true,
+    "bound_renderer_report_hash_retained": true,
+    "bound_renderer_original_report_raw_retained": true,
+    "previous_renderer_declared_source_hashes_match_capture": true,
+    "compiled_guest_video_assets_match_full_state_source_capture": true,
+    "all_three_oracle_transition_lists_match_renderer": true,
+    "late_observer_transitions_match_renderer": true,
+    "all_reported_transitions_attract_demo_zero": true,
+    "all_three_oracle_state_log_rows_identical": true,
+    "independent_r05_ending_log_byte_equal_native_observed": true,
+    "late_log_retained_identity": true,
+    "ending_original_instruction_sequence_observed": true,
+    "ending_original_exit_operand_and_object": true,
+    "original_instruction_signatures_match_rom": true,
+    "original_round_table_matches_rom": true,
+    "all_11719_sound_event_rows_match_two_renderers_and_original_generator": true,
+    "frozen_native_reference_is_independent_r05_tick115000": true,
+    "frozen_native_zero_pixel_difference_and_no_guest_advance": true,
+    "frozen_native_original_rom_text_rodata_identity_passed": true
+  },
+  "audit_script_sha256": "333057cb26493224b940d8564650dee7d09c8a64a89cf3251fd3ba027ef1de81",
+  "evidence": {
+    "tape": {
+      "path": "/tmp/cninja_r06_20261129/investigation-phases-progress/campaign_130000_pads.bin",
+      "bytes": 520000,
+      "sha256": "365f96a4e61761c0630e2ca95cd639703aa3fc9415907a954f3b22ce4439d2cc"
+    },
+    "prefix": {
+      "path": "/tmp/cninja_r06_20261129/r07-irq-work/evidence/r06/phases/campaign_round3_pads.bin",
+      "bytes": 168000,
+      "sha256": "e700957c06c9f5f3f3ae64175ed8f436958cb6c029a9b8bc3842981815c28fd0"
+    },
+    "rom": {
+      "path": "/tmp/cninja_r06_20261129/r07-irq-work/data/regions/maincpu.bin",
+      "bytes": 786432,
+      "sha256": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1"
+    },
+    "oracle_report": {
+      "path": "/tmp/cninja_r06_20261129/r08-campaign-oracle/verified.json",
+      "bytes": 5872,
+      "sha256": "379e15877b0a95f3a927f67c66800ead5999717dd256a712db813f9e13405b20"
+    },
+    "late_snapshot_report": {
+      "path": "/tmp/cninja_r06_20261129/r08-late-snapshots/verified.json",
+      "bytes": 11981,
+      "sha256": "d1c40d3cbdea3dd5bf69a226d5f118af0e3e66ce291613f643870b051af0c3b8"
+    },
+    "ending_trace_r05": {
+      "path": "/tmp/cninja_r06_20261129/r08-late-snapshots/r05_generic.log",
+      "bytes": 9845,
+      "sha256": "9f623cb88a162220861968ed3a83014bd0fffaf027b8274a7ed3ab60198e87d3"
+    },
+    "ending_trace_current_observed": {
+      "path": "/tmp/cninja_r06_20261129/investigation-phases-progress/observed.log",
+      "bytes": 9845,
+      "sha256": "9f623cb88a162220861968ed3a83014bd0fffaf027b8274a7ed3ab60198e87d3"
+    },
+    "late_observer_driver": {
+      "path": "/tmp/cninja_r06_20261129/r08-late-snapshots/observed_replay.c",
+      "bytes": 3621,
+      "sha256": "1aca120977089f255c35b7a3382fb9deed6e0a79637459b122cb71cb53584b89"
+    },
+    "late_observer_script": {
+      "path": "/tmp/cninja_r06_20261129/r08-late-snapshots/run_check.py",
+      "bytes": 4195,
+      "sha256": "55cd77afaec6089c8ce725252e39c289b740e82af00f636f46473dfc178e5fa5"
+    },
+    "previous_renderer_report": {
+      "path": "/tmp/cninja_r06_20261129/r08-renderer-130k/renderer.json",
+      "bytes": 3161,
+      "sha256": "ac43a89cbfd2a298564526510487e0dfceddb0b7ecedf89bfb6c68b50a9e9520"
+    },
+    "bound_renderer_report": {
+      "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/renderer.json",
+      "bytes": 4875,
+      "sha256": "3bd9549fb8e42c9afaae8db1db2b6642021fe06b55971a9edc257390e9a8affa"
+    },
+    "bound_renderer_verified": {
+      "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/verified.json",
+      "bytes": 11900,
+      "sha256": "5384fa83dda0e3f9f86b277cd4ee7a72166a50884277239142a1801a6781f45e"
+    },
+    "bound_renderer_manifest": {
+      "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/precompile_manifest.json",
+      "bytes": 32170,
+      "sha256": "0e2b832444c8b74ed036073d278537e73133eb72b979cef7fcefdc6adf02dc58"
+    },
+    "bound_renderer_verifier": {
+      "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/verify_renderer_bound.py",
+      "bytes": 17583,
+      "sha256": "e366cebb5c900290ec9727b4c19e7e4f928676c3202e50a23c8425a60145f5d2"
+    },
+    "original_tables": {
+      "path": "/tmp/cninja_r06_20261129/r07-irq-work/evidence/r06/phases/original_tables.json",
+      "bytes": 9356,
+      "sha256": "fe9aa12ff19999611f084aa796b1f8a5897dc9776586ee721d5eab61b1fdc923"
+    },
+    "frozen_native_acceptance": {
+      "path": "/tmp/cninja_r06_20261129/r08-frozen-late/acceptance.json",
+      "bytes": 6665,
+      "sha256": "eeea73ce300da225cafd1b05c4aa1167d8dccb9d3a4a014552ded78ff8856863"
+    }
+  },
+  "full_state": {
+    "ticks": 130000,
+    "bytes_per_tick": 54244,
+    "bytes_per_stream": 7051720000,
+    "streams": {
+      "r05_generic": {
+        "bytes": 7051720000,
+        "sha256": "859125d91d45250f83e53dfff62f4c5201971a075aa757d7d4f94a1e500dd5b6"
+      },
+      "r05_observed": {
+        "bytes": 7051720000,
+        "sha256": "859125d91d45250f83e53dfff62f4c5201971a075aa757d7d4f94a1e500dd5b6"
+      },
+      "current_native": {
+        "bytes": 7051720000,
+        "sha256": "859125d91d45250f83e53dfff62f4c5201971a075aa757d7d4f94a1e500dd5b6"
+      }
+    },
+    "serialization": "Native host ABI CPU prefix through cycles_remaining with nonsemantic jmp_buf zeroed, complete Board, complete BoardDevices",
+    "streams_retained": false,
+    "capture_note": "Oracle copied and hashed baseline/current src before compiling. Temporary copies/executables were discarded by the historical verifier; exact source hashes and its script remain. This audit does not retroactively claim binary capture."
+  },
+  "snapshots": [
+    {
+      "tick": 60000,
+      "bytes": 74890,
+      "sha256": {
+        "r05_generic": "514b3de5dd71446b26ca98091d68f0ad9813e7987aff2742533dad214527a4e8",
+        "original_native_observed": "514b3de5dd71446b26ca98091d68f0ad9813e7987aff2742533dad214527a4e8",
+        "renderer_previous": "514b3de5dd71446b26ca98091d68f0ad9813e7987aff2742533dad214527a4e8",
+        "renderer_bound": "514b3de5dd71446b26ca98091d68f0ad9813e7987aff2742533dad214527a4e8"
+      },
+      "raw_json_equal": {
+        "r05_generic": true,
+        "original_native_observed": true,
+        "renderer_previous": true,
+        "renderer_bound": true
+      },
+      "fields_equal": {
+        "r05_generic": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "original_native_observed": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "renderer_previous": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "renderer_bound": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        }
+      }
+    },
+    {
+      "tick": 76000,
+      "bytes": 70695,
+      "sha256": {
+        "r05_generic": "7a0c11cfbd04cbeff7afbbc7e38b487128f2da87d31c0d6f7a822070ef503928",
+        "original_native_observed": "7a0c11cfbd04cbeff7afbbc7e38b487128f2da87d31c0d6f7a822070ef503928",
+        "renderer_previous": "7a0c11cfbd04cbeff7afbbc7e38b487128f2da87d31c0d6f7a822070ef503928",
+        "renderer_bound": "7a0c11cfbd04cbeff7afbbc7e38b487128f2da87d31c0d6f7a822070ef503928"
+      },
+      "raw_json_equal": {
+        "r05_generic": true,
+        "original_native_observed": true,
+        "renderer_previous": true,
+        "renderer_bound": true
+      },
+      "fields_equal": {
+        "r05_generic": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "original_native_observed": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "renderer_previous": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "renderer_bound": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        }
+      }
+    },
+    {
+      "tick": 84000,
+      "bytes": 73025,
+      "sha256": {
+        "r05_generic": "edb319f4678c4c418dc5df827588d5f9c0f9854985d6e73323fc4a7062320f94",
+        "original_native_observed": "edb319f4678c4c418dc5df827588d5f9c0f9854985d6e73323fc4a7062320f94",
+        "renderer_previous": "edb319f4678c4c418dc5df827588d5f9c0f9854985d6e73323fc4a7062320f94",
+        "renderer_bound": "edb319f4678c4c418dc5df827588d5f9c0f9854985d6e73323fc4a7062320f94"
+      },
+      "raw_json_equal": {
+        "r05_generic": true,
+        "original_native_observed": true,
+        "renderer_previous": true,
+        "renderer_bound": true
+      },
+      "fields_equal": {
+        "r05_generic": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "original_native_observed": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "renderer_previous": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "renderer_bound": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        }
+      }
+    },
+    {
+      "tick": 90000,
+      "bytes": 80690,
+      "sha256": {
+        "r05_generic": "0a907abe89209dad5055a94651eaa547b02ee19d71bc793e09c4b7b318ef715e",
+        "original_native_observed": "0a907abe89209dad5055a94651eaa547b02ee19d71bc793e09c4b7b318ef715e",
+        "renderer_previous": "0a907abe89209dad5055a94651eaa547b02ee19d71bc793e09c4b7b318ef715e",
+        "renderer_bound": "0a907abe89209dad5055a94651eaa547b02ee19d71bc793e09c4b7b318ef715e"
+      },
+      "raw_json_equal": {
+        "r05_generic": true,
+        "original_native_observed": true,
+        "renderer_previous": true,
+        "renderer_bound": true
+      },
+      "fields_equal": {
+        "r05_generic": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "original_native_observed": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "renderer_previous": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "renderer_bound": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        }
+      }
+    },
+    {
+      "tick": 106000,
+      "bytes": 80078,
+      "sha256": {
+        "r05_generic": "109065484855cd05d6272a1fe364340352b99f9961123b10333f4a18de2e5c51",
+        "original_native_observed": "109065484855cd05d6272a1fe364340352b99f9961123b10333f4a18de2e5c51",
+        "renderer_previous": "109065484855cd05d6272a1fe364340352b99f9961123b10333f4a18de2e5c51",
+        "renderer_bound": "109065484855cd05d6272a1fe364340352b99f9961123b10333f4a18de2e5c51"
+      },
+      "raw_json_equal": {
+        "r05_generic": true,
+        "original_native_observed": true,
+        "renderer_previous": true,
+        "renderer_bound": true
+      },
+      "fields_equal": {
+        "r05_generic": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "original_native_observed": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "renderer_previous": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "renderer_bound": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        }
+      }
+    },
+    {
+      "tick": 115000,
+      "bytes": 73668,
+      "sha256": {
+        "r05_generic": "d461a6c117e4a6bcb86272b6d57eed18cf2e844c586f5950ee83e8a7da88d29f",
+        "original_native_observed": "d461a6c117e4a6bcb86272b6d57eed18cf2e844c586f5950ee83e8a7da88d29f",
+        "renderer_previous": "d461a6c117e4a6bcb86272b6d57eed18cf2e844c586f5950ee83e8a7da88d29f",
+        "renderer_bound": "d461a6c117e4a6bcb86272b6d57eed18cf2e844c586f5950ee83e8a7da88d29f"
+      },
+      "raw_json_equal": {
+        "r05_generic": true,
+        "original_native_observed": true,
+        "renderer_previous": true,
+        "renderer_bound": true
+      },
+      "fields_equal": {
+        "r05_generic": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "original_native_observed": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "renderer_previous": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "renderer_bound": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        }
+      }
+    },
+    {
+      "tick": 124500,
+      "bytes": 65288,
+      "sha256": {
+        "r05_generic": "431e0bc452d487796a91e0a3909407d58f01c6be1fd8a12beabc9768af0ba66f",
+        "original_native_observed": "431e0bc452d487796a91e0a3909407d58f01c6be1fd8a12beabc9768af0ba66f",
+        "renderer_previous": "431e0bc452d487796a91e0a3909407d58f01c6be1fd8a12beabc9768af0ba66f",
+        "renderer_bound": "431e0bc452d487796a91e0a3909407d58f01c6be1fd8a12beabc9768af0ba66f"
+      },
+      "raw_json_equal": {
+        "r05_generic": true,
+        "original_native_observed": true,
+        "renderer_previous": true,
+        "renderer_bound": true
+      },
+      "fields_equal": {
+        "r05_generic": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "original_native_observed": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "renderer_previous": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "renderer_bound": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        }
+      }
+    },
+    {
+      "tick": 128000,
+      "bytes": 75194,
+      "sha256": {
+        "r05_generic": "a466278e1ec1a0cfad7af079ca5ade32ae6180115488c887b4bcf909816b5bc9",
+        "original_native_observed": "a466278e1ec1a0cfad7af079ca5ade32ae6180115488c887b4bcf909816b5bc9",
+        "renderer_previous": "a466278e1ec1a0cfad7af079ca5ade32ae6180115488c887b4bcf909816b5bc9",
+        "renderer_bound": "a466278e1ec1a0cfad7af079ca5ade32ae6180115488c887b4bcf909816b5bc9"
+      },
+      "raw_json_equal": {
+        "r05_generic": true,
+        "original_native_observed": true,
+        "renderer_previous": true,
+        "renderer_bound": true
+      },
+      "fields_equal": {
+        "r05_generic": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "original_native_observed": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "renderer_previous": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "renderer_bound": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        }
+      }
+    },
+    {
+      "tick": 129000,
+      "bytes": 60464,
+      "sha256": {
+        "r05_generic": "f9081b8c0e2d31df8c4eae16635ade1db910dfcc41d8f13ec58d9621694f90ef",
+        "original_native_observed": "f9081b8c0e2d31df8c4eae16635ade1db910dfcc41d8f13ec58d9621694f90ef",
+        "renderer_previous": "f9081b8c0e2d31df8c4eae16635ade1db910dfcc41d8f13ec58d9621694f90ef",
+        "renderer_bound": "f9081b8c0e2d31df8c4eae16635ade1db910dfcc41d8f13ec58d9621694f90ef"
+      },
+      "raw_json_equal": {
+        "r05_generic": true,
+        "original_native_observed": true,
+        "renderer_previous": true,
+        "renderer_bound": true
+      },
+      "fields_equal": {
+        "r05_generic": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "original_native_observed": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "renderer_previous": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        },
+        "renderer_bound": {
+          "ctrl": true,
+          "display": true,
+          "map": true,
+          "pal": true,
+          "ram": true,
+          "row": true,
+          "ticks": true
+        }
+      }
+    }
+  ],
+  "each_snapshot_scalar_counts": {
+    "ctrl": 16,
+    "map": 8192,
+    "row": 4096,
+    "pal": 4096,
+    "display": 1024,
+    "ram": 8192,
+    "ticks": 1
+  },
+  "snapshot_scope": "Six complete Board word arrays (25616 words) plus tick, not a whole CPU state; every-tick CPU/Board/devices equality is supplied separately by the full-state oracle.",
+  "renderer": {
+    "ticks": 130000,
+    "frames_built": 130000,
+    "frames_presented": 129998,
+    "display_lag": 2,
+    "error_counters": {
+      "capacity_failures": 0,
+      "read_failures": 0,
+      "lifetime_errors": 0,
+      "missing_resources": 0,
+      "unsupported_seen": 0,
+      "stale_views": 0,
+      "command_drops": 0,
+      "vram_bounds_errors": 0
+    },
+    "compiled_source_matches_oracle": {
+      "assets.c": true,
+      "assets.h": true,
+      "board.c": true,
+      "board.h": true,
+      "core/include/m68k.h": true,
+      "core/src/m68k/m68k.c": true,
+      "core/src/m68k/m68k_internal.h": true,
+      "core/src/m68k/ops_arith.c": true,
+      "core/src/m68k/ops_bit.c": true,
+      "core/src/m68k/ops_control.c": true,
+      "core/src/m68k/ops_logic.c": true,
+      "core/src/m68k/ops_move.c": true,
+      "deco104_table.inc": true,
+      "native_object_scan.inc": true,
+      "native_sort.inc": true,
+      "native_sprite.inc": true,
+      "native_stage.inc": true,
+      "video.c": true,
+      "video.h": true
+    },
+    "oracle_manifest_files_changed_but_not_linked_into_these_replays": [],
+    "historical_wrapper_limit": "Old render_tape.py hashed a partial dependency set after execution and discarded its generated translation/executable. Its hash list is corroboration only. The bound rerun now captures all compiled inputs before compiling and retains translations/executable, then verifies them after the run.",
+    "timing": {
+      "run_started_utc": "2026-11-29T13:50:57.048874+00:00",
+      "run_ended_utc": "2026-11-29T13:51:45.406439+00:00",
+      "build_wall_seconds": 3.3136120950075565,
+      "run_wall_seconds": 48.35754700101097,
+      "renderer_host_cpu_seconds": 48.187961,
+      "total_verifier_wall_seconds": 52.33791969101003,
+      "interpretation": "Host diagnostic cost only; no Saturn performance claim"
+    },
+    "previous_host_cpu_seconds": 59.279098,
+    "previous_wall_time": "Not recorded. mtimes give only 30.699457891 seconds from snapshot60000 to report closure, not total runtime."
+  },
+  "transitions": [
+    {
+      "tick": 1,
+      "selector": 0,
+      "round": 0,
+      "attract": 0,
+      "demo": 0
+    },
+    {
+      "tick": 362,
+      "selector": 0,
+      "round": 1,
+      "attract": 0,
+      "demo": 0
+    },
+    {
+      "tick": 9149,
+      "selector": 4,
+      "round": 2,
+      "attract": 0,
+      "demo": 0
+    },
+    {
+      "tick": 15024,
+      "selector": 12,
+      "round": 2,
+      "attract": 0,
+      "demo": 0
+    },
+    {
+      "tick": 39454,
+      "selector": 16,
+      "round": 3,
+      "attract": 0,
+      "demo": 0
+    },
+    {
+      "tick": 52300,
+      "selector": 24,
+      "round": 3,
+      "attract": 0,
+      "demo": 0
+    },
+    {
+      "tick": 73861,
+      "selector": 28,
+      "round": 4,
+      "attract": 0,
+      "demo": 0
+    },
+    {
+      "tick": 75722,
+      "selector": 32,
+      "round": 4,
+      "attract": 0,
+      "demo": 0
+    },
+    {
+      "tick": 83143,
+      "selector": 40,
+      "round": 4,
+      "attract": 0,
+      "demo": 0
+    },
+    {
+      "tick": 88402,
+      "selector": 44,
+      "round": 5,
+      "attract": 0,
+      "demo": 0
+    },
+    {
+      "tick": 103425,
+      "selector": 52,
+      "round": 5,
+      "attract": 0,
+      "demo": 0
+    },
+    {
+      "tick": 112102,
+      "selector": 56,
+      "round": 5,
+      "attract": 0,
+      "demo": 0
+    },
+    {
+      "tick": 124244,
+      "selector": 68,
+      "round": 6,
+      "attract": 0,
+      "demo": 0
+    },
+    {
+      "tick": 128989,
+      "selector": 0,
+      "round": 6,
+      "attract": 0,
+      "demo": 0
+    },
+    {
+      "tick": 129242,
+      "selector": 0,
+      "round": 1,
+      "attract": 0,
+      "demo": 0
+    }
+  ],
+  "ending": {
+    "instruction_ticks": [
+      {
+        "tick": 124243,
+        "pc": "0x033ada"
+      },
+      {
+        "tick": 124243,
+        "pc": "0x033aec"
+      },
+      {
+        "tick": 124243,
+        "pc": "0x033af4"
+      },
+      {
+        "tick": 124256,
+        "pc": "0x001812"
+      },
+      {
+        "tick": 124257,
+        "pc": "0x046732"
+      },
+      {
+        "tick": 128932,
+        "pc": "0x044552"
+      }
+    ],
+    "selector44_completed_tick": 124244,
+    "reset_to_selector00_completed_tick": 128989,
+    "next_round1_completed_tick": 129242,
+    "exit_object": {
+      "tick": "124243",
+      "pc": "033ada",
+      "d5": "00060044",
+      "d2": "ffffffff",
+      "a0": "00187196",
+      "a1": "00184e16",
+      "obj_type": "00b2",
+      "obj_variant": "0014",
+      "obj_x": "640",
+      "obj_y": "80",
+      "exit_timer": "288"
+    },
+    "interpretation": "Original proximity exit to selector0x44/round6, original ending routine and following original routine observed. The latter is called after the ending returns. Instruction-hook ticks precede completed board ticks. Does not identify a specific boss damage/kill instruction."
+  },
+  "public_minimum": [
+    "README with route milestones, exact claims, exclusions and reproduce commands.",
+    "Tape metadata plus deterministic campaign_tape.py and existing accepted R06 prefix; optionally the 520000-byte ordinary-input tape with a narrow .gitignore exception.",
+    "Full-state verified.json and the three small oracle logs; existing fixed_replay.c/snapshot.inc/verify_tape.py remain referenced by SHA256.",
+    "Late R05 verified.json, captured-source hash manifest, portable observed_replay.c and its 74-line ending log; publish hashes/comparisons instead of raw Board dumps.",
+    "Bound renderer verifier, precompile_manifest.json, prerun_executable.json, verified.json, renderer.json, raw renderer metrics, transitions.csv and sound_events.csv.",
+    "Compact audit report and script; frozen-native acceptance/comparison/RAM-identity/provenance summaries under integration evidence if included."
+  ],
+  "keep_private": [
+    "ROM, BIOS, GRAPH.BIN, decoded graphics, audio ROM/PCM/WAV, SDK/archive.",
+    "Raw Board snapshots and frozen_frame.inc, F5 native savestates, disc BIN/ISO/CUE, native ELF and private build payloads.",
+    "Retained compiled host executable and full C preprocessed translations/system headers can stay in the private reproducibility archive; public manifest hashes bind them. All original project source remains public in its proper repository location."
+  ],
+  "allowed_claims": [
+    "One fixed ordinary two-player controller/coin route from reset reaches an original ending with unmodified original ROM; 130000 completed host ticks compare identically between independent R05 generic, observed R05 and current native-block execution.",
+    "The actual production renderer/cache processed every completed host tick with display lag2 and zero reported resource/lifetime/capacity/VRAM/command errors; nine complete Board snapshots match independent R05 byte for byte.",
+    "A separate frozen Saturn-emulator frame at original selector0x38/round5/tick115000 matches the independent 320x240 reference with zero differing pixels and retained program/text/rodata identity."
+  ],
+  "unsupported_claims": [
+    "All route branches or all player strategies are verified.",
+    "A complete playable campaign was advanced on Saturn hardware or the Saturn emulator, or demonstrated full-speed/native timing.",
+    "The renderer host counters prove exact pixel output for all 130000 ticks.",
+    "The instruction trace identifies a specific boss kill instruction.",
+    "These phase checks establish audio waveform or native audio transport equivalence."
+  ]
+}

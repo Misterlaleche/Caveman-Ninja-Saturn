@@ -1,0 +1,209 @@
+{
+  "scope": "Frozen completed-board renderer/VDP comparison only; no CPU progression, natural phase completion or physical-console claim",
+  "fixture_tick": 115000,
+  "render_fields_identical": {
+    "ctrl": true,
+    "map": true,
+    "row": true,
+    "pal": true,
+    "display": true,
+    "ticks": true
+  },
+  "raw_capture_dimensions": [
+    341,
+    240
+  ],
+  "raw_capture_nonblack_bounds": [
+    11,
+    0,
+    331,
+    240
+  ],
+  "native_hardware_mode": {
+    "HRes": 0,
+    "VRes": 1,
+    "InterlaceMode": 0,
+    "Clock28M": 0,
+    "active_width": 320,
+    "active_height": 240
+  },
+  "viewport_crop_xyxy_exclusive": [
+    11,
+    0,
+    331,
+    240
+  ],
+  "viewport_dimensions": [
+    320,
+    240
+  ],
+  "reference_center_crop_xyxy_exclusive": [
+    32,
+    0,
+    288,
+    240
+  ],
+  "center_dimensions": [
+    256,
+    240
+  ],
+  "rescaling": false,
+  "palette_conversion": "Original RGB888 channels &0xF8, matching RGB555 expanded with low bits zero",
+  "viewport_differing_pixels": 0,
+  "viewport_pixels": 76800,
+  "center_differing_pixels": 0,
+  "center_pixels": 61440,
+  "maximum_channel_difference": 0,
+  "capture_sequence": [
+    {
+      "file": "CNINJA_R06-0000.png",
+      "raw_size": [
+        341,
+        240
+      ],
+      "comparable": true,
+      "differing_pixels": 76372
+    },
+    {
+      "file": "CNINJA_R06-0001.png",
+      "raw_size": [
+        341,
+        240
+      ],
+      "comparable": true,
+      "differing_pixels": 69919
+    },
+    {
+      "file": "CNINJA_R06-0002.png",
+      "raw_size": [
+        341,
+        240
+      ],
+      "comparable": true,
+      "differing_pixels": 0
+    },
+    {
+      "file": "CNINJA_R06-0003.png",
+      "raw_size": [
+        341,
+        240
+      ],
+      "comparable": true,
+      "differing_pixels": 0
+    },
+    {
+      "file": "CNINJA_R06-0004.png",
+      "raw_size": [
+        341,
+        240
+      ],
+      "comparable": true,
+      "differing_pixels": 0
+    },
+    {
+      "file": "CNINJA_R06-0005.png",
+      "raw_size": [
+        341,
+        240
+      ],
+      "comparable": true,
+      "differing_pixels": 0
+    },
+    {
+      "file": "CNINJA_R06-0006.png",
+      "raw_size": [
+        341,
+        240
+      ],
+      "comparable": true,
+      "differing_pixels": 0
+    },
+    {
+      "file": "CNINJA_R06-0007.png",
+      "raw_size": [
+        341,
+        240
+      ],
+      "comparable": true,
+      "differing_pixels": 0
+    },
+    {
+      "file": "CNINJA_R06-0008.png",
+      "raw_size": [
+        341,
+        240
+      ],
+      "comparable": true,
+      "differing_pixels": 0
+    },
+    {
+      "file": "CNINJA_R06-0009.png",
+      "raw_size": [
+        341,
+        240
+      ],
+      "comparable": true,
+      "differing_pixels": 0
+    },
+    {
+      "file": "CNINJA_R06-0010.png",
+      "raw_size": [
+        341,
+        240
+      ],
+      "comparable": true,
+      "differing_pixels": 0
+    },
+    {
+      "file": "CNINJA_R06-0011.png",
+      "raw_size": [
+        341,
+        240
+      ],
+      "comparable": true,
+      "differing_pixels": 0
+    },
+    {
+      "file": "CNINJA_R06-0012.png",
+      "raw_size": [
+        341,
+        240
+      ],
+      "comparable": true,
+      "differing_pixels": 0
+    },
+    {
+      "file": "CNINJA_R06-0013.png",
+      "raw_size": [
+        341,
+        240
+      ],
+      "comparable": true,
+      "differing_pixels": 0
+    }
+  ],
+  "native_acceptance": {
+    "passed": true,
+    "checks": {
+      "process_exited_cleanly": true,
+      "application_running_without_load_error": true,
+      "requested_tick_reached": true,
+      "native_320x240_noninterlaced": true,
+      "video_without_reported_losses": true,
+      "assets_without_reported_losses": true,
+      "stream_cache_without_failures": true,
+      "stream_disc_without_failures": true,
+      "launched_inputs_unchanged": true
+    },
+    "qualifications": {}
+  },
+  "frozen_cadence_counters_are_not_game_performance": true,
+  "inputs_sha256": {
+    "/tmp/cninja_r06_20261129/r08-frozen-late/fixture/board.json": "d461a6c117e4a6bcb86272b6d57eed18cf2e844c586f5950ee83e8a7da88d29f",
+    "/tmp/cninja_r06_20261129/r08-frozen-late/native/native_run/checkpoints/013_board.json": "9fcb4fb2e2eceaf2035b1e76b40bcdd4ac1697e3c96f982400d31e7cb50d8e4f",
+    "/tmp/cninja_r06_20261129/r08-frozen-late/native/native_run/native/snaps/CNINJA_R06-0013.png": "1bde2930b473004f03bc7cd192a7106be3e021fb2da911af98aac4967cb21ddd",
+    "tools/reference_video.py": "f8b0e096a950fe51b23517fe8760d96de5d07a14091218ce26f846fa10f3e56b",
+    "/tmp/cninja_r06_20261129/r08-frozen-late/native/build/CNINJA_R06.elf": "d9e871161273cb93db0309fb92c2dd2d7f66c7a3a442cbcaf917e727b2cbb7f9"
+  },
+  "passed": true
+}

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Bind one R06 native run and verify full FX tails, silent priming and music wrap.
+"""Bind a native run and verify full FX tails, silent priming and music wrap.
 
 All comparisons stay on the recording's 44.1 kHz sample grid. No fitted time
 stretch is allowed. The one nonstandard new rate (32 kHz) uses the fixed SCSP
 pitch quantization defined by the pinned SDK, never a rate fitted to the WAV.
+An explicit --payload-music-only run verifies preserved music and the coin
+clock anchor against their pinned shipping payloads. Every selected isolated
+effect still requires its original-driver master as well as its shipping PCM.
 """
 from __future__ import annotations
 import argparse
@@ -14,6 +17,7 @@ import json
 import math
 from pathlib import Path
 import sys
+import tempfile
 import wave
 import zipfile
 import numpy as np
@@ -24,6 +28,37 @@ from probe_cache import schedule,packed,sha,dump,NEW_FX,ROOT
 from extend_assets import convert,ARCHIVE_HASH
 from ima import decode_blocks
 from validate_native import RATE,LIMITS,LOWPASS,band,score_window,silence,locate,bind_run
+
+def verify_fixture(fixture,source):
+    """Regenerate the complete fixture from the chosen normal application tree."""
+    with tempfile.TemporaryDirectory(prefix='cn_cache_fixture_check_') as temp:
+        expected=probe_cache.prepare(Path(source),Path(temp)/'source',
+                                     effects=fixture.get('effects',NEW_FX))
+    if fixture!=expected:
+        raise ValueError('Fixture differs from independently regenerated source and schedule')
+    return expected
+
+def verify_evidence(run,wav,state,fixture,source):
+    """Bind descriptions to current sources and telemetry to actual native bytes."""
+    expected=verify_fixture(fixture,source)
+    identity=bind_run(run,wav,state)
+    elf=Path(identity['elf_path'])
+    receipt=json.loads((elf.parent/'build_receipt.json').read_text())
+    # Match the builder's complete application inventory, including its three
+    # copied build tools. The noncompiled core LICENSE remains fixture-bound.
+    compiled={name:digest for name,digest in expected['original_inputs'].items()
+              if Path(name).suffix in ('.c','.h','.inc','.py') or
+              name=='data/audio/manifest.json'}
+    compiled['src/main.c']=expected['diagnostic_main_sha256']
+    if (receipt['application_inputs_sha256']!=compiled or
+            receipt.get('application_inputs_unchanged') is not True):
+        raise ValueError('Native build application sources differ from regenerated fixture')
+    with tempfile.TemporaryDirectory(prefix='cn_cache_state_check_') as temp:
+        extracted=probe_cache.inspect(elf,Path(identity['checkpoint_path']),Path(temp)/'state.json')
+    if extracted!=state:
+        raise ValueError('Supplied state telemetry differs from native checkpoint extraction')
+    return dict(**identity,fixture_regenerated=True,application_inputs_verified=True,
+                native_state_reextracted=True,source_path=str(Path(source).resolve()))
 
 def read_native(path,chunk_frames=4*RATE):
     """The same symmetric 65-tap FIR, with only a bounded input/FFT workspace."""
@@ -43,10 +78,12 @@ def read_native(path,chunk_frames=4*RATE):
 
 def transport(state,fixture,manifest,assets):
     rows=state['rows'];sound=state.get('sound') or {};cache=state.get('fx_cache') or {};disc=state.get('disc') or {}
-    actions=schedule(manifest);commands=[c for a in actions for c in a['commands']]
+    effects=probe_cache.effect_targets(manifest,fixture.get('effects',NEW_FX))
+    actions=schedule(manifest,effects);commands=[c for a in actions for c in a['commands']]
     counts=Counter(commands);command_hash=2166136261
     for c in commands:command_hash=((command_hash^c)*16777619)&0xffffffff
-    gates=dict(complete=state['complete'],fixture_profile=fixture.get('profile')=='r06_pcm_cache',
+    profile='r06_pcm_cache' if effects==NEW_FX else 'pcm_cache_targets_v1'
+    gates=dict(complete=state['complete'],fixture_profile=fixture.get('profile')==profile,
         fixture_binding=state['binding']==fixture['binding'],
         fixture_main=state['diagnostic_main_sha256']==fixture['diagnostic_main_sha256'],
         fixture_generator=fixture['generator_sha256']==sha(probe_cache.__file__),
@@ -63,7 +100,7 @@ def transport(state,fixture,manifest,assets):
         cache_capacity=cache.get('capacity_bytes')==131072,
         cache_primed=cache.get('music_ring_primed')==1 and cache.get('prime_failures')==0,
         cache_no_failures=cache.get('failures')==0,
-        cache_reuse=cache.get('hits',0)>0 and cache.get('evictions',0)>0 and cache.get('loads',0)>=22,
+        cache_reuse=cache.get('hits',0)>0 and cache.get('evictions',0)>0 and cache.get('loads',0)>=len(effects),
         graph_ok=disc.get('reads',0)>0 and disc.get('io_errors')==disc.get('bad_requests')==0,
         command_counts=sound.get('command_counts')=={'%02x'%c:n for c,n in sorted(counts.items())},
         command_hash=sound.get('command_hash')==command_hash,
@@ -85,9 +122,13 @@ def transport(state,fixture,manifest,assets):
             r['after_fx']<=4 and r['cache_bytes']<=r['cache_peak']<=131072 for r in rows)
         gates['initial_quiet']=all(by[label]['after_music']==by[label]['after_fx']==0 for label in ('quiet_begin','quiet_end'))
         gates['pre_music_fx']=by['pre_music_fx']['before_music']==by['pre_music_fx']['after_music']==0 and by['pre_music_fx']['after_fx']==1
-        gates['all_22_isolated']=all(by['isolated_%02X'%c]['after_music']==0 and by['isolated_%02X'%c]['after_fx']==1 for c in NEW_FX)
+        gates['all_22_isolated' if effects==NEW_FX else 'all_targets_isolated']=all(
+            by['isolated_%02X'%c]['after_music']==0 and by['isolated_%02X'%c]['after_fx']==1 for c in effects)
         gates['warm_hits']=by['hit_repeat_again']['cache_hits']>=by['hit_first']['cache_hits']+2
         gates['overlap_transport']=by['overlap']['after_music']==15 and by['overlap']['after_fx']==3
+        if effects!=NEW_FX:
+            row=by['churn_catalogue_boundary']
+            gates['catalogue_boundary']=row['after_music']==15 and row['after_fx']==3
         gates['music_wrap_elapsed']=by['music_wrap_observe']['after_ms']-by['music_start']['after_ms']>=65000
         gates['music_survives_churn']=all(by[label]['after_music']==15 for label in
             ('music_start','overlap','churn_a','churn_b','churn_slack_boundary','churn_c','music_wrap_observe'))
@@ -98,7 +139,11 @@ def transport(state,fixture,manifest,assets):
 def master(asset):
     if 'source_archive' in asset:
         archive=ROOT/asset['source_archive']
-        if sha(archive)!=asset['source_archive_sha256'] or asset['source_archive_sha256']!=ARCHIVE_HASH:
+        allowed={"evidence/r06/audio/original_driver_captures.zip":ARCHIVE_HASH}
+        if asset['source_archive']=='evidence/r08/audio/original_driver_captures.zip':
+            from phase_assets import INDEX_PATH
+            allowed[asset['source_archive']]=json.loads(INDEX_PATH.read_text())['archive_sha256']
+        if sha(archive)!=asset['source_archive_sha256'] or asset['source_archive_sha256']!=allowed.get(asset['source_archive']):
             raise ValueError('Original-driver capture archive differs')
         with zipfile.ZipFile(archive) as z:raw=z.read(asset['source_member'])
     else:raw=(ROOT/asset['source']).read_bytes()
@@ -123,16 +168,50 @@ def render(pcm,effective_rate):
     positions=np.arange(length,dtype=np.float64)*effective_rate/RATE
     return band(np.interp(positions,np.arange(len(pcm)),pcm).astype(np.float32))
 
-def fx_references(asset,assets):
+def fx_references(asset,assets,payload_only=False):
     path=assets/'disc'/asset['filename']
     if sha(path)!=asset['sha256']:raise ValueError('Shipping FX hash differs')
-    decoded=np.frombuffer(path.read_bytes(),np.int8 if asset['bits']==8 else '>i2').astype(np.float32)
+    raw=path.read_bytes()
+    if (type(asset['bits']) is not int or asset['bits'] not in (8,16) or
+            type(asset['frames']) is not int or asset['frames']<=0 or
+            type(asset['rate']) is not int or asset['rate']<=0 or
+            len(raw)!=asset['bytes'] or len(raw)*8!=asset['frames']*asset['bits']):
+        raise ValueError('Shipping FX byte length/frame metadata differs')
+    if not math.isclose(asset['duration'],asset['frames']/asset['rate'],rel_tol=1e-12,abs_tol=1e-12):
+        raise ValueError('Shipping FX duration differs from its complete frame count')
+    decoded=np.frombuffer(raw,np.int8 if asset['bits']==8 else '>i2').astype(np.float32)
     if asset['bits']==8:decoded*=256
-    source=master(asset);effective,pitch=scsp_rate(asset['rate'])
-    refs=dict(decoded=render(decoded,effective),source=render(source,RATE*effective/asset['rate']))
-    return refs,dict(source_sha256=asset['source_sha256'],payload_sha256=asset['sha256'],
-        declared_rate=asset['rate'],effective_scsp_rate=effective,pitch=pitch,source_frames=len(source),
-        payload_frames=len(decoded),complete_native_frames=min(map(len,refs.values())))
+    effective,pitch=scsp_rate(asset['rate'])
+    refs=dict(decoded=render(decoded,effective));source=None
+    if not payload_only:
+        source=master(asset)
+        expected_frames=(len(source)*asset['rate']+RATE-1)//RATE
+        if len(decoded)!=expected_frames:
+            raise ValueError('Shipping FX frame count differs from complete original duration')
+        refs['source']=render(source,RATE*effective/asset['rate'])
+    return refs,dict(source_sha256=None if source is None else asset['source_sha256'],
+        references_verified=list(refs),payload_sha256=asset['sha256'],
+        declared_rate=asset['rate'],effective_scsp_rate=effective,pitch=pitch,
+        source_frames=None if source is None else len(source),
+        payload_frames=len(decoded),complete_native_frames=max(map(len,refs.values())),
+        reference_native_frames={kind:len(ref) for kind,ref in refs.items()})
+
+def music_pcm(asset,assets,payload_only=False):
+    """Return only references actually verified; never silently drop a master."""
+    path=assets/'disc'/asset['filename'];raw=path.read_bytes()
+    if sha(path)!=asset['sha256']:raise ValueError('Music payload hash differs')
+    decoded=decode_blocks(raw[60:],asset['block_align'])
+    if hashlib.sha256(decoded.tobytes()).hexdigest()!=asset['decoded_pcm16le_sha256']:
+        raise ValueError('IMA decoded hash differs')
+    refs=dict(decoded=decoded)
+    if not payload_only:
+        original=convert(master(asset),22050)
+        if hashlib.sha256(original.astype('<i2').tobytes()).hexdigest()!=asset['source_pcm16le_sha256']:
+            raise ValueError('Independent original music PCM differs')
+        refs['source']=np.pad(original,(0,len(decoded)-len(original)),mode='edge')
+    return refs,dict(references_verified=list(refs),payload_sha256=asset['sha256'],
+        decoded_pcm16le_sha256=asset['decoded_pcm16le_sha256'],
+        source_pcm16le_sha256=None if payload_only else asset['source_pcm16le_sha256'])
 
 def locate_fx(native,reference,lo,hi,earliest=False,chunk_samples=4*RATE):
     n=len(reference);lo=max(0,int(lo));hi=min(len(native)-n,int(hi))
@@ -174,17 +253,32 @@ def quiet(native,start,end):
         maximum_100ms_rms=maximum,maximum_peak=peak,rms_ceiling=3,peak_ceiling=16)
 
 def check_effect(native,asset,refs,meta,predicted):
+    effective,pitch=scsp_rate(asset['rate'])
+    source_frames=asset['master_end_sample']-asset['capture_start_sample']
+    expected_frames=(source_frames*asset['rate']+RATE-1)//RATE
+    extents=dict(decoded=math.ceil(asset['frames']*RATE/effective),
+                 source=math.ceil(source_frames*RATE/(RATE*effective/asset['rate'])))
+    if (asset['frames']!=expected_frames or meta['payload_frames']!=expected_frames or
+            meta['source_frames']!=source_frames or meta['declared_rate']!=asset['rate'] or
+            meta['effective_scsp_rate']!=effective or meta['pitch']!=pitch or
+            set(refs)!=set(extents) or meta.get('reference_native_frames')!=extents or
+            any(len(refs[k])!=n for k,n in extents.items()) or
+            meta['complete_native_frames']!=max(extents.values())):
+        raise ValueError('Full reference lengths/extents differ from original and PCM frame counts')
     start,anchor=locate_fx(native,refs['decoded'],predicted-RATE//2,predicted+RATE//2)
-    total=meta['complete_native_frames']
-    full={kind:score(native,start,ref[:total],LIMITS[kind]) for kind,ref in refs.items()}
+    total=max(extents.values())
+    full={kind:score(native,start,ref,LIMITS[kind]) for kind,ref in refs.items()}
     bins=[]
-    for pos in range(max(0,total-RATE//3),total,RATE//20):
-        n=min(RATE//20,total-pos);record=native[start+pos:start+pos+n].astype(float);entry=dict(source_offset=pos,samples=n)
+    for pos in range(max(0,min(extents.values())-RATE//3),total,RATE//20):
+        entry=dict(source_offset=pos,samples=min(RATE//20,total-pos))
         for kind,reference in refs.items():
+            n=min(RATE//20,len(reference)-pos)
+            if n<=0:raise ValueError('Reference has an incomplete decay extent')
+            record=native[start+pos:start+pos+n].astype(float)
             expected=reference[pos:pos+n]*full[kind].get('fitted_gain',0)
             rms=float(np.sqrt(np.mean(expected**2)));limit=max(3.,.12*rms)
             error=float(np.sqrt(np.mean((record-expected)**2))) if len(record)==len(expected) else None
-            entry[kind]=dict(reference_rms=rms,residual_rms=error,limit=limit,passed=error is not None and error<=limit)
+            entry[kind]=dict(samples=n,reference_rms=rms,residual_rms=error,limit=limit,passed=error is not None and error<=limit)
         bins.append(entry)
     tail_silence=quiet(native,start+total+RATE//10,start+total+RATE//4)
     passed=all(v['passed'] for v in full.values()) and all(b[k]['passed'] for b in bins for k in LIMITS) and tail_silence['passed']
@@ -195,14 +289,15 @@ def check_effect(native,asset,refs,meta,predicted):
 def analyze(args):
     state=json.loads(args.state_json.read_text());fixture=json.loads(args.fixture.read_text())
     manifest=json.loads((args.assets/'manifest.json').read_text());by_asset={a['command']:a for a in manifest['assets']}
-    identity=bind_run(args.run,args.wav,state)
+    identity=verify_evidence(args.run,args.wav,state,fixture,getattr(args,'source',ROOT))
     plan=json.loads((args.run/'plan.json').read_text())
     if not plan.get('require_fx_cache'):raise ValueError('Native run did not require the copied-FX cache gate')
     gates=transport(state,fixture,manifest,args.assets)
     if not gates.get('ordered_rows'):raise ValueError('Cannot score a recording with a different/incomplete schedule')
     actions=fixture['schedule'];rows={a['label']:r for a,r in zip(actions,state['rows'])}
     native=read_native(args.wav)
-    coin,coin_meta=fx_references(by_asset[0x1e],args.assets)
+    payload_music_only=getattr(args,'payload_music_only',False)
+    coin,coin_meta=fx_references(by_asset[0x1e],args.assets,payload_only=payload_music_only)
     first,first_correlation=locate_fx(native,coin['decoded'],0,len(native),earliest=True)
     origin=first-rows['pre_music_fx']['after_ms']*RATE/1000
     at=lambda ms:round(origin+ms*RATE/1000)
@@ -210,24 +305,19 @@ def analyze(args):
     silences=dict(priming=quiet(native,at(prime['before_ms'])-RATE//20,at(prime['after_ms'])+RATE//10),
         initial_quiet=quiet(native,at(rows['quiet_begin']['after_ms'])+RATE//10,at(rows['quiet_end']['before_ms'])-RATE//10))
     checks=[]
-    for code in NEW_FX:
+    for code in probe_cache.effect_targets(manifest,fixture.get('effects',NEW_FX)):
         asset=by_asset[code];event=rows['isolated_%02X'%code]
         refs,meta=fx_references(asset,args.assets);predicted=at(event['after_ms'])
         checks.append(check_effect(native,asset,refs,meta,predicted))
 
     # M0F is unchanged R05 IMA. Check its complete quiet stretch and one real
     # excerpt boundary using one initial anchor, with no per-window time fit.
-    music=by_asset[15];path=args.assets/'disc'/music['filename'];raw=path.read_bytes()
-    if sha(path)!=music['sha256']:raise ValueError('Music payload hash differs')
-    decoded=decode_blocks(raw[60:],music['block_align'])
-    if hashlib.sha256(decoded.tobytes()).hexdigest()!=music['decoded_pcm16le_sha256']:raise ValueError('IMA decoded hash differs')
-    original=convert(master(music),22050)
-    if hashlib.sha256(original.astype('<i2').tobytes()).hexdigest()!=music['source_pcm16le_sha256']:raise ValueError('Independent original music PCM differs')
-    original=np.pad(original,(0,len(decoded)-len(original)),mode='edge')
-    refs={kind:render(np.r_[pcm,pcm[:4*22050]],22050) for kind,pcm in (('source',original),('decoded',decoded))}
+    music=by_asset[15]
+    pcm_refs,music_meta=music_pcm(music,args.assets,payload_only=payload_music_only)
+    refs={kind:render(np.r_[pcm,pcm[:4*22050]],22050) for kind,pcm in pcm_refs.items()}
     predicted=at(rows['music_start']['after_ms'])
     anchor,phases=locate(native,refs['decoded'],predicted-RATE,predicted+RATE)
-    total=len(decoded)*2
+    total=len(pcm_refs['decoded'])*2
     materials=[('prefix',round(.12*RATE),round(1.75*RATE))]
     quiet_second=math.ceil((rows['churn_c']['after_ms']-rows['music_start']['after_ms'])/1000)+3
     for second in range(quiet_second,total//RATE):materials.append(('elapsed-%ds'%second,second*RATE,RATE))
@@ -238,12 +328,16 @@ def analyze(args):
     stop_sample=anchor+round((rows['music_stop']['after_ms']-rows['music_start']['after_ms'])*RATE/1000)
     stopped=quiet(native,stop_sample+RATE//5,stop_sample+3*RATE//5)
     music_result=dict(command='0F',anchor_native_sample=anchor,phase_candidates=phases,
-        source_pcm16le_sha256=music['source_pcm16le_sha256'],decoded_pcm16le_sha256=music['decoded_pcm16le_sha256'],
+        **music_meta,
         excerpt_native_frames=total,quiet_start_second=quiet_second,windows=windows,after_stop=stopped,
-        passed=all(w[k]['passed'] for w in windows for k in LIMITS) and stopped['passed'])
+        passed=all(w[k]['passed'] for w in windows for k in refs) and stopped['passed'])
     passed=all(gates.values()) and all(q['passed'] for q in silences.values()) and all(c['passed'] for c in checks) and music_result['passed']
     if sha(args.wav)!=identity['wav_sha256']:raise ValueError('WAV changed during validation')
-    report=dict(passed=passed,scope='R06 isolated full FX tails, cache/overlap transport and fixed-clock music wrap',
+    report=dict(passed=passed,scope='Selected isolated full FX tails, cache/overlap transport and fixed-clock music wrap',
+        payload_music_only=payload_music_only,
+        reference_scope='All selected FX: original-driver master and decoded PCM. Music/coin anchor: '+
+            ('pinned shipping payload only; original music master not revalidated.' if payload_music_only
+             else 'original-driver master and decoded payload.'),
         run_identity=identity,validator_sha256=sha(__file__),generator_sha256=sha(probe_cache.__file__),
         fixture_sha256=sha(args.fixture),state_json_sha256=sha(args.state_json),manifest_sha256=sha(args.assets/'manifest.json'),
         sample_rate=RATE,bandlimit_hz=3500,limits=LIMITS,time_stretch_fitted=False,
@@ -260,4 +354,8 @@ def analyze(args):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for key in ('run','state-json','fixture','assets','wav','output'):p.add_argument('--'+key,type=Path,required=True)
+    p.add_argument('--source',type=Path,default=ROOT,
+        help='Normal application source tree to independently regenerate the recorded diagnostic')
+    p.add_argument('--payload-music-only',action='store_true',
+        help='Verify preserved music and coin anchor against pinned shipping payloads; selected FX still require original masters')
     sys.exit(0 if analyze(p.parse_args()) else 1)

@@ -1,0 +1,4 @@
+{"utc": "2026-11-29T14:04:37.998726+00:00", "action": "manual_coin_C", "event_id": 300001, "type": 768, "scan": 91, "observed_tick_before": 485}
+{"utc": "2026-11-29T14:04:39.000062+00:00", "action": "manual_coin_C", "event_id": 300002, "type": 769, "scan": 91, "observed_tick_before": 485}
+{"utc": "2026-11-29T14:04:40.002027+00:00", "action": "manual_start", "event_id": 300003, "type": 768, "scan": 40, "observed_tick_before": 509}
+{"utc": "2026-11-29T14:04:41.003096+00:00", "action": "manual_start", "event_id": 300004, "type": 769, "scan": 40, "observed_tick_before": 509}

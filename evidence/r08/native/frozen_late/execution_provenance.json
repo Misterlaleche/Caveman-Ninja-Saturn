@@ -1,0 +1,39 @@
+{
+  "scope": "One frozen-frame renderer-only native Saturn emulation diagnostic at independent R05 tick115000. No CPU progression, audio recording, or physical console claim.",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/tmp/cninja_r06_20261129/r07-irq-work/tools/run_mednafen.py",
+    "--runtime",
+    "/tmp/cliffhanger-runtime/AppDir",
+    "--bios",
+    "/workspace/scratch/acf88856286f/project_sources/02-mpr-17933-1-.bin",
+    "--cue",
+    "/tmp/cninja_r06_20261129/r08-frozen-late/native/build/CNINJA_R06.cue",
+    "--elf",
+    "/tmp/cninja_r06_20261129/r08-frozen-late/native/build/CNINJA_R06.elf",
+    "--output",
+    "/tmp/cninja_r06_20261129/r08-frozen-late/native/native_run",
+    "--seconds",
+    "30",
+    "--fast-forward",
+    "4",
+    "--retain-every",
+    "10",
+    "--require-clean-video"
+  ],
+  "tools_sha256": {
+    "tools/run_mednafen.py": "1d064c7e043466a6e5247ab3f403d684c3987122a6bb6884d16216162aecdc70",
+    "tools/native_keys.c": "c3c30c648278b71bb8baf4278a23e66603892f615002d756339d4471b295d4df",
+    "tools/native_state.py": "d01f71006cb88fd6e379566b8db8f976ba5d365e2d08b5495309f0d9619c5842",
+    "tools/reference_video.py": "f8b0e096a950fe51b23517fe8760d96de5d07a14091218ce26f846fa10f3e56b",
+    "evidence/r06/integration/round3_frozen/build_fixture_r06.py": "ba8b366451768a2b971eb2c6e17a8943df80b61adbc42b61923cb38a0baa8da3",
+    "evidence/r06/integration/round3_frozen/compare_frozen_r06.py": "061d8f391def6c36ddd91fd177b5033b9ec2fd4b313e1a889514ed8b249ca18b",
+    "evidence/r06/identity/check_ram_identity.py": "abea090d8deebb05406cb313b7fe6a1df1bf2263e58df3d9747f3933cf67ea3d",
+    "tools/graphics/freeze_snapshot.py": "f06fd2c4e88a84412bf49679cf4bfbde70565b33034baf1d75fa49577d51f401"
+  },
+  "start_utc": "2026-11-29T13:26:51Z",
+  "runner_environment": "Existing SDL dummy driver, native F5/F9 keyboard hook from tools/run_mednafen.py; no desktop launched.",
+  "audio": false,
+  "exit_status": 0,
+  "end_utc": "2026-11-29T13:27:21Z"
+}

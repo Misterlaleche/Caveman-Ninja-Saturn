@@ -182,11 +182,12 @@ int main(void)
     unsigned a_channel=4;
     for(unsigned c=0;c<4;++c)if(busy[c])a_channel=c;
     assert(a_channel<4);unsigned saved_hash=channel_hash[a_channel];
-    const unsigned char c[]={0x4c};sound_consume(c,1,++tick);
+    const unsigned char c[]={0x5a};sound_consume(c,1,++tick);
+    assert(playing_rate==16000 && playing_bits==16);
     assert(busy[a_channel] && channel_hash[a_channel]==saved_hash && playing);
-    const unsigned char largest[]={0x38};sound_consume(largest,1,++tick);
+    const unsigned char largest[]={0x1f};sound_consume(largest,1,++tick);
     assert(cn_sound_stats.active_fx==3 && busy[a_channel] && channel_hash[a_channel]==saved_hash);
-    assert(playing_rate==32000 && playing_bits==16 && evicted_active>0 && playing);
+    assert(playing_rate==44100 && playing_bits==16 && evicted_active>0 && playing);
 
     /* Reused addresses see newly read bytes, not stale SDK cache entries. */
     mutate_code=0x22;const unsigned char mutate[]={0x22};
@@ -196,9 +197,10 @@ int main(void)
     unsigned second=0;for(unsigned i=0;i<4;++i)if(busy[i] && channel_sound[i]->sample_rate==44100)second=channel_hash[i];
     assert(first && second && first!=second && mutation==2);mutate_code=0;
 
-    /* All 22 real payloads exercise LRU churn and both unchanged/special formats. */
+    /* All40 R06/R08 additions exercise LRU churn and the actual PCM formats. */
     const unsigned char new_fx[]={0x17,0x21,0x22,0x23,0x27,0x2a,0x2e,0x34,0x36,0x37,0x38,
-        0x3a,0x3b,0x3e,0x3f,0x46,0x4a,0x4c,0x4e,0x51,0x56,0x58};
+        0x3a,0x3b,0x3e,0x3f,0x46,0x4a,0x4c,0x4e,0x51,0x56,0x58,
+        0x1f,0x26,0x29,0x30,0x3c,0x3d,0x43,0x52,0x53,0x54,0x5a,0x5b,0x5d,0x5e,0x5f,0x60,0x63,0x64};
     for(unsigned i=0;i<sizeof(new_fx);++i) {
         sound_consume(new_fx+i,1,++tick);
         assert(cn_sound_stats.active_fx<=4 && playing);

@@ -1,0 +1,55 @@
+{
+  "scope": "Normal development disc built from exact current application sources; brief native-emulator boot validation only.",
+  "passed": true,
+  "checks": {
+    "compiled_and_disc_verified": true,
+    "all_captured_source_bytes_unchanged": true,
+    "normal_main_still_exact_repository_source": true,
+    "compiled_main_bound_to_captured_normal_main": true,
+    "catalog_compilation_bound": true,
+    "all_72_audio_payloads_in_disc_receipt": true,
+    "captured_application_and_inputs_unchanged_during_build": true,
+    "sdk_original_archive_verified": true,
+    "required_optimizations_and_audio_enabled": true,
+    "music_buffer262144": true,
+    "no_diagnostic_compile_flags": true
+  },
+  "build_exit_status": 0,
+  "host_build_seconds": 11.253325622994453,
+  "build_receipt": {
+    "path": "/tmp/cninja_r06_20261129/r08-development-disc/build/build_receipt.json",
+    "bytes": 120617,
+    "sha256": "62fc39db6d34e9cf0311abc6c5bb4750b51b55b863e11defc0bef0cb4afdf14c"
+  },
+  "provenance": {
+    "path": "/tmp/cninja_r06_20261129/r08-development-disc/provenance_before_build.json",
+    "bytes": 28210,
+    "sha256": "8e9d3b13526e075373d18e29e560b31f1e6db246a0b9871e607ef666e19ee67c"
+  },
+  "artifacts": {
+    "CNINJA_R06.bin": {
+      "bytes": 25989600,
+      "sha256": "82782c864896d4d275121188499a775be842cc4e72d5d7592808ecabdd727faf"
+    },
+    "CNINJA_R06.cue": {
+      "bytes": 73,
+      "sha256": "a668c89ae6fe31be7cd2410a55ff94b9e77cd34e717ef9e2cace4a2342a5a3bc"
+    },
+    "CNINJA_R06.elf": {
+      "bytes": 155204,
+      "sha256": "6488e198738358ebee221f0b99d1e18016a1dcc4583a202641655cf24351ac63"
+    },
+    "CNINJA_R06.iso": {
+      "bytes": 22630400,
+      "sha256": "29695de70c08059c3b87a9f3a7e94ba8e2f20a5787ccf399daed034f6fae8b09"
+    },
+    "CNINJA_R06.map": {
+      "bytes": 42144,
+      "sha256": "77e3d99da5d402d6cfdc8bdae1ad8cb8f2c2c3f353ec3c8b292423a53b290162"
+    },
+    "CNINJA_R06.raw": {
+      "bytes": 105196,
+      "sha256": "48da169ab684790fb06cd4085fdbb4364c6137d2f12f48d79978336cf585082f"
+    }
+  }
+}

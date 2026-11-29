@@ -1,0 +1,13 @@
+test_fixture_description_and_stale_application_source_are_rejected (test_r08_acceptance.R08Acceptance.test_fixture_description_and_stale_application_source_are_rejected) ... ok
+test_native_telemetry_is_reextracted_from_the_retained_checkpoint (test_r08_acceptance.R08Acceptance.test_native_telemetry_is_reextracted_from_the_retained_checkpoint) ... ok
+test_optimized_bound_renderer_stops_before_creating_output (test_r08_acceptance.R08Acceptance.test_optimized_bound_renderer_stops_before_creating_output) ... ok
+test_phase_manifest_and_payloads_are_identical_across_blas_threads (test_r08_acceptance.R08Acceptance.test_phase_manifest_and_payloads_are_identical_across_blas_threads) ... ok
+test_resampling_rounding_keeps_both_complete_reference_extents (test_r08_acceptance.R08Acceptance.test_resampling_rounding_keeps_both_complete_reference_extents) ... ok
+test_safe_campaign_oracle_rejects_damaged_tapes_under_optimized_python (test_r08_acceptance.R08Acceptance.test_safe_campaign_oracle_rejects_damaged_tapes_under_optimized_python) ... ok
+test_self_consistent_short_payload_cannot_replace_complete_original (test_r08_acceptance.R08Acceptance.test_self_consistent_short_payload_cannot_replace_complete_original) ... ok
+test_short_reference_is_rejected_even_when_metadata_moves_its_end (test_r08_acceptance.R08Acceptance.test_short_reference_is_rejected_even_when_metadata_moves_its_end) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.899s
+
+OK

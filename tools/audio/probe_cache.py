@@ -21,7 +21,16 @@ FIELDS=('step tick before_ms after_ms command_count command_word before_music af
         'after_fx underruns failures graph_reads graph_sectors cache_bytes cache_peak cache_hits '
         'cache_misses cache_evictions cache_loads cache_failures').split()
 
-def schedule(manifest):
+def effect_targets(manifest,effects=NEW_FX):
+    effects=tuple(effects)
+    by={a['command']:a for a in manifest['assets']}
+    if (not effects or any(type(code) is not int or code not in by or
+            by[code]['kind']!='fx' for code in effects) or len(set(effects))!=len(effects)):
+        raise ValueError('Require a nonempty, unique list of catalogued effect commands')
+    return effects
+
+def schedule(manifest,effects=NEW_FX):
+    effects=effect_targets(manifest,effects)
     by={a['command']:a for a in manifest['assets']}
     out=[]
     def add(label,commands=(),delay=0):
@@ -30,7 +39,7 @@ def schedule(manifest):
     add('quiet_begin');add('quiet_end',delay=2000)
     add('pre_music_fx',[0x1e]);add('pre_music_fx_end',delay=900)
     previous=None
-    for code in NEW_FX:
+    for code in effects:
         delay=0 if previous is None else math.ceil(by[previous]['frames']*1000/by[previous]['rate'])+450
         add('isolated_%02X'%code,[code],delay);previous=code
     add('isolated_end',delay=math.ceil(by[previous]['frames']*1000/by[previous]['rate'])+450)
@@ -44,6 +53,12 @@ def schedule(manifest):
     add('churn_a',[0x4a,0x4c,0x38],100)
     add('churn_b',[0x36,0x58,0x3f],100)
     add('churn_slack_boundary',[0x20,0x27,0x3f],100)
+    if effects!=NEW_FX:
+        # Exercise the actual catalogue's worst fragmented-allocation witness.
+        # Retain the historical R06 schedule byte-for-byte for its default set.
+        worst=max(manifest['fragmented_scsp_proof']['per_asset'],
+                  key=lambda row:row['required_pool_bytes'])
+        add('churn_catalogue_boundary',worst['other_commands']+[worst['command']],100)
     add('churn_c',[0x22,0x4a,0x4c,0x38],100)
     add('music_wrap_observe',delay=68000)
     add('music_stop',[3]);add('music_stop_quiet',delay=800)
@@ -53,7 +68,7 @@ def schedule(manifest):
 def packed(commands):
     return sum(c<<(24-8*i) for i,c in enumerate(commands))
 
-def prepare(source,out):
+def prepare(source,out,effects=NEW_FX):
     if source.resolve()==out.resolve():raise ValueError('Diagnostic tree must be separate')
     if out.exists() and any(out.iterdir()):raise ValueError('Expected empty diagnostic destination')
     out.mkdir(parents=True,exist_ok=True)
@@ -64,7 +79,8 @@ def prepare(source,out):
     (out/'data/audio').mkdir(parents=True)
     for name in ('catalog.inc','manifest.json'):
         shutil.copy2(source/'data/audio'/name,out/'data/audio'/name)
-    manifest=json.loads((out/'data/audio/manifest.json').read_text());actions=schedule(manifest)
+    manifest=json.loads((out/'data/audio/manifest.json').read_text())
+    effects=effect_targets(manifest,effects);actions=schedule(manifest,effects)
     files={str(p.relative_to(out)):sha(p) for p in sorted(out.rglob('*')) if p.is_file()}
     template_path=Path(__file__).with_name('probe_cache_fixture.inc')
     template=template_path.read_text()
@@ -82,7 +98,8 @@ def prepare(source,out):
     text=text.replace(entry,fixture+'\n'+entry).replace(batch,'cn_cache_probe_step(board.ticks);')
     text=text.replace(prime,'if (!cn_cache_probe_init())')
     main.write_text(text)
-    report=dict(format_version=1,profile='r06_pcm_cache',binding=binding,original_inputs=files,
+    report=dict(format_version=1,profile='r06_pcm_cache' if effects==NEW_FX else 'pcm_cache_targets_v1',
+        effects=list(effects),binding=binding,original_inputs=files,
         diagnostic_main_sha256=sha(main),template_sha256=sha(template_path),generator_sha256=sha(__file__),
         schedule=actions,probe_symbol='cn_audio_cache_probe',probe_magic=MAGIC,probe_row_fields=FIELDS,
         probe_symbol_bytes=80+len(actions)*80,prime_symbol='cn_audio_prime_window',prime_symbol_bytes=8,
@@ -123,10 +140,14 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='command',required=True)
     prep=sub.add_parser('prepare')
     prep.add_argument('--source',type=Path,required=True);prep.add_argument('--output',type=Path,required=True)
+    prep.add_argument('--effects',help='Comma-separated hexadecimal effect commands; default is the original R06 selection')
     check=sub.add_parser('inspect')
     for key in ('elf','state','output'):check.add_argument('--'+key,type=Path,required=True)
     a=p.parse_args()
     if a.command=='prepare':
-        result=prepare(a.source,a.output)
+        try:
+            effects=NEW_FX if a.effects is None else tuple(int(code,16) for code in a.effects.split(','))
+            result=prepare(a.source,a.output,effects)
+        except ValueError as error:p.error(str(error))
         print(json.dumps({k:result[k] for k in ('binding','probe_symbol_bytes','minimum_schedule_ms','suggested_native_seconds')}))
     else:print(json.dumps({'complete':inspect(a.elf,a.state,a.output)['complete']}))

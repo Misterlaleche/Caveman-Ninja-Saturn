@@ -54,14 +54,45 @@ class CacheProbe(unittest.TestCase):
             for name,digest in fixture['original_inputs'].items():self.assertEqual(probe.sha(ROOT/name),digest)
             with self.assertRaisesRegex(ValueError,'empty'):probe.prepare(ROOT,dest)
 
-    def sample_transport(self):
-        actions=probe.schedule(self.manifest);rows=[];now=500;music=0
+    def test_explicit_targets_preserve_order_and_only_schedule_requested_isolated_effects(self):
+        try:
+            actions=probe.schedule(self.manifest,effects=(0x1e,0x17))
+        except TypeError:
+            self.fail('The cache probe cannot yet exercise an explicit phase-effect selection')
+        isolated=[a for a in actions if a['label'].startswith('isolated_') and a['commands']]
+        self.assertEqual([a['commands'] for a in isolated],[[0x1e],[0x17]])
+        labels={a['label']:a for a in actions}
+        self.assertGreaterEqual(labels['isolated_17']['delay_ms'],self.assets[0x1e]['duration']*1000+400)
+        self.assertGreaterEqual(labels['isolated_end']['delay_ms'],self.assets[0x17]['duration']*1000+400)
+        self.assertIn('music_wrap_observe',labels)
+
+    def test_invalid_duplicate_and_non_effect_targets_are_rejected(self):
+        for effects in ((),(0x17,0x17),(0x0f,),(0x65,),(True,),(0x1e,256)):
+            with self.assertRaises(ValueError,msg=effects):
+                probe.schedule(self.manifest,effects=effects)
+
+    def test_prepared_explicit_selection_is_bound_to_fixture_and_schedule(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture=probe.prepare(ROOT,Path(tmp)/'source',effects=(0x1e,0x17))
+            self.assertEqual(fixture['effects'],[0x1e,0x17])
+            self.assertEqual(fixture['profile'],'pcm_cache_targets_v1')
+            self.assertEqual(fixture['schedule'],probe.schedule(self.manifest,effects=(0x1e,0x17)))
+
+    def test_explicit_selection_exercises_current_largest_memory_boundary(self):
+        actions=probe.schedule(self.manifest,effects=(0x1f,0x5a))
+        labels={a['label']:a for a in actions}
+        self.assertIn('churn_catalogue_boundary',labels)
+        self.assertEqual(labels['churn_catalogue_boundary']['commands'],[0x4a,0x5a,0x1f])
+        self.assertLess(actions.index(labels['churn_catalogue_boundary']),actions.index(labels['churn_c']))
+
+    def sample_transport(self,effects=probe.NEW_FX):
+        actions=probe.schedule(self.manifest,effects);rows=[];now=500;music=0
         for i,a in enumerate(actions):
             now+=a['delay_ms']+100
             before=music
             if 15 in a['commands']:music=15
             if 3 in a['commands'] or 1 in a['commands']:music=0
-            fx=3 if a['label']=='overlap' else int(any(c>=0x12 for c in a['commands']))
+            fx=3 if a['label'] in ('overlap','churn_catalogue_boundary') else int(any(c>=0x12 for c in a['commands']))
             rows.append(dict(step=i,tick=i+1,before_ms=now,after_ms=now+20,
                 command_count=len(a['commands']),command_word=probe.packed(a['commands']),before_music=before,
                 after_music=music,after_fx=fx,underruns=0,failures=0,graph_reads=i+1,graph_sectors=i*2+2,
@@ -69,7 +100,8 @@ class CacheProbe(unittest.TestCase):
                 cache_evictions=i//2,cache_loads=i,cache_failures=0));now+=20
         cmds=[c for a in actions for c in a['commands']];counts=Counter(cmds);fnv=2166136261
         for c in cmds:fnv=((fnv^c)*16777619)&0xffffffff
-        fixture=dict(profile='r06_pcm_cache',binding='a'*64,diagnostic_main_sha256='b'*64,
+        fixture=dict(profile='r06_pcm_cache' if effects==probe.NEW_FX else 'pcm_cache_targets_v1',
+            effects=list(effects),binding='a'*64,diagnostic_main_sha256='b'*64,
             generator_sha256=probe.sha(probe.__file__),template_sha256=probe.sha(Path(probe.__file__).with_name('probe_cache_fixture.inc')),schedule=actions)
         state=dict(complete=True,binding='a'*64,diagnostic_main_sha256='b'*64,
             manifest_sha256=probe.sha(ROOT/'data/audio/manifest.json'),music_buffer=262144,
@@ -94,6 +126,43 @@ class CacheProbe(unittest.TestCase):
         self.assertFalse(validator.transport(bad,fixture,self.manifest,ROOT/'data/audio')['dispatch_counts'])
         bad=copy.deepcopy(state);bad['rows'][5]['command_word']^=1
         self.assertFalse(validator.transport(bad,fixture,self.manifest,ROOT/'data/audio')['ordered_rows'])
+
+    def test_explicit_transport_rejects_changed_or_missing_selection(self):
+        state,fixture=self.sample_transport(effects=(0x1f,0x5a))
+        self.assertTrue(all(validator.transport(state,fixture,self.manifest,ROOT/'data/audio').values()))
+        bad=copy.deepcopy(fixture);bad['effects'].reverse()
+        result=validator.transport(state,bad,self.manifest,ROOT/'data/audio')
+        self.assertFalse(result['fixture_schedule'])
+        self.assertFalse(result['ordered_rows'])
+        bad=copy.deepcopy(fixture);del bad['effects']
+        self.assertFalse(validator.transport(state,bad,self.manifest,ROOT/'data/audio')['fixture_profile'])
+
+    def test_explicit_payload_references_do_not_claim_missing_original_masters(self):
+        coin=dict(self.assets[0x1e],source='tests/absent_original_master.wav')
+        try:
+            refs,meta=validator.fx_references(coin,ROOT/'data/audio',payload_only=True)
+        except TypeError:
+            self.fail('Missing explicitly scoped payload-only anchor reference')
+        self.assertEqual(set(refs),{'decoded'})
+        self.assertIsNone(meta['source_sha256'])
+        with self.assertRaises(FileNotFoundError):validator.fx_references(coin,ROOT/'data/audio')
+        music=dict(self.assets[15],source='tests/absent_original_master.wav')
+        self.assertTrue(hasattr(validator,'music_pcm'),'Missing pinned music payload reference')
+        refs,meta=validator.music_pcm(music,ROOT/'data/audio',payload_only=True)
+        self.assertEqual(set(refs),{'decoded'})
+        self.assertEqual(len(refs['decoded']),1328609)
+        self.assertEqual(meta['references_verified'],['decoded'])
+        self.assertIsNone(meta['source_pcm16le_sha256'])
+        with self.assertRaises(FileNotFoundError):validator.music_pcm(music,ROOT/'data/audio')
+        with tempfile.TemporaryDirectory() as tmp:
+            assets=Path(tmp);(assets/'disc').mkdir()
+            raw=bytearray((ROOT/'data/audio/disc'/music['filename']).read_bytes());raw[-1]^=1
+            (assets/'disc'/music['filename']).write_bytes(raw)
+            with self.assertRaisesRegex(ValueError,'payload hash'):
+                validator.music_pcm(music,assets,payload_only=True)
+        bad=dict(music,decoded_pcm16le_sha256='0'*64)
+        with self.assertRaisesRegex(ValueError,'decoded hash'):
+            validator.music_pcm(bad,ROOT/'data/audio',payload_only=True)
 
     def test_priming_silence_rejects_an_audible_sample_burst(self):
         silence=np.zeros(44100,np.float32)

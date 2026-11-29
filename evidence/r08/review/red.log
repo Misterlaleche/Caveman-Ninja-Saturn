@@ -1,0 +1,79 @@
+test_fixture_description_and_stale_application_source_are_rejected (test_r08_acceptance.R08Acceptance.test_fixture_description_and_stale_application_source_are_rejected) ... FAIL
+test_native_telemetry_is_reextracted_from_the_retained_checkpoint (test_r08_acceptance.R08Acceptance.test_native_telemetry_is_reextracted_from_the_retained_checkpoint) ... FAIL
+test_optimized_bound_renderer_stops_before_creating_output (test_r08_acceptance.R08Acceptance.test_optimized_bound_renderer_stops_before_creating_output) ... FAIL
+test_phase_manifest_and_payloads_are_identical_across_blas_threads (test_r08_acceptance.R08Acceptance.test_phase_manifest_and_payloads_are_identical_across_blas_threads) ... FAIL
+test_resampling_rounding_keeps_both_complete_reference_extents (test_r08_acceptance.R08Acceptance.test_resampling_rounding_keeps_both_complete_reference_extents) ... FAIL
+test_safe_campaign_oracle_rejects_damaged_tapes_under_optimized_python (test_r08_acceptance.R08Acceptance.test_safe_campaign_oracle_rejects_damaged_tapes_under_optimized_python) ... FAIL
+test_self_consistent_short_payload_cannot_replace_complete_original (test_r08_acceptance.R08Acceptance.test_self_consistent_short_payload_cannot_replace_complete_original) ... FAIL
+test_short_reference_is_rejected_even_when_metadata_moves_its_end (test_r08_acceptance.R08Acceptance.test_short_reference_is_rejected_even_when_metadata_moves_its_end) ... FAIL
+
+======================================================================
+FAIL: test_fixture_description_and_stale_application_source_are_rejected (test_r08_acceptance.R08Acceptance.test_fixture_description_and_stale_application_source_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cninja_r06_20261129/r07-irq-work/tests/test_r08_acceptance.py", line 64, in test_fixture_description_and_stale_application_source_are_rejected
+    self.assertTrue(hasattr(validate_cache, 'verify_fixture'),
+AssertionError: False is not true : Missing independent fixture regeneration
+
+======================================================================
+FAIL: test_native_telemetry_is_reextracted_from_the_retained_checkpoint (test_r08_acceptance.R08Acceptance.test_native_telemetry_is_reextracted_from_the_retained_checkpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cninja_r06_20261129/r07-irq-work/tests/test_r08_acceptance.py", line 82, in test_native_telemetry_is_reextracted_from_the_retained_checkpoint
+    self.assertTrue(hasattr(validate_cache, 'verify_evidence'),
+AssertionError: False is not true : Missing native checkpoint re-extraction
+
+======================================================================
+FAIL: test_optimized_bound_renderer_stops_before_creating_output (test_r08_acceptance.R08Acceptance.test_optimized_bound_renderer_stops_before_creating_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cninja_r06_20261129/r07-irq-work/tests/test_r08_acceptance.py", line 117, in test_optimized_bound_renderer_stops_before_creating_output
+    self.assertIn('optimiz', result.stderr.lower())
+AssertionError: 'optimiz' not found in 'traceback (most recent call last):\n  file "/tmp/cninja_r06_20261129/r07-irq-work/evidence/r08/phases/renderer_bound/verify_renderer_bound.py", line 329, in <module>\n    raise systemexit(main())\n                     ^^^^^^\n  file "/tmp/cninja_r06_20261129/r07-irq-work/evidence/r08/phases/renderer_bound/verify_renderer_bound.py", line 104, in main\n    "r05_report": identity(reference / "verified.json"),\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  file "/tmp/cninja_r06_20261129/r07-irq-work/evidence/r08/phases/renderer_bound/verify_renderer_bound.py", line 37, in identity\n    return {"path": str(path), "bytes": path.stat().st_size, "sha256": sha(path)}\n                                        ^^^^^^^^^^^\n  file "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 840, in stat\n    return os.stat(self, follow_symlinks=follow_symlinks)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nfilenotfounderror: [errno 2] no such file or directory: \'/tmp/tmp0h2c4wxm/no-reference/verified.json\'\n'
+
+======================================================================
+FAIL: test_phase_manifest_and_payloads_are_identical_across_blas_threads (test_r08_acceptance.R08Acceptance.test_phase_manifest_and_payloads_are_identical_across_blas_threads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cninja_r06_20261129/r07-irq-work/tests/test_r08_acceptance.py", line 150, in test_phase_manifest_and_payloads_are_identical_across_blas_threads
+    self.assertEqual((output / name).read_bytes(),
+AssertionError: b'{\n[81046 chars]8495903,\n      "resident_bytes": 0,\n      "a[78706 chars]n}\n' != b'{\n[81046 chars]84959,\n      "resident_bytes": 0,\n      "ali[78705 chars]n}\n' : ('1', 'manifest.json')
+
+======================================================================
+FAIL: test_resampling_rounding_keeps_both_complete_reference_extents (test_r08_acceptance.R08Acceptance.test_resampling_rounding_keeps_both_complete_reference_extents)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cninja_r06_20261129/r07-irq-work/tests/test_r08_acceptance.py", line 60, in test_resampling_rounding_keeps_both_complete_reference_extents
+    self.assertEqual(result['full_waveform'][kind]['samples'], len(ref))
+AssertionError: 79760 != 79762
+
+======================================================================
+FAIL: test_safe_campaign_oracle_rejects_damaged_tapes_under_optimized_python (test_r08_acceptance.R08Acceptance.test_safe_campaign_oracle_rejects_damaged_tapes_under_optimized_python)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cninja_r06_20261129/r07-irq-work/tests/test_r08_acceptance.py", line 122, in test_safe_campaign_oracle_rejects_damaged_tapes_under_optimized_python
+    self.assertTrue(script.is_file(), 'Missing protected campaign-oracle entry point')
+AssertionError: False is not true : Missing protected campaign-oracle entry point
+
+======================================================================
+FAIL: test_self_consistent_short_payload_cannot_replace_complete_original (test_r08_acceptance.R08Acceptance.test_self_consistent_short_payload_cannot_replace_complete_original)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cninja_r06_20261129/r07-irq-work/tests/test_r08_acceptance.py", line 38, in test_self_consistent_short_payload_cannot_replace_complete_original
+    with self.assertRaisesRegex(ValueError, 'duration|frame|length'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_short_reference_is_rejected_even_when_metadata_moves_its_end (test_r08_acceptance.R08Acceptance.test_short_reference_is_rejected_even_when_metadata_moves_its_end)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cninja_r06_20261129/r07-irq-work/tests/test_r08_acceptance.py", line 48, in test_short_reference_is_rejected_even_when_metadata_moves_its_end
+    with self.assertRaisesRegex(ValueError, 'reference|extent|length'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.352s
+
+FAILED (failures=8)

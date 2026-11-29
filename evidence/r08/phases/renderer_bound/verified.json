@@ -1,0 +1,397 @@
+{
+  "scope": "Every completed original board tick, actual renderer/cache, host fake VRAM; no native timing or visual correctness claim",
+  "all_pass": true,
+  "checks": {
+    "run_exit_zero": true,
+    "identities_unchanged": true,
+    "exact_ticks": true,
+    "lag_two": true,
+    "renderer_error_counters_zero": true,
+    "nine_r05_snapshots_byte_and_field_equal": true,
+    "previous_renderer_metrics_equal_except_host_cpu_time": true,
+    "previous_renderer_native_counts_equal": true,
+    "previous_renderer_transition_bytes_equal": true,
+    "previous_renderer_sound_event_bytes_equal": true,
+    "previous_renderer_nine_snapshot_bytes_equal": true
+  },
+  "identities_unchanged_after_run": {
+    "script": true,
+    "manifest": true,
+    "executable": true,
+    "captured_files": true,
+    "project_dependencies": true,
+    "system_dependencies": true,
+    "inputs": true,
+    "compiler": true
+  },
+  "precompile_manifest": {
+    "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/precompile_manifest.json",
+    "bytes": 32170,
+    "sha256": "0e2b832444c8b74ed036073d278537e73133eb72b979cef7fcefdc6adf02dc58"
+  },
+  "executable": {
+    "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/renderer",
+    "bytes": 128552,
+    "sha256": "a7b76a92c5959e1448c7c4a78bcbf7f7a59a437fc5fd136e82d967c194f9aa04"
+  },
+  "renderer_report": {
+    "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/renderer.json",
+    "bytes": 4875,
+    "sha256": "3bd9549fb8e42c9afaae8db1db2b6642021fe06b55971a9edc257390e9a8affa"
+  },
+  "renderer_raw_report": {
+    "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/renderer_raw.json",
+    "bytes": 870,
+    "sha256": "3de9f0b0e69dd34520bd39367e913cecb25cd033432c1b25a326d2ff239a6df1"
+  },
+  "transitions": {
+    "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/transitions.csv",
+    "bytes": 597,
+    "sha256": "1a10e95368c83550b4a5ff7608308eba981a15cca5e95939744cb27f4eeb969d"
+  },
+  "sound_events": {
+    "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/sound_events.csv",
+    "bytes": 211365,
+    "sha256": "3dc93fa914acabfb1466ecddd5fb0f75b55b29667f5d3219857c2a27e66dc60f"
+  },
+  "snapshots": [
+    {
+      "tick": 60000,
+      "renderer": {
+        "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/tick60000_board.json",
+        "bytes": 74890,
+        "sha256": "514b3de5dd71446b26ca98091d68f0ad9813e7987aff2742533dad214527a4e8"
+      },
+      "r05_generic": {
+        "path": "/tmp/cninja_r06_20261129/r08-late-snapshots/r05_generic_tick60000_board.json",
+        "bytes": 74890,
+        "sha256": "514b3de5dd71446b26ca98091d68f0ad9813e7987aff2742533dad214527a4e8"
+      },
+      "raw_json_equal": true,
+      "fields_equal": {
+        "ctrl": true,
+        "display": true,
+        "map": true,
+        "pal": true,
+        "ram": true,
+        "row": true,
+        "ticks": true
+      },
+      "field_scalar_counts": {
+        "ctrl": 16,
+        "display": 1024,
+        "map": 8192,
+        "pal": 4096,
+        "ram": 8192,
+        "row": 4096,
+        "ticks": 1
+      },
+      "reported_tick_matches": true
+    },
+    {
+      "tick": 76000,
+      "renderer": {
+        "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/tick76000_board.json",
+        "bytes": 70695,
+        "sha256": "7a0c11cfbd04cbeff7afbbc7e38b487128f2da87d31c0d6f7a822070ef503928"
+      },
+      "r05_generic": {
+        "path": "/tmp/cninja_r06_20261129/r08-late-snapshots/r05_generic_tick76000_board.json",
+        "bytes": 70695,
+        "sha256": "7a0c11cfbd04cbeff7afbbc7e38b487128f2da87d31c0d6f7a822070ef503928"
+      },
+      "raw_json_equal": true,
+      "fields_equal": {
+        "ctrl": true,
+        "display": true,
+        "map": true,
+        "pal": true,
+        "ram": true,
+        "row": true,
+        "ticks": true
+      },
+      "field_scalar_counts": {
+        "ctrl": 16,
+        "display": 1024,
+        "map": 8192,
+        "pal": 4096,
+        "ram": 8192,
+        "row": 4096,
+        "ticks": 1
+      },
+      "reported_tick_matches": true
+    },
+    {
+      "tick": 84000,
+      "renderer": {
+        "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/tick84000_board.json",
+        "bytes": 73025,
+        "sha256": "edb319f4678c4c418dc5df827588d5f9c0f9854985d6e73323fc4a7062320f94"
+      },
+      "r05_generic": {
+        "path": "/tmp/cninja_r06_20261129/r08-late-snapshots/r05_generic_tick84000_board.json",
+        "bytes": 73025,
+        "sha256": "edb319f4678c4c418dc5df827588d5f9c0f9854985d6e73323fc4a7062320f94"
+      },
+      "raw_json_equal": true,
+      "fields_equal": {
+        "ctrl": true,
+        "display": true,
+        "map": true,
+        "pal": true,
+        "ram": true,
+        "row": true,
+        "ticks": true
+      },
+      "field_scalar_counts": {
+        "ctrl": 16,
+        "display": 1024,
+        "map": 8192,
+        "pal": 4096,
+        "ram": 8192,
+        "row": 4096,
+        "ticks": 1
+      },
+      "reported_tick_matches": true
+    },
+    {
+      "tick": 90000,
+      "renderer": {
+        "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/tick90000_board.json",
+        "bytes": 80690,
+        "sha256": "0a907abe89209dad5055a94651eaa547b02ee19d71bc793e09c4b7b318ef715e"
+      },
+      "r05_generic": {
+        "path": "/tmp/cninja_r06_20261129/r08-late-snapshots/r05_generic_tick90000_board.json",
+        "bytes": 80690,
+        "sha256": "0a907abe89209dad5055a94651eaa547b02ee19d71bc793e09c4b7b318ef715e"
+      },
+      "raw_json_equal": true,
+      "fields_equal": {
+        "ctrl": true,
+        "display": true,
+        "map": true,
+        "pal": true,
+        "ram": true,
+        "row": true,
+        "ticks": true
+      },
+      "field_scalar_counts": {
+        "ctrl": 16,
+        "display": 1024,
+        "map": 8192,
+        "pal": 4096,
+        "ram": 8192,
+        "row": 4096,
+        "ticks": 1
+      },
+      "reported_tick_matches": true
+    },
+    {
+      "tick": 106000,
+      "renderer": {
+        "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/tick106000_board.json",
+        "bytes": 80078,
+        "sha256": "109065484855cd05d6272a1fe364340352b99f9961123b10333f4a18de2e5c51"
+      },
+      "r05_generic": {
+        "path": "/tmp/cninja_r06_20261129/r08-late-snapshots/r05_generic_tick106000_board.json",
+        "bytes": 80078,
+        "sha256": "109065484855cd05d6272a1fe364340352b99f9961123b10333f4a18de2e5c51"
+      },
+      "raw_json_equal": true,
+      "fields_equal": {
+        "ctrl": true,
+        "display": true,
+        "map": true,
+        "pal": true,
+        "ram": true,
+        "row": true,
+        "ticks": true
+      },
+      "field_scalar_counts": {
+        "ctrl": 16,
+        "display": 1024,
+        "map": 8192,
+        "pal": 4096,
+        "ram": 8192,
+        "row": 4096,
+        "ticks": 1
+      },
+      "reported_tick_matches": true
+    },
+    {
+      "tick": 115000,
+      "renderer": {
+        "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/tick115000_board.json",
+        "bytes": 73668,
+        "sha256": "d461a6c117e4a6bcb86272b6d57eed18cf2e844c586f5950ee83e8a7da88d29f"
+      },
+      "r05_generic": {
+        "path": "/tmp/cninja_r06_20261129/r08-late-snapshots/r05_generic_tick115000_board.json",
+        "bytes": 73668,
+        "sha256": "d461a6c117e4a6bcb86272b6d57eed18cf2e844c586f5950ee83e8a7da88d29f"
+      },
+      "raw_json_equal": true,
+      "fields_equal": {
+        "ctrl": true,
+        "display": true,
+        "map": true,
+        "pal": true,
+        "ram": true,
+        "row": true,
+        "ticks": true
+      },
+      "field_scalar_counts": {
+        "ctrl": 16,
+        "display": 1024,
+        "map": 8192,
+        "pal": 4096,
+        "ram": 8192,
+        "row": 4096,
+        "ticks": 1
+      },
+      "reported_tick_matches": true
+    },
+    {
+      "tick": 124500,
+      "renderer": {
+        "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/tick124500_board.json",
+        "bytes": 65288,
+        "sha256": "431e0bc452d487796a91e0a3909407d58f01c6be1fd8a12beabc9768af0ba66f"
+      },
+      "r05_generic": {
+        "path": "/tmp/cninja_r06_20261129/r08-late-snapshots/r05_generic_tick124500_board.json",
+        "bytes": 65288,
+        "sha256": "431e0bc452d487796a91e0a3909407d58f01c6be1fd8a12beabc9768af0ba66f"
+      },
+      "raw_json_equal": true,
+      "fields_equal": {
+        "ctrl": true,
+        "display": true,
+        "map": true,
+        "pal": true,
+        "ram": true,
+        "row": true,
+        "ticks": true
+      },
+      "field_scalar_counts": {
+        "ctrl": 16,
+        "display": 1024,
+        "map": 8192,
+        "pal": 4096,
+        "ram": 8192,
+        "row": 4096,
+        "ticks": 1
+      },
+      "reported_tick_matches": true
+    },
+    {
+      "tick": 128000,
+      "renderer": {
+        "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/tick128000_board.json",
+        "bytes": 75194,
+        "sha256": "a466278e1ec1a0cfad7af079ca5ade32ae6180115488c887b4bcf909816b5bc9"
+      },
+      "r05_generic": {
+        "path": "/tmp/cninja_r06_20261129/r08-late-snapshots/r05_generic_tick128000_board.json",
+        "bytes": 75194,
+        "sha256": "a466278e1ec1a0cfad7af079ca5ade32ae6180115488c887b4bcf909816b5bc9"
+      },
+      "raw_json_equal": true,
+      "fields_equal": {
+        "ctrl": true,
+        "display": true,
+        "map": true,
+        "pal": true,
+        "ram": true,
+        "row": true,
+        "ticks": true
+      },
+      "field_scalar_counts": {
+        "ctrl": 16,
+        "display": 1024,
+        "map": 8192,
+        "pal": 4096,
+        "ram": 8192,
+        "row": 4096,
+        "ticks": 1
+      },
+      "reported_tick_matches": true
+    },
+    {
+      "tick": 129000,
+      "renderer": {
+        "path": "/tmp/cninja_r06_20261129/r08-renderer-bound/tick129000_board.json",
+        "bytes": 60464,
+        "sha256": "f9081b8c0e2d31df8c4eae16635ade1db910dfcc41d8f13ec58d9621694f90ef"
+      },
+      "r05_generic": {
+        "path": "/tmp/cninja_r06_20261129/r08-late-snapshots/r05_generic_tick129000_board.json",
+        "bytes": 60464,
+        "sha256": "f9081b8c0e2d31df8c4eae16635ade1db910dfcc41d8f13ec58d9621694f90ef"
+      },
+      "raw_json_equal": true,
+      "fields_equal": {
+        "ctrl": true,
+        "display": true,
+        "map": true,
+        "pal": true,
+        "ram": true,
+        "row": true,
+        "ticks": true
+      },
+      "field_scalar_counts": {
+        "ctrl": 16,
+        "display": 1024,
+        "map": 8192,
+        "pal": 4096,
+        "ram": 8192,
+        "row": 4096,
+        "ticks": 1
+      },
+      "reported_tick_matches": true
+    }
+  ],
+  "previous_renderer_metric_comparison": {
+    "scope": true,
+    "ticks": true,
+    "display_lag": true,
+    "page_reads_initial": true,
+    "page_reads": true,
+    "max_page_reads_per_frame": true,
+    "frames_requiring_pages": true,
+    "tiles_uploaded": true,
+    "evictions": true,
+    "capacity_failures": true,
+    "read_failures": true,
+    "lifetime_errors": true,
+    "peak_active_views": true,
+    "peak_background_pins": true,
+    "peak_sprite_pins": true,
+    "missing_resources": true,
+    "unsupported_seen": true,
+    "stale_views": true,
+    "command_drops": true,
+    "max_commands": true,
+    "frames_built": true,
+    "frames_presented": true,
+    "vram_bounds_errors": true,
+    "demand_rebuilds": true,
+    "demand_cells_compared": true,
+    "background_cells_covered": true,
+    "background_ids_required": true,
+    "first_missing_tick": true,
+    "first_unsupported_tick": true,
+    "first_capacity_tick": true
+  },
+  "timing": {
+    "run_started_utc": "2026-11-29T13:50:57.048874+00:00",
+    "run_ended_utc": "2026-11-29T13:51:45.406439+00:00",
+    "build_wall_seconds": 3.3136120950075565,
+    "run_wall_seconds": 48.35754700101097,
+    "renderer_host_cpu_seconds": 48.187961,
+    "total_verifier_wall_seconds": 52.33791969101003,
+    "interpretation": "Host diagnostic cost only; no Saturn performance claim"
+  }
+}

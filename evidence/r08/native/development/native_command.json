@@ -1,0 +1,22 @@
+[
+  "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "/tmp/cninja_r06_20261129/r08-development-disc/source/tools/run_mednafen.py",
+  "--runtime",
+  "/tmp/cliffhanger-runtime/AppDir",
+  "--bios",
+  "/workspace/scratch/acf88856286f/project_sources/02-mpr-17933-1-.bin",
+  "--cue",
+  "/tmp/cninja_r06_20261129/r08-development-disc/build/CNINJA_R06.cue",
+  "--elf",
+  "/tmp/cninja_r06_20261129/r08-development-disc/build/CNINJA_R06.elf",
+  "--output",
+  "/tmp/cninja_r06_20261129/r08-development-disc/native_run_final",
+  "--seconds",
+  "60",
+  "--fast-forward",
+  "4",
+  "--retain-every",
+  "10",
+  "--require-clean-video",
+  "--require-fx-cache"
+]

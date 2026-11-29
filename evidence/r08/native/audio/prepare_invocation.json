@@ -1,0 +1,11 @@
+[
+  "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "/tmp/cninja_r06_20261129/r07-irq-work/tools/audio/probe_cache.py",
+  "prepare",
+  "--source",
+  "/tmp/cninja_r06_20261129/r07-irq-work",
+  "--output",
+  "/tmp/cninja_r06_20261129/r08-audio-native-final/generated_source",
+  "--effects",
+  "1F,26,29,30,3C,3D,43,52,53,54,5A,5B,5D,5E,5F,60,63,64"
+]

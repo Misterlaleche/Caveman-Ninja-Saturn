@@ -1,0 +1,27 @@
+--- production/src/main.c
++++ diagnostic/src/main.c
+@@ -1,6 +1,7 @@
+ #include <jo/jo.h>
+ #include <stdint.h>
+ #include "board.h"
++#include "frozen_frame.inc"
+ #include "assets.h"
+ #include "video.h"
+ #include "cadence.h"
+@@ -91,7 +92,7 @@
+         if (port1 >= 0 && jo_is_input_key_pressed(port1, JO_KEY_C)) system &= ~1u;
+         if (port2 >= 0 && jo_is_input_key_pressed(port2, JO_KEY_C)) system &= ~2u;
+         uint32_t before = jo_get_ticks();
+-        board_step(pad, system);
++        /* Diagnostic frozen completed Board: no CPU/gameplay steps. */
+         uint32_t duration = jo_get_ticks() - before;
+         cn_stats.logic_last_ms = duration;
+         cn_stats.logic_total_ms += duration;
+@@ -165,6 +166,7 @@
+ #endif
+     cn_stats.status = 3;
+     board_reset(program, CN_DEFAULT_DIP);
++    cn_graphics_fixture_apply();
+ #if CN_AUDIO
+     /* Keep Jo's text layer until fallible audio loads are complete. The game
+        renderer takes ownership of NBG0 and cannot display jo_printf errors. */

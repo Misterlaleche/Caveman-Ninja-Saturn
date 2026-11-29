@@ -1,0 +1,223 @@
+{
+  "scope": "Normal development disc from current sources and final72 audio resources; brief manual coin/start boot validation only. Separate from frozen-scene/audio fixtures and from host campaign evidence.",
+  "passed": true,
+  "main_exact_normal_source": {
+    "sha256": "6d13b42a9f6926b17df92aee549f4d0c9993f6c30a3a9ddaeb5406a20d5c482c",
+    "current_repository_matches": true,
+    "compiled_receipt_matches": true
+  },
+  "historical_label": "R06 retained by the unchanged build tool; current development build, not a retail release.",
+  "diagnostic_fixture": false,
+  "frozen_scene": false,
+  "autoplay": false,
+  "benchmark": false,
+  "physical_saturn_tested": false,
+  "expansion_cartridge_required": false,
+  "flags": {
+    "fast_polls": true,
+    "native_blocks": true,
+    "slice_exec": true,
+    "music_buffer_bytes": 262144
+  },
+  "audio": {
+    "resources": 72,
+    "effects": 60,
+    "music": 12,
+    "catalog_sha256": "dff55ffaa93e16bd72522de279b399fa8bfae5f6e510efadb153e28c117ab874",
+    "manifest_sha256": "81d3809984d3b2074f45e5b42fe3a1b3149d56e03368d3781555184bbdb85150",
+    "5A": {
+      "filename": "F5A.PCM",
+      "rate": 16000,
+      "bits": 16,
+      "bytes": 57874,
+      "sha256": "7d9a7fcfe2f9d1d1ffc00741bf1ebc6dab3ba71e0c298b68df715a7bb185ba8c"
+    },
+    "known_pending_control": "0x9D",
+    "unsupported_controls_observed": 1,
+    "last_unsupported": "0x9d",
+    "waveform_recorded": false
+  },
+  "native_acceptance": {
+    "passed": true,
+    "checks": {
+      "process_exited_cleanly": true,
+      "application_running_without_load_error": true,
+      "requested_tick_reached": true,
+      "native_320x240_noninterlaced": true,
+      "video_without_reported_losses": true,
+      "assets_without_reported_losses": true,
+      "stream_cache_without_failures": true,
+      "stream_disc_without_failures": true,
+      "audio_backend_ready": true,
+      "audio_transport_without_losses": true,
+      "audio_commands_have_assets": true,
+      "audio_music_and_effects_exercised": true,
+      "fx_cache_versioned_telemetry": true,
+      "fx_cache_within_main_ram_budget": true,
+      "fx_cache_loaded_without_failures": true,
+      "fx_copied_pool_has_music_reservation": true,
+      "launched_inputs_unchanged": true
+    },
+    "qualifications": {
+      "unsupported_audio_controls": 1,
+      "all_audio_controls_implemented": false
+    }
+  },
+  "final_selector": {
+    "scope": "Read-only decoding of the retained final F5 state using exact ELF symbol extents and board_get_devices layout. No replay or state write.",
+    "state": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/native_run_final/checkpoints/028.mc0",
+      "bytes": 1098336,
+      "sha256": "969ffdd06b83b340a80ae6443cf1b424f6172eb0a0cd91e82e6099be56e388cc"
+    },
+    "elf": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/build/CNINJA_R06.elf",
+      "bytes": 155204,
+      "sha256": "6488e198738358ebee221f0b99d1e18016a1dcc4583a202641655cf24351ac63"
+    },
+    "decoder": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/source/tools/native_state.py",
+      "bytes": 9677,
+      "sha256": "d01f71006cb88fd6e379566b8db8f976ba5d365e2d08b5495309f0d9619c5842"
+    },
+    "board_source": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/source/src/board.c",
+      "bytes": 19950,
+      "sha256": "b1b40d9ac032f104432e46c730a2a6d634994f48253c59a08a274c11fc383373"
+    },
+    "symbol_addresses": {
+      "protection_bank": "0x6033d5f",
+      "protection_ram": "0x6033d68"
+    },
+    "active_bank": 0,
+    "tick": 644,
+    "selector": 0,
+    "selector_hex": "0x00",
+    "round": 1,
+    "attract": 0,
+    "demo": 0
+  },
+  "final_state": {
+    "path": "/tmp/cninja_r06_20261129/r08-development-disc/native_run_final/checkpoints/028.mc0",
+    "bytes": 1098336,
+    "sha256": "969ffdd06b83b340a80ae6443cf1b424f6172eb0a0cd91e82e6099be56e388cc"
+  },
+  "final_f9_screenshot": {
+    "path": "/tmp/cninja_r06_20261129/r08-development-disc/native_run_final/native/snaps/CNINJA_R06-0028.png",
+    "bytes": 20206,
+    "sha256": "59e561858de8b7d7f0268f967cc835712423895483a72f76f94a1c431a8485f2"
+  },
+  "ram_identity_pass": true,
+  "exact_ram_bytes": {
+    "MAIN": 786432,
+    "JO_START": 88,
+    ".text": 89576,
+    ".rodata": 13912
+  },
+  "cache_observed": {
+    "magic": 1128683587,
+    "version": 1,
+    "capacity_bytes": 131072,
+    "current_bytes": 0,
+    "peak_bytes": 16552,
+    "payload_bytes": 0,
+    "peak_payload_bytes": 16544,
+    "allocator_bytes": 0,
+    "peak_allocator_bytes": 8,
+    "cached_assets": 0,
+    "peak_cached_assets": 1,
+    "hits": 0,
+    "misses": 1,
+    "evictions": 1,
+    "loads": 1,
+    "failures": 0,
+    "read_bytes": 16530,
+    "max_asset_bytes": 105288,
+    "music_ring_primed": 1,
+    "prime_failures": 0
+  },
+  "game_controls": "Exactly one manual coin pulse and one manual Start pulse in the accepted run. No direction, attack, jump or autoplay sequence.",
+  "first_boot_note": "The first45s attempt is retained in native_run. It passed16/17 checks; the run ended before manual Start, so music+FX exercise was incomplete. The second60s cold boot passed all17 checks without image/gate changes.",
+  "performance_claim": false,
+  "campaign_claim": false,
+  "artifacts": {
+    "CNINJA_R06.bin": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/build/CNINJA_R06.bin",
+      "bytes": 25989600,
+      "sha256": "82782c864896d4d275121188499a775be842cc4e72d5d7592808ecabdd727faf"
+    },
+    "CNINJA_R06.cue": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/build/CNINJA_R06.cue",
+      "bytes": 73,
+      "sha256": "a668c89ae6fe31be7cd2410a55ff94b9e77cd34e717ef9e2cace4a2342a5a3bc"
+    },
+    "CNINJA_R06.elf": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/build/CNINJA_R06.elf",
+      "bytes": 155204,
+      "sha256": "6488e198738358ebee221f0b99d1e18016a1dcc4583a202641655cf24351ac63"
+    },
+    "CNINJA_R06.raw": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/build/CNINJA_R06.raw",
+      "bytes": 105196,
+      "sha256": "48da169ab684790fb06cd4085fdbb4364c6137d2f12f48d79978336cf585082f"
+    },
+    "CNINJA_R06.map": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/build/CNINJA_R06.map",
+      "bytes": 42144,
+      "sha256": "77e3d99da5d402d6cfdc8bdae1ad8cb8f2c2c3f353ec3c8b292423a53b290162"
+    },
+    "build_receipt.json": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/build/build_receipt.json",
+      "bytes": 120617,
+      "sha256": "62fc39db6d34e9cf0311abc6c5bb4750b51b55b863e11defc0bef0cb4afdf14c"
+    }
+  },
+  "metadata": {
+    "build_acceptance.json": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/build_acceptance.json",
+      "bytes": 2036,
+      "sha256": "f088f8983403168ecb200ada4427918ff74b40f6111b8236e19d375bca064b32"
+    },
+    "provenance_before_build.json": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/provenance_before_build.json",
+      "bytes": 28210,
+      "sha256": "8e9d3b13526e075373d18e29e560b31f1e6db246a0b9871e607ef666e19ee67c"
+    },
+    "execution_provenance_final.json": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/execution_provenance_final.json",
+      "bytes": 1708,
+      "sha256": "3367a5b78031c8ff9bed0990de585bbe748e60b4f00558f5ab6d67ef25a1825e"
+    },
+    "native_command_final.json": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/native_command_final.json",
+      "bytes": 675,
+      "sha256": "0f7c47f92f8b60ac887ceee1b5457c736363013ee07d68a4a461bcad66f50837"
+    },
+    "manual_controls_final.jsonl": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/manual_controls_final.jsonl",
+      "bytes": 578,
+      "sha256": "7562dadda469f5043d49b828530a7ff5130fe7d7276f3d591501916de22d7763"
+    },
+    "native_run_final/report.json": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/native_run_final/report.json",
+      "bytes": 8899,
+      "sha256": "559b44d1dfa87c111b950b8a363ba2c6f6aaa4394f538a9456db41733c6e6b07"
+    },
+    "final_selector.json": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/final_selector.json",
+      "bytes": 1209,
+      "sha256": "68b57fe2e543ead15cb843a6d38cc0ebac698601f0cb5ba25e71be22c44c7265"
+    },
+    "ram_identity.json": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/ram_identity.json",
+      "bytes": 12968,
+      "sha256": "a689e1b55f48127c4ca115be28689cbfd42e154613aa4721e3901798df8ee022"
+    },
+    "reproducible_intermediates_inventory.json": {
+      "path": "/tmp/cninja_r06_20261129/r08-development-disc/reproducible_intermediates_inventory.json",
+      "bytes": 15904,
+      "sha256": "59148289d934145f55da0a6cf7b3d6a0862cba55c8ac568001a4e5353b71b853"
+    }
+  },
+  "reproducible_intermediate_bytes_released": 44818085
+}

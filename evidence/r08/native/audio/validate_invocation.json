@@ -1,0 +1,17 @@
+[
+  "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "/tmp/cninja_r06_20261129/r07-irq-work/tools/audio/validate_cache.py",
+  "--run",
+  "/tmp/cninja_r06_20261129/r08-audio-native-final/native_run",
+  "--state-json",
+  "/tmp/cninja_r06_20261129/r08-audio-native-final/cache_state.json",
+  "--fixture",
+  "/tmp/cninja_r06_20261129/r08-audio-native-final/generated_source/fixture.json",
+  "--assets",
+  "/tmp/cninja_r06_20261129/r07-irq-work/data/audio",
+  "--wav",
+  "/tmp/cninja_r06_20261129/r08-audio-native-final/native_run/native/output.wav",
+  "--output",
+  "/tmp/cninja_r06_20261129/r08-audio-native-final/validation.json",
+  "--payload-music-only"
+]
