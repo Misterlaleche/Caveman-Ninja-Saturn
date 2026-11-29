@@ -1,0 +1,24 @@
+--- src/core/src/m68k/m68k.c
++++ m68k.irq-common.c
+@@ -1016,17 +1016,13 @@
+     cpu->group0_fault = false;
+     cpu->fault_trap_active = false;
+ 
+-    if (cpu->stopped) {
+-        if (check_exceptions && check_interrupts(cpu)) {
+-            cpu->cycles_remaining -= 44;
+-            return false;
+-        }
+-        cpu->cycles_remaining -= 4;
++    if (check_exceptions && cpu->irq_level != 0 && check_interrupts(cpu)) {
++        cpu->cycles_remaining -= 44;
+         return false;
+     }
+ 
+-    if (check_exceptions && check_interrupts(cpu)) {
+-        cpu->cycles_remaining -= 44;
++    if (cpu->stopped) {
++        cpu->cycles_remaining -= 4;
+         return false;
+     }
+ 

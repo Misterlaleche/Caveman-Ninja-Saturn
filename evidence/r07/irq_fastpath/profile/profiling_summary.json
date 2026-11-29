@@ -1,0 +1,561 @@
+{
+  "scope": "Committed R07 baseline with production slices, native blocks and fast polls, ordinary inputs and instrumentation in copies.",
+  "baseline_local_commit": "e62c1c0829e5dcc6f2ecf7ec25b5207f5b007e1c",
+  "baseline_public_commit": "bedc3c7e21856e8b3f6f6d43becad36cde574381",
+  "baseline_tree": "d2070aa6523b2e44391fac1dba5b51d8fcab85c7",
+  "source_sha256": {
+    "src/board.c": "b1b40d9ac032f104432e46c730a2a6d634994f48253c59a08a274c11fc383373",
+    "src/core/src/m68k/m68k.c": "89b2ceb7d8671a7e95c618a836839ba628b92d64d79e97fd704bc8604e714289",
+    "tools/host_runner.c": "728be8f7916587449f2969b9919da389c7922165e02af5d79eae98e5f63fefc0",
+    "data/regions/maincpu.bin": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+    "evidence/r06/phases/campaign_round3_pads.bin": "e700957c06c9f5f3f3ae64175ed8f436958cb6c029a9b8bc3842981815c28fd0"
+  },
+  "diagnostic_sha256": {
+    "profile_driver.c": "3d319ebb43ad422fafc5cbb535839e474549ac82b3c51901fd7e0ca087ee7f4e",
+    "m68k_profile.diff": "cb3c6c28814f7efed069e732dcffcbd52906928e4d40e0a3459ccabfa58770a9",
+    "m68k_irq_zero.diff": "a4f1920e6eb29fde0f65945d59116bb7411cccd21079128ff5205d9ae12caa77",
+    "m68k_irq_masked_trial.diff": "739996a195d85f9c0aa544e1c4c3eecfec12d65c4b205bb400ec327d6bd2e542",
+    "m68k_irq_common_trial.diff": "0a9886abff01cbe6d53e05ddb3daa5263926880809d5dbae7e4d4d1aee7ea04b",
+    "relink.py": "13d0e9a8321bbe6dede982429f741e26c77549866b280143d0f0c95f3ffc4881",
+    "baseline_prepare_sh2.s": "363ff42a760735ed735c0c0624e702e98d07e3a861e71082e75681b8d0f9606c",
+    "zero_prepare_sh2.s": "d70a14b982399cce27b5164192b9a16fa9cf3eb001df8381be9f945d9313054b",
+    "zero_common_prepare_sh2.s": "849c72753924e1c283bb0188ed1cf934d56619c13de6d42f478cf1cb87fbaf35",
+    "masked_prepare_sh2.s": "a1b70a124742bc50918da044435d8444f4c6a1b2d7fdd60103bf26c0c6de9107"
+  },
+  "native_build_receipt_sha256": "a8c8be8be21ccc736283998fd766f63ed6171c51a97f88c124346bbeef50405d",
+  "zero_only_source_sha256": "ef49daa3200a925947f0017f70027909116031ffef94922c45eec86dd2a51fbb",
+  "compiler": "Jo Engine 2026.3 sh-none-elf GCC 8.2.0, -m2 -mb -O2 -flto using recovered R07 diagnostic objects",
+  "emitted_sliced_unstopped_instruction_path": {
+    "range": "From just after a rejected native-fusion callback through the branch to observer setup.",
+    "baseline": {
+      "irq_zero": 38,
+      "irq_nonzero_masked": 48,
+      "secondary_stack_save_restore_pairs": 5
+    },
+    "zero_only": {
+      "irq_zero": 18,
+      "irq_nonzero_masked": 54,
+      "secondary_stack_save_restore_pairs_irq_zero": 0
+    },
+    "inline_mask_trial": {
+      "irq_zero": 19,
+      "irq_nonzero_masked": 27
+    },
+    "caveat": "Static SH-2 emitted instruction counts including delay slots, before linker relaxation, rather than cycles or emulator FPS."
+  },
+  "windows": {
+    "campaign_40000_42000": {
+      "begin_completed_tick": 40000,
+      "end_completed_tick": 42000,
+      "instructions": 13871178,
+      "prepares": 13878176,
+      "stopped": 0,
+      "pc_outside": 0,
+      "fetches": 13753837,
+      "fetch_slow_required": 0,
+      "irq_zero": 12785840,
+      "irq_taken": 6998,
+      "irq_nonzero_masked": 1085338,
+      "irq_zero_percent": 92.12911,
+      "irq_nonzero_masked_percent": 7.820466,
+      "irq_taken_percent": 0.050424,
+      "static_instructions_saved_per_prepare_zero_only": 17.956594,
+      "static_instructions_saved_per_prepare_inline_mask_vs_zero_only": 1.190235,
+      "top_pcs": [
+        [
+          "001148",
+          "0679",
+          385238
+        ],
+        [
+          "001150",
+          "08b9",
+          385238
+        ],
+        [
+          "001158",
+          "67ee",
+          385238
+        ],
+        [
+          "025d6c",
+          "14c1",
+          104917
+        ],
+        [
+          "025d6e",
+          "4841",
+          104917
+        ],
+        [
+          "025d70",
+          "16c1",
+          104917
+        ],
+        [
+          "025d72",
+          "5300",
+          104917
+        ],
+        [
+          "025d74",
+          "66ae",
+          104917
+        ],
+        [
+          "00115c",
+          "0679",
+          100413
+        ],
+        [
+          "001164",
+          "0839",
+          100413
+        ],
+        [
+          "00116c",
+          "66ee",
+          100413
+        ],
+        [
+          "011e44",
+          "0811",
+          75640
+        ],
+        [
+          "011e48",
+          "6732",
+          75640
+        ],
+        [
+          "011e7c",
+          "43e9",
+          75640
+        ],
+        [
+          "011e80",
+          "51ca",
+          75640
+        ],
+        [
+          "000484",
+          "22bc",
+          66037
+        ],
+        [
+          "00048a",
+          "d3fc",
+          66037
+        ],
+        [
+          "000490",
+          "b3fc",
+          66037
+        ],
+        [
+          "000496",
+          "66ec",
+          66037
+        ],
+        [
+          "00044e",
+          "22d8",
+          65574
+        ],
+        [
+          "000450",
+          "2009",
+          65574
+        ],
+        [
+          "000452",
+          "0280",
+          65574
+        ],
+        [
+          "000458",
+          "6600",
+          65574
+        ],
+        [
+          "000462",
+          "51c9",
+          65574
+        ],
+        [
+          "03366c",
+          "0810",
+          62000
+        ],
+        [
+          "033670",
+          "6700",
+          62000
+        ],
+        [
+          "03369e",
+          "d1fc",
+          62000
+        ],
+        [
+          "0336a4",
+          "51c8",
+          62000
+        ],
+        [
+          "00315a",
+          "7000",
+          53242
+        ],
+        [
+          "00315c",
+          "101b",
+          53242
+        ]
+      ],
+      "raw_counts": "campaign_40000_42000.tsv"
+    },
+    "campaign_600_1200": {
+      "begin_completed_tick": 600,
+      "end_completed_tick": 1200,
+      "instructions": 3993952,
+      "prepares": 3996352,
+      "stopped": 0,
+      "pc_outside": 0,
+      "fetches": 4021978,
+      "fetch_slow_required": 0,
+      "irq_zero": 3657032,
+      "irq_taken": 2400,
+      "irq_nonzero_masked": 336920,
+      "irq_zero_percent": 91.509256,
+      "irq_nonzero_masked_percent": 8.430689,
+      "irq_taken_percent": 0.060055,
+      "static_instructions_saved_per_prepare_zero_only": 17.79601,
+      "static_instructions_saved_per_prepare_inline_mask_vs_zero_only": 1.361193,
+      "top_pcs": [
+        [
+          "001148",
+          "0679",
+          135467
+        ],
+        [
+          "001150",
+          "08b9",
+          135467
+        ],
+        [
+          "001158",
+          "67ee",
+          135467
+        ],
+        [
+          "00115c",
+          "0679",
+          32480
+        ],
+        [
+          "001164",
+          "0839",
+          32480
+        ],
+        [
+          "00116c",
+          "66ee",
+          32480
+        ],
+        [
+          "025d6c",
+          "14c1",
+          31659
+        ],
+        [
+          "025d6e",
+          "4841",
+          31659
+        ],
+        [
+          "025d70",
+          "16c1",
+          31659
+        ],
+        [
+          "025d72",
+          "5300",
+          31659
+        ],
+        [
+          "025d74",
+          "66ae",
+          31659
+        ],
+        [
+          "000484",
+          "22bc",
+          21439
+        ],
+        [
+          "00048a",
+          "d3fc",
+          21439
+        ],
+        [
+          "000490",
+          "b3fc",
+          21439
+        ],
+        [
+          "000496",
+          "66ec",
+          21439
+        ],
+        [
+          "011e44",
+          "0811",
+          19210
+        ],
+        [
+          "011e48",
+          "6732",
+          19210
+        ],
+        [
+          "011e7c",
+          "43e9",
+          19210
+        ],
+        [
+          "011e80",
+          "51ca",
+          19210
+        ],
+        [
+          "03366c",
+          "0810",
+          18600
+        ],
+        [
+          "033670",
+          "6700",
+          18600
+        ],
+        [
+          "03369e",
+          "d1fc",
+          18600
+        ],
+        [
+          "0336a4",
+          "51c8",
+          18600
+        ],
+        [
+          "00315a",
+          "7000",
+          15040
+        ],
+        [
+          "00315c",
+          "101b",
+          15040
+        ],
+        [
+          "00315e",
+          "e588",
+          15040
+        ],
+        [
+          "003160",
+          "41fa",
+          15040
+        ],
+        [
+          "003164",
+          "4e71",
+          15040
+        ],
+        [
+          "003166",
+          "2070",
+          15040
+        ],
+        [
+          "00316a",
+          "0810",
+          15040
+        ]
+      ],
+      "raw_counts": "campaign_600_1200.tsv"
+    },
+    "play-v1_600_1200": {
+      "begin_completed_tick": 600,
+      "end_completed_tick": 1200,
+      "instructions": 3905117,
+      "prepares": 3907517,
+      "stopped": 0,
+      "pc_outside": 0,
+      "fetches": 3970950,
+      "fetch_slow_required": 0,
+      "irq_zero": 3568246,
+      "irq_taken": 2400,
+      "irq_nonzero_masked": 336871,
+      "irq_zero_percent": 91.317479,
+      "irq_nonzero_masked_percent": 8.621101,
+      "irq_taken_percent": 0.06142,
+      "static_instructions_saved_per_prepare_zero_only": 17.74623,
+      "static_instructions_saved_per_prepare_inline_mask_vs_zero_only": 1.414523,
+      "top_pcs": [
+        [
+          "001148",
+          "0679",
+          138619
+        ],
+        [
+          "001150",
+          "08b9",
+          138619
+        ],
+        [
+          "001158",
+          "67ee",
+          138619
+        ],
+        [
+          "001164",
+          "0839",
+          32464
+        ],
+        [
+          "00116c",
+          "66ee",
+          32464
+        ],
+        [
+          "00115c",
+          "0679",
+          32463
+        ],
+        [
+          "025d6c",
+          "14c1",
+          31741
+        ],
+        [
+          "025d6e",
+          "4841",
+          31741
+        ],
+        [
+          "025d70",
+          "16c1",
+          31741
+        ],
+        [
+          "025d72",
+          "5300",
+          31741
+        ],
+        [
+          "025d74",
+          "66ae",
+          31741
+        ],
+        [
+          "000484",
+          "22bc",
+          21627
+        ],
+        [
+          "00048a",
+          "d3fc",
+          21627
+        ],
+        [
+          "000490",
+          "b3fc",
+          21627
+        ],
+        [
+          "000496",
+          "66ec",
+          21627
+        ],
+        [
+          "011e44",
+          "0811",
+          19540
+        ],
+        [
+          "011e48",
+          "6732",
+          19540
+        ],
+        [
+          "011e7c",
+          "43e9",
+          19540
+        ],
+        [
+          "011e80",
+          "51ca",
+          19540
+        ],
+        [
+          "03366c",
+          "0810",
+          18600
+        ],
+        [
+          "033670",
+          "6700",
+          18600
+        ],
+        [
+          "03369e",
+          "d1fc",
+          18600
+        ],
+        [
+          "0336a4",
+          "51c8",
+          18600
+        ],
+        [
+          "00315a",
+          "7000",
+          15103
+        ],
+        [
+          "00315c",
+          "101b",
+          15103
+        ],
+        [
+          "00315e",
+          "e588",
+          15103
+        ],
+        [
+          "003160",
+          "41fa",
+          15103
+        ],
+        [
+          "003164",
+          "4e71",
+          15103
+        ],
+        [
+          "003166",
+          "2070",
+          15103
+        ],
+        [
+          "00316a",
+          "0810",
+          15103
+        ]
+      ],
+      "raw_counts": "play-v1_600_1200.tsv"
+    }
+  }
+}

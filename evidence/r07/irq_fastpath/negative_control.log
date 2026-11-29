@@ -1,0 +1,1 @@
+FAIL IRQ costs 44 cycles, an idle STOP or NOP costs 4 (level and mask matrix, route 0, checkpoint 1), PC=000402 SR=0015 IPL=1 remaining=-4

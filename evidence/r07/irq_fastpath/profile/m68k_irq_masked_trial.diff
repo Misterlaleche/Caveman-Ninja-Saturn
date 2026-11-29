@@ -1,0 +1,94 @@
+--- src/core/src/m68k/m68k.c
++++ m68k.irq-masked.c
+@@ -920,52 +920,52 @@
+     cpu->irq_level = level;
+ }
+ 
+-static bool check_interrupts(M68kCpu* cpu) {
+-    if (cpu->irq_level == 0) return false;
++static __attribute__((noinline)) void service_interrupt(M68kCpu* cpu, int serviced_level) {
++    int vector;
+ 
+-    int current_level = (cpu->sr >> 8) & 0x7;
+-
+-    /* Levels 1-6 are level-sensitive against the SR mask.  Level 7 is
+-     * edge-sensitive: only a latched transition to 7 is serviced. */
+-    bool take = (cpu->irq_level == 7) ? cpu->nmi_pending : (cpu->irq_level > current_level);
+-
+-    if (take) {
+-        int serviced_level = cpu->irq_level;
+-        int vector;
+-
+-        /* The acknowledge bus cycle drives FC = 7 on real hardware, for
+-         * vectored and autovectored responses alike. */
+-        if (cpu->fc_cb) {
+-            cpu->fc_cb(cpu, M68K_FC_INT_ACK);
+-        }
++    /* The acknowledge bus cycle drives FC = 7 on real hardware, for
++     * vectored and autovectored responses alike. */
++    if (cpu->fc_cb) {
++        cpu->fc_cb(cpu, M68K_FC_INT_ACK);
++    }
+ 
+-        if (cpu->int_ack) {
+-            int ack = cpu->int_ack(cpu, serviced_level);
+-            if (ack == (int)M68K_INT_ACK_AUTOVECTOR) {
+-                vector = 24 + serviced_level;
+-            } else if (ack == (int)M68K_INT_ACK_SPURIOUS) {
+-                vector = 24;
+-            } else {
+-                vector = ack & 0xFF;
+-            }
+-        } else {
++    if (cpu->int_ack) {
++        int ack = cpu->int_ack(cpu, serviced_level);
++        if (ack == (int)M68K_INT_ACK_AUTOVECTOR) {
+             vector = 24 + serviced_level;
++        } else if (ack == (int)M68K_INT_ACK_SPURIOUS) {
++            vector = 24;
++        } else {
++            vector = ack & 0xFF;
+         }
++    } else {
++        vector = 24 + serviced_level;
++    }
+ 
+-        m68k_exception(cpu, vector);
+-        cpu->sr &= ~0x0700;
+-        cpu->sr |= (serviced_level << 8);
+-        cpu->nmi_pending = false;
+-        /* Without an INT ACK callback the request clears automatically.
+-         * With one installed the line is level-held by the host. */
+-        if (!cpu->int_ack) {
+-            cpu->irq_level = 0;
+-        }
+-        cpu->stopped = false;
++    m68k_exception(cpu, vector);
++    cpu->sr &= ~0x0700;
++    cpu->sr |= (serviced_level << 8);
++    cpu->nmi_pending = false;
++    /* Without an INT ACK callback the request clears automatically.
++     * With one installed the line is level-held by the host. */
++    if (!cpu->int_ack) {
++        cpu->irq_level = 0;
++    }
++    cpu->stopped = false;
++}
+ 
+-        return true;
++M68K_STEP_INLINE bool check_interrupts(M68kCpu* cpu) {
++    int level = cpu->irq_level;
++    if (level == 0) return false;
++
++    /* Levels 1-6 are level-sensitive against the SR mask.  Level 7 is
++     * edge-sensitive: only a latched transition to 7 is serviced. */
++    if (level == 7 ? !cpu->nmi_pending : level <= ((cpu->sr >> 8) & 7)) {
++        return false;
+     }
+-    return false;
++
++    service_interrupt(cpu, level);
++    return true;
+ }
+ 
+ /* 68000 base cycle cost for ALU-class instructions (ADD, SUB, CMP, AND, OR, EOR,

@@ -53,6 +53,8 @@ test-r07:
 	mkdir -p $(BUILD)/tests
 	$(CC) -std=c11 -O2 -Wall -Wextra -Werror -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_object_scan.c src/board.c src/core/src/m68k/*.c -o $(BUILD)/tests/native_object_scan
 	$(BUILD)/tests/native_object_scan
+	$(CC) -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -I src tests/test_irq_execution.c src/core/src/m68k/*.c -o $(BUILD)/tests/irq_execution
+	$(BUILD)/tests/irq_execution
 	$(PYTHON) -m unittest discover -s tests -p 'test_native_counters.py' -v
 
 host:

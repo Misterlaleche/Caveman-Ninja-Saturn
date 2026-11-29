@@ -1016,8 +1016,10 @@ M68K_STEP_INLINE bool m68k_prepare_step(M68kCpu* cpu, bool check_exceptions, boo
     cpu->group0_fault = false;
     cpu->fault_trap_active = false;
 
+    /* The helper has no side effects at level zero. Keep that common case
+     * in the caller, after any slice callback and at every step boundary. */
     if (cpu->stopped) {
-        if (check_exceptions && check_interrupts(cpu)) {
+        if (check_exceptions && cpu->irq_level != 0 && check_interrupts(cpu)) {
             cpu->cycles_remaining -= 44;
             return false;
         }
@@ -1025,7 +1027,7 @@ M68K_STEP_INLINE bool m68k_prepare_step(M68kCpu* cpu, bool check_exceptions, boo
         return false;
     }
 
-    if (check_exceptions && check_interrupts(cpu)) {
+    if (check_exceptions && cpu->irq_level != 0 && check_interrupts(cpu)) {
         cpu->cycles_remaining -= 44;
         return false;
     }

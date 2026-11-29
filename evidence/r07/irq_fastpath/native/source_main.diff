@@ -1,0 +1,99 @@
+--- retail/src/main.c
++++ diagnostic/src/main.c
+@@ -77,6 +77,79 @@
+     return value;
+ }
+ 
++
++/* DIAGNOSTIC ONLY: immutable completed-tick timing and state checkpoints. */
++typedef struct {
++    uint32_t valid, tick, logic_total_ms, video_total_ms, elapsed_ms;
++    uint32_t state_fnv32, pc, cycles_remaining, pad, system, capture_cost_ms;
++} CnBenchmarkRecord;
++volatile CnBenchmarkRecord cn_benchmark_records[2];
++static unsigned cn_benchmark_digest(void)
++{
++    BoardDevices devices;board_get_devices(&devices);
++    uint32_t h=2166136261u;
++#define HASH(v) do{uint32_t n=(uint32_t)(v);for(unsigned b=0;b<4;b++){h^=(n>>(24-8*b))&255u;h*=16777619u;}}while(0)
++    for(unsigned i=0;i<8;i++){HASH(cpu.d_regs[i].l);HASH(cpu.a_regs[i].l);}
++    HASH(cpu.pc);HASH(cpu.ppc);HASH(cpu.sr);HASH(cpu.ir);HASH(cpu.usp);HASH(cpu.ssp);
++    HASH(cpu.irq_level);HASH(cpu.nmi_pending);HASH(cpu.stopped);HASH(cpu.trace_pending);
++    HASH(cpu.exception_thrown);HASH(cpu.exception_depth);HASH(cpu.in_address_error);
++    HASH(cpu.memory_callback_state);HASH(cpu.in_bus_error);HASH(cpu.fault_address);
++    HASH(cpu.fault_pc);HASH(cpu.fault_ir);HASH(cpu.fault_ssw);HASH(cpu.fault_program_access);
++    HASH(cpu.fault_valid);HASH(cpu.fault_pc_valid);HASH(cpu.fault_bus_word);
++    HASH(cpu.fault_bus_word_valid);HASH(cpu.operand_program_space);HASH(cpu.group0_fault);
++    HASH(cpu.fault_trap_active);HASH(cpu.model);HASH(cpu.vbr);HASH(cpu.sfc);HASH(cpu.dfc);
++    HASH(cpu.target_cycles);HASH(cpu.cycles_remaining);
++    HASH(board.ticks);HASH(board.dmas);HASH(board.wait_pc);HASH(board.pad);HASH(board.system);HASH(board.dip);
++    HASH(board.sound_count);for(unsigned i=0;i<32;i++)HASH(board.sounds[i]);
++    for(unsigned i=0;i<2;i++)for(unsigned j=0;j<8;j++)HASH(board.ctrl[i][j]);
++    for(unsigned i=0;i<4;i++)for(unsigned j=0;j<2048;j++)HASH(board.map[i][j]);
++    for(unsigned i=0;i<4;i++)for(unsigned j=0;j<1024;j++)HASH(board.row[i][j]);
++    for(unsigned i=0;i<4096;i++)HASH(board.pal[i]);
++    for(unsigned i=0;i<8192;i++)HASH(board.ram[i]);
++    for(unsigned i=0;i<1024;i++){HASH(board.sprites[i]);HASH(board.display[i]);}
++    for(unsigned i=0;i<2;i++)for(unsigned j=0;j<128;j++)HASH(devices.ram[i][j]);
++    HASH(devices.xor_value);HASH(devices.nand_value);HASH(devices.bank);
++    HASH(devices.latch_address);HASH(devices.latch_data);HASH(devices.latch_valid);
++    HASH(devices.raster_line);HASH(devices.irq_control);HASH(devices.raster_pending);
++    HASH(devices.vblank_pending);HASH(devices.in_vblank);HASH(devices.line_active);HASH(devices.line_start_cycles);
++#undef HASH
++    return h;
++}
++static void cn_benchmark_inputs(unsigned frame,int play,unsigned short *pad,unsigned short *system)
++{
++    *pad=0xffff;*system=0xfff7;
++    if(!play)return;
++    if(frame>=300 && frame<305)*system&=~1u;
++    if(frame>=360 && frame<365)*pad&=~128u;
++    if(frame>=480 && frame<1500){
++        *pad&=~8u;
++        if(frame%20<10)*pad&=~16u;
++        if(frame%120>=80 && frame%120<90)*pad&=~32u;
++    }
++}
++static void cn_benchmark_capture(void)
++{
++    unsigned slot;
++    if (board.ticks == 600u) slot = 0;
++    else if (board.ticks == 1200u) slot = 1;
++    else return;
++    volatile CnBenchmarkRecord *record = &cn_benchmark_records[slot];
++    if (record->valid) return;
++    uint32_t before = jo_get_ticks();
++    record->tick = board.ticks;
++    record->logic_total_ms = cn_stats.logic_total_ms;
++    record->video_total_ms = cn_stats.video_total_ms;
++    record->elapsed_ms = cn_stats.elapsed_ms;
++    record->pc = cpu.pc;
++    record->cycles_remaining = (uint32_t)cpu.cycles_remaining;
++    record->pad = board.pad;
++    record->system = board.system;
++    record->state_fnv32 = cn_benchmark_digest();
++    record->capture_cost_ms = jo_get_ticks() - before;
++    /* Publish last. Native F5 can interrupt anywhere; readers require magic. */
++    record->valid = 0x434e4231u;
++}
++
+ static void frame(void)
+ {
+     uint32_t now = jo_get_ticks();
+@@ -90,6 +163,8 @@
+         uint16_t system = 0xffffu;
+         if (port1 >= 0 && jo_is_input_key_pressed(port1, JO_KEY_C)) system &= ~1u;
+         if (port2 >= 0 && jo_is_input_key_pressed(port2, JO_KEY_C)) system &= ~2u;
++        /* DIAGNOSTIC ONLY: the host play-v1 schedule, indexed by completed ticks. */
++        cn_benchmark_inputs(board.ticks, 1, &pad, &system);
+         uint32_t before = jo_get_ticks();
+         board_step(pad, system);
+         uint32_t duration = jo_get_ticks() - before;
+@@ -119,6 +194,7 @@
+     cn_stats.vblanks = jo_core_get_vblank_count();
+     cn_stats.elapsed_ms = jo_get_ticks() - start_ms;
+     cn_stats.missed_slots = cadence.missed;
++    cn_benchmark_capture();
+     if ((cn_stats.callbacks & 255u) == 0) sample_memory();
+ }
+ 

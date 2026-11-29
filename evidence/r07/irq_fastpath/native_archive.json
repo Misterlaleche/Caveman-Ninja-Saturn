@@ -1,0 +1,26 @@
+{
+  "filename": "Caveman_Ninja_R07_IRQ_Evidencia_Nativa_20261129.zip",
+  "bytes": 33106268,
+  "sha256": "bf991b2031911fff8b85d1ff94f644bddee6447edd3afe2cbfb68617cbd383e9",
+  "members": 243,
+  "manifest_entries": 242,
+  "private": true,
+  "diagnostic_only": true,
+  "candidate_only": true,
+  "baseline_archive": {
+    "filename": "Caveman_Ninja_R07_Evidencia_Nativa_20261129.zip",
+    "bytes": 62332987,
+    "sha256": "24468bec562496d9d7fa85ab83d2cb6075ca76f042b197d2d4a33b76454eb841"
+  },
+  "verified": [
+    "Every ZIP CRC and manifest size/SHA256",
+    "Candidate BIN/CUE, ELF/RAW/MAP and final native state against receipts",
+    "Archived baseline reports against previous archive",
+    "Original ISO reconstructed byte-for-byte from BIN"
+  ],
+  "omitted": [
+    "duplicate ISO, CD staging, compiled objects",
+    "BIOS, SDK, emulator runtime",
+    "full source repository and duplicated baseline binaries"
+  ]
+}

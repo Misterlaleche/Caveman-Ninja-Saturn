@@ -1,0 +1,25 @@
+{
+  "command": "make test test-fast test-native test-r04 test-r05 test-r06 test-r07 BUILD=/tmp/cninja_r06_20261129/checks-r07-irq/regression",
+  "exit_code": 0,
+  "python": {
+    "discovered": 138,
+    "passed": 137,
+    "skipped": 1,
+    "skip": "test_real_superset_records_66ff_instruction_length_mismatch requires CN_GHIDRA_DIR and CN_GHIDRA_JDK"
+  },
+  "new_irq_fixture": {
+    "checks": 49347,
+    "checkpoints": 5205,
+    "failures": 0,
+    "stream_bytes": 44846172,
+    "stream_sha256": "3f6528407d41d4097700b961c596347f11995dd1ab14345d756a8cfe9597cf46"
+  },
+  "source_sha256": {
+    "src/core/src/m68k/m68k.c": "2dbc31d546c062efc804553ca332d9091d6588acd8ff55c16067468ced7f9f35",
+    "tests/test_irq_execution.c": "22386b1700e0c7e07c42e97931b35cf84180fa8c85163710211ee67c7ac0c5d3",
+    "Makefile": "ae60f79a81ce1eb2d7f570dc4d1616d839899cb75d17f55e048e22f6852f9815",
+    "evidence/r07/irq_fastpath/verify_irq.py": "23188ee3a0a62953ae35688037b7e026f85a25dee03bc744243547e7a306ca24"
+  },
+  "log_sha256": "4d56eb0dadf99cef513ac8b03ffd372e1f933379ec7124be8eb5a1bc9b617bab",
+  "full_campaign_verified": false
+}

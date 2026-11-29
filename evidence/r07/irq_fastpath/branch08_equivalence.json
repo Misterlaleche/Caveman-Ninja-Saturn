@@ -1,0 +1,83 @@
+{
+  "scope": "Every completed tick from reset with fixed pad/system words; no saved-state or selector setup",
+  "rom_sha256": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+  "tape_sha256": "cc39d793106d8a5bfb249b1ea8e6c2784d6c041eb3da9e84a5b567e637e28d73",
+  "ticks": 23000,
+  "serialization": "Native host ABI CPU prefix through cycles_remaining with nonsemantic jmp_buf zeroed, complete Board, complete BoardDevices",
+  "sources": {
+    "baseline": {
+      "assets.c": "e5cf5a4c314ff1c5e37f6491b9ff959757fad77389cb9007b13d6f595f056c92",
+      "assets.h": "215ae37f06dc4cdc6d5fdec6507e1895ff9d47b163d74e0506c0b935fe356d02",
+      "board.c": "1c296068ba61868953ed0ee4720285dde072d754b219baedd3b62dae95a5ec8f",
+      "board.h": "0d9c98cd4a0313bcc4611cb2f9e633e67f4d1de8bf5950812fd6f784bdeaf937",
+      "cadence.h": "dc36d1e98ca7f8a332ab1f76e1f1b6997251d3781d6fea6aa3960dbc61743f0f",
+      "core/LICENSE": "dc49155c3d9e9284a51a392dbb130a66d873fe2279c870cce3311c16a8b34330",
+      "core/include/m68k.h": "7cfa9b375263cb2bcbf78e884bf34527eb9caf642c0faaf767c74b33659c1c94",
+      "core/src/m68k/m68k.c": "89b2ceb7d8671a7e95c618a836839ba628b92d64d79e97fd704bc8604e714289",
+      "core/src/m68k/m68k_internal.h": "90be1b52d99224cbbfd16d33645696758198d3fe0c45e3bc6dba1b1365f5ffd8",
+      "core/src/m68k/ops_arith.c": "0a331a6e6fc3778be6ad689f822c0d54420663c693989d37afa3d5cb3404e99e",
+      "core/src/m68k/ops_bit.c": "7a0cf826822a9f51727ec4c4660b4f68189c5fbe57c0a7a635896eb3103b33ee",
+      "core/src/m68k/ops_control.c": "dfc5efb985ef22d0ef07a645660ee9e4518f84e18eb71df7cf89d384379cbff2",
+      "core/src/m68k/ops_logic.c": "1912091e26208ae7fd2151dc24934093f8f2af79fc534a09fd3905aafdecc0bd",
+      "core/src/m68k/ops_move.c": "e36c29f4051de06154103dc36c4b1b8b07cad060b3a53d8de4c13b38a7be73f0",
+      "deco104_table.inc": "e2a5ed57f03451d14fc69f5164a357db9c9c067b27c79edaf5a7b72374aa4805",
+      "disc.c": "78f187415e5fb5770f21e87cc298a0088487d3b99a01b0e81900aff596ef4151",
+      "disc.h": "a82b79b1b51558aa8f6d629cb1e9a8bf103412c5e6d458087aff41c8a1dcd312",
+      "main.c": "6d13b42a9f6926b17df92aee549f4d0c9993f6c30a3a9ddaeb5406a20d5c482c",
+      "native_sort.inc": "9183516f74d9c861e9a5ee8a9d665b2d5572ff80634d052214c093cfe6b329e6",
+      "native_stage.inc": "d3bcb91a15e1b1a4efa19a75bb573f3a7c59e971b3ec5773f6e0643fa57ec708",
+      "sound.c": "360a8af7cd985ca1b65038e3b2aece97f2fa70fdaf811e9a789b61220a28a9c7",
+      "sound.h": "1034883947552e55b0694871da28f804b0de178aea8d7e0d089bbe01d1609830",
+      "video.c": "bee3bf3fc12408dc4ac62b12f730d2ef9796cfbbd5b565dc8e1c9938057879b3",
+      "video.h": "96bee36d2be9d175296c1291c0583511558fe71723ea17649bbbfe6b3e95d029"
+    },
+    "current": {
+      "assets.c": "e5cf5a4c314ff1c5e37f6491b9ff959757fad77389cb9007b13d6f595f056c92",
+      "assets.h": "215ae37f06dc4cdc6d5fdec6507e1895ff9d47b163d74e0506c0b935fe356d02",
+      "board.c": "b1b40d9ac032f104432e46c730a2a6d634994f48253c59a08a274c11fc383373",
+      "board.h": "fa329770e3ae5f171c997ebb18c9382c41f3c71356fabede5cce9d324db6d603",
+      "cadence.h": "dc36d1e98ca7f8a332ab1f76e1f1b6997251d3781d6fea6aa3960dbc61743f0f",
+      "core/LICENSE": "dc49155c3d9e9284a51a392dbb130a66d873fe2279c870cce3311c16a8b34330",
+      "core/include/m68k.h": "7cfa9b375263cb2bcbf78e884bf34527eb9caf642c0faaf767c74b33659c1c94",
+      "core/src/m68k/m68k.c": "2dbc31d546c062efc804553ca332d9091d6588acd8ff55c16067468ced7f9f35",
+      "core/src/m68k/m68k_internal.h": "90be1b52d99224cbbfd16d33645696758198d3fe0c45e3bc6dba1b1365f5ffd8",
+      "core/src/m68k/ops_arith.c": "0a331a6e6fc3778be6ad689f822c0d54420663c693989d37afa3d5cb3404e99e",
+      "core/src/m68k/ops_bit.c": "7a0cf826822a9f51727ec4c4660b4f68189c5fbe57c0a7a635896eb3103b33ee",
+      "core/src/m68k/ops_control.c": "dfc5efb985ef22d0ef07a645660ee9e4518f84e18eb71df7cf89d384379cbff2",
+      "core/src/m68k/ops_logic.c": "1912091e26208ae7fd2151dc24934093f8f2af79fc534a09fd3905aafdecc0bd",
+      "core/src/m68k/ops_move.c": "e36c29f4051de06154103dc36c4b1b8b07cad060b3a53d8de4c13b38a7be73f0",
+      "deco104_table.inc": "e2a5ed57f03451d14fc69f5164a357db9c9c067b27c79edaf5a7b72374aa4805",
+      "disc.c": "78f187415e5fb5770f21e87cc298a0088487d3b99a01b0e81900aff596ef4151",
+      "disc.h": "a82b79b1b51558aa8f6d629cb1e9a8bf103412c5e6d458087aff41c8a1dcd312",
+      "main.c": "6d13b42a9f6926b17df92aee549f4d0c9993f6c30a3a9ddaeb5406a20d5c482c",
+      "native_object_scan.inc": "ce80cbb4136e2812045138b87372bb3a5be19b852d7c76fbe20dbfc92bb4cd64",
+      "native_sort.inc": "9183516f74d9c861e9a5ee8a9d665b2d5572ff80634d052214c093cfe6b329e6",
+      "native_sprite.inc": "788e313d3276a51f729a887ff832de6cd1369a704ab7526151c10ddb0c028bb2",
+      "native_stage.inc": "d3bcb91a15e1b1a4efa19a75bb573f3a7c59e971b3ec5773f6e0643fa57ec708",
+      "sound.c": "731a915dd0b2c571e60bc6d4c0e5528d8c80001dcda5bb1e92758647bde2ed5e",
+      "sound.h": "4da894c8e7b5a43f8407b3287cc1dc7d658d86f7504b4087199d344887864a69",
+      "video.c": "bee3bf3fc12408dc4ac62b12f730d2ef9796cfbbd5b565dc8e1c9938057879b3",
+      "video.h": "96bee36d2be9d175296c1291c0583511558fe71723ea17649bbbfe6b3e95d029"
+    }
+  },
+  "streams": {
+    "r05_generic": {
+      "bytes": 1247612000,
+      "sha256": "d3db5db028ff3483415fb1a966433ab12e916251770fab4184a81e34f4fbe97e"
+    },
+    "r05_observed": {
+      "bytes": 1247612000,
+      "sha256": "d3db5db028ff3483415fb1a966433ab12e916251770fab4184a81e34f4fbe97e"
+    },
+    "current_native": {
+      "bytes": 1247612000,
+      "sha256": "d3db5db028ff3483415fb1a966433ab12e916251770fab4184a81e34f4fbe97e"
+    }
+  },
+  "verifier_sha256": {
+    "fixed_replay.c": "ca4c811cfb237d6e5e6215bb899445115d980d3aa60011430cdb9715d79a4eef",
+    "snapshot.inc": "af2ff69dc8d4e200832a4482e6992a505d3dcd37fa4c33c06b2834a3615fbdf1",
+    "verify_tape.py": "81b07b96507176f61879394b79f72e1e4666b6e551e687dc0089ef40ea9eb0a5"
+  },
+  "equal": true
+}

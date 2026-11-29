@@ -1,0 +1,126 @@
+{
+  "date": "2026-11-29",
+  "base_public_commit": "bedc3c7e21856e8b3f6f6d43becad36cde574381",
+  "implementation_local_commit": "fea88da04eccbc8fe3ecdb14bed45288f1c3eb3a",
+  "scope": "One diagnostic run per revision, exact play-v1 ticks600..1200 in Mednafen1.32.1 using emulated Saturn clock. Current changes only the per-step zero IRQ guard.",
+  "physical_saturn_tested": false,
+  "full_campaign_verified": false,
+  "diagnostic_only": true,
+  "matched_inputs": {
+    "compiler_sha256": true,
+    "disc_inputs_sha256": true,
+    "effective_sdk_inputs_sha256": true,
+    "sdk_provenance": true,
+    "audio": true,
+    "cartridge_required": true,
+    "fast_polls": true,
+    "music_work_buffer_bytes": true,
+    "native_blocks": true,
+    "resolution": true,
+    "revision": true,
+    "slice_exec": true,
+    "stream_assets": true,
+    "generated_main_sha256": true,
+    "original_main_sha256": true,
+    "assets_sha256": true,
+    "rom_sha256": true,
+    "benchmark_script_sha256": true,
+    "extracted_inputs_sha256": true,
+    "extracted_digest_sha256": true,
+    "input_schedule": true,
+    "state_digest": true
+  },
+  "changed_application_inputs": {
+    "src/core/src/m68k/m68k.c": {
+      "previous": "89b2ceb7d8671a7e95c618a836839ba628b92d64d79e97fd704bc8604e714289",
+      "current": "2dbc31d546c062efc804553ca332d9091d6588acd8ff55c16067468ced7f9f35"
+    }
+  },
+  "measurements": {
+    "mean_logic_ms_per_update": {
+      "r06": 334.11833333333334,
+      "previous_r07": 311.8283333333333,
+      "current_r07": 300.1983333333333,
+      "delta_from_previous": -11.629999999999995,
+      "percent_change_from_previous": -3.729616188394258,
+      "percent_change_from_r06": -10.152091823755061
+    },
+    "mean_video_ms_per_update": {
+      "r06": 44.818333333333335,
+      "previous_r07": 45.071666666666665,
+      "current_r07": 44.82666666666667,
+      "delta_from_previous": -0.24499999999999744,
+      "percent_change_from_previous": -0.5435787449617258,
+      "percent_change_from_r06": 0.018593581495673916
+    },
+    "elapsed_ms": {
+      "r06": 230056,
+      "previous_r07": 216790,
+      "current_r07": 209653,
+      "delta_from_previous": -7137,
+      "percent_change_from_previous": -3.2921260205729053,
+      "percent_change_from_r06": -8.86871022707515
+    },
+    "updates_per_emulated_second": {
+      "r06": 2.6080606461035574,
+      "previous_r07": 2.7676553346556574,
+      "current_r07": 2.861871759526456,
+      "delta_from_previous": 0.0942164248707984,
+      "percent_change_from_previous": 3.404196457956732,
+      "percent_change_from_r06": 9.73179491826972
+    }
+  },
+  "expected_digests": {
+    "600": "f04ead09",
+    "1200": "5f56553d"
+  },
+  "checks": {
+    "benchmark": {
+      "exact_checkpoints_published": true,
+      "matches_host_play_v1_digests": true,
+      "native_acceptance": true,
+      "source_unchanged": true
+    },
+    "native": {
+      "passed": true,
+      "checks": {
+        "process_exited_cleanly": true,
+        "application_running_without_load_error": true,
+        "requested_tick_reached": true,
+        "native_320x240_noninterlaced": true,
+        "video_without_reported_losses": true,
+        "assets_without_reported_losses": true,
+        "stream_cache_without_failures": true,
+        "stream_disc_without_failures": true,
+        "audio_backend_ready": true,
+        "audio_transport_without_losses": true,
+        "audio_commands_have_assets": true,
+        "audio_music_and_effects_exercised": true,
+        "fx_cache_versioned_telemetry": true,
+        "fx_cache_within_main_ram_budget": true,
+        "fx_cache_loaded_without_failures": true,
+        "fx_copied_pool_has_music_reservation": true,
+        "launched_inputs_unchanged": true
+      },
+      "qualifications": {
+        "unsupported_audio_controls": 1,
+        "all_audio_controls_implemented": false
+      }
+    },
+    "artifacts_and_final_state_hash_verified": true
+  },
+  "sampled_end": {
+    "tick": 1201,
+    "slice_fallbacks": 0,
+    "audio_underruns": 0,
+    "music_starts": 2,
+    "effects": 87,
+    "fx_cache_peak_bytes": 128568,
+    "fx_cache_failures": 0
+  },
+  "baseline_reports": {
+    "r06": "../object_scan/r06/benchmark_report.json",
+    "previous_r07": "../object_scan/r07/benchmark_report.json",
+    "current_r07": "native/benchmark_report.json"
+  }
+}

@@ -1,8 +1,8 @@
 # Caveman Ninja para Sega Saturn
 
-Port en desarrollo de **Caveman Ninja / Joe & Mac, World ver. 4**, a **320 × 240 NTSC**, con Jo Engine **2026.3**. Esta rama contiene el primer avance de rendimiento de **R07** sobre R06: recorrido de objetos inactivos y filtro del selector de rutinas nativas.
+Port en desarrollo de **Caveman Ninja / Joe & Mac, World ver. 4**, a **320 × 240 NTSC**, con Jo Engine **2026.3**. Esta rama contiene dos avances de rendimiento de **R07** sobre R06: recorrido de objetos inactivos, filtro del selector de rutinas nativas y reducción del coste de preparar interrupciones.
 
-**Resultado medido:** −6,67 % de tiempo de lógica y +6,12 % de actualizaciones por segundo en el ensayo fijo de Saturn emulada entre los ticks 600 y 1.200. [Estado de R07, pruebas y alcance](docs/STATUS_R07.md).
+**Resultado acumulado medido frente a R06:** −10,15 % de tiempo de lógica y +9,73 % de actualizaciones por segundo en el ensayo fijo de Saturn emulada entre los ticks 600 y 1.200. El segundo avance aporta −3,73 % y +3,40 % adicionales respecto al primero. [Estado de R07, pruebas y alcance](docs/STATUS_R07.md).
 
 **R06 sigue pendiente de aceptación como entrega jugable.** La velocidad todavía es insuficiente para jugar con normalidad. La campaña completa y la ejecución en una Saturn física no están verificadas. [Estado técnico y pruebas pendientes](docs/STATUS_R06.md)
 
@@ -46,6 +46,7 @@ La asignación es la misma para ambos puertos. Pulsa **C** y después **Start**.
 - `data/audio/`: catálogo y manifiesto de los recursos preparados.
 - `evidence/r06/`: informes y material seleccionado de las comprobaciones de R06.
 - `evidence/r07/object_scan/`: equivalencia independiente, perfiles y comparación nativa de este avance.
+- `evidence/r07/irq_fastpath/`: pruebas independientes de interrupciones, recorridos y segunda comparación nativa.
 - [Estado de R07](docs/STATUS_R07.md), [estado de R06](docs/STATUS_R06.md), [construcción](docs/BUILD.md) y [atribuciones](THIRD_PARTY.md).
 - [Historial original R01–R05 y restauración de sus commits](docs/history/RESTORE.md).
 

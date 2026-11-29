@@ -1,4 +1,61 @@
-# R07 — primer avance de rendimiento
+# R07 — avances de rendimiento verificados
+
+## Segundo avance: preparación de interrupciones
+
+El 29 de noviembre de 2026 se añadió una comprobación por instrucción que evita
+llamar al servicio de interrupciones cuando el nivel IRQ es cero. Esa ruta era
+el 91,32 % de las preparaciones del intérprete en el perfil `play-v1`. Las IRQ
+activas, `STOP`, los callbacks y la contabilidad de ciclos siguen su ruta
+original. Se mantienen Jo Engine 2026.3, 320 × 240 NTSC y ausencia de requisito
+de ampliación de RAM.
+
+| Reloj de Saturn emulada, ticks 600–1.200 | R06 | Primer avance R07 | R07 actual |
+|---|---:|---:|---:|
+| Lógica por actualización | 334,118 ms | 311,828 ms | **300,198 ms** |
+| Vídeo por actualización | 44,818 ms | 45,072 ms | 44,827 ms |
+| Tiempo para 600 actualizaciones | 230.056 ms | 216.790 ms | 209.653 ms |
+| Actualizaciones de lógica por segundo | 2,608 | 2,768 | **2,862** |
+
+La mejora incremental es **−3,73 % de tiempo de lógica** y **+3,40 % de
+actualizaciones por segundo** frente al primer avance. Frente a R06, las
+mejoras acumuladas son **−10,15 %** y **+9,73 %**, respectivamente. Se comparó
+una ejecución por versión, con los mismos recursos e instrumentación; el único
+cambio en las fuentes compiladas del segundo avance es `m68k.c`. Los tiempos
+son del reloj Saturn emulado, no del ordenador anfitrión. Esta ventana fija no
+acredita la ganancia en toda la campaña.
+
+La nueva prueba de interrupciones pasa **49.347 comprobaciones y 5.205 puntos
+de control**. El mismo fixture, compilado por separado con el núcleo anterior
+y con el nuevo, produce 44.846.172 bytes idénticos de CPU, memoria y eventos
+ordenados. Cubre los niveles y máscaras IRQ, NMI, `STOP`, retorno de ISR,
+callbacks, pilas de usuario/supervisor, modelos 68000/68010, trazas, fallos y
+presupuestos de ciclos partidos. Una copia con una condición deliberadamente
+incorrecta falla en la primera IRQ activa.
+
+Las suites C y la suite Python vuelven a pasar: 137 pruebas Python aprobadas y
+la misma prueba opcional de Ghidra omitida. También vuelven a coincidir los
+estados completos de los recorridos independientes de **42.000 y 23.000 ticks**.
+El ensayo nativo pasa sus cuatro controles y las 17 comprobaciones de
+ejecución; sus estados exactos de los ticks 600 y 1.200 coinciden con la
+referencia. La revisión independiente no encontró fallos críticos o
+importantes en el cambio. Documentó dos mejoras menores del verificador para
+usos futuros; los ocho archivos del núcleo empleados en este ensayo se
+contrastaron con sus árboles Git.
+
+**La cadencia sigue siendo insuficiente para jugar con normalidad.** Continúan
+pendientes la campaña completa, la entrega jugable y la Saturn física. La
+comparación mantiene el identificador R06 y entradas automáticas. Persiste el
+control de audio `0x9d` sin implementar. El muestreo final de este candidato
+terminó en el tick 1.201, frente al 1.206 de la referencia anterior, por lo que
+sus contadores acumulados de efectos no deben compararse como si abarcaran el
+mismo número de ticks.
+
+Fuentes: [comparación nativa](../evidence/r07/irq_fastpath/native_comparison.json),
+[pruebas y fuentes](../evidence/r07/irq_fastpath/source_checks.json),
+[revisión independiente](../evidence/r07/irq_fastpath/review.md) y
+[reproducción](../evidence/r07/irq_fastpath/README.md).
+
+## Primer avance: recorrido de objetos y selector
 
 Fecha: **29 de noviembre de 2026**. Base pública: R06
 `ea0f98120016080a019f9383ae3a76be61432c84`.
@@ -98,11 +155,11 @@ Fuentes: [pruebas y hashes](../evidence/r07/object_scan/source_checks.json),
 
 ## Continuación
 
-El coste de la lógica continúa dominando cada actualización. El perfil
-identifica comprobaciones repetidas del intérprete y despacho de objetos como
-siguientes áreas de trabajo. La propuesta de acelerar la comprobación de
-interrupciones del núcleo se ha dejado para un cambio separado, con sus propias
-pruebas de equivalencia y mediciones.
+El coste de la lógica continúa dominando cada actualización. La comprobación
+de interrupciones del núcleo ya se abordó en el segundo avance descrito al
+principio. El nuevo perfil identifica la lectura de extensiones de instrucciones
+y otros bucles de objetos como siguientes áreas de trabajo. Esas rutas aún
+requieren sus propias pruebas de equivalencia y mediciones.
 
 El código y las pruebas de este avance se conservan en una rama de desarrollo.
 Las imágenes de diagnóstico y los estados de Mednafen se conservan aparte de

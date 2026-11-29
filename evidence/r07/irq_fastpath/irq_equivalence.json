@@ -1,0 +1,114 @@
+{
+  "scope": "Same deterministic IRQ fixture, separate baseline and candidate executables; no instruction semantics reimplemented by verifier",
+  "baseline_public_commit": "bedc3c7e21856e8b3f6f6d43becad36cde574381",
+  "fixture_sha256": "22386b1700e0c7e07c42e97931b35cf84180fa8c85163710211ee67c7ac0c5d3",
+  "verifier_sha256": "23188ee3a0a62953ae35688037b7e026f85a25dee03bc744243547e7a306ca24",
+  "serialization": "Fixture-defined CPU prefix with memory pointer/jmp_buf normalized, complete memory and ordered callback events at each checkpoint; host ABI",
+  "source_sha256": {
+    "baseline": {
+      "src/core/src/m68k/m68k.c": "89b2ceb7d8671a7e95c618a836839ba628b92d64d79e97fd704bc8604e714289",
+      "src/core/src/m68k/ops_arith.c": "0a331a6e6fc3778be6ad689f822c0d54420663c693989d37afa3d5cb3404e99e",
+      "src/core/src/m68k/ops_bit.c": "7a0cf826822a9f51727ec4c4660b4f68189c5fbe57c0a7a635896eb3103b33ee",
+      "src/core/src/m68k/ops_control.c": "dfc5efb985ef22d0ef07a645660ee9e4518f84e18eb71df7cf89d384379cbff2",
+      "src/core/src/m68k/ops_logic.c": "1912091e26208ae7fd2151dc24934093f8f2af79fc534a09fd3905aafdecc0bd",
+      "src/core/src/m68k/ops_move.c": "e36c29f4051de06154103dc36c4b1b8b07cad060b3a53d8de4c13b38a7be73f0",
+      "src/core/include/m68k.h": "7cfa9b375263cb2bcbf78e884bf34527eb9caf642c0faaf767c74b33659c1c94",
+      "src/core/src/m68k/m68k_internal.h": "90be1b52d99224cbbfd16d33645696758198d3fe0c45e3bc6dba1b1365f5ffd8"
+    },
+    "candidate": {
+      "src/core/src/m68k/m68k.c": "2dbc31d546c062efc804553ca332d9091d6588acd8ff55c16067468ced7f9f35",
+      "src/core/src/m68k/ops_arith.c": "0a331a6e6fc3778be6ad689f822c0d54420663c693989d37afa3d5cb3404e99e",
+      "src/core/src/m68k/ops_bit.c": "7a0cf826822a9f51727ec4c4660b4f68189c5fbe57c0a7a635896eb3103b33ee",
+      "src/core/src/m68k/ops_control.c": "dfc5efb985ef22d0ef07a645660ee9e4518f84e18eb71df7cf89d384379cbff2",
+      "src/core/src/m68k/ops_logic.c": "1912091e26208ae7fd2151dc24934093f8f2af79fc534a09fd3905aafdecc0bd",
+      "src/core/src/m68k/ops_move.c": "e36c29f4051de06154103dc36c4b1b8b07cad060b3a53d8de4c13b38a7be73f0",
+      "src/core/include/m68k.h": "7cfa9b375263cb2bcbf78e884bf34527eb9caf642c0faaf767c74b33659c1c94",
+      "src/core/src/m68k/m68k_internal.h": "90be1b52d99224cbbfd16d33645696758198d3fe0c45e3bc6dba1b1365f5ffd8"
+    }
+  },
+  "commands": {
+    "baseline": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-flto",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-I/tmp/cninja_r06_20261129/r07-work/src",
+      "-I/tmp/cninja_r06_20261129/r07-work/src/core/include",
+      "-I/tmp/cninja_r06_20261129/r07-work/src/core/src/m68k",
+      "/tmp/cninja_r06_20261129/r07-irq-work/tests/test_irq_execution.c",
+      "/tmp/cninja_r06_20261129/r07-work/src/core/src/m68k/m68k.c",
+      "/tmp/cninja_r06_20261129/r07-work/src/core/src/m68k/ops_arith.c",
+      "/tmp/cninja_r06_20261129/r07-work/src/core/src/m68k/ops_bit.c",
+      "/tmp/cninja_r06_20261129/r07-work/src/core/src/m68k/ops_control.c",
+      "/tmp/cninja_r06_20261129/r07-work/src/core/src/m68k/ops_logic.c",
+      "/tmp/cninja_r06_20261129/r07-work/src/core/src/m68k/ops_move.c",
+      "-o",
+      "/tmp/cninja_r06_20261129/checks-r07-irq/after/baseline"
+    ],
+    "candidate": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-flto",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-I/tmp/cninja_r06_20261129/r07-irq-work/src",
+      "-I/tmp/cninja_r06_20261129/r07-irq-work/src/core/include",
+      "-I/tmp/cninja_r06_20261129/r07-irq-work/src/core/src/m68k",
+      "/tmp/cninja_r06_20261129/r07-irq-work/tests/test_irq_execution.c",
+      "/tmp/cninja_r06_20261129/r07-irq-work/src/core/src/m68k/m68k.c",
+      "/tmp/cninja_r06_20261129/r07-irq-work/src/core/src/m68k/ops_arith.c",
+      "/tmp/cninja_r06_20261129/r07-irq-work/src/core/src/m68k/ops_bit.c",
+      "/tmp/cninja_r06_20261129/r07-irq-work/src/core/src/m68k/ops_control.c",
+      "/tmp/cninja_r06_20261129/r07-irq-work/src/core/src/m68k/ops_logic.c",
+      "/tmp/cninja_r06_20261129/r07-irq-work/src/core/src/m68k/ops_move.c",
+      "-o",
+      "/tmp/cninja_r06_20261129/checks-r07-irq/after/candidate"
+    ],
+    "negative_control": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-flto",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-I/tmp/cninja_r06_20261129/r07-work/src",
+      "-I/tmp/cninja_r06_20261129/r07-work/src/core/include",
+      "-I/tmp/cninja_r06_20261129/r07-work/src/core/src/m68k",
+      "/tmp/cninja_r06_20261129/r07-irq-work/tests/test_irq_execution.c",
+      "/tmp/cninja_r06_20261129/checks-r07-irq/after/wrong_irq_guard.c",
+      "/tmp/cninja_r06_20261129/r07-work/src/core/src/m68k/ops_arith.c",
+      "/tmp/cninja_r06_20261129/r07-work/src/core/src/m68k/ops_bit.c",
+      "/tmp/cninja_r06_20261129/r07-work/src/core/src/m68k/ops_control.c",
+      "/tmp/cninja_r06_20261129/r07-work/src/core/src/m68k/ops_logic.c",
+      "/tmp/cninja_r06_20261129/r07-work/src/core/src/m68k/ops_move.c",
+      "-o",
+      "/tmp/cninja_r06_20261129/checks-r07-irq/after/wrong_irq_guard"
+    ]
+  },
+  "streams": {
+    "baseline": {
+      "bytes": 44846172,
+      "sha256": "3f6528407d41d4097700b961c596347f11995dd1ab14345d756a8cfe9597cf46"
+    },
+    "candidate": {
+      "bytes": 44846172,
+      "sha256": "3f6528407d41d4097700b961c596347f11995dd1ab14345d756a8cfe9597cf46"
+    }
+  },
+  "equal": true,
+  "negative_control": {
+    "mutation": "Wrong level-zero guard suppresses every asserted interrupt",
+    "exit_code": 1,
+    "detected": true,
+    "log_sha256": "719b61d20e8a8fe7693440a7ccfb80bb83356767a2eb730acdb7423f6554b550"
+  }
+}
