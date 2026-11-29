@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "scope": "One retained emulated Saturn state; exact full MAIN and named immutable ELF section bytes",
+  "identity_pass": true,
+  "state": {
+    "gzip": true,
+    "encoded_bytes": 805156,
+    "decoded_bytes": 4993580,
+    "encoded_sha256": "c133bf80d646bbe852e23754ea1f3132efe17e63a9c0b46ad176f7bc47adbc9e",
+    "decoded_sha256": "a6b492c7c83e41754a5a3fb446a79c09087dafe928157c8bbf2f085c6ea90de6",
+    "preview_width": 341,
+    "preview_height": 240,
+    "section_count": 18,
+    "field_count": 776
+  },
+  "ram_fields": {
+    "low": {
+      "section": "MAIN",
+      "field": "WorkRAML",
+      "bytes": 1048576,
+      "decoded_state_payload_offset": 2863606,
+      "stored_sha256": "c37b9141b16e1ec9d96d4028fe7172ada22846f8a7d4138b1c7a5eda9659c25c",
+      "saturn_address_order_sha256": "99c988167a0b1c027d182868fefc2f2344b5c35de6023f0c4becbd6b7715a307",
+      "transform": "swap adjacent bytes within each 16-bit word, relative to field start"
+    },
+    "high": {
+      "section": "MAIN",
+      "field": "WorkRAMH",
+      "bytes": 1048576,
+      "decoded_state_payload_offset": 3912195,
+      "stored_sha256": "62715d94acf8fb054ae212e4b61a9daf17ff1313945c9c00c673800f6d0e65b0",
+      "saturn_address_order_sha256": "441d7c5f1ff3b53a1d079a0e7dd8a40eae1dd64f0809f6dc8158121adf95d866",
+      "transform": "swap adjacent bytes within each 16-bit word, relative to field start"
+    }
+  },
+  "elf": {
+    "sha256": "7e2d6ea7c9f0a425811dec23d1396a4afeba01cd1a6f37577800eac025ce90eb",
+    "bytes": 140280,
+    "architecture": "ELF32 big-endian SH-2",
+    "entry": "0x06004000",
+    "segments": [
+      {
+        "offset": 256,
+        "address": 100679680,
+        "file_bytes": 91384,
+        "memory_bytes": 91384,
+        "flags": 5,
+        "alignment": 128
+      },
+      {
+        "offset": 91648,
+        "address": 100771072,
+        "file_bytes": 1446,
+        "memory_bytes": 397428,
+        "flags": 6,
+        "alignment": 128
+      },
+      {
+        "offset": 98304,
+        "address": 101171200,
+        "file_bytes": 0,
+        "memory_bytes": 40396,
+        "flags": 6,
+        "alignment": 128
+      }
+    ]
+  },
+  "main_program": {
+    "address": "0x00200000",
+    "end_exclusive": "0x002c0000",
+    "bytes": 786432,
+    "identical": true,
+    "mismatched_bytes": 0,
+    "expected_sha256": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+    "loaded_sha256": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+    "first_differences": []
+  },
+  "immutable_sections": {
+    "JO_START": {
+      "address": "0x06004000",
+      "end_exclusive": "0x06004058",
+      "bytes": 88,
+      "identical": true,
+      "mismatched_bytes": 0,
+      "expected_sha256": "4117ca0faa7e32a8edc5d28615af4d4668e7fce304f2948c8f08e7e3fb4024fb",
+      "loaded_sha256": "4117ca0faa7e32a8edc5d28615af4d4668e7fce304f2948c8f08e7e3fb4024fb",
+      "first_differences": [],
+      "elf_file_offset": 256
+    },
+    ".text": {
+      "address": "0x06004060",
+      "end_exclusive": "0x06017984",
+      "bytes": 80164,
+      "identical": true,
+      "mismatched_bytes": 0,
+      "expected_sha256": "cf93f53d2e1d24982272d99fa87af34ad2e69e4405eab7081cd2fa9937937b0f",
+      "loaded_sha256": "cf93f53d2e1d24982272d99fa87af34ad2e69e4405eab7081cd2fa9937937b0f",
+      "first_differences": [],
+      "elf_file_offset": 352
+    },
+    ".rodata": {
+      "address": "0x060179a0",
+      "end_exclusive": "0x0601a4f8",
+      "bytes": 11096,
+      "identical": true,
+      "mismatched_bytes": 0,
+      "expected_sha256": "af3ac677e1931e3b0c762d1799860dd6c2e6849486de0d480d4a0c637a9d8b60",
+      "loaded_sha256": "af3ac677e1931e3b0c762d1799860dd6c2e6849486de0d480d4a0c637a9d8b60",
+      "first_differences": [],
+      "elf_file_offset": 80544
+    }
+  },
+  "runtime": {
+    "present": true,
+    "address": "0x0601aa50",
+    "magic": "0x434e5231",
+    "version": 1,
+    "status": 4,
+    "error": 0,
+    "completed_ticks": 1204,
+    "marker_valid": true,
+    "scope": "Observed mutable metadata only; not a gameplay/acceptance gate"
+  },
+  "memory_geometry": {
+    "scope": "ELF section geometry plus explicitly verified SDK allocator layout; no peak-use estimate",
+    "allocated_sections": {
+      "JO_START": {
+        "start": "0x06004000",
+        "end_exclusive": "0x06004058",
+        "bytes": 88,
+        "type": "PROGBITS",
+        "writable": false,
+        "elf_file_offset": 256
+      },
+      ".text": {
+        "start": "0x06004060",
+        "end_exclusive": "0x06017984",
+        "bytes": 80164,
+        "type": "PROGBITS",
+        "writable": false,
+        "elf_file_offset": 352
+      },
+      ".rodata": {
+        "start": "0x060179a0",
+        "end_exclusive": "0x0601a4f8",
+        "bytes": 11096,
+        "type": "PROGBITS",
+        "writable": false,
+        "elf_file_offset": 80544
+      },
+      ".data": {
+        "start": "0x0601a500",
+        "end_exclusive": "0x0601aaa6",
+        "bytes": 1446,
+        "type": "PROGBITS",
+        "writable": true,
+        "elf_file_offset": 91648
+      },
+      ".bss": {
+        "start": "0x0601aab0",
+        "end_exclusive": "0x0607b574",
+        "bytes": 395972,
+        "type": "NOBITS",
+        "writable": true,
+        "elf_file_offset": null
+      },
+      "JO_WORK": {
+        "start": "0x0607c000",
+        "end_exclusive": "0x06085dcc",
+        "bytes": 40396,
+        "type": "NOBITS",
+        "writable": true,
+        "elf_file_offset": null
+      }
+    },
+    "allocated_section_bytes_sum": 529162,
+    "low_work_ram": {
+      "start": "0x00200000",
+      "end_exclusive": "0x00300000",
+      "bytes": 1048576
+    },
+    "main_loaded_range": {
+      "start": "0x00200000",
+      "end_exclusive": "0x002c0000",
+      "bytes": 786432
+    },
+    "high_work_ram": {
+      "start": "0x06000000",
+      "end_exclusive": "0x06100000",
+      "bytes": 1048576
+    },
+    "static_address_extent": {
+      "start": "0x06004000",
+      "end_exclusive": "0x06085dcc",
+      "bytes": 531916
+    },
+    "sdk_layout_verified": true,
+    "limits": [
+      "Static section totals include embedded allocator storage; do not add them to heap capacity.",
+      "Allocator usage percent divides by registered heap-zone capacity, not all WorkRAM.",
+      "Stack reservation is an address limit, not observed peak stack depth or remaining stack.",
+      "Unused address gaps are not automatically free heap."
+    ],
+    "linker_symbols": {
+      "__bstart": "0x0601aab0",
+      "__bend": "0x0607b574",
+      "__jo_work_start": "0x0607c000",
+      "__jo_work_end": "0x06085dcc",
+      "_end": "0x0607b574"
+    },
+    "startup_stack_top_literal": {
+      "elf_address": "0x0600403c",
+      "value": "0x060ffc00"
+    },
+    "memory_layout_profile_sha256": "fc691b5276a220831104b847e9301b1dac13920a866418768a3e73a5482dfcec",
+    "sdk_source_hash_matches": {
+      "jo_engine/core.c": true,
+      "jo_engine/malloc.c": true,
+      "jo_engine/jo/sega_saturn.h": true,
+      "jo_engine/jo/math.h": true,
+      "jo_engine/start.S": true,
+      "Compiler/COMMON/jo.linker": true
+    },
+    "master_stack_reservation": {
+      "start": "0x060fbc00",
+      "end_exclusive": "0x060ffc00",
+      "bytes": 16384
+    },
+    "expected_heap_zones": [
+      {
+        "start": "0x06051d7c",
+        "end_exclusive": "0x06055d7c",
+        "bytes": 16384,
+        "source": "global_memory inside .bss"
+      },
+      {
+        "start": "0x0607b580",
+        "end_exclusive": "0x0607c000",
+        "bytes": 2688,
+        "source": "gap after .bss"
+      },
+      {
+        "start": "0x06085dd0",
+        "end_exclusive": "0x060fbc00",
+        "bytes": 482864,
+        "source": "after JO_WORK before master stack"
+      }
+    ],
+    "expected_heap_capacity_bytes": 501936,
+    "embedded_heap_bytes_already_in_bss": 16384,
+    "compile_memory_defines": [
+      "JO_GLOBAL_MEMORY_SIZE_FOR_MALLOC=16384"
+    ],
+    "runtime_heap": {
+      "examined": true,
+      "zones": [
+        {
+          "start": "0x06051d7c",
+          "end_exclusive": "0x06055d7c",
+          "bytes": 16384,
+          "index": 0,
+          "high": "0x06051db8",
+          "first_free": "0x06051da4",
+          "free_bytes": 16324,
+          "used_including_headers": 60,
+          "blocks": [
+            {
+              "start": "0x06051d7c",
+              "end_exclusive": "0x06051d90",
+              "bytes": 20,
+              "free": false,
+              "header_bytes": 8
+            },
+            {
+              "start": "0x06051d90",
+              "end_exclusive": "0x06051da4",
+              "bytes": 20,
+              "free": false,
+              "header_bytes": 8
+            },
+            {
+              "start": "0x06051da4",
+              "end_exclusive": "0x06051db8",
+              "bytes": 20,
+              "free": false,
+              "header_bytes": 8
+            }
+          ]
+        },
+        {
+          "start": "0x0607b580",
+          "end_exclusive": "0x0607c000",
+          "bytes": 2688,
+          "index": 1,
+          "high": "0x0607b580",
+          "first_free": "0x0607b580",
+          "free_bytes": 2688,
+          "used_including_headers": 0,
+          "blocks": []
+        },
+        {
+          "start": "0x06085dd0",
+          "end_exclusive": "0x060fbc00",
+          "bytes": 482864,
+          "index": 2,
+          "high": "0x06085dd0",
+          "first_free": "0x06085dd0",
+          "free_bytes": 482864,
+          "used_including_headers": 0,
+          "blocks": []
+        }
+      ],
+      "registered_capacity_bytes": 501936,
+      "free_bytes_including_reusable_blocks_and_unused_tails": 501876,
+      "used_bytes_including_headers": 60,
+      "recomputed_usage_percent": 0,
+      "recomputed_fragmentation_block_count": 3,
+      "registered_zones_match_derived_geometry": true,
+      "sampled_cn_memory_stats": {
+        "usage_percent": 0,
+        "fragments": 3,
+        "samples": 5
+      },
+      "sample_matches_current_allocator": true,
+      "sampling_note": "cn_memory_stats may precede the snapshot; any difference is reported, not silently normalized"
+    }
+  },
+  "additional_readonly_allocated_sections_not_compared": [],
+  "excluded": [
+    "mutable .data",
+    ".bss",
+    "JO_WORK",
+    "heap",
+    "stack",
+    "inter-section padding",
+    "graphics/audio files and caches",
+    "disc CUE/BIN identity",
+    "physical hardware"
+  ],
+  "limitations": [
+    "Byte identity covers only this snapshot and the explicitly compared ranges.",
+    "Does not establish uninterrupted execution, natural phase completion, performance or sound/video correctness.",
+    "Byte order and address mappings are explicit, not selected heuristically to obtain a match.",
+    "Malformed, ambiguous, unsupported or truncated input is an error, never an identity pass."
+  ],
+  "native_run_context": {
+    "report": "/tmp/cninja_r06_native_20261129/scene10/native_run/report.json",
+    "report_sha256": "adc88c2b5a99dd68f97ee096adf6f5604b37e63a059321b1d505a695a7209ae4",
+    "retained_state_reference": "/tmp/cninja_r06_native_20261129/scene10/native_run/checkpoints/069.mc0",
+    "retained_state_hash_verified": true,
+    "original_acceptance": {
+      "passed": true,
+      "checks": {
+        "process_exited_cleanly": true,
+        "application_running_without_load_error": true,
+        "requested_tick_reached": true,
+        "native_320x240_noninterlaced": true,
+        "video_without_reported_losses": true,
+        "assets_without_reported_losses": true,
+        "stream_cache_without_failures": true,
+        "stream_disc_without_failures": true,
+        "launched_inputs_unchanged": true
+      },
+      "qualifications": {}
+    },
+    "scope": "Preserved original run acceptance; independent of this byte-identity result"
+  },
+  "label": "R06 scene10 exact completed run",
+  "inputs": {
+    "state": "/tmp/cninja_r06_native_20261129/scene10/native_run/checkpoints/069.mc0",
+    "elf": "/tmp/cninja_r06_native_20261129/scene10/build/CNINJA_R06.elf",
+    "program": "/workspace/scratch/14c9b4f74bac/cninja_r05/data/regions/maincpu.bin",
+    "receipt": "/tmp/cninja_r06_native_20261129/scene10/build/build_receipt.json",
+    "run_report": "/tmp/cninja_r06_native_20261129/scene10/native_run/report.json"
+  },
+  "analyzer_sha256": "abea090d8deebb05406cb313b7fe6a1df1bf2263e58df3d9747f3933cf67ea3d",
+  "build_receipt_sha256": "c8547be78de3c47cbf69ec83d023382a9a9446176d1e60fe94b29bc19469c7df"
+}

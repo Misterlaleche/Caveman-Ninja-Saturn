@@ -1,0 +1,61 @@
+{
+  "command": [
+    "/workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/support/analyzeHeadless",
+    "/tmp/cninja_r06_ghidra/projects",
+    "cninja_world4",
+    "-process",
+    "maincpu.bin",
+    "-readOnly",
+    "-noanalysis",
+    "-scriptPath",
+    "/workspace/scratch/14c9b4f74bac/cninja_r05/evidence/r06/ghidra;/workspace/scratch/14c9b4f74bac/cninja_r05/tools/stages",
+    "-postScript",
+    "ExportStageListing.java",
+    "/tmp/cninja_r06_ghidra/phase_full",
+    "-postScript",
+    "ExportR06PhaseEvidence.java",
+    "/workspace/scratch/14c9b4f74bac/cninja_r05/evidence/r06/ghidra",
+    "-log",
+    "/tmp/cninja_r06_ghidra/phase_analysis.log",
+    "-scriptlog",
+    "/tmp/cninja_r06_ghidra/phase_script.log"
+  ],
+  "read_only": true,
+  "reanalysis": false,
+  "elapsed_seconds": 6.904,
+  "returncode": 0,
+  "export_complete": true,
+  "full_listing": "/tmp/cninja_r06_ghidra/phase_full/original_rom.asm",
+  "rom_sha256_before": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+  "rom_sha256_after": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+  "fresh_analysis_manifest_sha256": "208ca9161552a91e37dc8c22f91c5861445bffb810ea960cc89443ee36b9e0f9",
+  "scripts_sha256": {
+    "ExportR06PhaseEvidence.java": "c7109be98f28ab6285d61dd2ff11f4d64decad3ea596ab74a74bfba477fa9dd1",
+    "export_phase_evidence.py": "700e82eb7330a94a22fe0013d5d441bc35f5b468ed1a81eca60ed50bd1bdca72"
+  },
+  "output_sha256": {
+    "decompilation.tsv": "d4a15d7c9d31a6e8784e0dab5dbcb889d960af7396247446bf250f3e34172d01",
+    "fresh_analysis_decompilation.tsv": "d96f7a9cf0fdb666691cc859b7207c9940a179fd2e2588ebcd35e0ed3bc6d6a0",
+    "function_000432.c": "beaea5482806ac9dc931d071e36a10629383ffa523118c581277159442cf60f3",
+    "function_000484.c": "ff96dbb51abb6f86c046562de1e1c03e126d33146c7adfb43663d0f458c82870",
+    "function_00165a.c": "b42cc8d3da131f0d1296b3434e5df5e52cf0aa74c09bd22275d964758d86a98e",
+    "function_033c74.c": "57f00166411a4f91458ba74ceca65623c6ca251d1f7f4c87d894e9708f063703",
+    "incoming_references.tsv": "15512b4bcc2e3b3512b39b0c63e719946ba87b46480ccad70074d32bb4d8636a",
+    "range_000440_000570.asm": "c30b67214c0b53e3c1b122501ed833283daaef04b42fbb357cdb453534efe818",
+    "range_000440_000570.hex": "92f5dfd79f34b7258403b721d219ebb49dda1342803be96272d1df7a7d6eb223",
+    "range_000800_000b80.asm": "5b6963b00a917d26ff75570229381c5516116995c649fdebb50ed5102fe3cc38",
+    "range_000800_000b80.hex": "631754d6a0c9ca67fff87d8e7d5623e17176bef70eb1ecd1a96df1cbb4951ac4",
+    "range_0016b0_001cc0.asm": "50521b8a4ca74342c1054d1d75770c7e0bf5fb792f1edf01609aeaacf4c5cfd2",
+    "range_0016b0_001cc0.hex": "44c64ac9ad5da366e916d315686e17a95352a743ec06af04013d5a87e8adba91",
+    "range_033a00_033ce0.asm": "96752cc98d015fe022cc53e97abac5971e56d5ba3fae1aadf79678a04e19ff62",
+    "range_033a00_033ce0.hex": "b1c8e62a53625a7b1b9540236ee8f92e61c7072a10d5872ea67a642a62da2a2e",
+    "range_coverage.tsv": "40cf0ca03b00fe74c6575dcb9357cbcb60f38086e5201987c6324984b68abb04",
+    "selected_functions.tsv": "84e0e81225b257ff6ffb99057a247bb11c4a5da12d8246805d5db7d36132e581"
+  },
+  "caveats": [
+    "Function boundaries, prototypes and disassembly are inferred by Ghidra.",
+    "ROM only: no board RAM or MMIO mapping. Gaps may be data or code not recovered by vector-seeded analysis.",
+    "Pseudocode is not the original source; exact instruction bytes and observed execution must arbitrate."
+  ],
+  "full_listing_sha256": "b1fbb0ba2c7aa39eadd1fcd0314c18ae01da2ccec464d528341033fa8be3b37e"
+}

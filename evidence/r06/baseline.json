@@ -1,0 +1,8 @@
+{
+  "commit": "031ddb488b03074e54d605021ba081696216123e",
+  "reference_source": "/tmp/cninja_r06_baseline_r05",
+  "archive": "/workspace/scratch/14c9b4f74bac/deliverables/r05/Caveman_Ninja_Saturn_R05_Fuentes.zip",
+  "archive_sha256": "70f0f5e9917bb38ca9cbd9fd11565bcdfd0fd5af2a537323636da2e8586a31f1",
+  "working_tree": "/workspace/scratch/14c9b4f74bac/cninja_r05",
+  "branch": "improve-phases-effects-r06"
+}

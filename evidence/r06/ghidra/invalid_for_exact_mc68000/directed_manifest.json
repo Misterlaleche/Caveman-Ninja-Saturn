@@ -1,0 +1,53 @@
+{
+  "command": [
+    "/workspace/scratch/14c9b4f74bac/tools/ghidra/ghidra_12.2_PUBLIC/support/analyzeHeadless",
+    "/tmp/cninja_r06_ghidra/projects",
+    "cninja_world4",
+    "-process",
+    "maincpu.bin",
+    "-readOnly",
+    "-noanalysis",
+    "-scriptPath",
+    "/workspace/scratch/14c9b4f74bac/cninja_r05/evidence/r06/ghidra",
+    "-postScript",
+    "ExportR06DirectedEvidence.java",
+    "/workspace/scratch/14c9b4f74bac/cninja_r05/evidence/r06/ghidra/directed",
+    "-log",
+    "/tmp/cninja_r06_ghidra/directed_analysis.log",
+    "-scriptlog",
+    "/tmp/cninja_r06_ghidra/directed_script.log"
+  ],
+  "environment_overrides": {
+    "JAVA_HOME": "/workspace/scratch/14c9b4f74bac/tools/jdk/jdk-25.0.5.1+2",
+    "JAVA_TOOL_OPTIONS": "-Dapplication.settingsdir=/tmp/cninja_r06_ghidra/runtime_state/settings -Dapplication.cachedir=/tmp/cninja_r06_ghidra/runtime_state/cache -Dapplication.tempdir=/tmp/cninja_r06_ghidra/runtime_state/temp -Djava.io.tmpdir=/tmp/cninja_r06_ghidra/runtime_state/temp -Djava.util.prefs.userRoot=/tmp/cninja_r06_ghidra/runtime_state/preferences"
+  },
+  "read_only_analysis_changes_discarded": true,
+  "rom_sha256": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+  "returncode": 0,
+  "elapsed_seconds": 5.834,
+  "export_complete": true,
+  "script_sha256": "d8b1e6548446742760bf84cc7c76d0099bb534b47848d875b757d12c3963f034",
+  "outputs_sha256": {
+    "decompilation.tsv": "06fc22e747541c7a675bd970c40a3b4a1b443cd9e1b5def8af271d0fa21b23d1",
+    "function_001bba.c": "56cf6b816d041e044103499a6a087ecdc2c88fafacb3cc26eb0f8db26316991b",
+    "function_001d5c.c": "a56d17d6adfb12c211bfd5a2291121484d528f319a2d7c1451bb3bf318bdee52",
+    "function_001e74.c": "241011a1c8879a8e6016046badf3bbcff448954adfe0c93e55a542bcd222f80b",
+    "function_00313e.c": "131088f2a032ef33b97d0a59dc2fd7e253ec83635f9b1be6b2d800fae4e19017",
+    "function_00326a.c": "9f131268e55513c920b16cfae2cd3192074572d3b42b7ef4fa68d8e85f11e38e",
+    "function_01cfa2.c": "ef455b8a6be627dfae7c1cd26d21b24a436ef4058c088febcd40793e30ffb3fc",
+    "function_01d060.c": "2e5b1c28fd87ed1f4cc8a02e93fd8b9068700bea2ad6189feb2b23ab10749821",
+    "function_01d0ca.c": "66a3b133878e2f72c6ffdb5f4655ae97e9053793e02840c44c4823b6774bad06",
+    "function_01d29e.c": "0db2908773c0475a5e61b1ff8cc03947c87413f556fc0d64ac02a8733c61b933",
+    "function_01d35a.c": "912f0860733375b5033060ddbdef8b0f078bc2b23526a96c34e1d69f141f1d18",
+    "function_01d3e2.c": "de690beee49d55cee8f3e815ea6111b44b985ff6a57bf5374af2555faba9d0c9",
+    "function_01d52c.c": "ed336453bb171df2fc0cbfb3b673af6b39287294583601771d0f4e589bd5d27d",
+    "function_01d5e4.c": "359d1ad1d0cb06c399177ddd8cee991adf85aee714e2263ec5062fa1a1732d34",
+    "incoming_references.tsv": "a9d20543e7beb2a1228ea17d8a438f316cb065d884a6ad561067af0c7ae3f71b",
+    "object_ca_states.tsv": "2285b0876e8b6902fe3fbbdd6f7fc1bd7182e7ab91a0a5cb23b3783a1ec6c0e4",
+    "range_001bba_001fc0.asm": "f4d5a91922af562c0f92fb0c97fcdfb42660abe0fd7d10a14f23b077cdc0af70",
+    "range_003100_003360.asm": "1063a2a2fb3dc1fa4d50768ae15152bd3539bda943c5ecb8c9d9d36902de51f4",
+    "range_01cfa2_01d900.asm": "3bedaed7e7903c7b37671279b2a3e899bda5af14fa248922bf26627e49ca946f",
+    "range_033662_0336ac.asm": "9851add801c2ba6e5eb4bbf7f78439606962d5f9412fbb85d49a00c967545a0f",
+    "seeds.tsv": "afd5d89b34d31cc8acf517f4d10061b8d5044853befe33b70181ff6a368aa927"
+  }
+}

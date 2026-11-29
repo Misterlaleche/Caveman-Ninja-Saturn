@@ -1,0 +1,4212 @@
+{
+  "archives": [
+    {
+      "path": "/workspace/scratch/14c9b4f74bac/recovered/joengine-2026.3.zip",
+      "bytes": 141364905,
+      "sha256": "341209b0216f2e2247f26946a192cfe295d69a38df99c6639c86ee524eed5383",
+      "files": 2613,
+      "members": 2975,
+      "expanded_bytes": 326249163,
+      "all_members_crc_valid": true,
+      "bad_member": null
+    },
+    {
+      "path": "/workspace/scratch/14c9b4f74bac/project_sources/03-joengine-2026.7.zip",
+      "bytes": 166457630,
+      "sha256": "f3e6de2bb77660daa87d77068de1f6335a96b367373b8c76a302d1b371b46532",
+      "files": 2958,
+      "members": 3338,
+      "expanded_bytes": 355348922,
+      "all_members_crc_valid": true,
+      "bad_member": null
+    }
+  ],
+  "changes": [
+    {
+      "kind": "added",
+      "path": ".claude/skills/jo-engine/SKILL.md",
+      "old_bytes": null,
+      "new_bytes": 8713
+    },
+    {
+      "kind": "added",
+      "path": ".claude/skills/jo-engine/references/3d.md",
+      "old_bytes": null,
+      "new_bytes": 12975
+    },
+    {
+      "kind": "added",
+      "path": ".claude/skills/jo-engine/references/assets.md",
+      "old_bytes": null,
+      "new_bytes": 4563
+    },
+    {
+      "kind": "added",
+      "path": ".claude/skills/jo-engine/references/diagnose.md",
+      "old_bytes": null,
+      "new_bytes": 6791
+    },
+    {
+      "kind": "added",
+      "path": ".claude/skills/jo-engine/references/performance.md",
+      "old_bytes": null,
+      "new_bytes": 12083
+    },
+    {
+      "kind": "added",
+      "path": ".claude/skills/jo-engine/references/porting.md",
+      "old_bytes": null,
+      "new_bytes": 3570
+    },
+    {
+      "kind": "changed",
+      "path": ".gitignore",
+      "old_bytes": 724,
+      "new_bytes": 740
+    },
+    {
+      "kind": "added",
+      "path": "AGENTS.md",
+      "old_bytes": null,
+      "new_bytes": 7551
+    },
+    {
+      "kind": "added",
+      "path": "CLAUDE.md",
+      "old_bytes": null,
+      "new_bytes": 230
+    },
+    {
+      "kind": "changed",
+      "path": "Compiler/COMMON/ip.S",
+      "old_bytes": 1615,
+      "new_bytes": 4013
+    },
+    {
+      "kind": "changed",
+      "path": "Compiler/COMMON/jo.linker",
+      "old_bytes": 1614,
+      "new_bytes": 2518
+    },
+    {
+      "kind": "changed",
+      "path": "Compiler/COMMON/jo_engine_makefile",
+      "old_bytes": 19502,
+      "new_bytes": 21669
+    },
+    {
+      "kind": "changed",
+      "path": "Compiler/COMMON/jo_level/__init__.py",
+      "old_bytes": 291,
+      "new_bytes": 476
+    },
+    {
+      "kind": "changed",
+      "path": "Compiler/COMMON/jo_level/gen.py",
+      "old_bytes": 11899,
+      "new_bytes": 11922
+    },
+    {
+      "kind": "changed",
+      "path": "Compiler/COMMON/jo_level/level.py",
+      "old_bytes": 19814,
+      "new_bytes": 27727
+    },
+    {
+      "kind": "added",
+      "path": "Compiler/COMMON/jo_level/quantize.py",
+      "old_bytes": null,
+      "new_bytes": 3438
+    },
+    {
+      "kind": "changed",
+      "path": "Compiler/COMMON/jo_level/schema.py",
+      "old_bytes": 27698,
+      "new_bytes": 32699
+    },
+    {
+      "kind": "added",
+      "path": "Compiler/COMMON/jo_level/sun.py",
+      "old_bytes": null,
+      "new_bytes": 10871
+    },
+    {
+      "kind": "added",
+      "path": "Compiler/COMMON/jo_mesh.py",
+      "old_bytes": null,
+      "new_bytes": 16948
+    },
+    {
+      "kind": "changed",
+      "path": "Compiler/COMMON/jo_model.py",
+      "old_bytes": 41370,
+      "new_bytes": 82407
+    },
+    {
+      "kind": "changed",
+      "path": "Compiler/MACOS/build_toolchain.sh",
+      "old_bytes": 4290,
+      "new_bytes": 4290
+    },
+    {
+      "kind": "added",
+      "path": "Documentation/api_index.md",
+      "old_bytes": null,
+      "new_bytes": 235037
+    },
+    {
+      "kind": "changed",
+      "path": "Documentation/level_format.md",
+      "old_bytes": 27015,
+      "new_bytes": 31985
+    },
+    {
+      "kind": "added",
+      "path": "Documentation/make_autocomplete_working_in_codeblocks.png",
+      "old_bytes": null,
+      "new_bytes": 42270
+    },
+    {
+      "kind": "changed",
+      "path": "Documentation/model_format.md",
+      "old_bytes": 13834,
+      "new_bytes": 17770
+    },
+    {
+      "kind": "added",
+      "path": "Documentation/performance.md",
+      "old_bytes": null,
+      "new_bytes": 4862
+    },
+    {
+      "kind": "added",
+      "path": "Documentation/water.md",
+      "old_bytes": null,
+      "new_bytes": 7203
+    },
+    {
+      "kind": "changed",
+      "path": "Doxygen/Doxyfile",
+      "old_bytes": 161827,
+      "new_bytes": 161561
+    },
+    {
+      "kind": "changed",
+      "path": "Doxygen/mainpage.md",
+      "old_bytes": 8441,
+      "new_bytes": 9371
+    },
+    {
+      "kind": "added",
+      "path": "Emulators/Ymir/INSTALL_YMIR_HERE.TXT",
+      "old_bytes": null,
+      "new_bytes": 25
+    },
+    {
+      "kind": "changed",
+      "path": "FAQ.TXT",
+      "old_bytes": 6844,
+      "new_bytes": 8313
+    },
+    {
+      "kind": "added",
+      "path": "Logos/made with Jo Engine video intro/JOLOGO_A.CPK",
+      "old_bytes": null,
+      "new_bytes": 778063
+    },
+    {
+      "kind": "added",
+      "path": "Logos/made with Jo Engine video intro/JOLOGO_A.mp4",
+      "old_bytes": null,
+      "new_bytes": 237872
+    },
+    {
+      "kind": "added",
+      "path": "Logos/made with Jo Engine video intro/JOLOGO_B.CPK",
+      "old_bytes": null,
+      "new_bytes": 833322
+    },
+    {
+      "kind": "added",
+      "path": "Logos/made with Jo Engine video intro/JOLOGO_B.mp4",
+      "old_bytes": null,
+      "new_bytes": 346414
+    },
+    {
+      "kind": "added",
+      "path": "Logos/made with Jo Engine video intro/JOLOGO_C.CPK",
+      "old_bytes": null,
+      "new_bytes": 987765
+    },
+    {
+      "kind": "added",
+      "path": "Logos/made with Jo Engine video intro/JOLOGO_C.mp4",
+      "old_bytes": null,
+      "new_bytes": 306361
+    },
+    {
+      "kind": "changed",
+      "path": "README.md",
+      "old_bytes": 1406,
+      "new_bytes": 3595
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 2D storyboard/Demo Storyboard.cbp",
+      "old_bytes": 1894,
+      "new_bytes": 1718
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 2D storyboard/makefile",
+      "old_bytes": 460,
+      "new_bytes": 519
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 2D storyboard/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 273644
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 2D storyboard/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 2D storyboard/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "removed",
+      "path": "Samples/demo - 2D storyboard/sample.gif",
+      "old_bytes": 608652,
+      "new_bytes": null
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 3D - programmatically/Demo 3D programmatically.cbp",
+      "old_bytes": 1903,
+      "new_bytes": 1727
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 3D - programmatically/makefile",
+      "old_bytes": 422,
+      "new_bytes": 487
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D - programmatically/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 102081
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D - programmatically/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D - programmatically/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 3D camera/Demo 3D camera.cbp",
+      "old_bytes": 1893,
+      "new_bytes": 1717
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 3D camera/makefile",
+      "old_bytes": 550,
+      "new_bytes": 476
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D camera/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 331018
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D camera/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D camera/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 3D map/Demo 3D map.cbp",
+      "old_bytes": 1890,
+      "new_bytes": 1714
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 3D map/makefile",
+      "old_bytes": 373,
+      "new_bytes": 425
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D map/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 850396
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D map/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D map/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 3D model/Demo 3D model.cbp",
+      "old_bytes": 1892,
+      "new_bytes": 1716
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 3D model/cd/HOUSE.JOM",
+      "old_bytes": 2796,
+      "new_bytes": 36296
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 3D model/main.c",
+      "old_bytes": 3374,
+      "new_bytes": 4123
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 3D model/makefile",
+      "old_bytes": 549,
+      "new_bytes": 475
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D model/models/boards.png",
+      "old_bytes": null,
+      "new_bytes": 1761
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 3D model/models/brick.png",
+      "old_bytes": 5912,
+      "new_bytes": 1972
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D model/models/concrete.png",
+      "old_bytes": null,
+      "new_bytes": 550
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D model/models/door.png",
+      "old_bytes": null,
+      "new_bytes": 2636
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D model/models/eave.png",
+      "old_bytes": null,
+      "new_bytes": 510
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D model/models/eave_verge.png",
+      "old_bytes": null,
+      "new_bytes": 198
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D model/models/fascia.png",
+      "old_bytes": null,
+      "new_bytes": 388
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 3D model/models/house.mtl",
+      "old_bytes": 177,
+      "new_bytes": 630
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 3D model/models/house.obj",
+      "old_bytes": 540,
+      "new_bytes": 39988
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D model/models/lawn.png",
+      "old_bytes": null,
+      "new_bytes": 1779
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D model/models/make_house.py",
+      "old_bytes": null,
+      "new_bytes": 20031
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D model/models/plain.png",
+      "old_bytes": null,
+      "new_bytes": 2626
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D model/models/soffit.png",
+      "old_bytes": null,
+      "new_bytes": 1727
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D model/models/tiles.png",
+      "old_bytes": null,
+      "new_bytes": 1726
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D model/models/verge.png",
+      "old_bytes": null,
+      "new_bytes": 550
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D model/models/window_a.png",
+      "old_bytes": null,
+      "new_bytes": 2744
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D model/models/window_b.png",
+      "old_bytes": null,
+      "new_bytes": 2768
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D model/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 52444
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D model/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D model/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/Demo 3D vertex animation.cbp",
+      "old_bytes": null,
+      "new_bytes": 1758
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/cd/ABS.TXT",
+      "old_bytes": null,
+      "new_bytes": 24
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/cd/BIB.TXT",
+      "old_bytes": null,
+      "new_bytes": 29
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/cd/CPY.TXT",
+      "old_bytes": null,
+      "new_bytes": 2
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/cd/GROUND.JOM",
+      "old_bytes": null,
+      "new_bytes": 16316
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/cd/WALKER.JOM",
+      "old_bytes": null,
+      "new_bytes": 138500
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/clean.bat",
+      "old_bytes": null,
+      "new_bytes": 304
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/clean.sh",
+      "old_bytes": null,
+      "new_bytes": 184
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/compile.bat",
+      "old_bytes": null,
+      "new_bytes": 135
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/compile.sh",
+      "old_bytes": null,
+      "new_bytes": 128
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/main.c",
+      "old_bytes": null,
+      "new_bytes": 7858
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/makefile",
+      "old_bytes": null,
+      "new_bytes": 483
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/cobbles.png",
+      "old_bytes": null,
+      "new_bytes": 1595
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/cotton.png",
+      "old_bytes": null,
+      "new_bytes": 420
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/denim.png",
+      "old_bytes": null,
+      "new_bytes": 613
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face00.png",
+      "old_bytes": null,
+      "new_bytes": 433
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face01.png",
+      "old_bytes": null,
+      "new_bytes": 516
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face02.png",
+      "old_bytes": null,
+      "new_bytes": 516
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face03.png",
+      "old_bytes": null,
+      "new_bytes": 448
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face10.png",
+      "old_bytes": null,
+      "new_bytes": 488
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face11.png",
+      "old_bytes": null,
+      "new_bytes": 597
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face12.png",
+      "old_bytes": null,
+      "new_bytes": 559
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face13.png",
+      "old_bytes": null,
+      "new_bytes": 486
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face20.png",
+      "old_bytes": null,
+      "new_bytes": 466
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face21.png",
+      "old_bytes": null,
+      "new_bytes": 580
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face22.png",
+      "old_bytes": null,
+      "new_bytes": 562
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face23.png",
+      "old_bytes": null,
+      "new_bytes": 456
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face30.png",
+      "old_bytes": null,
+      "new_bytes": 457
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face31.png",
+      "old_bytes": null,
+      "new_bytes": 534
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face32.png",
+      "old_bytes": null,
+      "new_bytes": 539
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face33.png",
+      "old_bytes": null,
+      "new_bytes": 457
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face40.png",
+      "old_bytes": null,
+      "new_bytes": 431
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face41.png",
+      "old_bytes": null,
+      "new_bytes": 486
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face42.png",
+      "old_bytes": null,
+      "new_bytes": 489
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/face43.png",
+      "old_bytes": null,
+      "new_bytes": 428
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_00.obj",
+      "old_bytes": null,
+      "new_bytes": 78510
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_01.obj",
+      "old_bytes": null,
+      "new_bytes": 78426
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_02.obj",
+      "old_bytes": null,
+      "new_bytes": 78435
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_03.obj",
+      "old_bytes": null,
+      "new_bytes": 78479
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_04.obj",
+      "old_bytes": null,
+      "new_bytes": 78502
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_05.obj",
+      "old_bytes": null,
+      "new_bytes": 78462
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_06.obj",
+      "old_bytes": null,
+      "new_bytes": 78364
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_07.obj",
+      "old_bytes": null,
+      "new_bytes": 78389
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_08.obj",
+      "old_bytes": null,
+      "new_bytes": 78527
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_09.obj",
+      "old_bytes": null,
+      "new_bytes": 78552
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_10.obj",
+      "old_bytes": null,
+      "new_bytes": 78474
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_11.obj",
+      "old_bytes": null,
+      "new_bytes": 78368
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_12.obj",
+      "old_bytes": null,
+      "new_bytes": 78351
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_13.obj",
+      "old_bytes": null,
+      "new_bytes": 78400
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_14.obj",
+      "old_bytes": null,
+      "new_bytes": 78455
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_15.obj",
+      "old_bytes": null,
+      "new_bytes": 78446
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_16.obj",
+      "old_bytes": null,
+      "new_bytes": 78392
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_17.obj",
+      "old_bytes": null,
+      "new_bytes": 78431
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_18.obj",
+      "old_bytes": null,
+      "new_bytes": 78542
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/frames/walk_19.obj",
+      "old_bytes": null,
+      "new_bytes": 78580
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/ground.mtl",
+      "old_bytes": null,
+      "new_bytes": 72
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/ground.obj",
+      "old_bytes": null,
+      "new_bytes": 36966
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/hair.png",
+      "old_bytes": null,
+      "new_bytes": 489
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/leather.png",
+      "old_bytes": null,
+      "new_bytes": 449
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/make_walker.py",
+      "old_bytes": null,
+      "new_bytes": 36341
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/skin.png",
+      "old_bytes": null,
+      "new_bytes": 476
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/walk.json",
+      "old_bytes": null,
+      "new_bytes": 156
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/walker.mtl",
+      "old_bytes": null,
+      "new_bytes": 1042
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/models/walker.obj",
+      "old_bytes": null,
+      "new_bytes": 78507
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1381895
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/run_with_daemon_tools_and_ssf.bat",
+      "old_bytes": null,
+      "new_bytes": 338
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/run_with_kronos.bat",
+      "old_bytes": null,
+      "new_bytes": 194
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/run_with_mednafen.bat",
+      "old_bytes": null,
+      "new_bytes": 362
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/run_with_nova.bat",
+      "old_bytes": null,
+      "new_bytes": 381
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/run_with_powershell_and_ssf.ps1",
+      "old_bytes": null,
+      "new_bytes": 403
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/run_with_virtual_clone_drive_and_ssf.bat",
+      "old_bytes": null,
+      "new_bytes": 343
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/run_with_yabaSanshiro.bat",
+      "old_bytes": null,
+      "new_bytes": 165
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/run_with_yabause.bat",
+      "old_bytes": null,
+      "new_bytes": 155
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/run_with_yabause.sh",
+      "old_bytes": null,
+      "new_bytes": 209
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D vertex animation/walker.h",
+      "old_bytes": null,
+      "new_bytes": 490
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/Demo 3D water.cbp",
+      "old_bytes": null,
+      "new_bytes": 1716
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/cd/ABS.TXT",
+      "old_bytes": null,
+      "new_bytes": 24
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/cd/BIB.TXT",
+      "old_bytes": null,
+      "new_bytes": 29
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/cd/CPY.TXT",
+      "old_bytes": null,
+      "new_bytes": 2
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/cd/CRATE.TGA",
+      "old_bytes": null,
+      "new_bytes": 12332
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/cd/CRATETOP.TGA",
+      "old_bytes": null,
+      "new_bytes": 12332
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/clean.bat",
+      "old_bytes": null,
+      "new_bytes": 304
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/clean.sh",
+      "old_bytes": null,
+      "new_bytes": 184
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/compile.bat",
+      "old_bytes": null,
+      "new_bytes": 131
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/compile.sh",
+      "old_bytes": null,
+      "new_bytes": 128
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/main.c",
+      "old_bytes": null,
+      "new_bytes": 7162
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/makefile",
+      "old_bytes": null,
+      "new_bytes": 542
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/nbproject/configurations.xml",
+      "old_bytes": null,
+      "new_bytes": 2240
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/nbproject/private/configurations.xml",
+      "old_bytes": null,
+      "new_bytes": 2354
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/nbproject/project.xml",
+      "old_bytes": null,
+      "new_bytes": 989
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1067623
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/run_with_daemon_tools_and_ssf.bat",
+      "old_bytes": null,
+      "new_bytes": 338
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/run_with_kronos.bat",
+      "old_bytes": null,
+      "new_bytes": 194
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/run_with_mednafen.bat",
+      "old_bytes": null,
+      "new_bytes": 362
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/run_with_nova.bat",
+      "old_bytes": null,
+      "new_bytes": 381
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/run_with_powershell_and_ssf.ps1",
+      "old_bytes": null,
+      "new_bytes": 403
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/run_with_virtual_clone_drive_and_ssf.bat",
+      "old_bytes": null,
+      "new_bytes": 343
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/run_with_yabaSanshiro.bat",
+      "old_bytes": null,
+      "new_bytes": 165
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/run_with_yabause.bat",
+      "old_bytes": null,
+      "new_bytes": 155
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/run_with_yabause.sh",
+      "old_bytes": null,
+      "new_bytes": 209
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D water/tools/make_crate.py",
+      "old_bytes": null,
+      "new_bytes": 5815
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 3D/Demo 3D.cbp",
+      "old_bytes": 1886,
+      "new_bytes": 1710
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 3D/makefile",
+      "old_bytes": 422,
+      "new_bytes": 470
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 799665
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 3D/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 8bits tga/8BitsTga.cbp",
+      "old_bytes": 1892,
+      "new_bytes": 1716
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - 8bits tga/makefile",
+      "old_bytes": 454,
+      "new_bytes": 509
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 8bits tga/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 6260
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 8bits tga/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - 8bits tga/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - advanced 3D/Advanced 3D Demo.cbp",
+      "old_bytes": 1925,
+      "new_bytes": 1749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - advanced 3D/main.c",
+      "old_bytes": 4751,
+      "new_bytes": 4882
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - advanced 3D/makefile",
+      "old_bytes": 373,
+      "new_bytes": 430
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - advanced 3D/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 316973
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - advanced 3D/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - advanced 3D/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - analog - mission stick/Demo Analog.cbp",
+      "old_bytes": 1890,
+      "new_bytes": 1714
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - analog - mission stick/makefile",
+      "old_bytes": 373,
+      "new_bytes": 432
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - analog - mission stick/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1882
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - analog - mission stick/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - analog - mission stick/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - analog - wheel/Demo Analog.cbp",
+      "old_bytes": 1890,
+      "new_bytes": 1714
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - analog - wheel/makefile",
+      "old_bytes": 373,
+      "new_bytes": 424
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - analog - wheel/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 55718
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - analog - wheel/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - analog - wheel/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - analog/Demo Analog.cbp",
+      "old_bytes": 1944,
+      "new_bytes": 1765
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - analog/makefile",
+      "old_bytes": 385,
+      "new_bytes": 438
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - analog/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 3359
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - analog/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - analog/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - audio/Audio.cbp",
+      "old_bytes": 1885,
+      "new_bytes": 1709
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - audio/makefile",
+      "old_bytes": 373,
+      "new_bytes": 424
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - audio/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1006
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - audio/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - audio/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - background/Demo Background.cbp",
+      "old_bytes": 1894,
+      "new_bytes": 1718
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - background/makefile",
+      "old_bytes": 373,
+      "new_bytes": 429
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - background/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 38457
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - background/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - background/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - backup/Demo Backup.cbp",
+      "old_bytes": 1890,
+      "new_bytes": 1714
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - backup/makefile",
+      "old_bytes": 373,
+      "new_bytes": 425
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - backup/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1172
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - backup/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - backup/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - benchmark/Demo benchmark.cbp",
+      "old_bytes": 2498,
+      "new_bytes": 2322
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - benchmark/makefile",
+      "old_bytes": 624,
+      "new_bytes": 550
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - benchmark/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 4675
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - benchmark/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - benchmark/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - bullet/Demo Bullet.cbp",
+      "old_bytes": 1893,
+      "new_bytes": 1717
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - bullet/makefile",
+      "old_bytes": 454,
+      "new_bytes": 506
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - bullet/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 282863
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - bullet/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - bullet/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "removed",
+      "path": "Samples/demo - bullet/sample.gif",
+      "old_bytes": 1194028,
+      "new_bytes": null
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - debug console/Demo Debug Console.cbp",
+      "old_bytes": 1898,
+      "new_bytes": 1722
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - debug console/makefile",
+      "old_bytes": 557,
+      "new_bytes": 616
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - debug console/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 8026
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - debug console/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - debug console/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - display modes/Display modes.cbp",
+      "old_bytes": 1893,
+      "new_bytes": 1717
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - display modes/makefile",
+      "old_bytes": 372,
+      "new_bytes": 431
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - display modes/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 343512
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - display modes/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - display modes/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - environment mapping/Demo environment mapping.cbp",
+      "old_bytes": 1903,
+      "new_bytes": 1727
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - environment mapping/makefile",
+      "old_bytes": 511,
+      "new_bytes": 437
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - environment mapping/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 721234
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - environment mapping/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - environment mapping/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - everydaycute/Demo EveryDayCute.cbp",
+      "old_bytes": 1898,
+      "new_bytes": 1722
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - everydaycute/makefile",
+      "old_bytes": 373,
+      "new_bytes": 431
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - everydaycute/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 243842
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - everydaycute/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - everydaycute/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - fighters/Fighters.cbp",
+      "old_bytes": 1888,
+      "new_bytes": 1712
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - fighters/makefile",
+      "old_bytes": 434,
+      "new_bytes": 488
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - fighters/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1221382
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - fighters/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - fighters/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - filesystem/Demo FileSystem.cbp",
+      "old_bytes": 1894,
+      "new_bytes": 1718
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - filesystem/makefile",
+      "old_bytes": 373,
+      "new_bytes": 429
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - filesystem/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 794
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - filesystem/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - filesystem/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/Demo first person shooter.cbp",
+      "old_bytes": 2630,
+      "new_bytes": 2454
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/AIRLOCK.JOM",
+      "old_bytes": 15392,
+      "new_bytes": 15392
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/BOTTLING.JOM",
+      "old_bytes": 35252,
+      "new_bytes": 35252
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/CORRIDOR.JOM",
+      "old_bytes": 27960,
+      "new_bytes": 27960
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/GALLERY.JOM",
+      "old_bytes": 19284,
+      "new_bytes": 19284
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/GUARD.JOM",
+      "old_bytes": 58356,
+      "new_bytes": 58656
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/GUARDF.JOM",
+      "old_bytes": 39400,
+      "new_bytes": 39476
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/GUARDN.JOM",
+      "old_bytes": 56500,
+      "new_bytes": 56800
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/GUARDNF.JOM",
+      "old_bytes": 38832,
+      "new_bytes": 38908
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/GUARDS.JOM",
+      "old_bytes": 41204,
+      "new_bytes": 41204
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/HALL.JOM",
+      "old_bytes": 23756,
+      "new_bytes": 23756
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/LAB.JOM",
+      "old_bytes": 36180,
+      "new_bytes": 36180
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/LOWHALL.JOM",
+      "old_bytes": 24540,
+      "new_bytes": 24540
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/OFFICE.JOM",
+      "old_bytes": 35040,
+      "new_bytes": 35040
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/SCIENT.JOM",
+      "old_bytes": 55640,
+      "new_bytes": 55940
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/SCIENTF.JOM",
+      "old_bytes": 38344,
+      "new_bytes": 38420
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/STAIRS.JOM",
+      "old_bytes": 18072,
+      "new_bytes": 18072
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/STORAGE.JOM",
+      "old_bytes": 44192,
+      "new_bytes": 44192
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/WALKWAY.JOM",
+      "old_bytes": 14592,
+      "new_bytes": 14592
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/cd/WASHROOM.JOM",
+      "old_bytes": 67024,
+      "new_bytes": 67024
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/doors.c",
+      "old_bytes": 75882,
+      "new_bytes": 75997
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/makefile",
+      "old_bytes": 772,
+      "new_bytes": 665
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/models/airlock.obj",
+      "old_bytes": 13250,
+      "new_bytes": 14269
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/models/bottling.obj",
+      "old_bytes": 50614,
+      "new_bytes": 51500
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/models/corridor.obj",
+      "old_bytes": 21065,
+      "new_bytes": 21568
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/models/gallery.obj",
+      "old_bytes": 17672,
+      "new_bytes": 18965
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/models/guards.obj",
+      "old_bytes": 35990,
+      "new_bytes": 35862
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/models/hall.obj",
+      "old_bytes": 21901,
+      "new_bytes": 22587
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/models/lab.obj",
+      "old_bytes": 35778,
+      "new_bytes": 34432
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/models/lowhall.obj",
+      "old_bytes": 22716,
+      "new_bytes": 22881
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/models/office.obj",
+      "old_bytes": 22457,
+      "new_bytes": 22104
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/models/stairs.obj",
+      "old_bytes": 24494,
+      "new_bytes": 25033
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/models/storage.obj",
+      "old_bytes": 38902,
+      "new_bytes": 38383
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/models/walkway.obj",
+      "old_bytes": 15847,
+      "new_bytes": 16273
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/models/washroom.obj",
+      "old_bytes": 75635,
+      "new_bytes": 75305
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/player.c",
+      "old_bytes": 13051,
+      "new_bytes": 14134
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - first person shooter/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 320700
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - first person shooter/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - first person shooter/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/tools/make_assets.py",
+      "old_bytes": 201167,
+      "new_bytes": 206192
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/tools/make_sounds.py",
+      "old_bytes": 22035,
+      "new_bytes": 21904
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - first person shooter/weapon.c",
+      "old_bytes": 47917,
+      "new_bytes": 48130
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - gamepad/Demo Gamepad.cbp",
+      "old_bytes": 1891,
+      "new_bytes": 1715
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - gamepad/makefile",
+      "old_bytes": 373,
+      "new_bytes": 426
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - gamepad/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 7340
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - gamepad/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - gamepad/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - gouraud shading/Demo Gouraud Shading.cbp",
+      "old_bytes": 1899,
+      "new_bytes": 1723
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - gouraud shading/makefile",
+      "old_bytes": 373,
+      "new_bytes": 434
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - gouraud shading/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 317548
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - gouraud shading/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - gouraud shading/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - hardcoded image/Demo Hardcoded Image.cbp",
+      "old_bytes": 1985,
+      "new_bytes": 1809
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - hardcoded image/hardcoded_4bits_image.h",
+      "old_bytes": null,
+      "new_bytes": 1074
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - hardcoded image/main.c",
+      "old_bytes": 2563,
+      "new_bytes": 4515
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - hardcoded image/makefile",
+      "old_bytes": 481,
+      "new_bytes": 542
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - hardcoded image/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 3109
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - hardcoded image/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - hardcoded image/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - homing laser/Demo Homing Laser.cbp",
+      "old_bytes": 1899,
+      "new_bytes": 1723
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - homing laser/makefile",
+      "old_bytes": 454,
+      "new_bytes": 512
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - homing laser/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 28201
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - homing laser/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - homing laser/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "removed",
+      "path": "Samples/demo - homing laser/sample.gif",
+      "old_bytes": 227104,
+      "new_bytes": null
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - light gun/Light gun.cbp",
+      "old_bytes": 1889,
+      "new_bytes": 1713
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - light gun/makefile",
+      "old_bytes": 373,
+      "new_bytes": 428
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - light gun/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 10954
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - light gun/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - light gun/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - line scroll/Line scroll demo.cbp",
+      "old_bytes": 1895,
+      "new_bytes": 1719
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - line scroll/makefile",
+      "old_bytes": 373,
+      "new_bytes": 430
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - line scroll/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1335086
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - line scroll/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - line scroll/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - map/Demo Map.cbp",
+      "old_bytes": 1887,
+      "new_bytes": 1711
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - map/makefile",
+      "old_bytes": 373,
+      "new_bytes": 422
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - map/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1207054
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - map/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - map/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - minimal/makefile",
+      "old_bytes": 152,
+      "new_bytes": 279
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - minimal/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 17187
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - minimal/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - minimal/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - mode7/Demo Mode7.cbp",
+      "old_bytes": 1930,
+      "new_bytes": 1754
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - mode7/makefile",
+      "old_bytes": 373,
+      "new_bytes": 424
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - mode7/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1379017
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - mode7/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - mode7/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - mouse/Demo Mouse.cbp",
+      "old_bytes": 1889,
+      "new_bytes": 1713
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - mouse/makefile",
+      "old_bytes": 373,
+      "new_bytes": 424
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - mouse/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 68731
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - mouse/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - mouse/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - multitap/Demo Multitap.cbp",
+      "old_bytes": 1892,
+      "new_bytes": 1716
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - multitap/makefile",
+      "old_bytes": 373,
+      "new_bytes": 427
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - multitap/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 5817
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - multitap/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - multitap/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - nbg2 font/Nbg2 Font.cbp",
+      "old_bytes": 1891,
+      "new_bytes": 1715
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - nbg2 font/makefile",
+      "old_bytes": 646,
+      "new_bytes": 701
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - nbg2 font/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 629
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - nbg2 font/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - nbg2 font/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - paint/Demo Paint.cbp",
+      "old_bytes": 1889,
+      "new_bytes": 1713
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - paint/makefile",
+      "old_bytes": 373,
+      "new_bytes": 424
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - paint/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 82275
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - paint/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - paint/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - printf/Demo Printf.cbp",
+      "old_bytes": 1890,
+      "new_bytes": 1714
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - printf/makefile",
+      "old_bytes": 373,
+      "new_bytes": 425
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - printf/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1514
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - printf/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - printf/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - render to image/README.md",
+      "old_bytes": 487,
+      "new_bytes": 732
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - render to image/demo - render to image.cbp",
+      "old_bytes": 1899,
+      "new_bytes": 1723
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - render to image/main.c",
+      "old_bytes": 8574,
+      "new_bytes": 2892
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - render to image/makefile",
+      "old_bytes": 421,
+      "new_bytes": 482
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - render to image/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 424651
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - render to image/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - render to image/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - serial link/Demo Serial Link.cbp",
+      "old_bytes": 1895,
+      "new_bytes": 1719
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - serial link/makefile",
+      "old_bytes": 419,
+      "new_bytes": 442
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - serial link/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1821
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - serial link/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - serial link/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - shooter/Demo Shooter.cbp",
+      "old_bytes": 1955,
+      "new_bytes": 1779
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - shooter/makefile",
+      "old_bytes": 453,
+      "new_bytes": 506
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - shooter/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1313153
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - shooter/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - shooter/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - simple water effect/Demo Simple Water Effect.cbp",
+      "old_bytes": 1903,
+      "new_bytes": 1727
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - simple water effect/makefile",
+      "old_bytes": 373,
+      "new_bytes": 438
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - simple water effect/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1421728
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - simple water effect/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - simple water effect/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - software rendering/Demo Software Rendering.cbp",
+      "old_bytes": 1905,
+      "new_bytes": 1729
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - software rendering/main.c",
+      "old_bytes": 4832,
+      "new_bytes": 4917
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - software rendering/makefile",
+      "old_bytes": 542,
+      "new_bytes": 560
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - software rendering/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 48448
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - software rendering/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - software rendering/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - sonic/Demo Sonic.cbp",
+      "old_bytes": 2063,
+      "new_bytes": 1887
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - sonic/main.c",
+      "old_bytes": 6677,
+      "new_bytes": 6638
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - sonic/makefile",
+      "old_bytes": 381,
+      "new_bytes": 432
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - sonic/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1241969
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - sonic/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - sonic/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - sonic/sonic.c",
+      "old_bytes": 3928,
+      "new_bytes": 3937
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - sprite animation/Demo Sprite Animation.cbp",
+      "old_bytes": 1900,
+      "new_bytes": 1724
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - sprite animation/makefile",
+      "old_bytes": 373,
+      "new_bytes": 435
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - sprite animation/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 19746
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - sprite animation/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - sprite animation/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - tileset/Demo Tileset.cbp",
+      "old_bytes": 1891,
+      "new_bytes": 1715
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - tileset/makefile",
+      "old_bytes": 373,
+      "new_bytes": 426
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - tileset/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 2840
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - tileset/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - tileset/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/cd/ABS.TXT",
+      "old_bytes": null,
+      "new_bytes": 24
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/cd/BIB.TXT",
+      "old_bytes": null,
+      "new_bytes": 29
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/cd/CPY.TXT",
+      "old_bytes": null,
+      "new_bytes": 2166
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/clean.bat",
+      "old_bytes": null,
+      "new_bytes": 304
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/clean.sh",
+      "old_bytes": null,
+      "new_bytes": 184
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/compile.bat",
+      "old_bytes": null,
+      "new_bytes": 131
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/compile.sh",
+      "old_bytes": null,
+      "new_bytes": 128
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/main.c",
+      "old_bytes": null,
+      "new_bytes": 17956
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/makefile",
+      "old_bytes": null,
+      "new_bytes": 606
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1343999
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/run_with_daemon_tools_and_ssf.bat",
+      "old_bytes": null,
+      "new_bytes": 338
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/run_with_kronos.bat",
+      "old_bytes": null,
+      "new_bytes": 194
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/run_with_mednafen.bat",
+      "old_bytes": null,
+      "new_bytes": 362
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/run_with_mednafen_pal.bat",
+      "old_bytes": null,
+      "new_bytes": 642
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/run_with_nova.bat",
+      "old_bytes": null,
+      "new_bytes": 381
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/run_with_powershell_and_ssf.ps1",
+      "old_bytes": null,
+      "new_bytes": 403
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/run_with_virtual_clone_drive_and_ssf.bat",
+      "old_bytes": null,
+      "new_bytes": 343
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/run_with_yabaSanshiro.bat",
+      "old_bytes": null,
+      "new_bytes": 165
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/run_with_yabause.bat",
+      "old_bytes": null,
+      "new_bytes": 155
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/run_with_yabause.sh",
+      "old_bytes": null,
+      "new_bytes": 209
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/textures.h",
+      "old_bytes": null,
+      "new_bytes": 220586
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - transparency/tools/gen_textures.py",
+      "old_bytes": null,
+      "new_bytes": 9700
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - vcd card/Demo Serial Link.cbp",
+      "old_bytes": 1892,
+      "new_bytes": 1716
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - vcd card/makefile",
+      "old_bytes": 421,
+      "new_bytes": 439
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - vcd card/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1991
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - vcd card/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - vcd card/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - vdp2 map/Demo VDP2 Map.cbp",
+      "old_bytes": 1892,
+      "new_bytes": 1716
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - vdp2 map/makefile",
+      "old_bytes": 373,
+      "new_bytes": 427
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - vdp2 map/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1342681
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - vdp2 map/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - vdp2 map/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - vdp2 plane/Demo VDP2 plane.cbp",
+      "old_bytes": 1897,
+      "new_bytes": 1721
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - vdp2 plane/main.c",
+      "old_bytes": 4845,
+      "new_bytes": 5260
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - vdp2 plane/makefile",
+      "old_bytes": 454,
+      "new_bytes": 510
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - vdp2 plane/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1483104
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - vdp2 plane/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - vdp2 plane/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - video/Demo Video.cbp",
+      "old_bytes": 1889,
+      "new_bytes": 1713
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - video/cd/JOENGINE.CPK",
+      "old_bytes": null,
+      "new_bytes": 778063
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - video/main.c",
+      "old_bytes": 3067,
+      "new_bytes": 2885
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - video/makefile",
+      "old_bytes": 415,
+      "new_bytes": 424
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - video/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 183829
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - video/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - video/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - visual novel/Visual Novel.cbp",
+      "old_bytes": 1988,
+      "new_bytes": 1812
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - visual novel/makefile",
+      "old_bytes": 373,
+      "new_bytes": 431
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - visual novel/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 48907
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - visual novel/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - visual novel/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - voxel/Demo Voxel.cbp",
+      "old_bytes": 1892,
+      "new_bytes": 1716
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo - voxel/makefile",
+      "old_bytes": 590,
+      "new_bytes": 595
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - voxel/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 1328699
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - voxel/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo - voxel/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo1/Demo1.cbp",
+      "old_bytes": 1887,
+      "new_bytes": 1711
+    },
+    {
+      "kind": "changed",
+      "path": "Samples/demo1/makefile",
+      "old_bytes": 454,
+      "new_bytes": 501
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo1/preview.gif",
+      "old_bytes": null,
+      "new_bytes": 6037
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo1/run_with_ymir.bat",
+      "old_bytes": null,
+      "new_bytes": 505
+    },
+    {
+      "kind": "added",
+      "path": "Samples/demo1/run_with_ymir.sh",
+      "old_bytes": null,
+      "new_bytes": 749
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/3d.c",
+      "old_bytes": 429310,
+      "new_bytes": 477949
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/Jo Engine.cbp",
+      "old_bytes": 5880,
+      "new_bytes": 5704
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/audio.c",
+      "old_bytes": 100276,
+      "new_bytes": 109044
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/backup.c",
+      "old_bytes": 31953,
+      "new_bytes": 32259
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/cell.c",
+      "old_bytes": 105549,
+      "new_bytes": 106113
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/console.c",
+      "old_bytes": 11646,
+      "new_bytes": 11646
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/core.c",
+      "old_bytes": 37630,
+      "new_bytes": 65651
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/effects.c",
+      "old_bytes": 15392,
+      "new_bytes": 17160
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/entity.c",
+      "old_bytes": 89234,
+      "new_bytes": 89707
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/font.c",
+      "old_bytes": 8560,
+      "new_bytes": 8832
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/fs.c",
+      "old_bytes": 63801,
+      "new_bytes": 79539
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/glow.c",
+      "old_bytes": 33353,
+      "new_bytes": 95819
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/image.c",
+      "old_bytes": 13577,
+      "new_bytes": 14051
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/input.c",
+      "old_bytes": 12307,
+      "new_bytes": 12880
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/internal/3d.h",
+      "old_bytes": 5064,
+      "new_bytes": 6189
+    },
+    {
+      "kind": "added",
+      "path": "jo_engine/internal/audio.h",
+      "old_bytes": null,
+      "new_bytes": 2944
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/internal/console_builtins.h",
+      "old_bytes": 3013,
+      "new_bytes": 3012
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/internal/core.h",
+      "old_bytes": 6347,
+      "new_bytes": 10025
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/internal/model.h",
+      "old_bytes": 2569,
+      "new_bytes": 3727
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/internal/sprites.h",
+      "old_bytes": 3095,
+      "new_bytes": 7968
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/internal/tools.h",
+      "old_bytes": 2449,
+      "new_bytes": 2691
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/internal/vdp1_command_pipeline.h",
+      "old_bytes": 10206,
+      "new_bytes": 10804
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/internal/vdp2.h",
+      "old_bytes": 3290,
+      "new_bytes": 6614
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/internal/vdp2_malloc.h",
+      "old_bytes": 2431,
+      "new_bytes": 4281
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/internal/vehicle.h",
+      "old_bytes": 2316,
+      "new_bytes": 2313
+    },
+    {
+      "kind": "added",
+      "path": "jo_engine/internal/water.h",
+      "old_bytes": null,
+      "new_bytes": 3648
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/3d.h",
+      "old_bytes": 100101,
+      "new_bytes": 115494
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/audio.h",
+      "old_bytes": 17934,
+      "new_bytes": 18851
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/background.h",
+      "old_bytes": 18354,
+      "new_bytes": 19042
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/backup.h",
+      "old_bytes": 9562,
+      "new_bytes": 9471
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/cell.h",
+      "old_bytes": 22202,
+      "new_bytes": 22203
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/colors.h",
+      "old_bytes": 6830,
+      "new_bytes": 7042
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/conf.h",
+      "old_bytes": 7694,
+      "new_bytes": 7560
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/core.h",
+      "old_bytes": 16993,
+      "new_bytes": 20617
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/effects.h",
+      "old_bytes": 9607,
+      "new_bytes": 10642
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/entity.h",
+      "old_bytes": 29380,
+      "new_bytes": 29358
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/fs.h",
+      "old_bytes": 8382,
+      "new_bytes": 10859
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/glow.h",
+      "old_bytes": 7009,
+      "new_bytes": 11034
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/input.h",
+      "old_bytes": 13307,
+      "new_bytes": 14907
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/jo.h",
+      "old_bytes": 2901,
+      "new_bytes": 2897
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/level.h",
+      "old_bytes": 7621,
+      "new_bytes": 11713
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/level_format.h",
+      "old_bytes": 21416,
+      "new_bytes": 25939
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/list.h",
+      "old_bytes": 8983,
+      "new_bytes": 9153
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/malloc.h",
+      "old_bytes": 5273,
+      "new_bytes": 6168
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/map.h",
+      "old_bytes": 9827,
+      "new_bytes": 10272
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/math.h",
+      "old_bytes": 90447,
+      "new_bytes": 92543
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/mode7.h",
+      "old_bytes": 4662,
+      "new_bytes": 4565
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/model.h",
+      "old_bytes": 26840,
+      "new_bytes": 42595
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/palette.h",
+      "old_bytes": 5701,
+      "new_bytes": 8803
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/physics.h",
+      "old_bytes": 7276,
+      "new_bytes": 7762
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/profile.h",
+      "old_bytes": 13278,
+      "new_bytes": 13589
+    },
+    {
+      "kind": "added",
+      "path": "jo_engine/jo/render_to_image.h",
+      "old_bytes": null,
+      "new_bytes": 6093
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/sega_saturn.h",
+      "old_bytes": 52572,
+      "new_bytes": 56952
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/serial.h",
+      "old_bytes": 3246,
+      "new_bytes": 3161
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/smpc.h",
+      "old_bytes": 12995,
+      "new_bytes": 13056
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/software_renderer.h",
+      "old_bytes": 13836,
+      "new_bytes": 14053
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/sprite_animator.h",
+      "old_bytes": 7774,
+      "new_bytes": 9480
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/sprites.h",
+      "old_bytes": 40477,
+      "new_bytes": 50060
+    },
+    {
+      "kind": "added",
+      "path": "jo_engine/jo/sun.h",
+      "old_bytes": null,
+      "new_bytes": 7503
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/tools.h",
+      "old_bytes": 16815,
+      "new_bytes": 18421
+    },
+    {
+      "kind": "added",
+      "path": "jo_engine/jo/transparency.h",
+      "old_bytes": null,
+      "new_bytes": 11609
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/types.h",
+      "old_bytes": 9338,
+      "new_bytes": 10815
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/vcd_card.h",
+      "old_bytes": 2864,
+      "new_bytes": 2775
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/vdp1_command_pipeline.h",
+      "old_bytes": 19668,
+      "new_bytes": 20122
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/vdp2.h",
+      "old_bytes": 52565,
+      "new_bytes": 65665
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/vehicle.h",
+      "old_bytes": 6844,
+      "new_bytes": 6838
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/video.h",
+      "old_bytes": 3716,
+      "new_bytes": 4066
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/voxel.h",
+      "old_bytes": 10262,
+      "new_bytes": 10157
+    },
+    {
+      "kind": "added",
+      "path": "jo_engine/jo/water.h",
+      "old_bytes": null,
+      "new_bytes": 40038
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/jo/weapon.h",
+      "old_bytes": 7440,
+      "new_bytes": 7471
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/level.c",
+      "old_bytes": 11462,
+      "new_bytes": 21570
+    },
+    {
+      "kind": "added",
+      "path": "jo_engine/link_warnings.S",
+      "old_bytes": null,
+      "new_bytes": 3665
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/list.c",
+      "old_bytes": 5850,
+      "new_bytes": 6263
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/malloc.c",
+      "old_bytes": 12531,
+      "new_bytes": 17139
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/map.c",
+      "old_bytes": 21633,
+      "new_bytes": 36172
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/math.c",
+      "old_bytes": 33840,
+      "new_bytes": 58200
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/mode7.c",
+      "old_bytes": 9066,
+      "new_bytes": 9216
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/model.c",
+      "old_bytes": 67365,
+      "new_bytes": 110582
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/palette.c",
+      "old_bytes": 4499,
+      "new_bytes": 5408
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/serial.c",
+      "old_bytes": 3760,
+      "new_bytes": 3674
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/slave.c",
+      "old_bytes": 20653,
+      "new_bytes": 22787
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/smpc.c",
+      "old_bytes": 28258,
+      "new_bytes": 30454
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/software_renderer.c",
+      "old_bytes": 47242,
+      "new_bytes": 49492
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/sprite_animator.c",
+      "old_bytes": 6867,
+      "new_bytes": 7656
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/sprites.c",
+      "old_bytes": 30453,
+      "new_bytes": 30433
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/start.S",
+      "old_bytes": 3491,
+      "new_bytes": 4081
+    },
+    {
+      "kind": "added",
+      "path": "jo_engine/sun.c",
+      "old_bytes": null,
+      "new_bytes": 8024
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/tga.c",
+      "old_bytes": 29301,
+      "new_bytes": 30619
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/time.c",
+      "old_bytes": 6274,
+      "new_bytes": 6342
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/tools.c",
+      "old_bytes": 27109,
+      "new_bytes": 31795
+    },
+    {
+      "kind": "added",
+      "path": "jo_engine/transparency.c",
+      "old_bytes": null,
+      "new_bytes": 39100
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/vcd_card.c",
+      "old_bytes": 3528,
+      "new_bytes": 3439
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/vdp1_command_pipeline.c",
+      "old_bytes": 96007,
+      "new_bytes": 107962
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/vdp2.c",
+      "old_bytes": 172849,
+      "new_bytes": 234288
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/vdp2_malloc.c",
+      "old_bytes": 17527,
+      "new_bytes": 23342
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/vehicle.c",
+      "old_bytes": 18026,
+      "new_bytes": 18020
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/video.c",
+      "old_bytes": 37989,
+      "new_bytes": 48792
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/voxel.c",
+      "old_bytes": 15621,
+      "new_bytes": 15452
+    },
+    {
+      "kind": "added",
+      "path": "jo_engine/water.c",
+      "old_bytes": null,
+      "new_bytes": 127302
+    },
+    {
+      "kind": "added",
+      "path": "jo_engine/water_objects.c",
+      "old_bytes": null,
+      "new_bytes": 36482
+    },
+    {
+      "kind": "added",
+      "path": "jo_engine/water_patterns.h",
+      "old_bytes": null,
+      "new_bytes": 106693
+    },
+    {
+      "kind": "changed",
+      "path": "jo_engine/weapon.c",
+      "old_bytes": 13399,
+      "new_bytes": 13687
+    },
+    {
+      "kind": "added",
+      "path": "llms.txt",
+      "old_bytes": null,
+      "new_bytes": 3082
+    },
+    {
+      "kind": "removed",
+      "path": "make_autocomplete_working_in_codeblocks.png",
+      "old_bytes": 42270,
+      "new_bytes": null
+    },
+    {
+      "kind": "changed",
+      "path": "tests/config.json",
+      "old_bytes": 4650,
+      "new_bytes": 4151
+    },
+    {
+      "kind": "changed",
+      "path": "tests/golden/rom_values.json",
+      "old_bytes": 9992,
+      "new_bytes": 9992
+    },
+    {
+      "kind": "added",
+      "path": "tests/rom/cd/BIGRLE.TGA",
+      "old_bytes": null,
+      "new_bytes": 1218
+    },
+    {
+      "kind": "added",
+      "path": "tests/rom/cd/FUZZ/KQUAD.JOM",
+      "old_bytes": null,
+      "new_bytes": 192
+    },
+    {
+      "kind": "added",
+      "path": "tests/rom/cd/MRPH12.JOM",
+      "old_bytes": null,
+      "new_bytes": 216
+    },
+    {
+      "kind": "added",
+      "path": "tests/rom/cd/MRPH2.JOM",
+      "old_bytes": null,
+      "new_bytes": 216
+    },
+    {
+      "kind": "added",
+      "path": "tests/rom/cd/MRPHB1.JOM",
+      "old_bytes": null,
+      "new_bytes": 216
+    },
+    {
+      "kind": "added",
+      "path": "tests/rom/cd/MRPHB2.JOM",
+      "old_bytes": null,
+      "new_bytes": 216
+    },
+    {
+      "kind": "added",
+      "path": "tests/rom/cd/MRPHB3.JOM",
+      "old_bytes": null,
+      "new_bytes": 216
+    },
+    {
+      "kind": "added",
+      "path": "tests/rom/cd/SKIN.JOM",
+      "old_bytes": null,
+      "new_bytes": 544
+    },
+    {
+      "kind": "added",
+      "path": "tests/rom/cd/SKINB.JOM",
+      "old_bytes": null,
+      "new_bytes": 544
+    },
+    {
+      "kind": "changed",
+      "path": "tests/rom/gen_fuzz.py",
+      "old_bytes": 20161,
+      "new_bytes": 20859
+    },
+    {
+      "kind": "added",
+      "path": "tests/rom/gen_models.py",
+      "old_bytes": null,
+      "new_bytes": 3882
+    },
+    {
+      "kind": "changed",
+      "path": "tests/rom/jt.c",
+      "old_bytes": 12160,
+      "new_bytes": 12332
+    },
+    {
+      "kind": "changed",
+      "path": "tests/rom/jt.h",
+      "old_bytes": 4529,
+      "new_bytes": 6021
+    },
+    {
+      "kind": "changed",
+      "path": "tests/rom/main.c",
+      "old_bytes": 2257,
+      "new_bytes": 2523
+    },
+    {
+      "kind": "changed",
+      "path": "tests/rom/t_bugs.c",
+      "old_bytes": 54981,
+      "new_bytes": 72797
+    },
+    {
+      "kind": "changed",
+      "path": "tests/rom/t_fuzz.c",
+      "old_bytes": 52188,
+      "new_bytes": 52672
+    },
+    {
+      "kind": "changed",
+      "path": "tests/rom/t_leaks.c",
+      "old_bytes": 38132,
+      "new_bytes": 44474
+    },
+    {
+      "kind": "changed",
+      "path": "tests/rom/t_logic.c",
+      "old_bytes": 9520,
+      "new_bytes": 11095
+    },
+    {
+      "kind": "changed",
+      "path": "tests/rom/t_more.c",
+      "old_bytes": 6797,
+      "new_bytes": 11847
+    },
+    {
+      "kind": "changed",
+      "path": "tests/rom/t_state.c",
+      "old_bytes": 20839,
+      "new_bytes": 33530
+    },
+    {
+      "kind": "changed",
+      "path": "tests/rom/tests.h",
+      "old_bytes": 1657,
+      "new_bytes": 1933
+    },
+    {
+      "kind": "added",
+      "path": "tools/make_api_index.py",
+      "old_bytes": null,
+      "new_bytes": 8395
+    },
+    {
+      "kind": "added",
+      "path": "tools/make_water_patterns.py",
+      "old_bytes": null,
+      "new_bytes": 9782
+    },
+    {
+      "kind": "added",
+      "path": "tools/slow_calls.py",
+      "old_bytes": null,
+      "new_bytes": 6630
+    }
+  ],
+  "old_source_validation": {
+    "matched_count": 180,
+    "mismatches": [],
+    "missing": []
+  },
+  "selected_files": {
+    "jo_engine/audio.c": {
+      "old_sha256": "d34d288ca996806fca2d4c0a45e222438557181da56890500877297a9718c192",
+      "new_sha256": "699537a6130322271970464a131886afe44ea865c39454095637c0ce7620a998",
+      "old_bytes": 100276,
+      "new_bytes": 109044,
+      "identical": false
+    },
+    "jo_engine/jo/audio.h": {
+      "old_sha256": "418f502a533c56a56929365fdb4a1ea5adbab1621dc84a03bce88fe3490a2b08",
+      "new_sha256": "2454467558b5aec0cacb427d9c7bb87e00b855cbc9ed3d7cc99e6e77100ee916",
+      "old_bytes": 17934,
+      "new_bytes": 18851,
+      "identical": false
+    },
+    "jo_engine/internal/audio.h": {
+      "old_sha256": null,
+      "new_sha256": "aa102fcd22bff3c67dc5364b1f9f9e07b14806b628ee097226f4274bf696e891",
+      "old_bytes": 0,
+      "new_bytes": 2944,
+      "identical": false
+    },
+    "jo_engine/malloc.c": {
+      "old_sha256": "8642d97aca73a37ce735eab92834d07f639f9779c8e7a903169e2c3e352aee68",
+      "new_sha256": "42772cfe8776837c4c2591fd77b00190799f45d7bb0d5f2e6e3608f87811e84c",
+      "old_bytes": 12531,
+      "new_bytes": 17139,
+      "identical": false
+    },
+    "jo_engine/jo/malloc.h": {
+      "old_sha256": "4e8a84b3a53c3639f642f2770fdcd37ffcfb69ed37e8a7572f58f5f923f7424f",
+      "new_sha256": "1e30b2082dafee3a7d2c732ffe85ec464a2bf5c1c50695b299e4c8d6bb7fef3e",
+      "old_bytes": 5273,
+      "new_bytes": 6168,
+      "identical": false
+    },
+    "jo_engine/fs.c": {
+      "old_sha256": "956ad8c8ab7e26e86f9df509b2faab183fc8bd2d5d022b9be4a1f8dab8d82516",
+      "new_sha256": "65062a79c00d94ae8c81e419678546c64666fd8e853ca3bab3e22efebaac1d0f",
+      "old_bytes": 63801,
+      "new_bytes": 79539,
+      "identical": false
+    },
+    "jo_engine/jo/fs.h": {
+      "old_sha256": "02bdfe27a25d884a59e7f19931b4b7cb272353463e2b50f9c2d0643ea4e2ba2f",
+      "new_sha256": "a7a2592c22d0460fda669eb05f398a7628647b27948ad5ffdd355db6062d4315",
+      "old_bytes": 8382,
+      "new_bytes": 10859,
+      "identical": false
+    },
+    "jo_engine/core.c": {
+      "old_sha256": "17ec9c3b9c35c17a21fbdce9a9b1e535972e8a0913371c4e390a618dae8a961f",
+      "new_sha256": "a2d9a59e681e9348843c1303759a80e7da3f8312f74aab7f71bff9e4eb8d6982",
+      "old_bytes": 37630,
+      "new_bytes": 65651,
+      "identical": false
+    },
+    "jo_engine/jo/core.h": {
+      "old_sha256": "9ba364a2fb46bc3d255874d16c59dcde693b7aa7442b1dc12f1ff90f918ce43d",
+      "new_sha256": "2cb0e14878690ef4efab84cb257cea2da3850ac5f675adbc4318ae5122d32e22",
+      "old_bytes": 16993,
+      "new_bytes": 20617,
+      "identical": false
+    },
+    "jo_engine/jo/types.h": {
+      "old_sha256": "00b2899fd41d0e7f18461fcb85417e37f6ef8d8420fb20cfe2eb4c9eab6a599d",
+      "new_sha256": "cdac998eeaea8a90525204b8b56c96b7f6a69e4582a45bb7f055da203ac2119b",
+      "old_bytes": 9338,
+      "new_bytes": 10815,
+      "identical": false
+    },
+    "jo_engine/jo/conf.h": {
+      "old_sha256": "de55a59007b90c74fa1467f2831e2af610503fc001995bec5a032a9f7f9bb922",
+      "new_sha256": "ea1bb5a56ca74a9bc21d068eda589c453c8db660145803eb28c40d96f9175e55",
+      "old_bytes": 7694,
+      "new_bytes": 7560,
+      "identical": false
+    },
+    "jo_engine/jo/video.h": {
+      "old_sha256": "d5a297b109377eec1cad9be4caf0c8626e01de2d3929975d0c527dfc1ba69b23",
+      "new_sha256": "7bd17ddb28adad1ee27621b2ae764dacdd05cda0eba0bea7577f11ac969dde9c",
+      "old_bytes": 3716,
+      "new_bytes": 4066,
+      "identical": false
+    },
+    "jo_engine/video.c": {
+      "old_sha256": "6a1bea825a04f9e0266ac68fe3c3a7a378a103330110a0be085dc6f007a95f3b",
+      "new_sha256": "a1eb5622e78be9b3ee8f322468ba65f31a86c60051ae832795a29a8cbf420b3a",
+      "old_bytes": 37989,
+      "new_bytes": 48792,
+      "identical": false
+    },
+    "jo_engine/start.S": {
+      "old_sha256": "a77c303e2b5c3a9f2ca1333bdbf308e88f01a66c1fcd641da1daaf8ad3f78904",
+      "new_sha256": "6d4ff8ebeb632ef55448168472b71315846fda14190f58f7f2dc0e1bb864fa9b",
+      "old_bytes": 3491,
+      "new_bytes": 4081,
+      "identical": false
+    },
+    "Compiler/COMMON/ip.S": {
+      "old_sha256": "7c3ed2e38c699028534bbd275cbaf24104ab06da96df1258c14123d79c133f66",
+      "new_sha256": "1b8f145b47e11695acd014c9a03ffce8b5689be3e2bdb797b806e36c63e692b2",
+      "old_bytes": 1615,
+      "new_bytes": 4013,
+      "identical": false
+    },
+    "Compiler/COMMON/jo.linker": {
+      "old_sha256": "75936bcce8df53f67b5f35bde5eb0cefc64481d760562815785749b3e18f9155",
+      "new_sha256": "1b198defb3c031d2c3f9c3dd2470a5b426051110c363cc47d870fdd6c690e82e",
+      "old_bytes": 1614,
+      "new_bytes": 2518,
+      "identical": false
+    },
+    "Compiler/COMMON/jo_engine_makefile": {
+      "old_sha256": "16200f0b6db9257b7d6b0b2ea5a8080e29b3a76c88000176dcade10610b34629",
+      "new_sha256": "180291ad20858520b57010f0835a1f1dbc19d493b751f051a98a7cd0d9e5b39f",
+      "old_bytes": 19502,
+      "new_bytes": 21669,
+      "identical": false
+    },
+    "jo_engine/internal/sega_saturn.h": {
+      "old_sha256": "9a37a45bf88394817854ee3a8e3931dd4cfb893e9b57928120f364f99f52b345",
+      "new_sha256": "9a37a45bf88394817854ee3a8e3931dd4cfb893e9b57928120f364f99f52b345",
+      "old_bytes": 3015,
+      "new_bytes": 3015,
+      "identical": true
+    },
+    "jo_engine/jo/sega_saturn.h": {
+      "old_sha256": "a7b3c7ada91e85fe96b2c438e5ad59dbbc70fcc5f84d84e0b5158916178f6156",
+      "new_sha256": "29e0cc441c3d96b771c95ea85509f9b08e5086f7ca3231362d2359ab165fbe3f",
+      "old_bytes": 52572,
+      "new_bytes": 56952,
+      "identical": false
+    },
+    "jo_engine/jo/vdp2.h": {
+      "old_sha256": "653935be82ac294aafc725b9627989f6204c58e5013b487f619c76ee8de395d8",
+      "new_sha256": "e13d78836aa85d8099b9eef3b1375a1afa276a0e0ad90d9767e02cec3c3ded28",
+      "old_bytes": 52565,
+      "new_bytes": 65665,
+      "identical": false
+    },
+    "jo_engine/internal/vdp2.h": {
+      "old_sha256": "2c1ef80a9b5dc29bbd79b4573b9893e60fadfe128a3d72780942116fa20f92e9",
+      "new_sha256": "6a4efdc4f43a94d0cdb1feb5a768d70f7664e72b9d587d3d536a73c03da35a41",
+      "old_bytes": 3290,
+      "new_bytes": 6614,
+      "identical": false
+    },
+    "jo_engine/vdp2.c": {
+      "old_sha256": "87cbd82cfbbcf38c4933bc1ffc8a17e47a8fd8313405e822e7b933044ff3a5c0",
+      "new_sha256": "b3dfb6a53a7c5124b2ec18c5c649c37d084229df93c282c4bdb6649d73a7a418",
+      "old_bytes": 172849,
+      "new_bytes": 234288,
+      "identical": false
+    },
+    "jo_engine/vdp1_command_pipeline.c": {
+      "old_sha256": "7517395c71374be5eaee8995a7e2df39c0e4db55fbaa63341b6c49a15a12c542",
+      "new_sha256": "45e84beacb353f6cd17a7f3b0824eb487610da526406c8195f8f762f65df5cb9",
+      "old_bytes": 96007,
+      "new_bytes": 107962,
+      "identical": false
+    },
+    "jo_engine/slave.c": {
+      "old_sha256": "fd4125b5c76add9af57af2d0c913f11604c1740eeda5ce925db31f08e1feb53c",
+      "new_sha256": "58b9a5ab4c86b5120e82644f100f677cf402eceeff1199d8b0e5e1d4ff6956b1",
+      "old_bytes": 20653,
+      "new_bytes": 22787,
+      "identical": false
+    }
+  },
+  "compiler_linux_identical": true,
+  "counts": {
+    "added": 349,
+    "changed": 273,
+    "identical": 2336,
+    "removed": 4
+  },
+  "critical_unchanged_sha256": {
+    "Compiler/COMMON/IP.BIN": {
+      "old_sha256": "490b2a86c91a32fb98e1c246f966507fb9890d180de8b6372bbabd90f04334b6",
+      "new_sha256": "490b2a86c91a32fb98e1c246f966507fb9890d180de8b6372bbabd90f04334b6",
+      "identical": true
+    },
+    "Compiler/LINUX/Other Utilities/JoEngineCueMaker": {
+      "old_sha256": "b45095f165db3262421c055d2807965ca991f0070c40de1fc2f39dbd0c100d9f",
+      "new_sha256": "b45095f165db3262421c055d2807965ca991f0070c40de1fc2f39dbd0c100d9f",
+      "identical": true
+    },
+    "Compiler/LINUX/Other Utilities/JoEngineIsoToBin": {
+      "old_sha256": "1a6633248c4a7fb38b1e3b835b7a8f27ec0faf99a55e4aff8a00e4f7dcda562c",
+      "new_sha256": "1a6633248c4a7fb38b1e3b835b7a8f27ec0faf99a55e4aff8a00e4f7dcda562c",
+      "identical": true
+    },
+    "Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0": {
+      "old_sha256": "02e24e5ebc1bed33b47138f51491812156c4fc66fd10b85ccd37485de48d75f1",
+      "new_sha256": "02e24e5ebc1bed33b47138f51491812156c4fc66fd10b85ccd37485de48d75f1",
+      "identical": true
+    },
+    "Compiler/LINUX/bin/sh-none-elf-objcopy": {
+      "old_sha256": "63856f30ea7fc230f3eda28a71549c460166feecfa87701ce0df9beef1ffe6a9",
+      "new_sha256": "63856f30ea7fc230f3eda28a71549c460166feecfa87701ce0df9beef1ffe6a9",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/include-fixed/README": {
+      "old_sha256": "05e045706e9ca18ce2aefbb0f351c20f8bd346b74f3848daa12ac050f57a8a88",
+      "new_sha256": "05e045706e9ca18ce2aefbb0f351c20f8bd346b74f3848daa12ac050f57a8a88",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/include-fixed/limits.h": {
+      "old_sha256": "11a46268c0c90ee87031ae79e162b96c2b7dad92581713f2949bfcadac6ed03a",
+      "new_sha256": "11a46268c0c90ee87031ae79e162b96c2b7dad92581713f2949bfcadac6ed03a",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/include-fixed/syslimits.h": {
+      "old_sha256": "302b7cd5f96f9ab750a60e60bb15604dc573abdb6861cee5481686899a7be5b1",
+      "new_sha256": "302b7cd5f96f9ab750a60e60bb15604dc573abdb6861cee5481686899a7be5b1",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/include/float.h": {
+      "old_sha256": "47a4b36dd4b6391fed61c02f0f08b7522859b8f909c1c2c325135ca3da56af2b",
+      "new_sha256": "47a4b36dd4b6391fed61c02f0f08b7522859b8f909c1c2c325135ca3da56af2b",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/include/gcov.h": {
+      "old_sha256": "81683d82453d307cef918262218204e9253a58f8146da4f40abbf32e473988b4",
+      "new_sha256": "81683d82453d307cef918262218204e9253a58f8146da4f40abbf32e473988b4",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/include/iso646.h": {
+      "old_sha256": "b8c2de70fc1fe86f83e81cfb2ad9cd87ee053541b7f3ace5f0962f5466f9b847",
+      "new_sha256": "b8c2de70fc1fe86f83e81cfb2ad9cd87ee053541b7f3ace5f0962f5466f9b847",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/include/stdalign.h": {
+      "old_sha256": "fbd5162c15b333dd3d4871473409361a0f7785aecb3528308bc551b039a36afd",
+      "new_sha256": "fbd5162c15b333dd3d4871473409361a0f7785aecb3528308bc551b039a36afd",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/include/stdarg.h": {
+      "old_sha256": "a02edc1e7bc00f298ce25186024370608e64d4ce82e3248ffdf1bff147543789",
+      "new_sha256": "a02edc1e7bc00f298ce25186024370608e64d4ce82e3248ffdf1bff147543789",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/include/stdatomic.h": {
+      "old_sha256": "8dc21e7a60f888588a2ac4e5a9fe2a2f28877073a1af3a8d452e51caba205852",
+      "new_sha256": "8dc21e7a60f888588a2ac4e5a9fe2a2f28877073a1af3a8d452e51caba205852",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/include/stdbool.h": {
+      "old_sha256": "66553197f1249ec033fd1777b7343701a8d7d3be4758edc848cc595183db0056",
+      "new_sha256": "66553197f1249ec033fd1777b7343701a8d7d3be4758edc848cc595183db0056",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/include/stddef.h": {
+      "old_sha256": "167aafbd948211868025fc19a3cb470d33d57174732df45524e083c1a06f6b71",
+      "new_sha256": "167aafbd948211868025fc19a3cb470d33d57174732df45524e083c1a06f6b71",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/include/stdfix.h": {
+      "old_sha256": "ae783fb599935104913fa047f9d2391c0a95eb083d9adcf1856221a7cbf853cf",
+      "new_sha256": "ae783fb599935104913fa047f9d2391c0a95eb083d9adcf1856221a7cbf853cf",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/include/stdint-gcc.h": {
+      "old_sha256": "c696a75a1c56627f65ba3f07875fadbaf1c5182f0a02c52e68a8db6d506612f4",
+      "new_sha256": "c696a75a1c56627f65ba3f07875fadbaf1c5182f0a02c52e68a8db6d506612f4",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/include/stdint.h": {
+      "old_sha256": "301099c873d5152e5abcba8755dcf21a5d3bbb33909acae114f1b7ecc30d37c8",
+      "new_sha256": "301099c873d5152e5abcba8755dcf21a5d3bbb33909acae114f1b7ecc30d37c8",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/include/stdnoreturn.h": {
+      "old_sha256": "5d8382867db0e0746775ddef531def4b2d96800a82ab37f714483438fcc0b08b",
+      "new_sha256": "5d8382867db0e0746775ddef531def4b2d96800a82ab37f714483438fcc0b08b",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/include/tgmath.h": {
+      "old_sha256": "5b5cd7c00558247abc6f004e64847244507d4b7141cab077fafe1acbd09edd45",
+      "new_sha256": "5b5cd7c00558247abc6f004e64847244507d4b7141cab077fafe1acbd09edd45",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/include/unwind.h": {
+      "old_sha256": "decd23bef40178affd71e4696536585ffc5176cc929154b1f60d6ab0bb06eccc",
+      "new_sha256": "decd23bef40178affd71e4696536585ffc5176cc929154b1f60d6ab0bb06eccc",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/include/varargs.h": {
+      "old_sha256": "7d2fce73d222d5f107bb1b9a6edf6b2e63bddd47acd068fa32a2401e56c0a9cd",
+      "new_sha256": "7d2fce73d222d5f107bb1b9a6edf6b2e63bddd47acd068fa32a2401e56c0a9cd",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/libgcc-4-300.a": {
+      "old_sha256": "5cec88005f71cbf8298a75c2c3ef7e19aefcfeb612a82b547cfbcf92464f4b99",
+      "new_sha256": "5cec88005f71cbf8298a75c2c3ef7e19aefcfeb612a82b547cfbcf92464f4b99",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/libgcc-Os-4-200.a": {
+      "old_sha256": "d797b5d070b8fc16b8723871f24d7e244d395b6d6dcc7720425897210e219ce8",
+      "new_sha256": "d797b5d070b8fc16b8723871f24d7e244d395b6d6dcc7720425897210e219ce8",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/libgcc.a": {
+      "old_sha256": "f293eab76518498684193581c5f2b316d84ba0738d4b272532554b99e642c362",
+      "new_sha256": "f293eab76518498684193581c5f2b316d84ba0738d4b272532554b99e642c362",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/libgcov.a": {
+      "old_sha256": "2d902924e0a1754f67f4f3b8cdebbbbb1e2997994fe41a03c980b51e27e62766",
+      "new_sha256": "2d902924e0a1754f67f4f3b8cdebbbbb1e2997994fe41a03c980b51e27e62766",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/libic_invalidate_array_4-100.a": {
+      "old_sha256": "f1e28f05b6b7c95babd760d95f7d561e51e163246e9c8c7344ce1148a3165118",
+      "new_sha256": "f1e28f05b6b7c95babd760d95f7d561e51e163246e9c8c7344ce1148a3165118",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/libic_invalidate_array_4-200.a": {
+      "old_sha256": "90ec7e4cf716bb43dd49b6247add84f12e1288e09c0af3448681ad9c16b07ada",
+      "new_sha256": "90ec7e4cf716bb43dd49b6247add84f12e1288e09c0af3448681ad9c16b07ada",
+      "identical": true
+    },
+    "Compiler/LINUX/lib/gcc/sh-none-elf/8.2.0/libic_invalidate_array_4a.a": {
+      "old_sha256": "9ca583b2ce0811650994d0f612ae000cf2893a3db6ea0832fb258146e61b7656",
+      "new_sha256": "9ca583b2ce0811650994d0f612ae000cf2893a3db6ea0832fb258146e61b7656",
+      "identical": true
+    },
+    "Compiler/LINUX/libexec/gcc/sh-none-elf/8.2.0/cc1": {
+      "old_sha256": "e08a882c4a1288c4abbe52c0de93eb2bd9140c7e96f906a374068b45a310d2b1",
+      "new_sha256": "e08a882c4a1288c4abbe52c0de93eb2bd9140c7e96f906a374068b45a310d2b1",
+      "identical": true
+    },
+    "Compiler/LINUX/libexec/gcc/sh-none-elf/8.2.0/cc1plus": {
+      "old_sha256": "46e0a8bf38934d29555cc03c116f249472d3f52758a369c85c150b5856e7f0a8",
+      "new_sha256": "46e0a8bf38934d29555cc03c116f249472d3f52758a369c85c150b5856e7f0a8",
+      "identical": true
+    },
+    "Compiler/LINUX/libexec/gcc/sh-none-elf/8.2.0/collect2": {
+      "old_sha256": "ddfcafb26119245d35234794f3b6b2e37bc65cf69d8c1f0b0191971531f75aa9",
+      "new_sha256": "ddfcafb26119245d35234794f3b6b2e37bc65cf69d8c1f0b0191971531f75aa9",
+      "identical": true
+    },
+    "Compiler/LINUX/libexec/gcc/sh-none-elf/8.2.0/liblto_plugin.la": {
+      "old_sha256": "ae07de83104bcb1290dce3ae24956af3602feca1c4ad63f5dd5e45b236e97cbe",
+      "new_sha256": "ae07de83104bcb1290dce3ae24956af3602feca1c4ad63f5dd5e45b236e97cbe",
+      "identical": true
+    },
+    "Compiler/LINUX/libexec/gcc/sh-none-elf/8.2.0/liblto_plugin.so": {
+      "old_sha256": "dc1277d6c3733db092cb9b5e9e6442ae04385121ac29a69db501580a747a5a77",
+      "new_sha256": "dc1277d6c3733db092cb9b5e9e6442ae04385121ac29a69db501580a747a5a77",
+      "identical": true
+    },
+    "Compiler/LINUX/libexec/gcc/sh-none-elf/8.2.0/lto-wrapper": {
+      "old_sha256": "340ad7b826cd854c6755c4a591104bf14e5350496284ac1106bd5a21e2b773af",
+      "new_sha256": "340ad7b826cd854c6755c4a591104bf14e5350496284ac1106bd5a21e2b773af",
+      "identical": true
+    },
+    "Compiler/LINUX/libexec/gcc/sh-none-elf/8.2.0/lto1": {
+      "old_sha256": "6faea3b35590d0f027d60254144fe5687a51093072b0477ddf733752ad16e6cc",
+      "new_sha256": "6faea3b35590d0f027d60254144fe5687a51093072b0477ddf733752ad16e6cc",
+      "identical": true
+    },
+    "Compiler/LINUX/sh-none-elf/bin/as": {
+      "old_sha256": "1da6d1e918e65a48074034e8589e752466419c9c4ffe8552270fd9f34923fffe",
+      "new_sha256": "1da6d1e918e65a48074034e8589e752466419c9c4ffe8552270fd9f34923fffe",
+      "identical": true
+    },
+    "Compiler/LINUX/sh-none-elf/bin/ld": {
+      "old_sha256": "d0f8272fee9cff977134d2acb3d687e7fc07dceb06777c3380079eb896d44f33",
+      "new_sha256": "d0f8272fee9cff977134d2acb3d687e7fc07dceb06777c3380079eb896d44f33",
+      "identical": true
+    },
+    "Compiler/LINUX/sh-none-elf/bin/ld.bfd": {
+      "old_sha256": "d0f8272fee9cff977134d2acb3d687e7fc07dceb06777c3380079eb896d44f33",
+      "new_sha256": "d0f8272fee9cff977134d2acb3d687e7fc07dceb06777c3380079eb896d44f33",
+      "identical": true
+    },
+    "Compiler/LINUX/sh-none-elf/lib/libc.a": {
+      "old_sha256": "0cbb98244723415a139df1a36fe2f199ac871919b3fb607775bc822375516313",
+      "new_sha256": "0cbb98244723415a139df1a36fe2f199ac871919b3fb607775bc822375516313",
+      "identical": true
+    },
+    "Compiler/LINUX/sh-none-elf/lib/libnosys.a": {
+      "old_sha256": "d995e2a5c8c627dd5dce56e55d50e7c999a0e4450b6c8a47c88ec87cac9abebd",
+      "new_sha256": "d995e2a5c8c627dd5dce56e55d50e7c999a0e4450b6c8a47c88ec87cac9abebd",
+      "identical": true
+    },
+    "Compiler/LINUX/sh-none-elf/lib/nosys.specs": {
+      "old_sha256": "3bc8ab887fc0e43503d93c688cd13f0fac03a572bfbe460b207d70ca7ab2e52c",
+      "new_sha256": "3bc8ab887fc0e43503d93c688cd13f0fac03a572bfbe460b207d70ca7ab2e52c",
+      "identical": true
+    },
+    "jo_engine/internal/fs.h": {
+      "old_sha256": "98ea33c690ba49905ce83cda29e368e99ddea87ca9b36d43cb8d8213f4450b4f",
+      "new_sha256": "98ea33c690ba49905ce83cda29e368e99ddea87ca9b36d43cb8d8213f4450b4f",
+      "identical": true
+    },
+    "jo_engine/sound_driver/build.sh": {
+      "old_sha256": "5bdcaa3bb4ee6fb8fc8428cf8e42ee535db123b3635b2b490c4229d741f79913",
+      "new_sha256": "5bdcaa3bb4ee6fb8fc8428cf8e42ee535db123b3635b2b490c4229d741f79913",
+      "identical": true
+    },
+    "jo_engine/sound_driver/crt0.S": {
+      "old_sha256": "7405331039f4d0bd2d10651d36af3d05bdf3554c246c7684591a2a1ca9d47cd9",
+      "new_sha256": "7405331039f4d0bd2d10651d36af3d05bdf3554c246c7684591a2a1ca9d47cd9",
+      "identical": true
+    },
+    "jo_engine/sound_driver/driver.c": {
+      "old_sha256": "99be9449833da0142d9aed0ef770992e01b2e4d558ff01725d4b14e84628f238",
+      "new_sha256": "99be9449833da0142d9aed0ef770992e01b2e4d558ff01725d4b14e84628f238",
+      "identical": true
+    },
+    "jo_engine/sound_driver/driver.ld": {
+      "old_sha256": "8cc9a5df4e3d717af1b56218e90543695a620f7faca2df44e5241a772a19e24c",
+      "new_sha256": "8cc9a5df4e3d717af1b56218e90543695a620f7faca2df44e5241a772a19e24c",
+      "identical": true
+    },
+    "jo_engine/sound_driver/protocol.h": {
+      "old_sha256": "3fdbc4826268ea2fe82025338abf9267312ab33b79b9fcd2ad0e4b0246f391a7",
+      "new_sha256": "3fdbc4826268ea2fe82025338abf9267312ab33b79b9fcd2ad0e4b0246f391a7",
+      "identical": true
+    }
+  },
+  "script_sha256": "d6d350d26e16bc23823f88a1fcacf46d7e7461030a5c888f061c18ba19d1dd77"
+}

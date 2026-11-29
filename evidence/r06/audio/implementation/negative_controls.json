@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "scope": "Negative controls of the host native-API model; not a Saturn hardware or SCSP-emulation claim",
+  "inputs": {
+    "src/sound.c": "8be09e38ed1dc7ac5e6c18c39c87e30a516f8c667136bd62261e6496411b0ccc",
+    "src/sound.h": "4da894c8e7b5a43f8407b3287cc1dc7d658d86f7504b4087199d344887864a69",
+    "data/audio/catalog.inc": "0fa47eb0086c84076e113aff0285338ba8b8693559ba55fa544c1a212e716bfe",
+    "tests/test_sound_native.c": "109d2b7aa76eb071ee13155b23df305faea0a856a601f437619b749e627fc2b8",
+    "tests/audio_stub/jo/jo.h": "ea65f85006538bbf99eb39d3d1d1229bf68430fcfca449c2c07f46ffabcdcac9"
+  },
+  "controls": [
+    {
+      "name": "ignore_unsplittable_slack",
+      "source_sha256": "73b6fb39022c073a9b33232295ce9d8c689abf0113309b0d24429b302940f85d",
+      "replacement": {
+        "old": "SOUND_ALLOCATOR_SLACK=8",
+        "new": "SOUND_ALLOCATOR_SLACK=0"
+      },
+      "compile_exit_code": 0,
+      "exit_code": -6,
+      "expected_assertion": "actual_heap<=131072",
+      "stdout": "",
+      "stderr": "ignore_unsplittable_slack: tests/test_sound_native.c:91: jo_malloc_with_behaviour: Assertion `actual_heap<=131072' failed.\n"
+    },
+    {
+      "name": "free_without_sdk_forget",
+      "source_sha256": "fab876f925a31a6f42464756984cc200eed2dd5cfd3af0bb952af9f58b45d47f",
+      "replacement": {
+        "old": "{ jo_audio_free_pcm(&cached_sounds[index]); }",
+        "new": "{ jo_free(cached_sounds[index].data); cached_sounds[index].data=0; }"
+      },
+      "compile_exit_code": 0,
+      "exit_code": -6,
+      "expected_assertion": "sdk_cache[j].data!=p",
+      "stdout": "",
+      "stderr": "free_without_sdk_forget: tests/test_sound_native.c:99: jo_free: Assertion `sdk_cache[j].data!=p' failed.\n"
+    },
+    {
+      "name": "audible_priming",
+      "source_sha256": "e538ca1c875631f9daf6702c156408a3c5b5298ce9bd8a08d1cacef483b5c017",
+      "replacement": {
+        "old": "backend_set_music_volume(0);",
+        "new": "backend_set_music_volume(127);"
+      },
+      "compile_exit_code": 0,
+      "exit_code": -6,
+      "expected_assertion": "!game_music_plays",
+      "stdout": "",
+      "stderr": "audible_priming: tests/test_sound_native.c:160: main: Assertion `opens==closes && !playing && !game_music_plays && cn_fx_cache_stats.music_ring_primed==1' failed.\n"
+    },
+    {
+      "name": "stop_live_fx_on_failed_load",
+      "source_sha256": "70a1b5ddbda8d66ce4ead4c5460d619646a819f46a156763293dcaccf2efe40c",
+      "replacement": {
+        "old": "if (!cache_ensure(index)) return;",
+        "new": "if (!cache_ensure(index)) { clear_effects(); return; }"
+      },
+      "compile_exit_code": 0,
+      "exit_code": -6,
+      "expected_assertion": "cn_sound_stats.active_fx==1",
+      "stdout": "",
+      "stderr": "stop_live_fx_on_failed_load: tests/test_sound_native.c:219: main: Assertion `cn_sound_stats.load_failures==failures+1 && cn_sound_stats.active_fx==1 && playing' failed.\n"
+    }
+  ]
+}

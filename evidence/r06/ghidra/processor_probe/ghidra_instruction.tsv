@@ -1,0 +1,2 @@
+address	bytes	length	mnemonic	fallthrough	assembly
+0x000100	66ff4e714e75	6	bne.l:	00000106	bne.l: 0x4e714f77

@@ -1,0 +1,1297 @@
+{
+  "archive": "/workspace/scratch/14c9b4f74bac/cninja_r05/evidence/r06/audio/original_driver_captures.zip",
+  "archive_bytes": 4798249,
+  "archive_sha256": "2f438c2ba158cc49023255d89d75d6e1d86cbcf80582dffc513798c10b88078b",
+  "capture_count": 22,
+  "captures": [
+    {
+      "command": "17",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd17",
+      "receipt_sha256": "7189df26b97cc9b1083e95b16c855af1aa760c996f7dd30f401c9e178846410c",
+      "wav_sha256": "cdfbab097d99af232ed8ba123dc576083c8cf7203660b533b8c43b7ccdf68684",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 226776,
+          "sha256": "89238aeca91b495b5e636b122f74941bcd9c4ea02ee75f07d652b1dae6fa6e84"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "fb9b9cc1ae69f45e4f91a54bf51074ae5fcf358e1ca4c4d73a87f3cdf4ba4af0"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "cdfbab097d99af232ed8ba123dc576083c8cf7203660b533b8c43b7ccdf68684"
+        },
+        "receipt.json": {
+          "bytes": 1910,
+          "sha256": "7189df26b97cc9b1083e95b16c855af1aa760c996f7dd30f401c9e178846410c"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "6f1b79cfda4bd83e7690542f331f94ac696e8a104716372ccfe0bef8084e4b7a"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "4267ecd3c60a28b64c0d1681d628164e781e49f30b7c2d4d550621f6eff06fb0"
+        }
+      }
+    },
+    {
+      "command": "21",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd21",
+      "receipt_sha256": "513b9e6d360a8bbddfdf8b2887f5edff7ca48074a44e0eb18fcdae6e9eb79a17",
+      "wav_sha256": "a8b67aef47ca93b965eb14f55b3ec0d99454a6e2b9a05db81441280557e8f336",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 226347,
+          "sha256": "3542ad5b89a036b0701b7a5cc83226ba3e04c8242043fcba5e76345b6cdf1a65"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "42bcaca2c135834bcb99956694f73d70fe22fb16408a9fa9a53951058f00f76a"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "a8b67aef47ca93b965eb14f55b3ec0d99454a6e2b9a05db81441280557e8f336"
+        },
+        "receipt.json": {
+          "bytes": 1910,
+          "sha256": "513b9e6d360a8bbddfdf8b2887f5edff7ca48074a44e0eb18fcdae6e9eb79a17"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "e13b852abe8217c71584f61332edfcfc7857ada60d6aa155e22a7ea1b504c13b"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "4267ecd3c60a28b64c0d1681d628164e781e49f30b7c2d4d550621f6eff06fb0"
+        }
+      }
+    },
+    {
+      "command": "22",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd22",
+      "receipt_sha256": "c255e6e535905ad425e680218a91ad6ff41a07469a2dab21bbdd5afe1231343d",
+      "wav_sha256": "d664f4485ce47a16506759edcf8b583e8c1898ad3c95b0990d5c38ab2c686877",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 226347,
+          "sha256": "271adf0b9976dde80c86f1420203f2731c7810eb89ae92643d50444bbe1d2443"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "18f42c99c65b3e5b37a45c9075727e77c37a5a1abdc4c31614071e98d102a3dc"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "d664f4485ce47a16506759edcf8b583e8c1898ad3c95b0990d5c38ab2c686877"
+        },
+        "receipt.json": {
+          "bytes": 1910,
+          "sha256": "c255e6e535905ad425e680218a91ad6ff41a07469a2dab21bbdd5afe1231343d"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "22f67ad1f8f35f7d8f5665862872872f9817c4b39d070e6e02173768559d4048"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "79b977dfa8bc893c662a79d21136db467743cd50bcca56c81466f324bb42ab4c"
+        }
+      }
+    },
+    {
+      "command": "23",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd23",
+      "receipt_sha256": "656f9054cc5d36a6c6893ed8f4bb5593f6fc7660db58f889749904498edd53d2",
+      "wav_sha256": "e0a8924b3553e07c4f4de4df702e8050c9c6f8a98611c3247921cea36dc0d840",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 226347,
+          "sha256": "9fae51bf37c4c444f7d09a9bbf9e61a6e5be9e345bc0e954477a1959c9868b5b"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "eb8a48c47883932d291ba197087aeeedc6a132c50f4604819c58ff6e324ff249"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "e0a8924b3553e07c4f4de4df702e8050c9c6f8a98611c3247921cea36dc0d840"
+        },
+        "receipt.json": {
+          "bytes": 1910,
+          "sha256": "656f9054cc5d36a6c6893ed8f4bb5593f6fc7660db58f889749904498edd53d2"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "3a281ca1a5758953d0632c3a3239933e820dc995b0a7bbc67fa6eccd18f8c788"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "79b977dfa8bc893c662a79d21136db467743cd50bcca56c81466f324bb42ab4c"
+        }
+      }
+    },
+    {
+      "command": "27",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd27",
+      "receipt_sha256": "7bd4150871769094c3c2a6fd982d9c01c4151e87528b40eca1a1d7fe8d180f79",
+      "wav_sha256": "c08dcd6a8101055fc91c5eddd8935d5f6776aef11441cdac63ee57fa67a0da61",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 226776,
+          "sha256": "fc3790ae6b658037107aeb99bf23608891d956e9ff2484fc1f805ef998144b56"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "16d703c6bf5d3a810fda9fffb6dbd0a3fe0fdac90a900e2aaf0df990ba10ae7a"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "c08dcd6a8101055fc91c5eddd8935d5f6776aef11441cdac63ee57fa67a0da61"
+        },
+        "receipt.json": {
+          "bytes": 1910,
+          "sha256": "7bd4150871769094c3c2a6fd982d9c01c4151e87528b40eca1a1d7fe8d180f79"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "5c7c9df90a0dde5975ca874c707ec965bff208b65cfe1379a9b10aeb80aaaab9"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "756602c06f9ea667847e9fd8d533fb8901f80e5f4048f41d48895b32b01dc7ba"
+        }
+      }
+    },
+    {
+      "command": "2A",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd2A",
+      "receipt_sha256": "5a97475d7ab887e04f5ea78e557b8a452a5f3c393989446430dd791991f76d1b",
+      "wav_sha256": "186088b8ee71654b12d92bd10df4f8c1deb77804cb8c0423918e2ce1ecd3c0cf",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 226347,
+          "sha256": "9dd0e9666757afd5c91d78bfe949d8f0d94f3882394bda307c503dfd39228244"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "5b5adc34cddc0c4b4369829060106a9a9a25fd887806f6dd52b2498316260411"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "186088b8ee71654b12d92bd10df4f8c1deb77804cb8c0423918e2ce1ecd3c0cf"
+        },
+        "receipt.json": {
+          "bytes": 1909,
+          "sha256": "5a97475d7ab887e04f5ea78e557b8a452a5f3c393989446430dd791991f76d1b"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "04828c373cd004886b84a7b971671539e3acb6c6298f3784f77c4d19d0a53330"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "cbea22578c6db65b7e6b9cde3fbbe49945b614cb87c0704e7be9ca6c8b82cdf3"
+        }
+      }
+    },
+    {
+      "command": "2E",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd2E",
+      "receipt_sha256": "cc9687270f2e4d5f20b9930047e7735f17ac7e1983644e092b47431123e6376d",
+      "wav_sha256": "5779b6fc78674858f60bd2203ab2ab4749ad8cb09311314bab6b68dc8a63d079",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 226347,
+          "sha256": "05b9d71a59cd1d0aa9577e29af1e2e86eadfcfd6904826f8bbc8af703f623151"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "f6f9ba29d3ff3954d8302db2707e3c9c2c41f0a40f4fd2c06b29f28d7c35d45a"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "5779b6fc78674858f60bd2203ab2ab4749ad8cb09311314bab6b68dc8a63d079"
+        },
+        "receipt.json": {
+          "bytes": 1910,
+          "sha256": "cc9687270f2e4d5f20b9930047e7735f17ac7e1983644e092b47431123e6376d"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "5d2a807f5e87cdb0288c228641fb14fd324f549a08df9fb7456e1b15678c57d8"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "6556ea8ff2fdc3df98acbd39572ca48cc7dcc986c4538ab4959f9d43c687e3d8"
+        }
+      }
+    },
+    {
+      "command": "34",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd34",
+      "receipt_sha256": "6babb49ce19ec8ccf82e5fa0010a5bd06daffdfd28261362bd611398c9b89d47",
+      "wav_sha256": "cb8a6258e9d07ebe9e625f76ea46e1e3d366bbd42db07f21e6e152c50c68b972",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 226347,
+          "sha256": "ea93ad93aad70651e7be2c333175e2300d500b56cb124af42e5d3e92b0906815"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "e6484acb1c9431ec55cd961ae6ca5511c41f19aa201c5e39974cfd3832a004a3"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "cb8a6258e9d07ebe9e625f76ea46e1e3d366bbd42db07f21e6e152c50c68b972"
+        },
+        "receipt.json": {
+          "bytes": 1910,
+          "sha256": "6babb49ce19ec8ccf82e5fa0010a5bd06daffdfd28261362bd611398c9b89d47"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "1f4db3b869207edb23e0cf91b488a0db80ad075e27f23a4e479b23bfceee606e"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "4267ecd3c60a28b64c0d1681d628164e781e49f30b7c2d4d550621f6eff06fb0"
+        }
+      }
+    },
+    {
+      "command": "36",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd36",
+      "receipt_sha256": "b59190201b90bb724a8faef866da942b3a92527916d3aaa9eec578aa106d7b25",
+      "wav_sha256": "ae8b6f2f8ec70f6d48b677b984a6429bac179bd8eb12192583675ac3c0cb81a4",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 226347,
+          "sha256": "af363c3bd06421a968d003f451dda8298575f058470b15f9d51197ca3260f5bb"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "df19411f8293c2fc1d3aab8e568b6dad94c64034ebf73711b265c3ee7b0c941e"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "ae8b6f2f8ec70f6d48b677b984a6429bac179bd8eb12192583675ac3c0cb81a4"
+        },
+        "receipt.json": {
+          "bytes": 1910,
+          "sha256": "b59190201b90bb724a8faef866da942b3a92527916d3aaa9eec578aa106d7b25"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "ebfd0d133f36e6f130f4f52fdc984a146b3ecde54360f1a14ee3016944163138"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "cbea22578c6db65b7e6b9cde3fbbe49945b614cb87c0704e7be9ca6c8b82cdf3"
+        }
+      }
+    },
+    {
+      "command": "37",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd37",
+      "receipt_sha256": "b08d8e42b0bfb4c9ab045ff5a7b507ce011e884570305d77dae74482149d9575",
+      "wav_sha256": "401ee0af2adfac1c8ddf54b0f5a95d2323afac19510a4903fe059c35f9ae5443",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 226347,
+          "sha256": "9289b1d1eff61abbdb7ad997de579f878fab74034da6db59a0ecb8b8dc95b7a4"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "48cbabeb56ea91a3f608a078238afa63eb871b52b05602a9d1a5aee502e2c4cd"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "401ee0af2adfac1c8ddf54b0f5a95d2323afac19510a4903fe059c35f9ae5443"
+        },
+        "receipt.json": {
+          "bytes": 1910,
+          "sha256": "b08d8e42b0bfb4c9ab045ff5a7b507ce011e884570305d77dae74482149d9575"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "d01eeb1d689640d14d469bdc78d0ebf497b40e3eb8a15e171b7e23997e312040"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "79b977dfa8bc893c662a79d21136db467743cd50bcca56c81466f324bb42ab4c"
+        }
+      }
+    },
+    {
+      "command": "38",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd38",
+      "receipt_sha256": "93d7ec66694d07863b0a46bf659226e4d20ff3d09da60e34bd9c86e5208dfbc3",
+      "wav_sha256": "e1fe2c7e90257d4c76ac23042ddcf38abacf5d333170ad9f5708b07ab4d824e0",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 226347,
+          "sha256": "61a5c456dc33691b01984e2d4a6de003a6ba36fdd71855e6a344256ab861a886"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "926680b214d5153cdd69dce584b6c498a52ab9c1dd984070543075888cacaaec"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "e1fe2c7e90257d4c76ac23042ddcf38abacf5d333170ad9f5708b07ab4d824e0"
+        },
+        "receipt.json": {
+          "bytes": 1911,
+          "sha256": "93d7ec66694d07863b0a46bf659226e4d20ff3d09da60e34bd9c86e5208dfbc3"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "b02c16469cb7fa51153a1a4917b4a2840737bddb8ad37a780f9eb95eb9680830"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "b1d0ccbb1c92a852e88cb0aa83838884d7772f592bd18591145a3cff2752be92"
+        }
+      }
+    },
+    {
+      "command": "3A",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd3A",
+      "receipt_sha256": "216d7af94da46213ec001353a06c3844ae3f6730a058c8cf52fec3af44a1e2f4",
+      "wav_sha256": "544fdfd11f7409241bd51cde6a2d2dfcdd0ec53fb3be03fc66061500f3691369",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 226347,
+          "sha256": "55b0d92779d915fc164aaf1f10fd24ce7b95dc92426e86d01fab30a15196b966"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "9112f9602b0fcdaa48365b1f74e46e1842e03eb4734aedcf0b229422158f4e5a"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "544fdfd11f7409241bd51cde6a2d2dfcdd0ec53fb3be03fc66061500f3691369"
+        },
+        "receipt.json": {
+          "bytes": 1911,
+          "sha256": "216d7af94da46213ec001353a06c3844ae3f6730a058c8cf52fec3af44a1e2f4"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "c390d410dbee71a8c516b3ff2ea0a5ef68fa335b37e376f24ec51052c741f068"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "4267ecd3c60a28b64c0d1681d628164e781e49f30b7c2d4d550621f6eff06fb0"
+        }
+      }
+    },
+    {
+      "command": "3B",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd3B",
+      "receipt_sha256": "cfac6ad17937a8b30868bb821987a99db1b842fe1f666e933f242e910a252846",
+      "wav_sha256": "f140fbb01803a2b1d67dbd2c35324c5ff4c63af564df69244bd2038d65f38c2f",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 226347,
+          "sha256": "3e925add02934052d54e07fc44f67c936397df6ab761a855a5923f1a35b075c1"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "182e45408f5c37b3ab2d9b17297485c00f6635b72bfd945e03553112cde07799"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "f140fbb01803a2b1d67dbd2c35324c5ff4c63af564df69244bd2038d65f38c2f"
+        },
+        "receipt.json": {
+          "bytes": 1910,
+          "sha256": "cfac6ad17937a8b30868bb821987a99db1b842fe1f666e933f242e910a252846"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "c570ad9eb25428023f3e28754dc0528af5c97740daf721cd03dfd955a877e04b"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "79b977dfa8bc893c662a79d21136db467743cd50bcca56c81466f324bb42ab4c"
+        }
+      }
+    },
+    {
+      "command": "3E",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd3E",
+      "receipt_sha256": "09a366672728dbbb1f8881612bafb83843e56f8a185a03d3ae247c6af8276ce9",
+      "wav_sha256": "07783b027db21f2afdd66b415033f7942578a0731bfaee56c7f9f869add73b99",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 226347,
+          "sha256": "277b06e1bc873948f661e63c28e16f092526d41ad988e52c162100e073f82a7c"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "ace8a9818e9da60dface13d3fe6c8e7d1bd31a8d82ead0bbe07f8563ff91f017"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "07783b027db21f2afdd66b415033f7942578a0731bfaee56c7f9f869add73b99"
+        },
+        "receipt.json": {
+          "bytes": 1911,
+          "sha256": "09a366672728dbbb1f8881612bafb83843e56f8a185a03d3ae247c6af8276ce9"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "4f3380d1db06733a47010754ed618251ea6b599ee6089fa2ed229138ac890e59"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "b1d0ccbb1c92a852e88cb0aa83838884d7772f592bd18591145a3cff2752be92"
+        }
+      }
+    },
+    {
+      "command": "3F",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd3F",
+      "receipt_sha256": "6a9487f4d6d4dc27669b2200153c96cc7769d3cff518eef29eae1f3ef6b7302e",
+      "wav_sha256": "145a6d8343cc0c450885ff95c4ccecab5777ebd3e0a8f25a1ea5ddccf0ec85d1",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 227381,
+          "sha256": "177a91fde1eb5f4916ba2fdd9c11bcb6b6397c26e09428d39fade57b42a600b3"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "14c4a98e4166fd20d9dfe445089b950fae31f858ef55569b525e65dd351de522"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "145a6d8343cc0c450885ff95c4ccecab5777ebd3e0a8f25a1ea5ddccf0ec85d1"
+        },
+        "receipt.json": {
+          "bytes": 1910,
+          "sha256": "6a9487f4d6d4dc27669b2200153c96cc7769d3cff518eef29eae1f3ef6b7302e"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "09924e4e5ad10d7d8dd337fc479fb7021f0b7ed75529dff4c0b94ff579161496"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "68d19ab0faf5e2328ced30b5d6722a7be60b1d20ab3235f1cf734cf2fa95fc5a"
+        }
+      }
+    },
+    {
+      "command": "46",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd46",
+      "receipt_sha256": "564ece2476939096532f5eb4a968f00f6544977080366fa56603aacedf1aed7e",
+      "wav_sha256": "c934bd1e7184cd9d9cc7c5c708db0e817629a78887c1439ffcea712f04a124c2",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 226347,
+          "sha256": "9e9277e4ef2acced9a4263b81cc370f06a779133c3970cacaf8d25cb97ed98d9"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "3af8eec12eb935c4ad6cd3dd124f06bdbabf5fda58d38aac57382bc6f2d5636b"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "c934bd1e7184cd9d9cc7c5c708db0e817629a78887c1439ffcea712f04a124c2"
+        },
+        "receipt.json": {
+          "bytes": 1911,
+          "sha256": "564ece2476939096532f5eb4a968f00f6544977080366fa56603aacedf1aed7e"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "60af4c4dfb4298c1d8a61da8946c5c093bc33866e06503fba5eca1bad3105277"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "4267ecd3c60a28b64c0d1681d628164e781e49f30b7c2d4d550621f6eff06fb0"
+        }
+      }
+    },
+    {
+      "command": "4A",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd4A",
+      "receipt_sha256": "caabd7e3284a8f36f467887e6064e71a1df8e1f6e9a11590f99a658b4a548e0c",
+      "wav_sha256": "f0b3e776e8fa69c611a02989c4e4e7353a5e728aafc2cd519af09c883f17aa82",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 230109,
+          "sha256": "1747c84421685411a881184f84702d91f8f298423578a346fc27c5593c7c94cc"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "11cb1b611da19ed2f929d8029b6f0d16e1e7ac9ccbac33d6c8a5c17e7ed63304"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "f0b3e776e8fa69c611a02989c4e4e7353a5e728aafc2cd519af09c883f17aa82"
+        },
+        "receipt.json": {
+          "bytes": 1910,
+          "sha256": "caabd7e3284a8f36f467887e6064e71a1df8e1f6e9a11590f99a658b4a548e0c"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "1a785fcf443392472c1a93ac3a7dbe6e96f908bc992ec2bbfd31a8ad0668ab6f"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "68d19ab0faf5e2328ced30b5d6722a7be60b1d20ab3235f1cf734cf2fa95fc5a"
+        }
+      }
+    },
+    {
+      "command": "4C",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd4C",
+      "receipt_sha256": "2f1abacbef0bff15bafd65c07667e61dac79524a8a7c9f22a58fabbc3a0b6083",
+      "wav_sha256": "dd60a30446384eb0ab7cfd6e4b8d7ec3045159dcd5fec98bd5405273320d4b93",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 226776,
+          "sha256": "99046d6995d347c837cb67f35590192e53356909f6d3c75a514edb2461f1d430"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "7ec4ca9f8367a82500ac431bd8ec84910b92c5beae54ec54a1b0ef1129df194b"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "dd60a30446384eb0ab7cfd6e4b8d7ec3045159dcd5fec98bd5405273320d4b93"
+        },
+        "receipt.json": {
+          "bytes": 1910,
+          "sha256": "2f1abacbef0bff15bafd65c07667e61dac79524a8a7c9f22a58fabbc3a0b6083"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "0d99a8373c6dd7783b30d13de3c7b17209e72b1379aedeeea53cd1aa4d576cf9"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "6556ea8ff2fdc3df98acbd39572ca48cc7dcc986c4538ab4959f9d43c687e3d8"
+        }
+      }
+    },
+    {
+      "command": "4E",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd4E",
+      "receipt_sha256": "e3dc4382dc60272ddf60aafe54155c6b673eb82acfa31b4bfd5238d45701cf22",
+      "wav_sha256": "07c2aebe13735b67abacb40d1f2cddafe42a0944f4dd25097fd0e231bf3ccc33",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 226776,
+          "sha256": "9836542f9a93692b02a71be5c9d3547fadf3892e489a28826fabfef47cd913fb"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "b264f6419f2b6dea9159ced803b78fb1ef21d418c58a2fbc70461e4e7de3a4af"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "07c2aebe13735b67abacb40d1f2cddafe42a0944f4dd25097fd0e231bf3ccc33"
+        },
+        "receipt.json": {
+          "bytes": 1911,
+          "sha256": "e3dc4382dc60272ddf60aafe54155c6b673eb82acfa31b4bfd5238d45701cf22"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "d66af86646f3cb6a6f12043f1a92434b5eacf4c43ea91eedd8f9d0f65ddbb003"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "4267ecd3c60a28b64c0d1681d628164e781e49f30b7c2d4d550621f6eff06fb0"
+        }
+      }
+    },
+    {
+      "command": "51",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd51",
+      "receipt_sha256": "afdfae43796703fca748c9f4545dd8ccde3a3569d568153083cd462ebecb1033",
+      "wav_sha256": "5d4a8547a57aef3b783501b10603b7f011a776c925c7b00abc4d6552f42b9c56",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 226710,
+          "sha256": "eaac3a1a86a05189876dc11c362cf96f90db811af99e4844a53831e959fcd0b7"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "f762fce83c832b37eeaae0a4f7e765278585c43c46947700055cb6a95ff7fda8"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "5d4a8547a57aef3b783501b10603b7f011a776c925c7b00abc4d6552f42b9c56"
+        },
+        "receipt.json": {
+          "bytes": 1911,
+          "sha256": "afdfae43796703fca748c9f4545dd8ccde3a3569d568153083cd462ebecb1033"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "26d7c04cc29b5cf116d338c767feb9cbd1487dde5cfc1ca30f2dc2800f755efb"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "20c07fa9da8e0c134653004b9dc94211dd14880626eabed86a0fffccf28ad8f1"
+        }
+      }
+    },
+    {
+      "command": "56",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd56",
+      "receipt_sha256": "5cbc9b2c6df7ad052396ae78a88c3d5b0f2ca417fbe2a8d32d7368c197abc126",
+      "wav_sha256": "bebeb6a99f7f3085b2c2f8b3067a78db872c8a25c1fb6634d04c417850707ee9",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 227249,
+          "sha256": "b44a099f53c46a7e10958813860543a062212d83bfbe157750fa5636c754a2a6"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "9608158f337be8629c12b3bf1124089e7c355126fb8b93cf2ef1276441097636"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "bebeb6a99f7f3085b2c2f8b3067a78db872c8a25c1fb6634d04c417850707ee9"
+        },
+        "receipt.json": {
+          "bytes": 1911,
+          "sha256": "5cbc9b2c6df7ad052396ae78a88c3d5b0f2ca417fbe2a8d32d7368c197abc126"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "ec99f4e9e5be9e6bc76321db640877d8a27bfde82f108d13f335d03335a8dacd"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "68d19ab0faf5e2328ced30b5d6722a7be60b1d20ab3235f1cf734cf2fa95fc5a"
+        }
+      }
+    },
+    {
+      "command": "58",
+      "directory": "/tmp/cninja_r06_audio_captures/masters/cmd58",
+      "receipt_sha256": "333a01795ba6972d973e49f4d6cbeae0a140c714bd4fd95ffad943ae7030869b",
+      "wav_sha256": "9ed726da45e51529846b5003d0452b9ddc9b3121b3d8679cf8b95af950f8c63e",
+      "post_target_commands": 0,
+      "prefix_reference_sha256": "d704da872a72a06b5434c8ad4a291aef400835eb3b85df899b00913a9c92793d",
+      "prefix_equal_frames": 68166,
+      "files": {
+        "chips.bin": {
+          "bytes": 227172,
+          "sha256": "8462881863affe06e0d81b59cf7b3642be587853cb1b9da27852234fa0ae3711"
+        },
+        "commands.tsv": {
+          "bytes": 93,
+          "sha256": "89decfa55c197079ed1c7aedaca1f218dc1c87e203684bb367c9b99bcc58314c"
+        },
+        "out.wav": {
+          "bytes": 3633884,
+          "sha256": "9ed726da45e51529846b5003d0452b9ddc9b3121b3d8679cf8b95af950f8c63e"
+        },
+        "receipt.json": {
+          "bytes": 1910,
+          "sha256": "333a01795ba6972d973e49f4d6cbeae0a140c714bd4fd95ffad943ae7030869b"
+        },
+        "run.log": {
+          "bytes": 197,
+          "sha256": "612109782a03d18d2b76fdbd6f68600f3edc0c690b8ce5cf2725fa18a5ba5342"
+        },
+        "screen_0160.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_0350.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "screen_1000.rgb": {
+          "bytes": 245766,
+          "sha256": "ce20f00a0531ccb2b56e57921caa23d5c8d15c511b0a5a3f14a6339016a5d336"
+        },
+        "source.lua": {
+          "bytes": 3446,
+          "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+        },
+        "status.tsv": {
+          "bytes": 240,
+          "sha256": "68d19ab0faf5e2328ced30b5d6722a7be60b1d20ab3235f1cf734cf2fa95fc5a"
+        }
+      }
+    }
+  ],
+  "unchanged_r05_payloads": [
+    {
+      "filename": "F12.PCM",
+      "bytes": 26954,
+      "sha256": "ca19d9ba885ed66489178d67240b9e65e67f6c2422f76539d967f2c055e6ac5e"
+    },
+    {
+      "filename": "F13.PCM",
+      "bytes": 9884,
+      "sha256": "49d6cc2055637ed6032423b7e41fbeaecc93036a67ab9c58c1db42061a42896f"
+    },
+    {
+      "filename": "F14.PCM",
+      "bytes": 10060,
+      "sha256": "7f76b200651f51ee855b09815c123deaa9f3ad4cfeb59ac4fd3cf225f9f4d5bb"
+    },
+    {
+      "filename": "F18.PCM",
+      "bytes": 3724,
+      "sha256": "a2bfb1ac92fbd364b973e2d5955f69bed952f5272d1fb9cfcf8ea53193075d03"
+    },
+    {
+      "filename": "F19.PCM",
+      "bytes": 49239,
+      "sha256": "3f33046e94134db5dbfdcc02e4b2ab64e97817139421c217025b690533569fe9"
+    },
+    {
+      "filename": "F1A.PCM",
+      "bytes": 37716,
+      "sha256": "30d7421cdf81c9633209b308b69b34687e24ae6bf4576296f8ec0505061526de"
+    },
+    {
+      "filename": "F1B.PCM",
+      "bytes": 8930,
+      "sha256": "c4d7256325d749435611727f25ca182474796047972d2a9dde733d4808bb54af"
+    },
+    {
+      "filename": "F1C.PCM",
+      "bytes": 20292,
+      "sha256": "80d8190912d5e2360199d433d48ff1fffc502c4ea46e692e2fcf3ed2c6df649b"
+    },
+    {
+      "filename": "F1D.PCM",
+      "bytes": 19914,
+      "sha256": "0b333b029697976e7482e353f227da7f801b1b84000e1ee27793600e403c1dda"
+    },
+    {
+      "filename": "F1E.PCM",
+      "bytes": 16530,
+      "sha256": "7677ed207a0a23f79c6accebe28dec95e13fca03516a6a6641047e66d967dd0a"
+    },
+    {
+      "filename": "F20.PCM",
+      "bytes": 20178,
+      "sha256": "f6333bb1cdc2376dc00ad5e391f5a28a3d6eb36d44e7cae3328f6b3137ee780e"
+    },
+    {
+      "filename": "F24.PCM",
+      "bytes": 4000,
+      "sha256": "866390bd1558d115fad500098b6a0b680eeb6107721213a6190eea883e706061"
+    },
+    {
+      "filename": "F2C.PCM",
+      "bytes": 30278,
+      "sha256": "0a49bf013c754e5e6470881b9f05020b6c266fa9cd94c408cb3ea3482ff2def0"
+    },
+    {
+      "filename": "F2D.PCM",
+      "bytes": 18626,
+      "sha256": "61de4f06743cee089357a01148c6aef15f2734fa268f7b81ce30926158be1fa8"
+    },
+    {
+      "filename": "F40.PCM",
+      "bytes": 32698,
+      "sha256": "d9c7fe8c7245e08896541bdec6c9e03da2939d8f6348456f17aa8a200bed1a02"
+    },
+    {
+      "filename": "F44.PCM",
+      "bytes": 8266,
+      "sha256": "b6f159c2f1b777510a72e0c50837bf3eada0ae136416d9c47226a6203735689e"
+    },
+    {
+      "filename": "F45.PCM",
+      "bytes": 10856,
+      "sha256": "4b94b108718cf4259e0519f07923a646c5f644f2fc4d24ec8428c15e4d8154d5"
+    },
+    {
+      "filename": "F48.PCM",
+      "bytes": 48190,
+      "sha256": "a9337ae23e20784db6f16f2f910927087703b64455d3a66b7dbc36e58da7f912"
+    },
+    {
+      "filename": "F49.PCM",
+      "bytes": 28742,
+      "sha256": "2934ff0b7e7191cf11a0acbad0ac41ded99b13e6295c9b18c8d070fd5f611667"
+    },
+    {
+      "filename": "F61.PCM",
+      "bytes": 11360,
+      "sha256": "8d6359f5eaeac5193d8fcf28191c91c74ada7e781b357e0aec2c11c2e60145d8"
+    },
+    {
+      "filename": "M04.WAV",
+      "bytes": 942708,
+      "sha256": "d63088763f64d792baa5b85446b52cc7582371df95b3c57248e4d2d3025ec4ed"
+    },
+    {
+      "filename": "M05.WAV",
+      "bytes": 1570980,
+      "sha256": "9092b1af2df81d0caf8c0b0679b096e89c6085c7b48ac933fc5ab13d5cb25f5b"
+    },
+    {
+      "filename": "M06.WAV",
+      "bytes": 1606060,
+      "sha256": "b0322e8b2bcf21f165973b43ee89e2139122bf7ffb0ca48423c68fde008f10fb"
+    },
+    {
+      "filename": "M07.WAV",
+      "bytes": 1606060,
+      "sha256": "72475a6d369112e549f564090b9d63bed85ead767810c32d8e7f3f5b8e56a1ae"
+    },
+    {
+      "filename": "M09.WAV",
+      "bytes": 1606060,
+      "sha256": "c153dd609a8fff9d0e92ff04bb491c3f8c7a6697ce25cfb8bdf1b1ba5a250fc4"
+    },
+    {
+      "filename": "M0A.WAV",
+      "bytes": 74060,
+      "sha256": "38204de79f8a0d842477195c38ac0183dfb466bdb19aebae02be02e69c64b07e"
+    },
+    {
+      "filename": "M0B.WAV",
+      "bytes": 68100,
+      "sha256": "424a740504b394d254adcb9bccac91a374b6563880bd3ca48249ad246d4f5175"
+    },
+    {
+      "filename": "M0C.WAV",
+      "bytes": 1606060,
+      "sha256": "eec19295415dbcf16d98b725b2b52d45d128b7658ea3705abbe308255f9c8a78"
+    },
+    {
+      "filename": "M0D.WAV",
+      "bytes": 1606060,
+      "sha256": "2e8c322199485eb833f0aa409c0a2bd557e8fe4a98fa1fde08c74098b2e447a5"
+    },
+    {
+      "filename": "M0E.WAV",
+      "bytes": 1606060,
+      "sha256": "58e7a6fc98bf5bb2e3f4d836af92c3cfbc92a34a19efd9b252791b590b70848b"
+    },
+    {
+      "filename": "M0F.WAV",
+      "bytes": 712304,
+      "sha256": "aacf72c002319a6a59158b66ef9f81a3b8f4e30ddaf6de3a12c9b90a2dc5f8a3"
+    },
+    {
+      "filename": "M10.WAV",
+      "bytes": 1606060,
+      "sha256": "5751d902983acd50ea69e04aa14977cd8dcacba7b611495d41ee5fdd1716dd53"
+    }
+  ],
+  "initial_failure": "The supplied runtime had no usr/games/mame. Nine attempts failed before execution. Restored binary from the existing mame.deb into own /tmp runtime; the executable hash matches R04.",
+  "runtime": {
+    "path": "/tmp/cninja_r06_audio_runtime",
+    "mame_sha256": "b2dc14200a8318a5e123ad58491e68a4473fd14cfafd2e075c40600ad38cdf86"
+  }
+}

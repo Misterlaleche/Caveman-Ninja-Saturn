@@ -1,0 +1,2332 @@
+--- 2026.3/jo_engine/vdp2.c
+
++++ 2026.7/jo_engine/vdp2.c
+
+@@ -49,6 +49,8 @@
+
+ #include "jo/list.h"
+ #include "jo/3d.h"
+ #include "internal/core.h"
++#include "internal/tools.h"
++#include "internal/vdp1_command_pipeline.h"
+ #include "internal/vdp2_malloc.h"
+ #include "internal/vdp2.h"
+ 
+@@ -64,11 +66,24 @@
+
+ #endif
+ static int                          *nbg0_scroll_table = JO_NULL;
+ //NBG1
+-jo_color                            *nbg1_bitmap = JO_NULL;
++jo_color                            *__jo_vdp2_nbg1_bitmap = JO_NULL;
+ bool                                __jo_vdp2_nbg1_bitmap_reserved = false;
++/** @brief Double buffer of the NBG1 bitmap (see jo_vdp2_enable_nbg1_double_buffer()): its 2 bitmaps (A0 and A1, B0 and
++ *  B1) and the one displayed (__jo_vdp2_nbg1_bitmap: the one drawn) */
++static jo_color                     *nbg1_pages[2] = {JO_NULL, JO_NULL};
++static unsigned int                 nbg1_shown_page = 0;
++/** @brief The swap of jo_vdp2_swap_nbg1_bitmap() waiting for its image: the frame (__jo_vdp1_frame_tag()), or the next
++ *  VBLANK (out of the frames of jo_core_run()) */
++volatile bool                       __jo_vdp2_nbg1_swapping = false;
++static unsigned int                 nbg1_swap_tag = 0;
++static bool                         nbg1_swap_in_frame = false;
++static volatile unsigned int        nbg1_swap_vblank = 0;
+ static unsigned short               *nbg1_map = JO_NULL;
+ static unsigned char                *nbg1_cell = JO_NULL;
+ static int                          *nbg1_scroll_table = JO_NULL;
++/** @brief The tables of jo_vdp2_next_nbg1_line_scroll_xy(), the one of the current frame */
++static int                          *nbg1_frame_tables = JO_NULL;
++static int                          nbg1_frame_table = 0;
+ static int                          *nbg1_vertical_cell_scroll_table = JO_NULL;
+ //NBG2
+ static unsigned short               *nbg2_map = JO_NULL;
+@@ -99,6 +114,8 @@
+
+ //OTHER
+ static unsigned int                 screen_flags = 0;
+ static void                         *back_color = JO_NULL;
++/** @brief The back screen color (see jo_vdp2_restore()) */
++static jo_color                     back_color_value = JO_COLOR_Black;
+ 
+ /*
+ ██████╗ ███████╗ ██████╗ ██╗███████╗████████╗███████╗██████╗ ███████╗
+@@ -296,8 +313,245 @@
+
+ static unsigned short               __jo_vdp2_shadow[JO_VDP2_REG_COUNT];
+ static volatile unsigned int        __jo_vdp2_dirty[(JO_VDP2_REG_COUNT + 31) / 32];
+ static unsigned short               __jo_vdp2_tvmd;
+-
+-/** @brief Set a VDP2 register (applied during the next VBLANK)
++/** @brief The border (outside the display area) takes the back screen color instead of black */
++static bool                         __jo_vdp2_border_back_color = false;
++
++/*
++** The VDP2 with the image of the VDP1 (see __jo_vdp2_end_frame()): the VDP2 applies a register at the VBLANK after it
++** is set, the VDP1 displays the image of a frame later (the table of the frame is sorted and copied, then given to the
++** VDP1 at a VBLANK, drawn and displayed in the field after): a VDP2 plane or scroll moved by a frame was displayed 1 to 2
++** frames before the sprites and polygons of the same frame (a band of sky under the polygons of the horizon when the
++** camera turns, the sprites ahead of a scrolling background), and two frames ending in the same field (1.2 and 0.5
++** fields) showed the VDP2 of only one of them (the VDP2 at 30 frames per second, the VDP1 at 60). The scroll registers,
++** the color offsets (the flashes and the fades of the sprites with their image), the screens displayed with their VRAM
++** cycle patterns (a screen hidden or shown with the sprites of its frame), the windows (with a line window table per
++** frame) and the rotation parameters set by the frame callbacks of jo_core_run(), and the colors of
++** jo_palette_set_colors(), are kept with the number of the frame and applied at the VBLANK where the VDP1 displays its
++** image, as the glows do. The other registers (modes, priorities, ...) and the changes made before jo_core_run() or in
++** a VBLANK callback: at the next VBLANK, as before. A register the VDP2 must stop using before a table is freed:
++** written at once (see jo_vdp2_now_begin()).
++*/
++/** @brief Bits of the frame state (see jo_vdp2_frame_register()): one per register up to the color offsets, then groups
++ *  of registers applied together: the screens displayed (BGON), the zoom reductions and the line scroll modes (ZMCTL,
++ *  SCRCTL), the VRAM banks and their cycle patterns (RAMCTL, CYCA0L to CYCB1U: computed with the screens displayed and
++ *  their zoom), the windows (WPSX0 to LWTA1L) and the zoom of NBG0 and NBG1 */
++# define JO_VDP2_FRAME_FIRST_GROUP          (26)
++# define JO_VDP2_FRAME_BGON                 (26)
++# define JO_VDP2_FRAME_CONTROL              (27)
++# define JO_VDP2_FRAME_CYCLES               (28)
++# define JO_VDP2_FRAME_WINDOWS              (29)
++# define JO_VDP2_FRAME_ZOOM_NBG0            (30)
++# define JO_VDP2_FRAME_ZOOM_NBG1            (31)
++# define JO_VDP2_FRAME_GROUPS               (6)
++# define JO_VDP2_FRAME_CONTROL_REGISTERS    (2)
++# define JO_VDP2_FRAME_CYCLE_REGISTERS      (9)
++# define JO_VDP2_FRAME_WINDOW_REGISTERS     (16)
++# define JO_VDP2_FRAME_ZOOM_REGISTERS       (4)
++/** @brief Registers applied with the image of their frame (the values kept for each frame) */
++# define JO_VDP2_FRAME_REGISTERS            (JO_VDP2_FRAME_FIRST_GROUP + 1 + JO_VDP2_FRAME_CONTROL_REGISTERS + \
++                                             JO_VDP2_FRAME_CYCLE_REGISTERS + JO_VDP2_FRAME_WINDOW_REGISTERS + \
++                                             2 * JO_VDP2_FRAME_ZOOM_REGISTERS)
++/** @brief The register count of each group, where its values are kept in a frame state */
++static const unsigned char          __jo_vdp2_frame_group_count[JO_VDP2_FRAME_GROUPS] =
++{
++    1, JO_VDP2_FRAME_CONTROL_REGISTERS, JO_VDP2_FRAME_CYCLE_REGISTERS, JO_VDP2_FRAME_WINDOW_REGISTERS,
++    JO_VDP2_FRAME_ZOOM_REGISTERS, JO_VDP2_FRAME_ZOOM_REGISTERS
++};
++static const unsigned char          __jo_vdp2_frame_group_slot[JO_VDP2_FRAME_GROUPS] =
++{
++    JO_VDP2_FRAME_FIRST_GROUP,
++    JO_VDP2_FRAME_FIRST_GROUP + 1,
++    JO_VDP2_FRAME_FIRST_GROUP + 1 + JO_VDP2_FRAME_CONTROL_REGISTERS,
++    JO_VDP2_FRAME_FIRST_GROUP + 1 + JO_VDP2_FRAME_CONTROL_REGISTERS + JO_VDP2_FRAME_CYCLE_REGISTERS,
++    JO_VDP2_FRAME_FIRST_GROUP + 1 + JO_VDP2_FRAME_CONTROL_REGISTERS + JO_VDP2_FRAME_CYCLE_REGISTERS + JO_VDP2_FRAME_WINDOW_REGISTERS,
++    JO_VDP2_FRAME_FIRST_GROUP + 1 + JO_VDP2_FRAME_CONTROL_REGISTERS + JO_VDP2_FRAME_CYCLE_REGISTERS + JO_VDP2_FRAME_WINDOW_REGISTERS +
++    JO_VDP2_FRAME_ZOOM_REGISTERS
++};
++
++/** @brief Registers of the current frame (bits of jo_vdp2_frame_register()) */
++static unsigned int                 __jo_vdp2_frame_dirty = 0;
++/** @brief The rotation parameters set by the current frame */
++static bool                         __jo_vdp2_frame_rparams = false;
++/** @brief The registers are applied at the next VBLANK even in a frame (see jo_fade_screens(): it waits for the VBLANK) */
++static bool                         __jo_vdp2_at_next_vblank = false;
++/** @brief The registers are written at once (see jo_vdp2_now_begin()), the bits of the frame state they belong to */
++static bool                         __jo_vdp2_now = false;
++static unsigned int                 __jo_vdp2_now_bits = 0;
++
++/** @brief Colors of the color RAM applied with the image of their frame (see jo_palette_set_colors()): a ring, allocated
++ *  at the first use */
++# define JO_VDP2_FRAME_COLORS               (1024)
++typedef struct
++{
++    unsigned short                  index;          // Color in the color RAM
++    jo_color                        color;
++}                                   jo_vdp2_frame_color;
++static jo_vdp2_frame_color          *__jo_vdp2_frame_colors = JO_NULL;
++/** @brief The next color written (the main program), the next one applied (the VBLANK): counters, the ring wraps */
++static unsigned int                 __jo_vdp2_colors_head = 0;
++static unsigned int                 __jo_vdp2_colors_tail = 0;
++/** @brief Colors written by the current frame */
++static bool                         __jo_vdp2_frame_cram = false;
++
++/** @brief The text of jo_printf() (the map of NBG0) written with the image of its frame (see __jo_vdp2_print()): the next
++ *  cell written in the ring (a counter, the ring wraps), text written by the current frame */
++static unsigned int                 __jo_vdp2_cells_head = 0;
++static bool                         __jo_vdp2_frame_text = false;
++#ifdef JO_COMPILE_WITH_PRINTF_SUPPORT
++/** @brief The ring of the cells of the text, allocated at the first use. A cell: its offset in the map and its value; a
++ *  run of a cell (jo_clear_screen_line()): its first offset with JO_VDP2_FRAME_CELL_RUN and its value, then a cell with
++ *  its count */
++# define JO_VDP2_FRAME_CELLS                (2048)
++# define JO_VDP2_FRAME_CELL_RUN             (0x8000)
++typedef struct
++{
++    unsigned short                  offset;         // Cell in the map
++    unsigned short                  value;          // Pattern name
++}                                   jo_vdp2_frame_cell;
++static jo_vdp2_frame_cell           *__jo_vdp2_frame_cells = JO_NULL;
++/** @brief The next cell applied (the VBLANK) */
++static unsigned int                 __jo_vdp2_cells_tail = 0;
++static void                         jo_vdp2_apply_text(const unsigned int end);
++#endif
++
++/** @brief The registers applied with the image of their frame: the scroll of NBG0 to NBG3, the addresses of the line
++ *  scroll tables of NBG0 and NBG1 (a table per frame, see jo_vdp2_next_nbg1_line_scroll_xy()), the registers of the
++ *  rotation parameter B set with its matrix (coefficient table, character over the planes), the color offsets (see
++ *  jo_set_screen_color_filter_a()), the screens displayed (BGON) with the VRAM banks and cycle patterns, the zoom of
++ *  NBG0 and NBG1 with its reductions, the line scroll modes, and the windows (a line window table per frame, see
++ *  jo_vdp2_set_window_lines())
++ *  @param index Register index (JO_VDP2_REG_INDEX())
++ *  @return Bit of the register in the state of a frame, -1: applied at the next VBLANK
++ */
++static  __jo_force_inline int       jo_vdp2_frame_register(const unsigned int index)
++{
++    // SCXIN0, SCXDN0, SCYIN0, SCYDN0
++    if (index - JO_VDP2_REG_INDEX(JO_VDP2_SCXIN0) < 4)
++        return ((int)(index - JO_VDP2_REG_INDEX(JO_VDP2_SCXIN0)));
++    if (index - JO_VDP2_REG_INDEX(JO_VDP2_SCXIN1) < 4)
++        return ((int)(index - JO_VDP2_REG_INDEX(JO_VDP2_SCXIN1)) + 4);
++    // SCXN2, SCYN2, SCXN3, SCYN3
++    if (index - JO_VDP2_REG_INDEX(JO_VDP2_SCXN2) < 4)
++        return ((int)(index - JO_VDP2_REG_INDEX(JO_VDP2_SCXN2)) + 8);
++    if (index == JO_VDP2_REG_INDEX(JO_VDP2_KTCTL))
++        return (12);
++    if (index == JO_VDP2_REG_INDEX(JO_VDP2_OVPNRB))
++        return (13);
++    // LSTA0U, LSTA0L, LSTA1U, LSTA1L
++    if (index - JO_VDP2_REG_INDEX(JO_VDP2_LSTA0U) < 4)
++        return ((int)(index - JO_VDP2_REG_INDEX(JO_VDP2_LSTA0U)) + 14);
++    // CLOFEN, CLOFSL, COAR, COAG, COAB, COBR, COBG, COBB
++    if (index - JO_VDP2_REG_INDEX(JO_VDP2_CLOFEN) < 8)
++        return ((int)(index - JO_VDP2_REG_INDEX(JO_VDP2_CLOFEN)) + 18);
++    if (index == JO_VDP2_REG_INDEX(JO_VDP2_BGON))
++        return (JO_VDP2_FRAME_BGON);
++    // ZMCTL, SCRCTL
++    if (index - JO_VDP2_REG_INDEX(JO_VDP2_ZMCTL) < JO_VDP2_FRAME_CONTROL_REGISTERS)
++        return (JO_VDP2_FRAME_CONTROL);
++    // RAMCTL, CYCA0L to CYCB1U
++    if (index - JO_VDP2_REG_INDEX(JO_VDP2_RAMCTL) < JO_VDP2_FRAME_CYCLE_REGISTERS)
++        return (JO_VDP2_FRAME_CYCLES);
++    // WPSX0 to LWTA1L
++    if (index - JO_VDP2_REG_INDEX(JO_VDP2_WPSX0) < JO_VDP2_FRAME_WINDOW_REGISTERS)
++        return (JO_VDP2_FRAME_WINDOWS);
++    // ZMXIN0, ZMXDN0, ZMYIN0, ZMYDN0
++    if (index - JO_VDP2_REG_INDEX(JO_VDP2_ZMXIN0) < JO_VDP2_FRAME_ZOOM_REGISTERS)
++        return (JO_VDP2_FRAME_ZOOM_NBG0);
++    if (index - JO_VDP2_REG_INDEX(JO_VDP2_ZMXIN1) < JO_VDP2_FRAME_ZOOM_REGISTERS)
++        return (JO_VDP2_FRAME_ZOOM_NBG1);
++    return (-1);
++}
++
++/** @brief First register of a bit of jo_vdp2_frame_register()
++ *  @param n Bit (0 to 31)
++ *  @return Register index (JO_VDP2_REG_INDEX())
++ */
++static  __jo_force_inline unsigned int  jo_vdp2_frame_register_index(const int n)
++{
++    switch (n)
++    {
++        case JO_VDP2_FRAME_BGON: return (JO_VDP2_REG_INDEX(JO_VDP2_BGON));
++        case JO_VDP2_FRAME_CONTROL: return (JO_VDP2_REG_INDEX(JO_VDP2_ZMCTL));
++        case JO_VDP2_FRAME_CYCLES: return (JO_VDP2_REG_INDEX(JO_VDP2_RAMCTL));
++        case JO_VDP2_FRAME_WINDOWS: return (JO_VDP2_REG_INDEX(JO_VDP2_WPSX0));
++        case JO_VDP2_FRAME_ZOOM_NBG0: return (JO_VDP2_REG_INDEX(JO_VDP2_ZMXIN0));
++        case JO_VDP2_FRAME_ZOOM_NBG1: return (JO_VDP2_REG_INDEX(JO_VDP2_ZMXIN1));
++        default: break;
++    }
++    if (n < 4)
++        return (JO_VDP2_REG_INDEX(JO_VDP2_SCXIN0) + (unsigned int)n);
++    if (n < 8)
++        return (JO_VDP2_REG_INDEX(JO_VDP2_SCXIN1) + (unsigned int)(n - 4));
++    if (n < 12)
++        return (JO_VDP2_REG_INDEX(JO_VDP2_SCXN2) + (unsigned int)(n - 8));
++    if (n >= 18)
++        return (JO_VDP2_REG_INDEX(JO_VDP2_CLOFEN) + (unsigned int)(n - 18));
++    if (n >= 14)
++        return (JO_VDP2_REG_INDEX(JO_VDP2_LSTA0U) + (unsigned int)(n - 14));
++    return (n == 12 ? JO_VDP2_REG_INDEX(JO_VDP2_KTCTL) : JO_VDP2_REG_INDEX(JO_VDP2_OVPNRB));
++}
++
++/** @brief Registers of a bit of jo_vdp2_frame_register() (from jo_vdp2_frame_register_index())
++ *  @param n Bit (0 to 31)
++ *  @return Register count
++ */
++static  __jo_force_inline int       jo_vdp2_frame_register_count(const int n)
++{
++    return (n < JO_VDP2_FRAME_FIRST_GROUP ? 1 : __jo_vdp2_frame_group_count[n - JO_VDP2_FRAME_FIRST_GROUP]);
++}
++
++/** @brief Where the registers of a bit of jo_vdp2_frame_register() are kept in a frame state
++ *  @param n Bit (0 to 31)
++ *  @return First value (index in jo_vdp2_frame_state.registers)
++ */
++static  __jo_force_inline int       jo_vdp2_frame_register_slot(const int n)
++{
++    return (n < JO_VDP2_FRAME_FIRST_GROUP ? n : __jo_vdp2_frame_group_slot[n - JO_VDP2_FRAME_FIRST_GROUP]);
++}
++
++/** @brief A change made by the frame callbacks of jo_core_run(): applied with the image of the frame
++ *  @param sr Status register of the caller (before its interrupts were masked)
++ *  @return true in a frame of jo_core_run(), out of the interrupt handlers (the VBLANK callbacks: at the next VBLANK)
++ */
++static  __jo_force_inline bool      jo_vdp2_in_frame(const unsigned int sr)
++{
++    return (__jo_core_frame_open && (sr & JO_SH2_SR_INTERRUPT_MASK) == 0);
++}
++
++/** @brief Mark a register changed: applied at the next VBLANK, or with the image of the frame
++ *  @param index Register index (JO_VDP2_REG_INDEX())
++ *  @param sr Status register of the caller (before its interrupts were masked)
++ */
++static  __jo_force_inline void      jo_vdp2_shadow_mark(const unsigned int index, const unsigned int sr)
++{
++    int                             n;
++
++    n = jo_vdp2_frame_register(index);
++    if (n >= 0 && __jo_vdp2_now)
++        __jo_vdp2_now_bits |= __jo_bits[n];
++    if (n >= 0 && !__jo_vdp2_now && !__jo_vdp2_at_next_vblank && jo_vdp2_in_frame(sr))
++    {
++        __jo_vdp2_frame_dirty |= __jo_bits[n];
++        // (a value set before the frame and not applied yet: replaced by the one of the frame)
++        __jo_vdp2_dirty[index >> 5] &= ~__jo_bits[index & 31];
++    }
++    else
++        __jo_vdp2_dirty[index >> 5] |= __jo_bits[index & 31];
++}
++
++/** @brief Mark all the registers changed (the bits after the last register stay clear: jo_vdp2_commit() wrote after the
++ *  registers, values read after the end of __jo_vdp2_shadow) */
++static  __jo_force_inline void      jo_vdp2_mark_all_dirty(void)
++{
++    register unsigned int           i;
++
++    for (JO_ZERO(i); i + 1 < (sizeof(__jo_vdp2_dirty) / sizeof(*__jo_vdp2_dirty)); ++i)
++        __jo_vdp2_dirty[i] = ~0u;
++    __jo_vdp2_dirty[i] = (JO_VDP2_REG_COUNT % 32) == 0 ? ~0u : (1u << (JO_VDP2_REG_COUNT % 32)) - 1u;
++}
++
++/** @brief Set a VDP2 register (applied during the next VBLANK, or with the image of the frame: see
++ *  jo_vdp2_frame_register())
+  *  @param index Register index (JO_VDP2_REG_INDEX())
+  *  @param value Register value
+  */
+@@ -307,11 +561,11 @@
+
+ 
+     sr = __jo_core_disable_interrupts();
+     __jo_vdp2_shadow[index] = value;
+-    __jo_vdp2_dirty[index >> 5] |= (1u << (index & 31));
++    jo_vdp2_shadow_mark(index, sr);
+     __jo_core_restore_interrupts(sr);
+ }
+ 
+-/** @brief Set some bits of a VDP2 register (applied during the next VBLANK)
++/** @brief Set some bits of a VDP2 register (applied during the next VBLANK, or with the image of the frame)
+  *  @param index Register index (JO_VDP2_REG_INDEX())
+  *  @param mask Bits to change
+  *  @param value New value of the bits
+@@ -323,7 +577,7 @@
+
+     // (the read and the write with the interrupts masked: a VBLANK callback changing the same register in between)
+     sr = __jo_core_disable_interrupts();
+     __jo_vdp2_shadow[index] = (__jo_vdp2_shadow[index] & ~mask) | (value & mask);
+-    __jo_vdp2_dirty[index >> 5] |= (1u << (index & 31));
++    jo_vdp2_shadow_mark(index, sr);
+     __jo_core_restore_interrupts(sr);
+ }
+ 
+@@ -418,7 +672,8 @@
+
+ }                                   jo_vdp2_screen;
+ 
+ static jo_vdp2_screen               __jo_vdp2_screens[JO_VDP2_SCREEN_COUNT];
+-static unsigned int                 __jo_vdp2_displayed_screens;
++/** @brief The displayed screens (BGON; see internal/vdp2_malloc.h) */
++unsigned int                        __jo_vdp2_displayed_screens = 0;
+ /* The NBG1 registers hold the configuration of the NBG1 bitmap (see jo_vdp2_use_nbg1_bitmap()) */
+ static bool                         __jo_vdp2_nbg1_bitmap_registers = false;
+ /** @brief The NBG1 bitmap has 256 colors at the resolution of the screen (see jo_vdp2_set_nbg1_8bits_bitmap()) */
+@@ -444,6 +699,14 @@
+
+     return (((unsigned int)addr) & JO_VDP2_VRAM_OFFSET_MASK);
+ }
+ 
++/** @brief The NBG1 bitmap displayed (see jo_vdp2_enable_nbg1_double_buffer())
++ *  @return The bitmap drawn without double buffer
++ */
++static  __jo_force_inline jo_color  *jo_vdp2_nbg1_shown_bitmap(void)
++{
++    return (nbg1_pages[1] != JO_NULL ? nbg1_pages[nbg1_shown_page] : __jo_vdp2_nbg1_bitmap);
++}
++
+ /** @brief Get the size of a page
+  *  @param s Screen configuration
+  *  @return Page size in bytes
+@@ -496,8 +759,8 @@
+
+ 
+     s = &__jo_vdp2_screens[n];
+     jo_vdp2_shadow_set(regs[n], (s->pattern & (JO_VDP2_PATTERN_1WORD | JO_VDP2_PATTERN_12BIT)) | jo_vdp2_supplementary_character(s) |
+-                                ((__jo_vdp2_special_priority_screens & (1 << n)) ? JO_VDP2_PNCN_SPECIAL_PRIORITY : 0) |
+-                                ((__jo_vdp2_special_blend_screens & (1 << n)) ? JO_VDP2_PNCN_SPECIAL_BLEND : 0));
++                                ((__jo_vdp2_special_priority_screens & __jo_bits[n]) ? JO_VDP2_PNCN_SPECIAL_PRIORITY : 0) |
++                                ((__jo_vdp2_special_blend_screens & __jo_bits[n]) ? JO_VDP2_PNCN_SPECIAL_BLEND : 0));
+ }
+ 
+ /** @brief Update the map registers of a normal scroll screen
+@@ -524,7 +787,7 @@
+
+     index = JO_VDP2_REG_INDEX(JO_VDP2_MPABN0) + JO_MULT_BY_2(n);
+     jo_vdp2_shadow_set(index, ((p[1] & JO_VDP2_MAP_ADDRESS_MASK) << 8) | (p[0] & JO_VDP2_MAP_ADDRESS_MASK));
+     jo_vdp2_shadow_set(index + 1, ((p[3] & JO_VDP2_MAP_ADDRESS_MASK) << 8) | (p[2] & JO_VDP2_MAP_ADDRESS_MASK));
+-    JO_VDP2_SET_BITS(JO_VDP2_MPOFN, JO_VDP2_MAP_OFFSET_MASK << JO_MULT_BY_4(n), offset << JO_MULT_BY_4(n));
++    JO_VDP2_SET_BITS(JO_VDP2_MPOFN, JO_VDP2_MAP_OFFSET_MASK * __jo_bits[JO_MULT_BY_4(n)], offset * __jo_bits[JO_MULT_BY_4(n)]);
+ }
+ 
+ /** @brief Update the map registers of the rotation parameters A and B */
+@@ -643,12 +906,14 @@
+
+ {
+     static const unsigned char      counts[5] = {1, 2, 4, 4, 8};
+     unsigned int                    count;
++    jo_fixed                        zoom;
+ 
+     count = counts[s->color > 4 ? 4 : s->color];
+     // Reduction needs more accesses
+-    if ((s->zoom_x >> __jo_screen.hires) > JO_FIXED_2)
++    zoom = __jo_screen.hires ? JO_DIV_BY_2(s->zoom_x) : s->zoom_x;
++    if (zoom > JO_FIXED_2)
+         count <<= 2;
+-    else if ((s->zoom_x >> __jo_screen.hires) > JO_FIXED_1)
++    else if (zoom > JO_FIXED_1)
+         count <<= 1;
+     return (count);
+ }
+@@ -661,8 +926,38 @@
+
+ {
+     if (!(__jo_vdp2_displayed_screens & JO_RBG0_SCREEN))
+         return (false);
+-    return (((JO_VDP2_GET(JO_VDP2_RAMCTL) >> JO_MULT_BY_2(bank)) & 3) != 0);
+-}
++    return ((JO_VDP2_GET(JO_VDP2_RAMCTL) & (3u * __jo_bits[JO_MULT_BY_2(bank)])) != 0);
++}
++
++#ifdef JO_DEBUG
++
++/** @brief Check the banks of the pattern name reads (once): 2 banks at most in a cycle, A0 or B0, and A1 or B1 (VDP2 manual,
++ *  chapter 3.3; A or B when a bank is not split). The maps of the scroll screens in A0 and B0 (or A1 and B1): a console
++ *  displays the character 0 everywhere, the emulators display them
++ *  @param slots The access slots of each bank (see jo_vdp2_update_cycle_patterns())
++ */
++static void                         jo_vdp2_check_pattern_name_banks(unsigned char slots[4][8])
++{
++    static bool                     reported = false;
++    bool                            names[4];
++    unsigned int                    bank;
++    unsigned int                    i;
++
++    for (JO_ZERO(bank); bank < 4; ++bank)
++    {
++        names[bank] = false;
++        for (JO_ZERO(i); i < 8; ++i)
++            if (slots[bank][i] <= JO_VDP2_CYCLE_PATTERN_NAME(3))
++                names[bank] = true;
++    }
++    if (!reported && ((names[0] && names[2]) || (names[1] && names[3])))
++    {
++        reported = true;
++        jo_core_error("VDP2 maps in A0 and B0 or in A1 and B1: wrong on a console (see jo_vdp2_malloc())");
++    }
++}
++
++#endif
+ 
+ /** @brief Compute the VRAM cycle patterns of the displayed normal scroll screens
+  *  @remarks Must be called after any change of the screens configuration
+@@ -689,7 +984,7 @@
+
+     }
+     for (JO_ZERO(n); n < 4; ++n)
+     {
+-        if (!(__jo_vdp2_displayed_screens & (1 << n)))
++        if (!(__jo_vdp2_displayed_screens & __jo_bits[n]))
+             continue;
+         s = &__jo_vdp2_screens[n];
+         JO_ZERO(pattern_name_slot);
+@@ -702,9 +997,12 @@
+
+             banks_of_bitmap = (((s->bitmap_size & JO_VDP2_BITMAP_WIDTH_1024) ? 1024 : 512) * ((s->bitmap_size & JO_VDP2_BITMAP_HEIGHT_512) ? 512 : 256) *
+                               bitmap_bpp4[s->color > 4 ? 4 : s->color]) / 2;
+             banks_of_bitmap = (banks_of_bitmap + JO_VDP2_BANK_SIZE - 1) / JO_VDP2_BANK_SIZE;
++            // (the double buffer of NBG1: the banks of its 2 bitmaps, the one displayed changes in a VBLANK without them)
++            if (n == JO_VDP2_SCREEN_NBG1 && nbg1_pages[1] != JO_NULL)
++                banks_of_bitmap = 4;
+             for (JO_ZERO(i); i < banks_of_bitmap; ++i)
+             {
+-                bank = jo_vdp2_bank_of(s->bitmap_addr + (i << 17));
++                bank = jo_vdp2_bank_of((s->bitmap_addr + (i << 17)) & JO_VDP2_VRAM_OFFSET_MASK);
+                 if (jo_vdp2_is_bank_used_by_rotation(bank))
+                     continue;
+                 for (first = used[bank]; first < 4 && first < used[bank] + count; ++first)
+@@ -740,6 +1038,20 @@
+
+             slots[bank][first] = JO_VDP2_CYCLE_CHARACTER(n);
+         if (first > used[bank])
+             used[bank] = first;
++        // T0 to T3 full (4 screens in one bank, like the 2 glow layers with the map of NBG1): the characters in T4 to T7,
++        // taken from the CPU. In normal resolution the character reads of a pattern name read at Tn can be from Tn+4 to
++        // T7 (VDP2 manual, chapter 3: T0 -> T4-T7, T1 -> T5-T7, T2 -> T6-T7, T3 -> T7); in high resolution never. Without
++        // a slot the screen was not displayed at all (the second glow, NBG3, never seen in a game)
++        if (i < count && !__jo_screen.hires)
++        {
++            for (first = pattern_name_slot + 4; i < count && first < 8; ++first)
++            {
++                if (slots[bank][first] != JO_VDP2_CYCLE_CPU)
++                    continue;
++                slots[bank][first] = JO_VDP2_CYCLE_CHARACTER(n);
++                ++i;
++            }
++        }
+     }
+     // The vertical cell scroll table of NBG1: one read in T0 to T2 of the bank of the table (the effect is enabled only
+     // with this slot, in the same VBLANK)
+@@ -754,6 +1066,9 @@
+
+         }
+     }
+     JO_VDP2_SET_BITS(JO_VDP2_SCRCTL, JO_VDP2_SCRCTL_VERTICAL_CELL_SCROLL << JO_VDP2_SCRCTL_NBG1_SHIFT, n);
++#ifdef JO_DEBUG
++    jo_vdp2_check_pattern_name_banks(slots);
++#endif
+     for (JO_ZERO(n); n < 4; ++n)
+     {
+         jo_vdp2_shadow_set(JO_VDP2_REG_INDEX(JO_VDP2_CYCA0L) + JO_MULT_BY_2(n),
+@@ -817,7 +1132,7 @@
+
+ static void                         jo_vdp2_set_plane_size(const int n, const unsigned char size)
+ {
+     __jo_vdp2_screens[n].plane_size = size & 3;
+-    JO_VDP2_SET_BITS(JO_VDP2_PLSZ, JO_VDP2_PLANE_SIZE_MASK << JO_MULT_BY_2(n), (size & JO_VDP2_PLANE_SIZE_MASK) << JO_MULT_BY_2(n));
++    JO_VDP2_SET_BITS(JO_VDP2_PLSZ, JO_VDP2_PLANE_SIZE_MASK * __jo_bits[JO_MULT_BY_2(n)], (size & JO_VDP2_PLANE_SIZE_MASK) * __jo_bits[JO_MULT_BY_2(n)]);
+     if (n < JO_VDP2_SCREEN_RBG0)
+         jo_vdp2_update_map_registers(n);
+     else
+@@ -901,11 +1216,16 @@
+
+     __jo_vdp2_screens[n].zoom_x = x;
+     __jo_vdp2_screens[n].zoom_y = y;
+     if (n == JO_VDP2_SCREEN_NBG1 && __jo_vdp2_nbg1_native)
+-        x >>= __jo_screen.hires && __jo_screen.interlace;
++    {
++        if (__jo_screen.hires && __jo_screen.interlace)
++            x = JO_DIV_BY_2(x);
++    }
+     else
+     {
+-        x >>= __jo_screen.hires;
+-        y >>= __jo_screen.interlace;
++        if (__jo_screen.hires)
++            x = JO_DIV_BY_2(x);
++        if (__jo_screen.interlace)
++            y = JO_DIV_BY_2(y);
+     }
+     max = x > y ? x : y;
+     // Reduction above 1:1 needs the reduction enable bits (1/2 or 1/4)
+@@ -978,6 +1298,21 @@
+
+     }
+ }
+ 
++unsigned short                      __jo_vdp2_get_priority(const jo_scroll_screen screen)
++{
++    switch (screen)
++    {
++        case JO_NBG0_SCREEN: return (JO_VDP2_GET(JO_VDP2_PRINA) & JO_VDP2_PRIORITY_LOW_MASK);
++        case JO_NBG1_SCREEN: return ((JO_VDP2_GET(JO_VDP2_PRINA) >> 8) & JO_VDP2_PRIORITY_LOW_MASK);
++        case JO_NBG2_SCREEN: return (JO_VDP2_GET(JO_VDP2_PRINB) & JO_VDP2_PRIORITY_LOW_MASK);
++        case JO_NBG3_SCREEN: return ((JO_VDP2_GET(JO_VDP2_PRINB) >> 8) & JO_VDP2_PRIORITY_LOW_MASK);
++        case JO_RBG0_SCREEN: return (JO_VDP2_GET(JO_VDP2_PRIR) & JO_VDP2_PRIORITY_LOW_MASK);
++        // (the priority register 0 of the sprites)
++        case JO_SPRITE_SCREEN: return (JO_VDP2_GET(JO_VDP2_PRISA) & JO_VDP2_PRIORITY_LOW_MASK);
++        default: return (0);
++    }
++}
++
+ /*
+ ████████╗██╗   ██╗
+ ╚══██╔══╝██║   ██║
+@@ -996,7 +1331,9 @@
+
+ 
+ static void                         jo_vdp2_set_tv_mode(void)
+ {
+-    __jo_vdp2_tvmd = JO_VDP2_TVMD_BORDER_BACK_COLOR | (JO_VDP2_TV_VRESO << JO_VDP2_TVMD_VRESO_SHIFT) | JO_VDP2_TV_HRESO;
++    __jo_vdp2_tvmd = (JO_VDP2_TV_VRESO << JO_VDP2_TVMD_VRESO_SHIFT) | JO_VDP2_TV_HRESO;
++    if (__jo_vdp2_border_back_color)
++        __jo_vdp2_tvmd |= JO_VDP2_TVMD_BORDER_BACK_COLOR;
+     if (__jo_screen.interlace)
+         __jo_vdp2_tvmd |= JO_VDP2_TVMD_DOUBLE_DENSITY;
+     else if (__jo_screen.single_interlace)
+@@ -1097,6 +1434,235 @@
+
+ static unsigned int                 __jo_vdp2_rparams_offset = 0;
+ static unsigned int                 __jo_vdp2_ktable_offset[2] = {0, 0};
+ 
++/** @brief States of the frames waiting for their image (see __jo_vdp2_end_frame()): the CPUs are 2 to 3 frames ahead of
++ *  the image displayed at most */
++# define JO_VDP2_FRAME_STATES               (4)
++
++/** @brief What a frame changed in the VDP2 (applied with its image) */
++typedef struct
++{
++    unsigned int                    tag;            // Frame (see __jo_vdp1_frame_tag())
++    unsigned int                    dirty;          // Registers (bits of jo_vdp2_frame_register())
++    bool                            rparams;        // The rotation parameters
++    unsigned int                    colors_end;     // Colors (jo_palette_set_colors()) until this counter
++    unsigned int                    cells_end;      // Text (jo_printf()) until this counter
++    unsigned short                  registers[JO_VDP2_FRAME_REGISTERS];
++    jo_vdp2_rotation_parameter      rparam[2];
++}                                   jo_vdp2_frame_state;
++
++static jo_vdp2_frame_state          __jo_vdp2_frame_states[JO_VDP2_FRAME_STATES];
++/** @brief The states waiting: the oldest one, their count (written with the interrupts masked, read in the VBLANK) */
++static unsigned int                 __jo_vdp2_frame_first = 0;
++static unsigned int                 __jo_vdp2_frame_count = 0;
++/** @brief Frame of the last state applied (see __jo_vdp2_applied_frame_tag()) */
++static volatile unsigned int        __jo_vdp2_frame_applied = 0;
++
++/** @brief The rotation parameters were changed: copied to the VRAM at the next VBLANK, or with the image of the frame */
++static void                         jo_vdp2_rparams_changed(void)
++{
++    unsigned int                    sr;
++
++    sr = __jo_core_disable_interrupts();
++    if (jo_vdp2_in_frame(sr))
++    {
++        __jo_vdp2_frame_rparams = true;
++        // (the parameters set before the frame and not copied yet: replaced by the ones of the frame)
++        __jo_vdp2_rparams_dirty = false;
++    }
++    else
++        __jo_vdp2_rparams_dirty = true;
++    __jo_core_restore_interrupts(sr);
++}
++
++/** @brief The rotation parameters waiting are not copied (the table moves or is freed: see jo_vdp2_disable_rbg0()) */
++static void                         jo_vdp2_rparams_forget(void)
++{
++    unsigned int                    sr;
++    int                             i;
++
++    sr = __jo_core_disable_interrupts();
++    __jo_vdp2_rparams_dirty = false;
++    __jo_vdp2_frame_rparams = false;
++    for (JO_ZERO(i); i < JO_VDP2_FRAME_STATES; ++i)
++        __jo_vdp2_frame_states[i].rparams = false;
++    __jo_core_restore_interrupts(sr);
++}
++
++/** @brief The registers set until jo_vdp2_now_end() are written at once, also in a frame (the VDP2 must stop reading a
++ *  table before it is freed)
++ *  @return The state to give to jo_vdp2_now_end()
++ */
++static bool                         jo_vdp2_now_begin(void)
++{
++    bool                            was;
++
++    was = __jo_vdp2_now;
++    __jo_vdp2_now = true;
++    return (was);
++}
++
++/** @brief Write the registers set since jo_vdp2_now_begin(); the frames waiting for their image forget them (they would
++ *  apply their old values again: a table freed read again)
++ *  @param was The value returned by jo_vdp2_now_begin()
++ */
++static void                         jo_vdp2_now_end(const bool was)
++{
++    unsigned int                    sr;
++    int                             i;
++
++    sr = __jo_core_disable_interrupts();
++    __jo_vdp2_now = was;
++    __jo_vdp2_frame_dirty &= ~__jo_vdp2_now_bits;
++    for (JO_ZERO(i); i < JO_VDP2_FRAME_STATES; ++i)
++        __jo_vdp2_frame_states[i].dirty &= ~__jo_vdp2_now_bits;
++    JO_ZERO(__jo_vdp2_now_bits);
++    jo_vdp2_commit();
++    __jo_core_restore_interrupts(sr);
++}
++
++void                                __jo_vdp2_end_frame(void)
++{
++    jo_vdp2_frame_state             *state;
++    unsigned int                    sr;
++    unsigned int                    bits;
++    int                             n;
++    int                             i;
++
++    if (!__jo_vdp2_frame_dirty && !__jo_vdp2_frame_rparams && !__jo_vdp2_frame_cram && !__jo_vdp2_frame_text)
++        return;
++    sr = __jo_core_disable_interrupts();
++    if (__jo_vdp2_frame_count < JO_VDP2_FRAME_STATES)
++    {
++        state = &__jo_vdp2_frame_states[(__jo_vdp2_frame_first + __jo_vdp2_frame_count) & (JO_VDP2_FRAME_STATES - 1)];
++        JO_ZERO(state->dirty);
++        state->rparams = false;
++        ++__jo_vdp2_frame_count;
++    }
++    else
++    {
++        // (the VDP1 more than JO_VDP2_FRAME_STATES frames behind the CPUs: the newest state waits for this frame too)
++        state = &__jo_vdp2_frame_states[(__jo_vdp2_frame_first + JO_VDP2_FRAME_STATES - 1) & (JO_VDP2_FRAME_STATES - 1)];
++    }
++    state->tag = __jo_vdp1_frame_tag();
++    state->dirty |= __jo_vdp2_frame_dirty;
++    for (JO_ZERO(n), bits = __jo_vdp2_frame_dirty; bits; ++n, bits >>= 1)
++        if (bits & 1)
++            for (JO_ZERO(i); i < jo_vdp2_frame_register_count(n); ++i)
++                state->registers[jo_vdp2_frame_register_slot(n) + i] = __jo_vdp2_shadow[jo_vdp2_frame_register_index(n) + i];
++    if (__jo_vdp2_frame_rparams)
++    {
++        state->rparams = true;
++        jo_memcpy(state->rparam, __jo_vdp2_rparams, sizeof(state->rparam));
++    }
++    state->colors_end = __jo_vdp2_colors_head;
++    state->cells_end = __jo_vdp2_cells_head;
++    JO_ZERO(__jo_vdp2_frame_dirty);
++    __jo_vdp2_frame_rparams = false;
++    __jo_vdp2_frame_cram = false;
++    __jo_vdp2_frame_text = false;
++    __jo_core_restore_interrupts(sr);
++}
++
++/** @brief Write the colors waiting for their image (see __jo_vdp2_frame_colors)
++ *  @param end Until this counter (the colors already written before it: nothing)
++ *  @remarks Called during VBLANK-IN, or with the interrupts masked
++ */
++static void                         jo_vdp2_apply_colors(const unsigned int end)
++{
++    const jo_vdp2_frame_color       *entry;
++
++    for (; (int)(end - __jo_vdp2_colors_tail) > 0; ++__jo_vdp2_colors_tail)
++    {
++        entry = &__jo_vdp2_frame_colors[__jo_vdp2_colors_tail & (JO_VDP2_FRAME_COLORS - 1)];
++        ((volatile jo_color *)JO_VDP2_CRAM)[entry->index] = entry->color;
++    }
++}
++
++/** @brief Apply the states of the frames displayed from this field (see __jo_vdp2_end_frame())
++ *  @remarks Called during VBLANK-IN, after the VDP1 (see __jo_vdp1_displayed_frame_changed())
++ */
++static void                         jo_vdp2_frame_vblank(void)
++{
++    const jo_vdp2_frame_state       *state;
++    unsigned int                    tag;
++    unsigned int                    bits;
++    int                             n;
++    int                             i;
++
++    if (__jo_vdp2_frame_count == 0 || !__jo_vdp1_displayed_frame_changed(&tag))
++        return;
++    // The states of this frame and of the frames before it (a frame whose image was never displayed: with the next one)
++    while (__jo_vdp2_frame_count > 0)
++    {
++        state = &__jo_vdp2_frame_states[__jo_vdp2_frame_first];
++        if ((int)(state->tag - tag) > 0)
++            break;
++        for (JO_ZERO(n), bits = state->dirty; bits; ++n, bits >>= 1)
++            if (bits & 1)
++                for (JO_ZERO(i); i < jo_vdp2_frame_register_count(n); ++i)
++                    ((volatile unsigned short *)JO_VDP2_REG)[jo_vdp2_frame_register_index(n) + i] =
++                        state->registers[jo_vdp2_frame_register_slot(n) + i];
++        if (state->rparams && rbg0_rtable != JO_NULL)
++            jo_memcpy((void *)(JO_VDP2_VRAM + __jo_vdp2_rparams_offset), state->rparam, 2 * JO_VDP2_RPARAM_SIZE);
++        jo_vdp2_apply_colors(state->colors_end);
++#ifdef JO_COMPILE_WITH_PRINTF_SUPPORT
++        jo_vdp2_apply_text(state->cells_end);
++#endif
++        __jo_vdp2_frame_applied = state->tag;
++        __jo_vdp2_frame_first = (__jo_vdp2_frame_first + 1) & (JO_VDP2_FRAME_STATES - 1);
++        --__jo_vdp2_frame_count;
++    }
++}
++
++void                                __jo_vdp2_set_colors(const unsigned int index, const jo_color * const colors, const int count)
++{
++#ifdef JO_DEBUG
++    static bool                     reported = false;
++#endif
++    jo_vdp2_frame_color             *entry;
++    unsigned int                    sr;
++    int                             i;
++
++    if (__jo_vdp2_frame_colors == JO_NULL && __jo_core_frame_open)
++        __jo_vdp2_frame_colors = (jo_vdp2_frame_color *)jo_malloc(JO_VDP2_FRAME_COLORS * sizeof(*__jo_vdp2_frame_colors));
++    sr = __jo_core_disable_interrupts();
++    if (!jo_vdp2_in_frame(sr) || __jo_vdp2_frame_colors == JO_NULL ||
++        __jo_vdp2_colors_head - __jo_vdp2_colors_tail + (unsigned int)count > JO_VDP2_FRAME_COLORS)
++    {
++#ifdef JO_DEBUG
++        if (!reported && __jo_vdp2_frame_colors != JO_NULL && jo_vdp2_in_frame(sr))
++        {
++            reported = true;
++            __jo_core_restore_interrupts(sr);
++            jo_core_error("jo_palette_set_colors(): more than %d colors wait for their image", JO_VDP2_FRAME_COLORS);
++            sr = __jo_core_disable_interrupts();
++        }
++#endif
++        // Out of a frame (or the ring full): at once, after the colors still waiting (they would cover the new ones with
++        // their image)
++        if (__jo_vdp2_frame_colors != JO_NULL)
++            jo_vdp2_apply_colors(__jo_vdp2_colors_head);
++        for (JO_ZERO(i); i < count; ++i)
++            ((volatile jo_color *)JO_VDP2_CRAM)[index + i] = colors[i];
++        __jo_core_restore_interrupts(sr);
++        return;
++    }
++    for (JO_ZERO(i); i < count; ++i)
++    {
++        entry = &__jo_vdp2_frame_colors[(__jo_vdp2_colors_head + i) & (JO_VDP2_FRAME_COLORS - 1)];
++        entry->index = (unsigned short)(index + i);
++        entry->color = colors[i];
++    }
++    __jo_vdp2_colors_head += count;
++    __jo_vdp2_frame_cram = true;
++    __jo_core_restore_interrupts(sr);
++}
++
++unsigned int                        __jo_vdp2_applied_frame_tag(void)
++{
++    return (__jo_vdp2_frame_applied);
++}
++
+ /** @brief Format a value for the rotation parameter table
+  *  @param v Fixed number
+  *  @return Value with the 6 low bits cleared
+@@ -1132,7 +1698,8 @@
+
+  */
+ static void                         jo_vdp2_rotation_vblank(void)
+ {
+-    if (!__jo_vdp2_rparams_dirty)
++    // (no table: RBG0 disabled, see jo_vdp2_disable_rbg0())
++    if (!__jo_vdp2_rparams_dirty || rbg0_rtable == JO_NULL)
+         return;
+     __jo_vdp2_rparams_dirty = false;
+     jo_memcpy((void *)(JO_VDP2_VRAM + __jo_vdp2_rparams_offset), &__jo_vdp2_rparams[0], JO_VDP2_RPARAM_SIZE);
+@@ -1146,6 +1713,8 @@
+
+ {
+     unsigned int                    offset;
+ 
++    // (the parameters of the frames waiting: for the table before)
++    jo_vdp2_rparams_forget();
+     __jo_vdp2_rparams_offset = jo_vdp2_vram_offset(addr);
+     jo_vdp2_set_default_rotation_parameter(&__jo_vdp2_rparams[0], __jo_vdp2_ktable_offset[0]);
+     jo_vdp2_set_default_rotation_parameter(&__jo_vdp2_rparams[1], __jo_vdp2_ktable_offset[1]);
+@@ -1286,7 +1855,7 @@
+
+  *  @param parameter 0: rotation parameter A, 1: rotation parameter B
+  *  @param use_scroll_format_matrix Convert the matrix to the scroll format
+  *  @remarks The plane drawn is the local XY plane of the current matrix
+- *  @remarks The table is copied to the VRAM during the next VBLANK
++ *  @remarks The table is copied to the VRAM during the next VBLANK (by a frame callback: with the image of the frame)
+  */
+ static void                         jo_vdp2_set_rotation_matrix(const int parameter, const bool use_scroll_format_matrix)
+ {
+@@ -1362,7 +1931,7 @@
+
+     p->kast = ((unsigned int)ka) & JO_VDP2_ROTATION_VALUE_MASK;
+     p->dkast = jo_vdp2_rotation_value((jo_fixed)jo_vdp2_div64((((q * inv[2][1]) >> 16)) << (16 + __jo_screen.interlace), t[2]));
+     p->dkax = jo_vdp2_rotation_value((jo_fixed)jo_vdp2_div64((((q * inv[2][0]) >> 16)) << (16 + __jo_screen.hires), t[2]));
+-    __jo_vdp2_rparams_dirty = true;
++    jo_vdp2_rparams_changed();
+ }
+ 
+ /*
+@@ -1391,12 +1960,40 @@
+
+         JO_VDP2_SET_BITS(JO_VDP2_EXTEN, JO_VDP2_EXTEN_EXLTEN, enabled ? JO_VDP2_EXTEN_EXLTEN : 0);
+ }
+ 
++/** @brief Display the NBG1 bitmap of jo_vdp2_swap_nbg1_bitmap() with the image of its frame
++ *  @remarks Called during VBLANK-IN, after the VDP1 (see __jo_vdp1_displayed_frame_changed())
++ */
++static void                         jo_vdp2_nbg1_swap_vblank(void)
++{
++    jo_vdp2_screen                  *s;
++    unsigned int                    tag;
++    unsigned int                    index;
++    unsigned int                    shift;
++
++    if (!__jo_vdp2_nbg1_swapping)
++        return;
++    if (nbg1_swap_in_frame && (!__jo_vdp1_displayed_frame_changed(&tag) || (int)(tag - nbg1_swap_tag) < 0))
++        return;
++    nbg1_shown_page ^= 1;
++    s = &__jo_vdp2_screens[JO_VDP2_SCREEN_NBG1];
++    s->bitmap_addr = jo_vdp2_vram_offset(nbg1_pages[nbg1_shown_page]);
++    index = JO_VDP2_REG_INDEX(JO_VDP2_MPOFN);
++    shift = JO_MULT_BY_4(JO_VDP2_SCREEN_NBG1);
++    __jo_vdp2_shadow[index] = (__jo_vdp2_shadow[index] & ~(JO_VDP2_MAP_OFFSET_MASK << shift)) |
++                              (((s->bitmap_addr / JO_VDP2_BANK_SIZE) & JO_VDP2_MAP_OFFSET_MASK) << shift);
++    ((volatile unsigned short *)JO_VDP2_REG)[index] = __jo_vdp2_shadow[index];
++    nbg1_swap_vblank = jo_core_get_vblank_count();
++    __jo_vdp2_nbg1_swapping = false;
++}
++
+ void                                __jo_vdp2_vblank(void)
+ {
+     if (__jo_vdp2_hidden_fields > 0 && --__jo_vdp2_hidden_fields == 0)
+         __jo_vdp2_set_tv_display(true);
+     jo_vdp2_commit();
+     jo_vdp2_rotation_vblank();
++    jo_vdp2_frame_vblank();
++    jo_vdp2_nbg1_swap_vblank();
+ }
+ 
+ /*
+@@ -1434,8 +2031,7 @@
+
+     JO_ZERO(__jo_vdp2_rotation_map[0]);
+     JO_ZERO(__jo_vdp2_rotation_map[1]);
+     JO_ZERO(__jo_vdp2_displayed_screens);
+-    for (JO_ZERO(i); i < (sizeof(__jo_vdp2_dirty) / sizeof(*__jo_vdp2_dirty)); ++i)
+-        __jo_vdp2_dirty[i] = ~0u;
++    jo_vdp2_mark_all_dirty();
+     // Color RAM mode 1 (2048 colors, RGB 555), VRAM banks A and B split.
+     // Rotation scroll data banks: A0 = character, A1 = coefficient table, B0 = pattern name
+     JO_VDP2_SET(JO_VDP2_RAMCTL, JO_VDP2_RAMCTL_CRAM_MODE_1 | JO_VDP2_RAMCTL_SPLIT_BANK_A | JO_VDP2_RAMCTL_SPLIT_BANK_B |
+@@ -1471,7 +2067,7 @@
+
+     __jo_vdp2_screens[JO_VDP2_SCREEN_RBG0].color = JO_VDP2_COLOR_256;
+     jo_vdp2_update_character_registers(JO_VDP2_SCREEN_RBG0);
+     jo_vdp2_update_cycle_patterns();
+-    // TV mode (display off). BDCLMD: border uses the back screen color
++    // TV mode (display off)
+     jo_vdp2_set_tv_mode();
+     JO_VDP2_SET(JO_VDP2_TVMD, __jo_vdp2_tvmd);
+     jo_vdp2_flush_now();
+@@ -1489,6 +2085,8 @@
+
+    ╚═╝   ╚══════╝╚═╝  ╚═╝   ╚═╝
+ 
+ jo_printf() output on NBG0: 64x64 cells map, 8x8 pixels font, 16 colors cells.
++The characters: ASCII (0 to 127) and the half-width katakana of Shift-JIS (0xA1 to 0xDF, one byte each: the comments of
++the saves in the backup memory); the other bytes are blank.
+ Each glyph pixel uses color 1 of the current 16 colors palette (jo_set_printf_color_index()).
+ The 16 colors palettes 0 to 7 are in the first 256 colors of the color RAM, which is not used by jo_create_palette().
+ */
+@@ -1579,6 +2177,90 @@
+
+  *  @param y Row (0: top)
+  *  @param outline The pixels around the glyph in the outline color (inside the 8x8 cell)
+  */
++/* 8x8 font, the half-width katakana of JIS X 0201: Shift-JIS 0xA1 to 0xDF (the comments of the saves in the backup
++   memory, see jo_backup_get_file_info()) */
++static const unsigned char          __jo_vdp2_printf_kana_font[(0xDF - 0xA1 + 1) * 8] =
++{
++    0x00, 0x00, 0x00, 0x00, 0x70, 0xD8, 0x70, 0x00, // 0xA1 ideographic full stop
++    0x7C, 0x60, 0x60, 0x60, 0x60, 0x00, 0x00, 0x00, // 0xA2 left corner bracket
++    0x00, 0x00, 0x0C, 0x0C, 0x0C, 0x0C, 0x7C, 0x00, // 0xA3 right corner bracket
++    0x00, 0x00, 0x00, 0x00, 0x60, 0x30, 0x18, 0x00, // 0xA4 ideographic comma
++    0x00, 0x00, 0x00, 0x30, 0x30, 0x00, 0x00, 0x00, // 0xA5 katakana middle dot
++    0xFC, 0x0C, 0xFC, 0x0C, 0x18, 0x30, 0x60, 0x00, // 0xA6 katakana letter wo
++    0x00, 0x00, 0xFC, 0x18, 0x38, 0x30, 0x60, 0x00, // 0xA7 katakana letter small a
++    0x00, 0x00, 0x0C, 0x18, 0x78, 0xD8, 0x18, 0x00, // 0xA8 katakana letter small i
++    0x00, 0x00, 0x30, 0xFC, 0xCC, 0x18, 0x60, 0x00, // 0xA9 katakana letter small u
++    0x00, 0x00, 0x00, 0xF8, 0x30, 0x30, 0xFC, 0x00, // 0xAA katakana letter small e
++    0x00, 0x00, 0x18, 0xFC, 0x38, 0x78, 0xD8, 0x00, // 0xAB katakana letter small o
++    0x00, 0x00, 0x60, 0xFC, 0x6C, 0x30, 0x30, 0x00, // 0xAC katakana letter small ya
++    0x00, 0x00, 0x00, 0x78, 0x18, 0x18, 0xFC, 0x00, // 0xAD katakana letter small yu
++    0x00, 0x00, 0xF8, 0x18, 0xF8, 0x18, 0xF8, 0x00, // 0xAE katakana letter small yo
++    0x00, 0x00, 0x00, 0xAC, 0xAC, 0x18, 0x70, 0x00, // 0xAF katakana letter small tu
++    0x00, 0x00, 0x00, 0xFC, 0x00, 0x00, 0x00, 0x00, // 0xB0 katakana-hiragana prolonged sound mark
++    0xFC, 0x0C, 0x38, 0x30, 0x30, 0x60, 0xC0, 0x00, // 0xB1 katakana letter a
++    0x0C, 0x18, 0x38, 0x78, 0xD8, 0x18, 0x18, 0x00, // 0xB2 katakana letter i
++    0x30, 0x30, 0xFC, 0xCC, 0x0C, 0x18, 0x60, 0x00, // 0xB3 katakana letter u
++    0x00, 0xFC, 0x30, 0x30, 0x30, 0x30, 0xFC, 0x00, // 0xB4 katakana letter e
++    0x18, 0x18, 0xFC, 0x38, 0x78, 0xD8, 0x18, 0x00, // 0xB5 katakana letter o
++    0x30, 0x30, 0xFC, 0x66, 0x66, 0x66, 0xCC, 0x00, // 0xB6 katakana letter ka
++    0x60, 0xFC, 0x60, 0xFC, 0x30, 0x30, 0x30, 0x00, // 0xB7 katakana letter ki
++    0x60, 0x7C, 0xCC, 0x0C, 0x18, 0x30, 0xC0, 0x00, // 0xB8 katakana letter ku
++    0x60, 0x7C, 0xD8, 0x98, 0x18, 0x30, 0x60, 0x00, // 0xB9 katakana letter ke
++    0x00, 0xFC, 0x0C, 0x0C, 0x0C, 0x0C, 0xFC, 0x00, // 0xBA katakana letter ko
++    0x6C, 0x6C, 0xFC, 0x6C, 0x0C, 0x18, 0x60, 0x00, // 0xBB katakana letter sa
++    0xC0, 0x20, 0xC6, 0x06, 0x0C, 0x30, 0xE0, 0x00, // 0xBC katakana letter si
++    0xFC, 0x0C, 0x0C, 0x18, 0x3C, 0x66, 0xC0, 0x00, // 0xBD katakana letter su
++    0x60, 0x60, 0xFC, 0x6C, 0x78, 0x60, 0x3C, 0x00, // 0xBE katakana letter se
++    0xC6, 0x66, 0x0C, 0x0C, 0x18, 0x30, 0xE0, 0x00, // 0xBF katakana letter so
++    0x60, 0x7C, 0xCC, 0x78, 0x18, 0x30, 0xC0, 0x00, // 0xC0 katakana letter ta
++    0x1C, 0xF0, 0x30, 0xFC, 0x30, 0x30, 0x60, 0x00, // 0xC1 katakana letter ti
++    0x00, 0xA6, 0xA6, 0x0C, 0x18, 0x30, 0xE0, 0x00, // 0xC2 katakana letter tu
++    0x78, 0x00, 0xFC, 0x30, 0x30, 0x60, 0xC0, 0x00, // 0xC3 katakana letter te
++    0x60, 0x60, 0x60, 0x78, 0x6C, 0x60, 0x60, 0x00, // 0xC4 katakana letter to
++    0x30, 0x30, 0xFC, 0x30, 0x30, 0x60, 0xC0, 0x00, // 0xC5 katakana letter na
++    0x00, 0x78, 0x00, 0x00, 0x00, 0xFC, 0x00, 0x00, // 0xC6 katakana letter ni
++    0xFC, 0x0C, 0x38, 0x18, 0x78, 0xCC, 0x00, 0x00, // 0xC7 katakana letter nu
++    0x30, 0xFC, 0x18, 0x38, 0x7C, 0xD8, 0x18, 0x00, // 0xC8 katakana letter ne
++    0x0C, 0x0C, 0x18, 0x18, 0x30, 0x60, 0xC0, 0x00, // 0xC9 katakana letter no
++    0x00, 0x28, 0x6C, 0x66, 0xC6, 0x86, 0x00, 0x00, // 0xCA katakana letter ha
++    0xC0, 0xCC, 0xF0, 0xC0, 0xC0, 0xC0, 0x7C, 0x00, // 0xCB katakana letter hi
++    0xFC, 0x0C, 0x0C, 0x0C, 0x18, 0x30, 0xC0, 0x00, // 0xCC katakana letter hu
++    0x00, 0x00, 0x30, 0x6C, 0xC6, 0x02, 0x00, 0x00, // 0xCD katakana letter he
++    0x30, 0xFC, 0x30, 0xB4, 0xB4, 0x30, 0x70, 0x00, // 0xCE katakana letter ho
++    0xFC, 0x0C, 0x18, 0x30, 0x30, 0x18, 0x18, 0x00, // 0xCF katakana letter ma
++    0x78, 0x0C, 0x78, 0x0C, 0x00, 0x78, 0x0C, 0x00, // 0xD0 katakana letter mi
++    0x18, 0x18, 0x30, 0x30, 0x64, 0x6C, 0xFC, 0x00, // 0xD1 katakana letter mu
++    0x0C, 0x0C, 0xD8, 0x70, 0x38, 0x6C, 0xC0, 0x00, // 0xD2 katakana letter me
++    0xFC, 0x30, 0xFC, 0x30, 0x30, 0x30, 0x1C, 0x00, // 0xD3 katakana letter mo
++    0x60, 0x60, 0xFC, 0x6C, 0x30, 0x30, 0x30, 0x00, // 0xD4 katakana letter ya
++    0x00, 0x78, 0x18, 0x18, 0x18, 0x18, 0xFC, 0x00, // 0xD5 katakana letter yu
++    0xFC, 0x0C, 0x0C, 0xFC, 0x0C, 0x0C, 0xFC, 0x00, // 0xD6 katakana letter yo
++    0x78, 0x00, 0xFC, 0x0C, 0x0C, 0x18, 0x60, 0x00, // 0xD7 katakana letter ra
++    0xCC, 0xCC, 0xCC, 0xCC, 0x0C, 0x18, 0x60, 0x00, // 0xD8 katakana letter ri
++    0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0xCC, 0x00, // 0xD9 katakana letter ru
++    0xC0, 0xC0, 0xC0, 0xC0, 0xCC, 0xD8, 0xF0, 0x00, // 0xDA katakana letter re
++    0x00, 0xFC, 0xCC, 0xCC, 0xCC, 0xFC, 0x00, 0x00, // 0xDB katakana letter ro
++    0xFC, 0xCC, 0xCC, 0x0C, 0x0C, 0x18, 0x60, 0x00, // 0xDC katakana letter wa
++    0xC0, 0x60, 0x02, 0x06, 0x0C, 0x18, 0xF0, 0x00, // 0xDD katakana letter n
++    0x28, 0x50, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // 0xDE katakana voiced sound mark
++    0x60, 0x90, 0x60, 0x00, 0x00, 0x00, 0x00, 0x00, // 0xDF katakana semi-voiced sound mark
++};
++
++/** @brief 4 bits spread to 4 pixels of 4 bits (the pixel 1 for a bit set, bit 3 in the left pixel) */
++static const unsigned short         __jo_vdp2_printf_spread[16] =
++{
++    0x0000, 0x0001, 0x0010, 0x0011, 0x0100, 0x0101, 0x0110, 0x0111,
++    0x1000, 0x1001, 0x1010, 0x1011, 0x1100, 0x1101, 0x1110, 0x1111,
++};
++
++/** @brief 8 bits spread to 8 pixels of 4 bits (the pixel 1 for a bit set, bit 7 in the left pixel, in the high bits)
++ *  @param bits Bits (0 to 255)
++ */
++static __jo_force_inline unsigned int jo_vdp2_printf_spread(const unsigned int bits)
++{
++    return (((unsigned int)__jo_vdp2_printf_spread[bits >> 4] << 16) | __jo_vdp2_printf_spread[bits & 15]);
++}
++
+ /** @brief A row of a printf character: its 8 pixels of 4 bits (0: transparent, the glyph color, the outline color), the left
+  *  pixel in the high bits
+  *  @param c Character
+@@ -1591,12 +2273,13 @@
+
+     const unsigned char             *glyph;
+     unsigned int                    bits;
+     unsigned int                    around;
+-    unsigned int                    row;
+-    register int                    x;
+-
+-    if (c >= 128)
++
++    if (c < 128)
++        glyph = &__jo_vdp2_printf_font[JO_MULT_BY_8(c)];
++    else if (c >= 0xA1 && c <= 0xDF)
++        glyph = &__jo_vdp2_printf_kana_font[JO_MULT_BY_8(c - 0xA1)];
++    else
+         return (0);
+-    glyph = &__jo_vdp2_printf_font[JO_MULT_BY_8(c)];
+     bits = glyph[y];
+     JO_ZERO(around);
+     if (outline)
+@@ -1604,15 +2287,13 @@
+
+         around = bits | (y > 0 ? glyph[y - 1] : 0) | (y < 7 ? glyph[y + 1] : 0);
+         around = (around | (around << 1) | (around >> 1)) & ~bits & 0xFF;
+     }
+-    JO_ZERO(row);
+-    for (JO_ZERO(x); x < 8; ++x)
+-        row = (row << 4) | ((bits & (0x80 >> x)) ? JO_VDP2_PRINTF_GLYPH_COLOR : (around & (0x80 >> x)) ? JO_VDP2_PRINTF_OUTLINE_COLOR : 0);
+-    return (row);
++    // (each bit spread to a pixel of 4 bits by a table; the glyph and the outline don't share a pixel)
++    return (jo_vdp2_printf_spread(bits) * JO_VDP2_PRINTF_GLYPH_COLOR + jo_vdp2_printf_spread(around) * JO_VDP2_PRINTF_OUTLINE_COLOR);
+ }
+ 
+ /** @brief Write the characters of the printf font in VRAM
+  *  @param outline With the outline (see jo_set_printf_outline())
+- *  @remarks A row of a character per write (by pixel and by byte: 29 ms at the start of each program, 68 ms with the outline)
++ *  @remarks A row of a character per write (2.4 ms at the start of each program, 4.8 ms with the outline)
+  */
+ static void                         jo_vdp2_write_printf_font(const bool outline)
+ {
+@@ -1653,24 +2334,130 @@
+
+     jo_vdp2_set_map(JO_VDP2_SCREEN_NBG0, (void *)(JO_VDP2_VRAM + JO_VDP2_PRINTF_MAP_OFFSET));
+ }
+ 
++/** @brief Cells of the map of the text (64 x 64) */
++# define JO_VDP2_PRINTF_MAP_CELLS       (64 * 64)
++
++/** @brief Write the cells of the text waiting for their image (see __jo_vdp2_frame_cells)
++ *  @param end Until this counter (the cells already written before it: nothing)
++ *  @remarks Called during VBLANK-IN, or with the interrupts masked
++ */
++static void                         jo_vdp2_apply_text(const unsigned int end)
++{
++    const jo_vdp2_frame_cell        *cell;
++    volatile unsigned short         *map;
++    unsigned short                  value;
++    int                             count;
++
++    while ((int)(end - __jo_vdp2_cells_tail) > 0)
++    {
++        cell = &__jo_vdp2_frame_cells[__jo_vdp2_cells_tail++ & (JO_VDP2_FRAME_CELLS - 1)];
++        if (!(cell->offset & JO_VDP2_FRAME_CELL_RUN))
++        {
++            JO_VDP2_PRINTF_MAP[cell->offset] = cell->value;
++            continue;
++        }
++        map = JO_VDP2_PRINTF_MAP + (cell->offset & ~JO_VDP2_FRAME_CELL_RUN);
++        value = cell->value;
++        count = __jo_vdp2_frame_cells[__jo_vdp2_cells_tail++ & (JO_VDP2_FRAME_CELLS - 1)].offset;
++        for (; count > 0; --count)
++            *map++ = value;
++    }
++}
++
++/** @brief Room for cells of text with the image of the frame
++ *  @param count Cells (entries of the ring)
++ *  @param sr Status register of the caller (before its interrupts were masked)
++ *  @return true: in the ring; false: written at once (out of a frame, the ring full), after the cells still waiting (they
++ *  would cover the new ones with their image)
++ */
++static bool                         jo_vdp2_text_room(const unsigned int count, const unsigned int sr)
++{
++    if (__jo_vdp2_frame_cells != JO_NULL && !__jo_vdp2_now && jo_vdp2_in_frame(sr) &&
++        __jo_vdp2_cells_head - __jo_vdp2_cells_tail + count <= JO_VDP2_FRAME_CELLS)
++        return (true);
++    if (__jo_vdp2_frame_cells != JO_NULL)
++        jo_vdp2_apply_text(__jo_vdp2_cells_head);
++    return (false);
++}
++
++/** @brief The ring of the text allocated at the first text of a frame (see __jo_vdp2_frame_cells) */
++static  __jo_force_inline void      jo_vdp2_text_ring(void)
++{
++    if (__jo_vdp2_frame_cells == JO_NULL && __jo_core_frame_open)
++        __jo_vdp2_frame_cells = (jo_vdp2_frame_cell *)jo_malloc(JO_VDP2_FRAME_CELLS * sizeof(*__jo_vdp2_frame_cells));
++}
++
+ /** @brief Print a string on NBG0 (Internal usage)
+  *  @param x Horizontal position (cells)
+  *  @param y Vertical position (cells)
+  *  @param str String
+- *  @remarks The text continues on the next line at the end of the line
++ *  @remarks The text continues on the next line at the end of the line. In a frame of jo_core_run(): written with the
++ *  image of the frame (see __jo_vdp2_frame_cells)
+  */
+ void                                __jo_vdp2_print(const int x, const int y, const char * str)
+ {
+-    volatile unsigned short         *map;
+-    volatile unsigned short         *end;
+-
+-    map = JO_VDP2_PRINTF_MAP + JO_MULT_BY_64(y & 63) + (x & 63);
+-    end = JO_VDP2_PRINTF_MAP + 64 * 64;
+-    while (*str && map < end)
+-    {
+-        *map++ = __jo_vdp2_printf_palette | (JO_VDP2_PRINTF_CHARACTER_BASE + (unsigned char)*str);
+-        ++str;
+-    }
++    jo_vdp2_frame_cell              *cell;
++    unsigned int                    offset;
++    unsigned int                    length;
++    unsigned int                    sr;
++    unsigned int                    i;
++
++    offset = JO_MULT_BY_64(y & 63) + (x & 63);
++    for (JO_ZERO(length); str[length] && offset + length < JO_VDP2_PRINTF_MAP_CELLS; ++length)
++        ;
++    jo_vdp2_text_ring();
++    sr = __jo_core_disable_interrupts();
++    if (!jo_vdp2_text_room(length, sr))
++    {
++        for (JO_ZERO(i); i < length; ++i)
++            JO_VDP2_PRINTF_MAP[offset + i] = __jo_vdp2_printf_palette | (JO_VDP2_PRINTF_CHARACTER_BASE + (unsigned char)str[i]);
++        __jo_core_restore_interrupts(sr);
++        return;
++    }
++    for (JO_ZERO(i); i < length; ++i)
++    {
++        cell = &__jo_vdp2_frame_cells[(__jo_vdp2_cells_head + i) & (JO_VDP2_FRAME_CELLS - 1)];
++        cell->offset = (unsigned short)(offset + i);
++        cell->value = __jo_vdp2_printf_palette | (JO_VDP2_PRINTF_CHARACTER_BASE + (unsigned char)str[i]);
++    }
++    __jo_vdp2_cells_head += length;
++    __jo_vdp2_frame_text = true;
++    __jo_core_restore_interrupts(sr);
++}
++
++/** @brief Clear cells of the text of NBG0 (Internal usage, see jo_clear_screen_line())
++ *  @param x Horizontal position (cells)
++ *  @param y Vertical position (cells)
++ *  @param count Cells
++ *  @remarks In a frame of jo_core_run(): with the image of the frame, one run in the ring (see __jo_vdp2_frame_cells)
++ */
++void                                __jo_vdp2_clear_text(const int x, const int y, const int count)
++{
++    jo_vdp2_frame_cell              *cell;
++    unsigned short                  value;
++    unsigned int                    offset;
++    unsigned int                    length;
++    unsigned int                    sr;
++    unsigned int                    i;
++
++    offset = JO_MULT_BY_64(y & 63) + (x & 63);
++    length = (unsigned int)JO_CLAMP(count, 0, (int)(JO_VDP2_PRINTF_MAP_CELLS - offset));
++    value = __jo_vdp2_printf_palette | (JO_VDP2_PRINTF_CHARACTER_BASE + ' ');
++    jo_vdp2_text_ring();
++    sr = __jo_core_disable_interrupts();
++    if (!jo_vdp2_text_room(2, sr))
++    {
++        for (JO_ZERO(i); i < length; ++i)
++            JO_VDP2_PRINTF_MAP[offset + i] = value;
++        __jo_core_restore_interrupts(sr);
++        return;
++    }
++    cell = &__jo_vdp2_frame_cells[__jo_vdp2_cells_head++ & (JO_VDP2_FRAME_CELLS - 1)];
++    cell->offset = (unsigned short)(offset | JO_VDP2_FRAME_CELL_RUN);
++    cell->value = value;
++    __jo_vdp2_frame_cells[__jo_vdp2_cells_head++ & (JO_VDP2_FRAME_CELLS - 1)].offset = (unsigned short)length;
++    __jo_vdp2_frame_text = true;
++    __jo_core_restore_interrupts(sr);
+ }
+ 
+ #endif // JO_COMPILE_WITH_PRINTF_SUPPORT
+@@ -1680,7 +2467,18 @@
+
+ {
+     if (back_color == JO_NULL)
+         back_color = jo_vdp2_malloc_autosize(JO_VDP2_RAM_BACK_COLOR);
++    back_color_value = background_color;
+     jo_vdp2_set_back_color(back_color, background_color);
++}
++
++void                                jo_vdp2_set_border_uses_background_color(const bool enabled)
++{
++    __jo_vdp2_border_back_color = enabled;
++    if (enabled)
++        __jo_vdp2_tvmd |= JO_VDP2_TVMD_BORDER_BACK_COLOR;
++    else
++        __jo_vdp2_tvmd &= ~JO_VDP2_TVMD_BORDER_BACK_COLOR;
++    JO_VDP2_SET(JO_VDP2_TVMD, __jo_vdp2_tvmd | (JO_VDP2_GET(JO_VDP2_TVMD) & JO_VDP2_TVMD_DISPLAY));
+ }
+ 
+ /** @brief Back screen color tables (one color per line), the table displayed changes at each call */
+@@ -1690,7 +2488,9 @@
+
+ void                                jo_set_background_line_colors(const jo_color * const colors)
+ {
+     jo_color                        *table;
++    volatile jo_color               *tail;
+     unsigned int                    offset;
++    int                             line;
+ 
+ #ifdef JO_DEBUG
+     if (colors == JO_NULL)
+@@ -1699,10 +2499,11 @@
+
+         return ;
+     }
+ #endif
+-    // 2 tables: the table displayed is not changed during the display
++    // 2 tables: the table displayed is not changed during the display. A table of the most lines of a screen: the screen
++    // can get more lines than JO_TV_HEIGHT (jo_core_set_screen_resolution()), the VDP2 read after a table of JO_TV_HEIGHT
+     back_color_lines_index ^= 1;
+     if (back_color_lines[back_color_lines_index] == JO_NULL &&
+-        (back_color_lines[back_color_lines_index] = jo_vdp2_malloc(JO_VDP2_LINE_COLOR_TABLE, JO_TV_HEIGHT * sizeof(jo_color))) == JO_NULL)
++        (back_color_lines[back_color_lines_index] = jo_vdp2_malloc(JO_VDP2_LINE_COLOR_TABLE, JO_VDP2_LINE_COLOR_LINES * sizeof(jo_color))) == JO_NULL)
+     {
+ #ifdef JO_DEBUG
+         jo_core_error("Out of VDP2 memory");
+@@ -1711,6 +2512,10 @@
+
+     }
+     table = back_color_lines[back_color_lines_index];
+     jo_dma_copy(colors, (void *)(JO_VDP2_VRAM | jo_vdp2_vram_offset(table)), JO_TV_HEIGHT * sizeof(jo_color));
++    // (the lines after JO_TV_HEIGHT: the last color)
++    tail = (volatile jo_color *)(JO_VDP2_VRAM | jo_vdp2_vram_offset(table));
++    for (line = JO_TV_HEIGHT; line < JO_MIN(__jo_screen.height, JO_VDP2_LINE_COLOR_LINES); ++line)
++        tail[line] = colors[JO_TV_HEIGHT - 1];
+     offset = jo_vdp2_vram_offset(table) >> 1;
+     // Bit 15: one color per line (applied during the next VBLANK)
+     JO_VDP2_SET(JO_VDP2_BKTAU, JO_VDP2_BKTAU_LINE_MODE | ((offset >> 16) & 0x7));
+@@ -1729,9 +2534,13 @@
+
+ #endif
+     //NBG1: its bitmap at its first use (see __jo_vdp2_reserve_nbg1_bitmap()), or now as before
+     __jo_vdp2_nbg1_bitmap_reserved = false;
++    nbg1_pages[0] = JO_NULL;
++    nbg1_pages[1] = JO_NULL;
++    nbg1_shown_page = 0;
++    __jo_vdp2_nbg1_swapping = false;
+ #ifdef JO_COMPATIBILITY_NBG1_BITMAP_AT_INIT
+-    nbg1_bitmap = jo_vdp2_malloc(JO_VDP2_RAM_BITMAP_NBG1, JO_VDP2_WIDTH * JO_VDP2_HEIGHT * sizeof(*nbg1_bitmap));
+-    jo_vdp2_set_bitmap(JO_VDP2_SCREEN_NBG1, JO_VDP2_COLOR_32768, JO_VDP2_SIZE, nbg1_bitmap);
++    __jo_vdp2_nbg1_bitmap = jo_vdp2_malloc(JO_VDP2_RAM_BITMAP_NBG1, JO_VDP2_WIDTH * JO_VDP2_HEIGHT * sizeof(*__jo_vdp2_nbg1_bitmap));
++    jo_vdp2_set_bitmap(JO_VDP2_SCREEN_NBG1, JO_VDP2_COLOR_32768, JO_VDP2_SIZE, __jo_vdp2_nbg1_bitmap);
+     JO_ADD_FLAG(screen_flags, JO_NBG1_SCREEN);
+     __jo_vdp2_nbg1_bitmap_reserved = true;
+ #endif
+@@ -1794,10 +2603,11 @@
+
+ 
+ static  __jo_force_inline void  __jo_switch_to_8bits_mode(void)
+ {
+-    if (nbg1_bitmap != JO_NULL)
+-    {
+-        jo_vdp2_free(nbg1_bitmap);
+-        nbg1_bitmap = JO_NULL;
++    if (__jo_vdp2_nbg1_bitmap != JO_NULL)
++    {
++        jo_vdp2_disable_nbg1_double_buffer();
++        jo_vdp2_free(__jo_vdp2_nbg1_bitmap);
++        __jo_vdp2_nbg1_bitmap = JO_NULL;
+         // Reserved again (at the start of the bank A0, cleared) before the next drawing in it
+         __jo_vdp2_nbg1_bitmap_reserved = false;
+     }
+@@ -1951,6 +2761,11 @@
+
+ 
+ void                            jo_vdp2_set_rbg0_plane_a_8bits_image(jo_img_8bits *img, int palette_id, bool repeat, bool vertical_flip)
+ {
++#ifdef JO_DEBUG
++    // (-1: the palette of jo_create_palette() with the color RAM full)
++    if (__JO_INDEX_IS_WRONG(palette_id, JO_PALETTE_MAX, "palette id"))
++        return;
++#endif
+     __jo_vdp2_rotation_island_map = 0;
+     if (rbg0_map_a == JO_NULL)
+         rbg0_map_a = (unsigned short *)jo_vdp2_malloc(JO_VDP2_RAM_MAP_RBG0, JO_VDP2_MAP_SIZE);
+@@ -1974,6 +2789,11 @@
+
+     unsigned short                  border;
+     int                             i;
+ 
++#ifdef JO_DEBUG
++    // (-1: the palette of jo_create_palette() with the color RAM full)
++    if (__JO_INDEX_IS_WRONG(palette_id, JO_PALETTE_MAX, "palette id"))
++        return;
++#endif
+     jo_vdp2_set_rbg0_plane_a_8bits_image(img, palette_id, true, vertical_flip);
+     if (rbg0_map_a == JO_NULL || rbg0_cell_a == JO_NULL)
+         return;
+@@ -1996,6 +2816,11 @@
+
+ 
+ void                            jo_vdp2_set_rbg0_plane_b_8bits_image(jo_img_8bits *img, int palette_id, bool repeat, bool vertical_flip)
+ {
++#ifdef JO_DEBUG
++    // (-1: the palette of jo_create_palette() with the color RAM full)
++    if (__JO_INDEX_IS_WRONG(palette_id, JO_PALETTE_MAX, "palette id"))
++        return;
++#endif
+     if (rbg0_map_b == JO_NULL)
+         rbg0_map_b = (unsigned short *)jo_vdp2_malloc(JO_VDP2_RAM_MAP_RBG0, JO_VDP2_MAP_SIZE);
+     jo_vdp2_set_rotation_map(1, rbg0_map_b);
+@@ -2072,12 +2897,16 @@
+
+ 
+ void                            jo_vdp2_disable_rbg0(void)
+ {
++    bool                        was;
++
++    // (the VDP2 reads the tables until the registers are written: now, not at the next VBLANK nor with the image)
++    was = jo_vdp2_now_begin();
+     JO_REMOVE_FLAG(screen_flags, JO_RBG0_SCREEN);
+     jo_vdp2_set_displayed_screens(screen_flags);
+     JO_VDP2_SET(JO_VDP2_RPMD, JO_VDP2_ROTATION_PARAMETER_A);
+-
+-    // (the VDP2 reads the tables until the registers are written: now, not at the next VBLANK)
+-    jo_vdp2_flush_now();
++    jo_vdp2_now_end(was);
++    // (the parameters waiting are not copied into the table freed)
++    jo_vdp2_rparams_forget();
+     if (rbg0_ktable != JO_NULL)
+     {
+         jo_vdp2_free(rbg0_ktable);
+@@ -2117,6 +2946,11 @@
+
+ #else
+ void			                jo_vdp2_set_nbg0_8bits_image(jo_img_8bits *img, int palette_id, bool vertical_flip, bool enabled)
+ {
++#ifdef JO_DEBUG
++    // (-1: the palette of jo_create_palette() with the color RAM full)
++    if (__JO_INDEX_IS_WRONG(palette_id, JO_PALETTE_MAX, "palette id"))
++        return;
++#endif
+     __jo_switch_to_8bits_mode();
+     if (nbg0_cell != JO_NULL)
+     {
+@@ -2144,11 +2978,14 @@
+
+ 
+ void                            jo_vdp2_disable_nbg0_line_scroll(void)
+ {
++    bool                        was;
++
+     // The VDP2 must stop reading the table before it is freed (the registers: written now, not at the next VBLANK)
++    was = jo_vdp2_now_begin();
+     JO_VDP2_SET_BITS(JO_VDP2_SCRCTL, JO_VDP2_SCRCTL_NBG0_MASK, 0);
++    jo_vdp2_now_end(was);
+     if (nbg0_scroll_table != JO_NULL)
+     {
+-        jo_vdp2_flush_now();
+         jo_vdp2_free(nbg0_scroll_table);
+         nbg0_scroll_table = JO_NULL;
+     }
+@@ -2191,15 +3028,28 @@
+
+ 
+ void                            jo_vdp2_draw_bitmap_nbg1_line(int x0, int y0, int x1, int y1, const jo_color color)
+ {
++    jo_color                    *bitmap;
+     int                         dx;
+     int                         sx;
+     int                         dy;
+     int                         sy;
+     int                         err;
+     int                         e2;
++    bool                        inside;
+ 
+     if (!jo_vdp2_nbg1_bitmap_ready())
+         return;
++    // The pixels outside the bitmap are skipped (they were written in the other banks of the VRAM, or before the VRAM): a
++    // line all on one side of it is not walked
++    inside = (unsigned int)x0 < JO_VDP2_WIDTH && (unsigned int)x1 < JO_VDP2_WIDTH &&
++             (unsigned int)y0 < JO_VDP2_HEIGHT && (unsigned int)y1 < JO_VDP2_HEIGHT;
++    if (!inside && ((x0 < 0 && x1 < 0) || (y0 < 0 && y1 < 0) || (x0 >= JO_VDP2_WIDTH && x1 >= JO_VDP2_WIDTH) ||
++                    (y0 >= JO_VDP2_HEIGHT && y1 >= JO_VDP2_HEIGHT)))
++    {
++        jo_vdp2_display_nbg1();
++        return;
++    }
++    bitmap = __jo_vdp2_nbg1_bitmap;
+     dx = JO_ABS(x1 - x0);
+     sx = x0 < x1 ? 1 : -1;
+     dy = JO_ABS(y1 - y0);
+@@ -2210,7 +3060,8 @@
+
+         err = JO_DIV_BY_2(dx > dy ? dx : -dy);
+     for (;;)
+     {
+-        jo_vdp2_put_pixel_bitmap_nbg1(x0, y0, color);
++        if (inside || ((unsigned int)x0 < JO_VDP2_WIDTH && (unsigned int)y0 < JO_VDP2_HEIGHT))
++            bitmap[x0 + y0 * JO_VDP2_WIDTH] = color;
+         if (x0 == x1 && y0 == y1)
+             break;
+         e2 = err;
+@@ -2237,13 +3088,13 @@
+
+     // The whole bitmap (JO_VDP2_WIDTH x JO_VDP2_HEIGHT pixels) is filled by the DMA controller (2 pixels per transfer), but
+     // its last pixel: the back screen color is there (see JO_VDP2_RAM_BACK_COLOR)
+     back = *(volatile unsigned short *)(JO_VDP2_VRAM_A1 + JO_VDP2_BANK_SIZE - 2);
+-    jo_dma_fill32((void *)JO_VDP2_VRAM_A0, ((unsigned int)color << 16) | color, JO_VDP2_WIDTH * JO_VDP2_HEIGHT * sizeof(color));
++    jo_dma_fill32(__jo_vdp2_nbg1_bitmap, ((unsigned int)color << 16) | color, JO_VDP2_WIDTH * JO_VDP2_HEIGHT * sizeof(color));
+     *(volatile unsigned short *)(JO_VDP2_VRAM_A1 + JO_VDP2_BANK_SIZE - 2) = back;
+     jo_vdp2_display_nbg1();
+ }
+ 
+ 
+-/** @brief Configure NBG1 as the 32768 colors bitmap (nbg1_bitmap)
++/** @brief Configure NBG1 as the 32768 colors bitmap (__jo_vdp2_nbg1_bitmap)
+  *  @remarks Nothing is done if the registers already hold this configuration
+  *           (the cycle patterns are computed again by every function that changes the screens)
+  */
+@@ -2253,9 +3104,9 @@
+
+ 
+     s = &__jo_vdp2_screens[JO_VDP2_SCREEN_NBG1];
+     if (__jo_vdp2_nbg1_bitmap_registers && s->bitmap && s->color == JO_VDP2_COLOR_32768 &&
+-        s->bitmap_size == JO_VDP2_SIZE && s->bitmap_addr == jo_vdp2_vram_offset(nbg1_bitmap))
++        s->bitmap_size == JO_VDP2_SIZE && s->bitmap_addr == jo_vdp2_vram_offset(jo_vdp2_nbg1_shown_bitmap()))
+         return;
+-    jo_vdp2_set_bitmap(JO_VDP2_SCREEN_NBG1, JO_VDP2_COLOR_32768, JO_VDP2_SIZE, nbg1_bitmap);
++    jo_vdp2_set_bitmap(JO_VDP2_SCREEN_NBG1, JO_VDP2_COLOR_32768, JO_VDP2_SIZE, jo_vdp2_nbg1_shown_bitmap());
+     if (__jo_vdp2_nbg1_native)
+     {
+         __jo_vdp2_nbg1_native = false;
+@@ -2291,12 +3142,17 @@
+
+ 
+     s = &__jo_vdp2_screens[JO_VDP2_SCREEN_NBG1];
+     __jo_vdp2_nbg1_native = true;
+-    jo_vdp2_set_bitmap(JO_VDP2_SCREEN_NBG1, JO_VDP2_COLOR_256, JO_VDP2_NATIVE_BITMAP_SIZE, nbg1_bitmap);
++    jo_vdp2_set_bitmap(JO_VDP2_SCREEN_NBG1, JO_VDP2_COLOR_256, JO_VDP2_NATIVE_BITMAP_SIZE, jo_vdp2_nbg1_shown_bitmap());
+     jo_vdp2_set_zoom(JO_VDP2_SCREEN_NBG1, s->zoom_x, s->zoom_y);
+ }
+ 
+ bool                            jo_vdp2_set_nbg1_8bits_bitmap(const int palette_id)
+ {
++#ifdef JO_DEBUG
++    // (-1: the palette of jo_create_palette() with the color RAM full)
++    if (__JO_INDEX_IS_WRONG(palette_id, JO_PALETTE_MAX, "palette id"))
++        return (false);
++#endif
+     if (!jo_vdp2_nbg1_bitmap_ready())
+         return (false);
+     JO_VDP2_SET_BITS(JO_VDP2_BMPNA, JO_VDP2_BMPN_PALETTE_MASK << 8, (palette_id & JO_VDP2_BMPN_PALETTE_MASK) << 8);
+@@ -2311,8 +3167,10 @@
+
+ 
+     if (!__jo_vdp2_nbg1_native)
+         return;
++    if (__jo_vdp2_nbg1_swapping)
++        __jo_vdp2_wait_nbg1_swap();
+     back = *(volatile unsigned short *)(JO_VDP2_VRAM_A1 + JO_VDP2_BANK_SIZE - 2);
+-    jo_dma_fill32((void *)JO_VDP2_VRAM_A0, index * 0x01010101u, JO_VDP2_WIDTH * JO_VDP2_HEIGHT * sizeof(jo_color));
++    jo_dma_fill32(__jo_vdp2_nbg1_bitmap, index * 0x01010101u, JO_VDP2_WIDTH * JO_VDP2_HEIGHT * sizeof(jo_color));
+     *(volatile unsigned short *)(JO_VDP2_VRAM_A1 + JO_VDP2_BANK_SIZE - 2) = back;
+ }
+ 
+@@ -2321,7 +3179,9 @@
+
+     if (!__jo_vdp2_nbg1_native || (unsigned int)x >= (unsigned int)jo_vdp2_get_nbg1_8bits_bitmap_width() ||
+         (unsigned int)y >= (unsigned int)jo_vdp2_get_nbg1_8bits_bitmap_height())
+         return;
+-    ((volatile unsigned char *)JO_VDP2_VRAM_A0)[y * jo_vdp2_get_nbg1_8bits_bitmap_width() + x] = index;
++    if (__jo_vdp2_nbg1_swapping)
++        __jo_vdp2_wait_nbg1_swap();
++    ((volatile unsigned char *)__jo_vdp2_nbg1_bitmap)[y * jo_vdp2_get_nbg1_8bits_bitmap_width() + x] = index;
+ }
+ 
+ void                            jo_vdp2_draw_bitmap_nbg1_8bits_image(const jo_img_8bits * const img, const int x, const int y)
+@@ -2336,12 +3196,14 @@
+
+ 
+     if (!__jo_vdp2_nbg1_native || x < 0 || y < 0)
+         return;
++    if (__jo_vdp2_nbg1_swapping)
++        __jo_vdp2_wait_nbg1_swap();
+     width = jo_vdp2_get_nbg1_8bits_bitmap_width();
+     w = JO_MIN(img->width, width - x);
+     h = JO_MIN(img->height, jo_vdp2_get_nbg1_8bits_bitmap_height() - y);
+     for (JO_ZERO(j); j < h; ++j)
+     {
+-        dst = (volatile unsigned char *)JO_VDP2_VRAM_A0 + (y + j) * width + x;
++        dst = (volatile unsigned char *)__jo_vdp2_nbg1_bitmap + (y + j) * width + x;
+         src = img->data + j * img->width;
+         for (JO_ZERO(i); i < w; ++i)
+             dst[i] = src[i];
+@@ -2367,18 +3229,18 @@
+
+     }
+     // At the start of the bank A0 (as when jo_core_init() allocated it: the drawing functions write there).
+     // Checked before the allocation: it is also used by the error screen, so it must not raise an error itself
+-    if (!__jo_vdp2_a0_start_is_free(JO_VDP2_WIDTH * JO_VDP2_HEIGHT * sizeof(*nbg1_bitmap)))
++    if (!__jo_vdp2_a0_start_is_free(JO_VDP2_WIDTH * JO_VDP2_HEIGHT * sizeof(*__jo_vdp2_nbg1_bitmap)))
+         return (false);
+-    nbg1_bitmap = jo_vdp2_malloc(JO_VDP2_RAM_BITMAP_NBG1, JO_VDP2_WIDTH * JO_VDP2_HEIGHT * sizeof(*nbg1_bitmap));
+-    if (nbg1_bitmap == JO_NULL)
++    __jo_vdp2_nbg1_bitmap = jo_vdp2_malloc(JO_VDP2_RAM_BITMAP_NBG1, JO_VDP2_WIDTH * JO_VDP2_HEIGHT * sizeof(*__jo_vdp2_nbg1_bitmap));
++    if (__jo_vdp2_nbg1_bitmap == JO_NULL)
+         return (false);
+     __jo_vdp2_nbg1_bitmap_reserved = true;
+     // Transparent, as the VRAM at the start (the bank may have held the cells of a screen freed since), but the back screen
+     // color in the last pixel
+     back = *(volatile unsigned short *)(JO_VDP2_VRAM_A1 + JO_VDP2_BANK_SIZE - 2);
+-    jo_dma_fill32((void *)JO_VDP2_VRAM_A0, 0, JO_VDP2_WIDTH * JO_VDP2_HEIGHT * sizeof(*nbg1_bitmap));
++    jo_dma_fill32((void *)JO_VDP2_VRAM_A0, 0, JO_VDP2_WIDTH * JO_VDP2_HEIGHT * sizeof(*__jo_vdp2_nbg1_bitmap));
+     *(volatile unsigned short *)(JO_VDP2_VRAM_A1 + JO_VDP2_BANK_SIZE - 2) = back;
+-    jo_vdp2_set_bitmap(JO_VDP2_SCREEN_NBG1, JO_VDP2_COLOR_32768, JO_VDP2_SIZE, nbg1_bitmap);
++    jo_vdp2_set_bitmap(JO_VDP2_SCREEN_NBG1, JO_VDP2_COLOR_32768, JO_VDP2_SIZE, __jo_vdp2_nbg1_bitmap);
+     JO_ADD_FLAG(screen_flags, JO_NBG1_SCREEN);
+     jo_vdp2_set_displayed_screens(screen_flags);
+     return (true);
+@@ -2390,11 +3252,206 @@
+
+ static bool                     jo_vdp2_nbg1_bitmap_ready(void)
+ {
+     if (__jo_vdp2_reserve_nbg1_bitmap())
++    {
++        if (__jo_vdp2_nbg1_swapping)
++            __jo_vdp2_wait_nbg1_swap();
+         return (true);
++    }
+ #ifdef JO_DEBUG
+     jo_core_error("NBG1 bitmap: VDP2 bank A0 is used");
+ #endif
+     return (false);
++}
++
++bool                            jo_vdp2_enable_nbg1_double_buffer(void)
++{
++    jo_color                    *page;
++
++    if (nbg1_pages[1] != JO_NULL)
++        return (true);
++    if (!jo_vdp2_nbg1_bitmap_ready() || (page = (jo_color *)__jo_vdp2_malloc_b_banks()) == JO_NULL)
++        return (false);
++    jo_dma_fill32(page, 0, JO_VDP2_WIDTH * JO_VDP2_HEIGHT * sizeof(jo_color));
++    nbg1_pages[0] = __jo_vdp2_nbg1_bitmap;
++    nbg1_pages[1] = page;
++    nbg1_shown_page = 0;
++    __jo_vdp2_nbg1_bitmap = page;
++    jo_vdp2_update_cycle_patterns();
++    return (true);
++}
++
++void                            jo_vdp2_disable_nbg1_double_buffer(void)
++{
++    jo_vdp2_screen              *s;
++    volatile unsigned int       *dst;
++    const volatile unsigned int *src;
++    jo_color                    *page;
++    unsigned int                i;
++
++    if (nbg1_pages[1] == JO_NULL)
++        return;
++    __jo_vdp2_wait_nbg1_swap();
++    __jo_vdp2_nbg1_swapping = false;
++    // The image displayed stays: in A0 and A1 (but the last pixel, the back screen color, see JO_VDP2_RAM_BACK_COLOR)
++    if (nbg1_shown_page == 1)
++    {
++        dst = (volatile unsigned int *)nbg1_pages[0];
++        src = (const volatile unsigned int *)nbg1_pages[1];
++        for (JO_ZERO(i); i < (JO_VDP2_WIDTH * JO_VDP2_HEIGHT) / 2 - 1; ++i)
++            dst[i] = src[i];
++        ((volatile jo_color *)dst)[JO_VDP2_WIDTH * JO_VDP2_HEIGHT - 2] = ((const volatile jo_color *)src)[JO_VDP2_WIDTH * JO_VDP2_HEIGHT - 2];
++    }
++    page = nbg1_pages[1];
++    __jo_vdp2_nbg1_bitmap = nbg1_pages[0];
++    nbg1_pages[0] = JO_NULL;
++    nbg1_pages[1] = JO_NULL;
++    nbg1_shown_page = 0;
++    s = &__jo_vdp2_screens[JO_VDP2_SCREEN_NBG1];
++    jo_vdp2_set_bitmap(JO_VDP2_SCREEN_NBG1, s->color, s->bitmap_size, __jo_vdp2_nbg1_bitmap);
++    jo_vdp2_free(page);
++    jo_vdp2_free((unsigned char *)page + JO_VDP2_BANK_SIZE);
++}
++
++void                            jo_vdp2_swap_nbg1_bitmap(void)
++{
++    unsigned int                sr;
++
++    if (nbg1_pages[1] == JO_NULL || !__jo_vdp2_wait_nbg1_swap())
++        return;
++    sr = __jo_core_disable_interrupts();
++    nbg1_swap_in_frame = jo_vdp2_in_frame(sr);
++    nbg1_swap_tag = __jo_vdp1_frame_tag();
++    // The next drawings: in the bitmap displayed until the swap
++    __jo_vdp2_nbg1_bitmap = nbg1_pages[nbg1_shown_page];
++    __jo_vdp2_nbg1_swapping = true;
++    __jo_core_restore_interrupts(sr);
++}
++
++bool                            jo_vdp2_nbg1_swap_pending(void)
++{
++    return (__jo_vdp2_nbg1_swapping);
++}
++
++unsigned int                    jo_vdp2_get_nbg1_swap_vblank(void)
++{
++    return (nbg1_swap_vblank);
++}
++
++bool                            __jo_vdp2_wait_nbg1_swap(void)
++{
++#ifdef JO_DEBUG
++    static bool                 reported = false;
++#endif
++    unsigned int                sr;
++
++    if (!__jo_vdp2_nbg1_swapping)
++        return (true);
++    sr = __jo_core_disable_interrupts();
++    __jo_core_restore_interrupts(sr);
++    // In the frame of the swap (its image is not given to the VDP1 yet) or in an interrupt handler: it would never end
++    if ((nbg1_swap_in_frame && jo_vdp2_in_frame(sr) && nbg1_swap_tag == __jo_vdp1_frame_tag()) ||
++        (sr & JO_SH2_SR_INTERRUPT_MASK) != 0)
++    {
++#ifdef JO_DEBUG
++        if (!reported)
++        {
++            reported = true;
++            jo_core_error("NBG1 drawn after jo_vdp2_swap_nbg1_bitmap() in the same frame");
++        }
++#endif
++        return (false);
++    }
++    while (__jo_vdp2_nbg1_swapping)
++        ;
++    return (true);
++}
++
++void                            *__jo_vdp2_nbg1_draw_address(void * const p)
++{
++    unsigned int                offset;
++
++    if (nbg1_pages[1] == JO_NULL)
++        return (p);
++    offset = (unsigned int)p - (unsigned int)nbg1_pages[0];
++    if (offset >= JO_VDP2_WIDTH * JO_VDP2_HEIGHT * sizeof(jo_color))
++    {
++        offset = (unsigned int)p - (unsigned int)nbg1_pages[1];
++        if (offset >= JO_VDP2_WIDTH * JO_VDP2_HEIGHT * sizeof(jo_color))
++            return (p);
++    }
++    if (__jo_vdp2_nbg1_swapping)
++        __jo_vdp2_wait_nbg1_swap();
++    return ((unsigned char *)__jo_vdp2_nbg1_bitmap + offset);
++}
++
++void                            *__jo_vdp2_set_rgb_bitmap(const jo_scroll_screen screen, const unsigned int rows)
++{
++    void                        *bitmap;
++    int                         n;
++
++    if (screen == JO_NBG1_SCREEN)
++    {
++        // NBG1 shows an image (its cells), or the double buffer of its bitmap: it is used
++        if (nbg1_cell != JO_NULL || nbg1_map != JO_NULL || nbg1_pages[1] != JO_NULL)
++            return (JO_NULL);
++        // Its bitmap (A0 and A1) if the start of A0 is free
++        if (__jo_vdp2_reserve_nbg1_bitmap())
++        {
++            jo_vdp2_use_nbg1_bitmap();
++            jo_dma_fill32(__jo_vdp2_nbg1_bitmap, 0, rows * JO_VDP2_WIDTH * sizeof(jo_color));
++            jo_vdp2_display_nbg1();
++            return (__jo_vdp2_nbg1_bitmap);
++        }
++        n = JO_VDP2_SCREEN_NBG1;
++    }
++    else if (screen == JO_NBG0_SCREEN)
++    {
++#ifndef JO_COMPILE_WITH_PRINTF_SUPPORT
++        // NBG0 shows an image: it is used (with the text of jo_printf(): the text is hidden, given back by
++        // __jo_vdp2_free_rgb_bitmap())
++        if (nbg0_cell != JO_NULL || nbg0_map != JO_NULL)
++            return (JO_NULL);
++#endif
++        n = JO_VDP2_SCREEN_NBG0;
++    }
++    else
++        return (JO_NULL);
++    // A bank of its own, after the blocks already allocated: the rows used only (the lines of a bitmap of 512 x 256 below
++    // them are not displayed: the other blocks after it)
++    if ((bitmap = __jo_vdp2_malloc_bank(rows * JO_VDP2_WIDTH * sizeof(jo_color))) == JO_NULL)
++        return (JO_NULL);
++    jo_dma_fill32(bitmap, 0, rows * JO_VDP2_WIDTH * sizeof(jo_color));
++    jo_vdp2_set_bitmap(n, JO_VDP2_COLOR_32768, JO_VDP2_SIZE, bitmap);
++    if (n == JO_VDP2_SCREEN_NBG1)
++        // (not the bitmap of the drawing functions of NBG1: they set their registers again)
++        __jo_vdp2_nbg1_bitmap_registers = false;
++    JO_ADD_FLAG(screen_flags, screen);
++    jo_vdp2_set_displayed_screens(screen_flags);
++    return (bitmap);
++}
++
++void                            __jo_vdp2_free_rgb_bitmap(const jo_scroll_screen screen, void * const bitmap)
++{
++    if (bitmap == JO_NULL)
++        return;
++    // The bitmap of NBG1 stays (the drawing functions of NBG1 use it), transparent: else it shows the last image of the
++    // transparency layer at the scale 1 (a small copy of it in a corner of the screen)
++    if (screen == JO_NBG1_SCREEN && bitmap == (void *)__jo_vdp2_nbg1_bitmap)
++    {
++        jo_vdp2_clear_bitmap_nbg1(0);
++        return;
++    }
++    jo_vdp2_free(bitmap);
++#ifdef JO_COMPILE_WITH_PRINTF_SUPPORT
++    if (screen == JO_NBG0_SCREEN)
++    {
++        // The text of jo_printf() again (empty)
++        jo_vdp2_init_printf_font();
++        return;
++    }
++#endif
++    JO_REMOVE_FLAG(screen_flags, screen);
++    jo_vdp2_set_displayed_screens(screen_flags);
+ }
+ 
+ /** @brief Display NBG1 (nothing is done if it is already displayed) */
+@@ -2416,7 +3473,7 @@
+
+         return (JO_NULL);
+     jo_vdp2_use_nbg1_bitmap();
+     jo_vdp2_display_nbg1();
+-    return (nbg1_bitmap);
++    return (__jo_vdp2_nbg1_bitmap);
+ }
+ 
+ /** @brief Copy a line in the NBG1 bitmap (the line wraps around the right border)
+@@ -2486,6 +3543,11 @@
+
+ 
+ void			                jo_vdp2_set_nbg1_8bits_image(jo_img_8bits *img, int palette_id, bool vertical_flip)
+ {
++#ifdef JO_DEBUG
++    // (-1: the palette of jo_create_palette() with the color RAM full)
++    if (__JO_INDEX_IS_WRONG(palette_id, JO_PALETTE_MAX, "palette id"))
++        return;
++#endif
+     jo_vdp2_set_nbg1_8bits_image_repeat(img, palette_id, vertical_flip, true);
+ }
+ 
+@@ -2515,6 +3577,11 @@
+
+ {
+     unsigned int                size;
+ 
++#ifdef JO_DEBUG
++    // (-1: the palette of jo_create_palette() with the color RAM full)
++    if (__JO_INDEX_IS_WRONG(palette_id, JO_PALETTE_MAX, "palette id"))
++        return;
++#endif
+     __jo_switch_to_8bits_mode();
+     if (nbg1_cell != JO_NULL)
+     {
+@@ -2569,10 +3636,10 @@
+
+             img_ptr += img->width * y;
+             JO_ZERO(top);
+         }
+-        vram_ptr = nbg1_bitmap + (JO_VDP2_WIDTH * top);
++        vram_ptr = __jo_vdp2_nbg1_bitmap + (JO_VDP2_WIDTH * top);
+     }
+     else
+-        vram_ptr = nbg1_bitmap;
++        vram_ptr = __jo_vdp2_nbg1_bitmap;
+     // Last image row + 1 (clipped to the bottom of the bitmap)
+     height = JO_MIN(img->height, y + JO_VDP2_HEIGHT - top);
+     for (; y < height; ++y)
+@@ -2606,13 +3673,21 @@
+
+ 
+ void                            jo_vdp2_disable_nbg1_line_scroll(void)
+ {
++    bool                        was;
++
+     // The VDP2 must stop reading the table before it is freed (the registers: written now, not at the next VBLANK)
++    was = jo_vdp2_now_begin();
+     JO_VDP2_SET_BITS(JO_VDP2_SCRCTL, JO_VDP2_SCRCTL_NBG0_MASK << JO_VDP2_SCRCTL_NBG1_SHIFT, 0);
++    jo_vdp2_now_end(was);
+     if (nbg1_scroll_table != JO_NULL)
+     {
+-        jo_vdp2_flush_now();
+         jo_vdp2_free(nbg1_scroll_table);
+         nbg1_scroll_table = JO_NULL;
++    }
++    if (nbg1_frame_tables != JO_NULL)
++    {
++        jo_vdp2_free(nbg1_frame_tables);
++        nbg1_frame_tables = JO_NULL;
+     }
+ }
+ 
+@@ -2643,11 +3718,41 @@
+
+     return (nbg1_scroll_table);
+ }
+ 
++int                             *jo_vdp2_next_nbg1_line_scroll_xy(void)
++{
++    int                         *table;
++
++    if (nbg1_scroll_table == JO_NULL)
++    {
++#ifdef JO_DEBUG
++        jo_core_error("Call jo_vdp2_enable_nbg1_line_scroll_xy() first");
++#endif
++        return (JO_NULL);
++    }
++    if (nbg1_frame_tables == JO_NULL)
++    {
++        nbg1_frame_tables = jo_vdp2_malloc(JO_VDP2_RAM_LINE_SCROLL,
++                                           JO_NBG1_SCROLL_XY_FRAME_TABLES * JO_NBG1_SCROLL_XY_TABLE_LINES * 2 * sizeof(int));
++        if (nbg1_frame_tables == JO_NULL)
++            return (JO_NULL);
++        JO_ZERO(nbg1_frame_table);
++    }
++    if (++nbg1_frame_table >= JO_NBG1_SCROLL_XY_FRAME_TABLES)
++        JO_ZERO(nbg1_frame_table);
++    table = nbg1_frame_tables + nbg1_frame_table * JO_NBG1_SCROLL_XY_TABLE_LINES * 2;
++    jo_vdp2_set_line_scroll_table(JO_VDP2_SCREEN_NBG1, table);
++    return (table);
++}
++
+ int                             *jo_vdp2_enable_nbg1_line_scroll(void)
+ {
+-    __jo_switch_to_8bits_mode();
++    // (the 256 colors bitmap of the screen (jo_vdp2_set_nbg1_8bits_bitmap()) fills the banks A0 and A1: kept, the table in
++    // the bank B1. Before, the bitmap was freed and the table put at its start: its first lines showed the table)
++    if (!__jo_vdp2_nbg1_native)
++        __jo_switch_to_8bits_mode();
+     if (nbg1_scroll_table == JO_NULL)
+-        nbg1_scroll_table = jo_vdp2_malloc(JO_VDP2_RAM_LINE_SCROLL, JO_NBG1_SCROLL_TABLE_SIZE * sizeof(int));
++        nbg1_scroll_table = jo_vdp2_malloc(__jo_vdp2_nbg1_native ? JO_VDP2_RAM_USER : JO_VDP2_RAM_LINE_SCROLL,
++                                           JO_NBG1_SCROLL_TABLE_SIZE * sizeof(int));
+     if (nbg1_scroll_table == JO_NULL)
+         return (JO_NULL);
+     JO_VDP2_SET_BITS(JO_VDP2_SCRCTL, JO_VDP2_SCRCTL_NBG0_MASK << JO_VDP2_SCRCTL_NBG1_SHIFT, JO_VDP2_LINE_SCROLL_HORIZONTAL << JO_VDP2_SCRCTL_NBG1_SHIFT);
+@@ -2677,17 +3782,39 @@
+
+ void                            jo_vdp2_disable_nbg1_vertical_cell_scroll(void)
+ {
+     void                        *table;
++    bool                        was;
+ 
+     if (nbg1_vertical_cell_scroll_table == JO_NULL)
+         return;
+     // (the effect and its slot are removed, written now: the VDP2 stops reading the table before it is freed)
+     table = nbg1_vertical_cell_scroll_table;
+     nbg1_vertical_cell_scroll_table = JO_NULL;
++    was = jo_vdp2_now_begin();
+     jo_vdp2_update_cycle_patterns();
+-    jo_vdp2_flush_now();
++    jo_vdp2_now_end(was);
+     jo_vdp2_free(table);
+ }
+ 
++
++/** @brief The map of a screen in the bank of its cells: in the bank B1 full of the accesses of NBG0 and NBG2, the map of
++ *  NBG3 had no access slot (NBG3 not displayed) while its cells were in B0 (see jo_vdp2_malloc())
++ *  @param map The map of the screen (JO_NULL: none yet)
++ *  @param usage JO_VDP2_RAM_MAP_NBG2 or JO_VDP2_RAM_MAP_NBG3
++ *  @param cell The cells of the screen
++ *  @return The map (moved if it was in another bank), JO_NULL if the memory is full
++ */
++static unsigned short           *jo_vdp2_map_near_cells(unsigned short *map, const jo_vdp2_ram_usage usage, const void * const cell)
++{
++    if (map != JO_NULL && cell != JO_NULL &&
++        jo_vdp2_bank_of(jo_vdp2_vram_offset(map)) != jo_vdp2_bank_of(jo_vdp2_vram_offset(cell)))
++    {
++        jo_vdp2_free(map);
++        map = JO_NULL;
++    }
++    if (map == JO_NULL)
++        map = (unsigned short *)__jo_vdp2_malloc_near(usage, JO_VDP2_MAP_SIZE, cell);
++    return (map);
++}
+ 
+ void			                __jo_set_nbg2_8bits_image(jo_img_8bits *img, bool vertical_flip)
+ {
+@@ -2700,8 +3827,9 @@
+
+     jo_vdp2_set_character_mode(JO_VDP2_SCREEN_NBG2, JO_VDP2_COLOR_256, 0);
+     if (nbg2_map == JO_NULL)
+         nbg2_map = (unsigned short *)jo_vdp2_malloc(JO_VDP2_RAM_MAP_NBG2, JO_VDP2_MAP_SIZE);
++    nbg2_cell = (unsigned char *)jo_vdp2_malloc(JO_VDP2_RAM_CELL_NBG2, img->width * img->height);
++    nbg2_map = jo_vdp2_map_near_cells(nbg2_map, JO_VDP2_RAM_MAP_NBG2, nbg2_cell);
+     jo_vdp2_set_map(JO_VDP2_SCREEN_NBG2, nbg2_map);
+-    nbg2_cell = (unsigned char *)jo_vdp2_malloc(JO_VDP2_RAM_CELL_NBG2, img->width * img->height);
+     if (nbg2_map == JO_NULL || nbg2_cell == JO_NULL)
+         return ;
+     jo_vdp2_set_cell(JO_VDP2_SCREEN_NBG2, nbg2_cell, JO_VDP2_PATTERN_1WORD | JO_VDP2_PATTERN_12BIT);
+@@ -2710,6 +3838,11 @@
+
+ 
+ void			                jo_vdp2_set_nbg2_8bits_image(jo_img_8bits *img, int palette_id, bool vertical_flip, bool enabled)
+ {
++#ifdef JO_DEBUG
++    // (-1: the palette of jo_create_palette() with the color RAM full)
++    if (__JO_INDEX_IS_WRONG(palette_id, JO_PALETTE_MAX, "palette id"))
++        return;
++#endif
+     __jo_set_nbg2_8bits_image(img, vertical_flip);
+ 	__jo_create_map(img, nbg2_map, palette_id, JO_VDP2_CELL_TO_MAP_OFFSET(nbg2_cell));
+ 	if (enabled)
+@@ -2730,8 +3863,9 @@
+
+     jo_vdp2_set_character_mode(JO_VDP2_SCREEN_NBG3, JO_VDP2_COLOR_256, 0);
+     if (nbg3_map == JO_NULL)
+         nbg3_map = (unsigned short *)jo_vdp2_malloc(JO_VDP2_RAM_MAP_NBG3, JO_VDP2_MAP_SIZE);
++    nbg3_cell = (unsigned char *)jo_vdp2_malloc(JO_VDP2_RAM_CELL_NBG3, img->width * img->height);
++    nbg3_map = jo_vdp2_map_near_cells(nbg3_map, JO_VDP2_RAM_MAP_NBG3, nbg3_cell);
+     jo_vdp2_set_map(JO_VDP2_SCREEN_NBG3, nbg3_map);
+-    nbg3_cell = (unsigned char *)jo_vdp2_malloc(JO_VDP2_RAM_CELL_NBG3, img->width * img->height);
+     if (nbg3_map == JO_NULL || nbg3_cell == JO_NULL)
+         return ;
+     jo_vdp2_set_cell(JO_VDP2_SCREEN_NBG3, nbg3_cell, JO_VDP2_PATTERN_1WORD | JO_VDP2_PATTERN_12BIT);
+@@ -2740,6 +3874,11 @@
+
+ 
+ void			                jo_vdp2_set_nbg3_8bits_image(jo_img_8bits *img, int palette_id, bool vertical_flip, bool enabled)
+ {
++#ifdef JO_DEBUG
++    // (-1: the palette of jo_create_palette() with the color RAM full)
++    if (__JO_INDEX_IS_WRONG(palette_id, JO_PALETTE_MAX, "palette id"))
++        return;
++#endif
+     __jo_set_nbg3_8bits_image(img, vertical_flip);
+ 	__jo_create_map(img, nbg3_map, palette_id, JO_VDP2_CELL_TO_MAP_OFFSET(nbg3_cell));
+ 	if (enabled)
+@@ -2812,6 +3951,11 @@
+
+ void			                jo_vdp2_set_nbg2_8bits_font(jo_img_8bits *img, char *mapping, int palette_id, bool vertical_flip, bool enabled)
+ {
+ #ifdef JO_DEBUG
++    // (-1: the palette of jo_create_palette() with the color RAM full)
++    if (__JO_INDEX_IS_WRONG(palette_id, JO_PALETTE_MAX, "palette id"))
++        return;
++#endif
++#ifdef JO_DEBUG
+     if (img->width != 8)
+     {
+         jo_core_error("img width must be 8");
+@@ -2892,6 +4036,11 @@
+
+ void			                jo_vdp2_set_nbg3_8bits_font(jo_img_8bits *img, char *mapping, int palette_id, bool vertical_flip, bool enabled)
+ {
+ #ifdef JO_DEBUG
++    // (-1: the palette of jo_create_palette() with the color RAM full)
++    if (__JO_INDEX_IS_WRONG(palette_id, JO_PALETTE_MAX, "palette id"))
++        return;
++#endif
++#ifdef JO_DEBUG
+     if (img->width != 8)
+     {
+         jo_core_error("img width must be 8");
+@@ -2938,17 +4087,19 @@
+
+ /** @brief Show the glow layers (internal usage, see glow.c)
+  *  @param cells Characters (16 colors, in the VRAM bank B0)
+  *  @param map2 Map of NBG2 (1 page of 64 x 64 cells, in the bank B0)
+- *  @param map3 Map of NBG3
++ *  @param map3 Map of NBG3, JO_NULL: NBG2 only (NBG3 stays as it is)
+  *  @param cram_block Color RAM block of 256 colors of their palettes (0 to 7)
+  *  @remarks The rotation screen is hidden (its pattern names are in the bank B0, read by the glow layers instead): the
+  *           glows are for the places where the 3D planes are not seen (inside)
+  */
+ void                                __jo_vdp2_glow_layers_show(const void *cells, const void *map2, const void *map3, const int cram_block)
+ {
++    unsigned short                  layers;
+     int                             n;
+ 
+     if (__jo_vdp2_glow_layers_shown)
+         return;
++    layers = map3 != JO_NULL ? (JO_NBG2_SCREEN | JO_NBG3_SCREEN) : JO_NBG2_SCREEN;
+     __jo_vdp2_glow_layers_shown = true;
+     __jo_vdp2_glow_saved_ramctl = JO_VDP2_GET(JO_VDP2_RAMCTL);
+     __jo_vdp2_glow_saved_ccctl = JO_VDP2_GET(JO_VDP2_CCCTL);
+@@ -2958,7 +4109,7 @@
+
+     // The bank B0 is not read by the rotation screen (its pattern names): the cycle patterns give its slots to NBG2, NBG3
+     JO_REMOVE_FLAG(screen_flags, JO_RBG0_SCREEN);
+     JO_VDP2_SET(JO_VDP2_RAMCTL, __jo_vdp2_glow_saved_ramctl & ~JO_VDP2_RAMCTL_ROTATION_DATA(2, 3));
+-    for (n = JO_VDP2_SCREEN_NBG2; n <= JO_VDP2_SCREEN_NBG3; ++n)
++    for (n = JO_VDP2_SCREEN_NBG2; n <= (map3 != JO_NULL ? JO_VDP2_SCREEN_NBG3 : JO_VDP2_SCREEN_NBG2); ++n)
+     {
+         jo_vdp2_set_character_mode(n, JO_VDP2_COLOR_16, 0);
+         jo_vdp2_set_cell(n, cells, JO_VDP2_PATTERN_1WORD | JO_VDP2_PATTERN_12BIT);
+@@ -2969,10 +4120,9 @@
+
+     JO_VDP2_SET(JO_VDP2_PRINB, JO_VDP2_PRIORITY_PAIR(7, 7));
+     // Their colors in the block of the color RAM
+     JO_VDP2_SET(JO_VDP2_CRAOFA, (__jo_vdp2_glow_saved_craofa & 0x00FF) | ((cram_block & 7) << 8) | ((cram_block & 7) << 12));
+-    // Color calculation of NBG2 and NBG3: added to the image under them
+-    JO_VDP2_SET(JO_VDP2_CCCTL, (__jo_vdp2_glow_saved_ccctl & ~(JO_VDP2_CCCTL_MODE_MASK | JO_NBG2_SCREEN | JO_NBG3_SCREEN)) |
+-                               JO_VDP2_CCCTL_ADD | JO_NBG2_SCREEN | JO_NBG3_SCREEN);
+-    JO_ADD_FLAG(screen_flags, JO_NBG2_SCREEN | JO_NBG3_SCREEN);
++    // Color calculation of the layers: added to the image under them
++    JO_VDP2_SET(JO_VDP2_CCCTL, (__jo_vdp2_glow_saved_ccctl & ~(JO_VDP2_CCCTL_MODE_MASK | layers)) | JO_VDP2_CCCTL_ADD | layers);
++    JO_ADD_FLAG(screen_flags, layers);
+     jo_vdp2_set_displayed_screens(screen_flags);
+ }
+ 
+@@ -2983,12 +4133,15 @@
+
+         return;
+     __jo_vdp2_glow_layers_shown = false;
+     JO_REMOVE_FLAG(screen_flags, JO_NBG2_SCREEN | JO_NBG3_SCREEN);
+-    // (the windows of the glows, see glow.c)
+-    JO_VDP2_WCTLB = 0;
++    // (the windows of the glows, see glow.c: through the copy of the registers, else the copy wrote the old bits again)
++    JO_VDP2_SET(JO_VDP2_WCTLB, 0);
+     JO_VDP2_SET(JO_VDP2_CCCTL, __jo_vdp2_glow_saved_ccctl);
+     JO_VDP2_SET(JO_VDP2_PRINB, __jo_vdp2_glow_saved_prinb);
+     JO_VDP2_SET(JO_VDP2_CRAOFA, __jo_vdp2_glow_saved_craofa);
+     JO_VDP2_SET(JO_VDP2_RAMCTL, __jo_vdp2_glow_saved_ramctl);
++    // (the scroll of NBG2, written to the VDP2 directly by the glows: the copy written again)
++    JO_VDP2_SET(JO_VDP2_SCXN2, JO_VDP2_GET(JO_VDP2_SCXN2));
++    JO_VDP2_SET(JO_VDP2_SCYN2, JO_VDP2_GET(JO_VDP2_SCYN2));
+     if (__jo_vdp2_glow_saved_rbg0)
+         JO_ADD_FLAG(screen_flags, JO_RBG0_SCREEN);
+     jo_vdp2_set_displayed_screens(screen_flags);
+@@ -3074,6 +4227,18 @@
+
+     JO_VDP2_SET(JO_VDP2_SCYDN0, 0);
+ }
+ 
++void                            jo_vdp2_move_nbg2(const int x, const int y)
++{
++    JO_VDP2_SET(JO_VDP2_SCXN2, x & JO_VDP2_SCROLL_INTEGER_MASK);
++    JO_VDP2_SET(JO_VDP2_SCYN2, y & JO_VDP2_SCROLL_INTEGER_MASK);
++}
++
++void                            jo_vdp2_move_nbg3(const int x, const int y)
++{
++    JO_VDP2_SET(JO_VDP2_SCXN3, x & JO_VDP2_SCROLL_INTEGER_MASK);
++    JO_VDP2_SET(JO_VDP2_SCYN3, y & JO_VDP2_SCROLL_INTEGER_MASK);
++}
++
+ void	                        jo_vdp2_move_nbg1(const int x, const int y)
+ {
+     JO_VDP2_SET(JO_VDP2_SCXIN1, x & JO_VDP2_SCROLL_INTEGER_MASK);
+@@ -3082,14 +4247,40 @@
+
+     JO_VDP2_SET(JO_VDP2_SCYDN1, 0);
+ }
+ 
++void                            jo_vdp2_move_nbg1_fixed(const jo_fixed x, const jo_fixed y)
++{
++    JO_VDP2_SET(JO_VDP2_SCXIN1, (x >> 16) & JO_VDP2_SCROLL_INTEGER_MASK);
++    JO_VDP2_SET(JO_VDP2_SCXDN1, x & JO_VDP2_FRACTION_MASK);
++    JO_VDP2_SET(JO_VDP2_SCYIN1, (y >> 16) & JO_VDP2_SCROLL_INTEGER_MASK);
++    JO_VDP2_SET(JO_VDP2_SCYDN1, y & JO_VDP2_FRACTION_MASK);
++}
++
+ void	                        jo_vdp2_zoom_nbg0f(const float width_factor, const float height_factor)
+ {
+-    jo_vdp2_set_zoom(JO_VDP2_SCREEN_NBG0, JO_FLOAT_TO_FIXED(width_factor), JO_FLOAT_TO_FIXED(height_factor));
++    jo_vdp2_set_zoom(JO_VDP2_SCREEN_NBG0, jo_float2fixed(width_factor), jo_float2fixed(height_factor));
+ }
+ 
+ void	                        jo_vdp2_zoom_nbg1f(const float width_factor, const float height_factor)
+ {
+-    jo_vdp2_set_zoom(JO_VDP2_SCREEN_NBG1, JO_FLOAT_TO_FIXED(width_factor), JO_FLOAT_TO_FIXED(height_factor));
++    jo_vdp2_set_zoom(JO_VDP2_SCREEN_NBG1, jo_float2fixed(width_factor), jo_float2fixed(height_factor));
++}
++
++void                            jo_vdp2_zoom_nbg1_fixed(const jo_fixed width_factor, const jo_fixed height_factor)
++{
++    jo_vdp2_set_zoom(JO_VDP2_SCREEN_NBG1, width_factor, height_factor);
++}
++
++void                            jo_vdp2_zoom_nbg0_fixed(const jo_fixed width_factor, const jo_fixed height_factor)
++{
++    jo_vdp2_set_zoom(JO_VDP2_SCREEN_NBG0, width_factor, height_factor);
++}
++
++void                            jo_vdp2_move_nbg0_fixed(const jo_fixed x, const jo_fixed y)
++{
++    JO_VDP2_SET(JO_VDP2_SCXIN0, (x >> 16) & JO_VDP2_SCROLL_INTEGER_MASK);
++    JO_VDP2_SET(JO_VDP2_SCXDN0, x & JO_VDP2_FRACTION_MASK);
++    JO_VDP2_SET(JO_VDP2_SCYIN0, (y >> 16) & JO_VDP2_SCROLL_INTEGER_MASK);
++    JO_VDP2_SET(JO_VDP2_SCYDN0, y & JO_VDP2_FRACTION_MASK);
+ }
+ 
+ void                            jo_vdp2_draw_rbg0_plane_a(const bool use_scroll_format_matrix)
+@@ -3121,7 +4312,7 @@
+
+     jo_vdp2_set_default_rotation_parameter(p, __jo_vdp2_ktable_offset[1]);
+     p->mx = jo_vdp2_rotation_value(JO_MULT_BY_65536(JO_MOD_POW2(x, JO_VDP2_PLANE_PIXELS) + JO_VDP2_PLANE_PIXELS));
+     p->my = jo_vdp2_rotation_value(JO_MULT_BY_65536(y));
+-    __jo_vdp2_rparams_dirty = true;
++    jo_vdp2_rparams_changed();
+ }
+ 
+ /*
+@@ -3196,7 +4387,10 @@
+
+     {
+         // (0 frames: to at once)
+         level = frames <= 0 ? to : (short)(from + (to - from) * k / frames);
++        // (in a frame of jo_core_run() too: the frame doesn't end during the wait)
++        __jo_vdp2_at_next_vblank = true;
+         jo_set_screen_color_filter_a(screens, level, level, level);
++        __jo_vdp2_at_next_vblank = false;
+         vblank = jo_core_get_vblank_count();
+         while (jo_core_get_vblank_count() == vblank)
+             ;
+@@ -3213,9 +4407,9 @@
+
+ */
+ 
+ /** @brief WCTLA to WCTLC: the bits of a window for a screen (area: 1 = the outside of the window, enable) */
+-# define JO_VDP2_WINDOW_OUTSIDE_BIT(W)      (1 << ((W) << 1))
+-# define JO_VDP2_WINDOW_ENABLE_BIT(W)       (2 << ((W) << 1))
+-# define JO_VDP2_WINDOW_BITS(W)             (3 << ((W) << 1))
++# define JO_VDP2_WINDOW_OUTSIDE_BIT(W)      ((W) == JO_VDP2_WINDOW_1 ? 4 : 1)
++# define JO_VDP2_WINDOW_ENABLE_BIT(W)       ((W) == JO_VDP2_WINDOW_1 ? 8 : 2)
++# define JO_VDP2_WINDOW_BITS(W)             ((W) == JO_VDP2_WINDOW_1 ? 12 : 3)
+ /** @brief LWTAnU: line window enable */
+ # define JO_VDP2_LINE_WINDOW_ENABLE         (1 << 15)
+ /** @brief Window coordinates (10 bits) */
+@@ -3244,7 +4438,47 @@
+
+ /** @brief Lines of a line window table (the most lines of a screen) */
+ # define JO_VDP2_LINE_WINDOW_LINES          (512)
+ 
++/** @brief The line window tables of each window (JO_VDP2_LINE_WINDOW_TABLES, or 1 when the VDP2 memory was short), the
++ *  one of the last frame and its number (__jo_vdp1_frame_tag()) */
+ static unsigned short                   *__jo_vdp2_line_window[2] = {JO_NULL, JO_NULL};
++static int                              __jo_vdp2_line_window_count[2] = {0, 0};
++static int                              __jo_vdp2_line_window_current[2] = {0, 0};
++static unsigned int                     __jo_vdp2_line_window_tag[2] = {0, 0};
++
++/** @brief The line window table of the frame: a table per frame (the window goes with its image, the tables of the frames
++ *  waiting are kept), the same one for every call of a frame
++ *  @param window JO_VDP2_WINDOW_0 or JO_VDP2_WINDOW_1
++ *  @return The table (JO_VDP2_LINE_WINDOW_LINES x 2 coordinates), JO_NULL when the VDP2 memory is full
++ */
++static unsigned short                   *jo_vdp2_line_window_table(const int window)
++{
++    unsigned int                        tag;
++
++    if (__jo_vdp2_line_window[window] == JO_NULL)
++    {
++        __jo_vdp2_line_window_count[window] = JO_VDP2_LINE_WINDOW_TABLES;
++        __jo_vdp2_line_window[window] = (unsigned short *)__jo_vdp2_malloc_try(JO_VDP2_LINE_COLOR_TABLE,
++                                                                              JO_VDP2_LINE_WINDOW_TABLES * JO_VDP2_LINE_WINDOW_LINES * 4);
++        // (the VDP2 memory short: one table, written while it may be displayed)
++        if (__jo_vdp2_line_window[window] == JO_NULL)
++        {
++            __jo_vdp2_line_window_count[window] = 1;
++            __jo_vdp2_line_window[window] = (unsigned short *)jo_vdp2_malloc(JO_VDP2_LINE_COLOR_TABLE, JO_VDP2_LINE_WINDOW_LINES * 4);
++        }
++        if (__jo_vdp2_line_window[window] == JO_NULL)
++            return (JO_NULL);
++        JO_ZERO(__jo_vdp2_line_window_current[window]);
++        __jo_vdp2_line_window_tag[window] = __jo_vdp1_frame_tag();
++    }
++    tag = __jo_vdp1_frame_tag();
++    if (tag != __jo_vdp2_line_window_tag[window])
++    {
++        __jo_vdp2_line_window_tag[window] = tag;
++        if (++__jo_vdp2_line_window_current[window] >= __jo_vdp2_line_window_count[window])
++            JO_ZERO(__jo_vdp2_line_window_current[window]);
++    }
++    return (__jo_vdp2_line_window[window] + __jo_vdp2_line_window_current[window] * JO_VDP2_LINE_WINDOW_LINES * 2);
++}
+ 
+ /** @brief A horizontal coordinate of a window: in the normal resolutions (320 and 352 pixels), the bit 0 is not used */
+ static  __jo_force_inline unsigned short jo_vdp2_window_x(const int x)
+@@ -3252,19 +4486,19 @@
+
+     return ((unsigned short)((__jo_screen.hires ? x : x << 1) & JO_VDP2_WINDOW_COORDINATE_MASK));
+ }
+ 
+-/** @brief The window control register and the shift of a screen
++/** @brief The window control register of a screen and the unit of its bits (1: low byte, 256: high byte)
+  *  @return false if the screen has no window
+  */
+-static bool                             jo_vdp2_window_control(const jo_scroll_screen screen, volatile unsigned short **reg, int *shift)
++static bool                             jo_vdp2_window_control(const jo_scroll_screen screen, volatile unsigned short **reg, unsigned int *unit)
+ {
+     switch (screen)
+     {
+-        case JO_NBG0_SCREEN: *reg = &JO_VDP2_WCTLA; *shift = 0; return (true);
+-        case JO_NBG1_SCREEN: *reg = &JO_VDP2_WCTLA; *shift = 8; return (true);
+-        case JO_NBG2_SCREEN: *reg = &JO_VDP2_WCTLB; *shift = 0; return (true);
+-        case JO_NBG3_SCREEN: *reg = &JO_VDP2_WCTLB; *shift = 8; return (true);
+-        case JO_RBG0_SCREEN: *reg = &JO_VDP2_WCTLC; *shift = 0; return (true);
+-        case JO_SPRITE_SCREEN: *reg = &JO_VDP2_WCTLC; *shift = 8; return (true);
++        case JO_NBG0_SCREEN: *reg = &JO_VDP2_WCTLA; *unit = 1; return (true);
++        case JO_NBG1_SCREEN: *reg = &JO_VDP2_WCTLA; *unit = 256; return (true);
++        case JO_NBG2_SCREEN: *reg = &JO_VDP2_WCTLB; *unit = 1; return (true);
++        case JO_NBG3_SCREEN: *reg = &JO_VDP2_WCTLB; *unit = 256; return (true);
++        case JO_RBG0_SCREEN: *reg = &JO_VDP2_WCTLC; *unit = 1; return (true);
++        case JO_SPRITE_SCREEN: *reg = &JO_VDP2_WCTLC; *unit = 256; return (true);
+         default: return (false);
+     }
+ }
+@@ -3324,8 +4558,7 @@
+
+ 
+     if (window != JO_VDP2_WINDOW_0 && window != JO_VDP2_WINDOW_1)
+         return (false);
+-    if ((table = __jo_vdp2_line_window[window]) == JO_NULL &&
+-        (table = __jo_vdp2_line_window[window] = (unsigned short *)jo_vdp2_malloc(JO_VDP2_LINE_COLOR_TABLE, JO_VDP2_LINE_WINDOW_LINES * 4)) == JO_NULL)
++    if ((table = jo_vdp2_line_window_table(window)) == JO_NULL)
+         return (false);
+     for (JO_ZERO(line); line < JO_VDP2_LINE_WINDOW_LINES; ++line)
+     {
+@@ -3381,26 +4614,26 @@
+
+ void                                    jo_vdp2_enable_window(const jo_scroll_screen screens, const int window, const jo_vdp2_window_area area)
+ {
+     volatile unsigned short             *reg;
+-    int                                 shift;
++    unsigned int                        unit;
+     unsigned int                        screen;
+ 
+     if (window != JO_VDP2_WINDOW_0 && window != JO_VDP2_WINDOW_1)
+         return;
+     for (screen = JO_NBG0_SCREEN; screen <= JO_SPRITE_SCREEN; screen <<= 1)
+-        if ((screens & screen) && jo_vdp2_window_control((jo_scroll_screen)screen, &reg, &shift))
+-            jo_vdp2_shadow_set_bits(JO_VDP2_REG_INDEX(*reg), JO_VDP2_WINDOW_BITS(window) << shift,
+-                                    (JO_VDP2_WINDOW_ENABLE_BIT(window) | (area == JO_VDP2_WINDOW_SHOW_INSIDE ? JO_VDP2_WINDOW_OUTSIDE_BIT(window) : 0)) << shift);
++        if ((screens & screen) && jo_vdp2_window_control((jo_scroll_screen)screen, &reg, &unit))
++            jo_vdp2_shadow_set_bits(JO_VDP2_REG_INDEX(*reg), JO_VDP2_WINDOW_BITS(window) * unit,
++                                    (JO_VDP2_WINDOW_ENABLE_BIT(window) | (area == JO_VDP2_WINDOW_SHOW_INSIDE ? JO_VDP2_WINDOW_OUTSIDE_BIT(window) : 0)) * unit);
+ }
+ 
+ void                                    jo_vdp2_disable_window(const jo_scroll_screen screens)
+ {
+     volatile unsigned short             *reg;
+-    int                                 shift;
++    unsigned int                        unit;
+     unsigned int                        screen;
+ 
+     for (screen = JO_NBG0_SCREEN; screen <= JO_SPRITE_SCREEN; screen <<= 1)
+-        if ((screens & screen) && jo_vdp2_window_control((jo_scroll_screen)screen, &reg, &shift))
+-            jo_vdp2_shadow_set_bits(JO_VDP2_REG_INDEX(*reg), (JO_VDP2_WINDOW_BITS(JO_VDP2_WINDOW_0) | JO_VDP2_WINDOW_BITS(JO_VDP2_WINDOW_1)) << shift, 0);
++        if ((screens & screen) && jo_vdp2_window_control((jo_scroll_screen)screen, &reg, &unit))
++            jo_vdp2_shadow_set_bits(JO_VDP2_REG_INDEX(*reg), (JO_VDP2_WINDOW_BITS(JO_VDP2_WINDOW_0) | JO_VDP2_WINDOW_BITS(JO_VDP2_WINDOW_1)) * unit, 0);
+ }
+ 
+ void                                    jo_vdp2_set_blend_mode(const jo_vdp2_blend_mode mode)
+@@ -3455,10 +4688,10 @@
+
+     JO_ZERO(blend);
+     for (JO_ZERO(n); n < JO_VDP2_SCREEN_COUNT; ++n)
+     {
+-        if (__jo_vdp2_special_priority_screens & (1 << n))
+-            priority |= JO_VDP2_SPECIAL_BY_DOT << JO_MULT_BY_2(n);
+-        if (__jo_vdp2_special_blend_screens & (1 << n))
+-            blend |= JO_VDP2_SPECIAL_BY_DOT << JO_MULT_BY_2(n);
++        if (__jo_vdp2_special_priority_screens & __jo_bits[n])
++            priority |= JO_VDP2_SPECIAL_BY_DOT * __jo_bits[JO_MULT_BY_2(n)];
++        if (__jo_vdp2_special_blend_screens & __jo_bits[n])
++            blend |= JO_VDP2_SPECIAL_BY_DOT * __jo_bits[JO_MULT_BY_2(n)];
+         jo_vdp2_update_pattern_register(n);
+     }
+     JO_VDP2_SET(JO_VDP2_SFPRMD, priority);
+@@ -3503,6 +4736,14 @@
+
+ void                                    jo_vdp2_blend_rgb_sprites_only(const bool rgb_only)
+ {
+     __jo_vdp2_sprite_blend_condition = rgb_only ? JO_VDP2_SPCTL_COLOR_CALC_MSB : JO_VDP2_SPCTL_COLOR_CALC_ALL;
++    if (JO_VDP2_GET(JO_VDP2_CCCTL) & JO_SPRITE_SCREEN)
++        JO_VDP2_SET_BITS(JO_VDP2_SPCTL, JO_VDP2_SPCTL_COLOR_CALC_MASK, __jo_vdp2_sprite_blend_condition);
++}
++
++void                                    jo_vdp2_blend_sprites_of_priority(const unsigned char priority)
++{
++    __jo_vdp2_sprite_blend_condition = priority == 0 ? JO_VDP2_SPCTL_COLOR_CALC_ALL :
++                                       (unsigned short)(JO_VDP2_SPCTL_COLOR_CALC_EQUAL | ((priority & JO_VDP2_PRIORITY_LOW_MASK) << 8));
+     if (JO_VDP2_GET(JO_VDP2_CCCTL) & JO_SPRITE_SCREEN)
+         JO_VDP2_SET_BITS(JO_VDP2_SPCTL, JO_VDP2_SPCTL_COLOR_CALC_MASK, __jo_vdp2_sprite_blend_condition);
+ }
+@@ -3658,6 +4899,26 @@
+
+     return (__jo_vdp2_shadow);
+ }
+ 
++void                                    jo_vdp2_restore(void)
++{
++    unsigned int                        sr;
++    unsigned int                        i;
++
++    // The VRAM cleared (the backgrounds of the game: their places stay reserved), the font of jo_printf() and the back
++    // screen color again
++    for (JO_ZERO(i); i < JO_VDP2_VRAM_SIZE; i += 4)
++        *(volatile unsigned int *)(JO_VDP2_VRAM + i) = 0;
++#ifdef JO_COMPILE_WITH_PRINTF_SUPPORT
++    jo_init_nbg0_printf();
++#endif
++    if (back_color != JO_NULL)
++        jo_vdp2_set_back_color(back_color, back_color_value);
++    // All the registers again from the values of the engine, at the next VBLANK
++    sr = __jo_core_disable_interrupts();
++    jo_vdp2_mark_all_dirty();
++    __jo_core_restore_interrupts(sr);
++}
++
+ void                                    jo_vdp2_set_hires_sprite_mode(const jo_vdp2_hires_sprite_mode mode)
+ {
+     static const unsigned char          types[3] = {0xF, 0xE, 0xD};
+@@ -3706,6 +4967,11 @@
+
+ 
+ void                                    jo_core_set_screen_palette(const int palette_id)
+ {
++#ifdef JO_DEBUG
++    // (-1: the palette of jo_create_palette() with the color RAM full)
++    if (__JO_INDEX_IS_WRONG(palette_id, JO_PALETTE_MAX, "palette id"))
++        return;
++#endif
+     __jo_vdp2_screen_palette = palette_id;
+     jo_vdp2_set_tv_mode();
+ }

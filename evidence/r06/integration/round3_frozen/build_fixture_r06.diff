@@ -1,0 +1,22 @@
+--- r05/build_fixture_r05.py
++++ r06/build_fixture_r06.py
+@@ -57,15 +57,15 @@
+     build = out / "build"
+     command = [sys.executable, str(source / "tools/build_saturn.py"), "--sdk", str(args.sdk.resolve()),
+                "--output", str(build), "--stream-assets", str(ROOT / "data/graphics/GRAPH.BIN"),
+-               "--program", str(ROOT / "data/regions/maincpu.bin"), "--revision", "R05", "--native-blocks", "--slice-exec", "--fast-polls", "--disc", "--jobs", "3"]
++               "--program", str(ROOT / "data/regions/maincpu.bin"), "--revision", "R06", "--native-blocks", "--slice-exec", "--fast-polls", "--disc", "--jobs", "3"]
+     if args.sdk_zip:
+         command.extend(["--sdk-zip", str(args.sdk_zip.resolve())])
+     if args.iso_tool:
+         command.extend(["--iso-tool", str(args.iso_tool.resolve())])
+     run = [sys.executable, str(ROOT / "tools/run_mednafen.py"), "--runtime", str(args.runtime.resolve()),
+-           "--bios", str(args.bios.resolve()), "--cue", str(build / "CNINJA_R05.cue"),
+-           "--elf", str(build / "CNINJA_R05.elf"), "--output", str(out / "native_run"),
+-           "--seconds", "45", "--fast-forward", "4", "--retain-every", "10", "--require-clean-video"]
++           "--bios", str(args.bios.resolve()), "--cue", str(build / "CNINJA_R06.cue"),
++           "--elf", str(build / "CNINJA_R06.elf"), "--output", str(out / "native_run"),
++           "--seconds", "30", "--fast-forward", "4", "--retain-every", "10", "--require-clean-video"]
+     manifest = {"scope": "Frozen renderer-only Saturn diagnostic; no CPU/gameplay/ending acceptance",
+                 "source_capture_sha256": hashes, "production_source_modified": False,
+                 "rom_bytes_modified": False, "cpu_steps_executed": False,

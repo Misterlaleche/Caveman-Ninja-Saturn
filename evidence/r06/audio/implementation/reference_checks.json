@@ -1,0 +1,139 @@
+{
+  "effects": [
+    {
+      "command": "17",
+      "passed": true,
+      "frames": 13733,
+      "source_correlation": 1.0
+    },
+    {
+      "command": "21",
+      "passed": true,
+      "frames": 14309,
+      "source_correlation": 1.0
+    },
+    {
+      "command": "22",
+      "passed": true,
+      "frames": 46873,
+      "source_correlation": 1.0
+    },
+    {
+      "command": "23",
+      "passed": true,
+      "frames": 36726,
+      "source_correlation": 1.0
+    },
+    {
+      "command": "27",
+      "passed": true,
+      "frames": 20298,
+      "source_correlation": 1.0
+    },
+    {
+      "command": "2A",
+      "passed": true,
+      "frames": 24670,
+      "source_correlation": 1.0
+    },
+    {
+      "command": "2E",
+      "passed": true,
+      "frames": 26052,
+      "source_correlation": 1.0
+    },
+    {
+      "command": "34",
+      "passed": true,
+      "frames": 17269,
+      "source_correlation": 1.0
+    },
+    {
+      "command": "36",
+      "passed": true,
+      "frames": 51314,
+      "source_correlation": 1.0
+    },
+    {
+      "command": "37",
+      "passed": true,
+      "frames": 27630,
+      "source_correlation": 1.0
+    },
+    {
+      "command": "38",
+      "passed": true,
+      "frames": 72041,
+      "source_correlation": 0.9999911714549212
+    },
+    {
+      "command": "3A",
+      "passed": true,
+      "frames": 42710,
+      "source_correlation": 1.0
+    },
+    {
+      "command": "3B",
+      "passed": true,
+      "frames": 37159,
+      "source_correlation": 1.0
+    },
+    {
+      "command": "3E",
+      "passed": true,
+      "frames": 13516,
+      "source_correlation": 1.0
+    },
+    {
+      "command": "3F",
+      "passed": true,
+      "frames": 35119,
+      "source_correlation": 1.0
+    },
+    {
+      "command": "46",
+      "passed": true,
+      "frames": 29111,
+      "source_correlation": 1.0
+    },
+    {
+      "command": "4A",
+      "passed": true,
+      "frames": 78690,
+      "source_correlation": 0.9999941265011576
+    },
+    {
+      "command": "4C",
+      "passed": true,
+      "frames": 55494,
+      "source_correlation": 0.9999814615542304
+    },
+    {
+      "command": "4E",
+      "passed": true,
+      "frames": 2706,
+      "source_correlation": 1.0
+    },
+    {
+      "command": "51",
+      "passed": true,
+      "frames": 16661,
+      "source_correlation": 1.0
+    },
+    {
+      "command": "56",
+      "passed": true,
+      "frames": 23758,
+      "source_correlation": 1.0
+    },
+    {
+      "command": "58",
+      "passed": true,
+      "frames": 27446,
+      "source_correlation": 1.0
+    }
+  ],
+  "failed": [],
+  "independent_music_source_hash": "c11f5a26e0b7bce134e59a2bfc6aed38240d561833fc7e87732286b009fc5bfd",
+  "scope": "Synthetic ideal PCM references only, no native audio claim"
+}

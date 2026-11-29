@@ -1,0 +1,12 @@
+{
+  "capture_receipts": 22,
+  "zip_members_and_raw_hashes": true,
+  "unchanged_r05_payloads": 32,
+  "production_hashes_unchanged": true,
+  "fx_catalog_proposal": 42,
+  "all_routes_fx_covered": true,
+  "scsp_all_per_asset_bounds_pass": true,
+  "scsp_worst_bound": 447872,
+  "scsp_copied_pool": 454624,
+  "temporary_runtime_reclaimed_bytes": 433218088
+}

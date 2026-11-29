@@ -1,0 +1,18 @@
+ENTER validate_cache analyze ["namespace(run=PosixPath('/tmp/cninja_r06_native_20261129/audio_probe_fixed/native_run'), state_json="] maxRSS 81628
+ENTER validate_cache read_native ['/tmp/cninja_r06_native_20261129/audio_probe_fixed/native_run/native/output.wav'] maxRSS 82524
+ENTER validate_native band ['array:(11376223,)'] maxRSS 130132
+LEAVE validate_native band maxRSS 327412
+LEAVE validate_cache read_native maxRSS 327412
+ENTER validate_cache fx_references ["{'command': 30, 'hex': '1E', 'pointer': 45231, 'voice_mask': 4096, 'label': '', 'priority_pointer': ", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 327412
+ENTER validate_cache master ["{'command': 30, 'hex': '1E', 'pointer': 45231, 'voice_mask': 4096, 'label': '', 'priority_pointer': "] maxRSS 327412
+LEAVE validate_cache master maxRSS 327412
+ENTER validate_cache render ['array:(8265,)', '22050.0'] maxRSS 327412
+ENTER validate_cache band ['array:(16530,)'] maxRSS 327412
+LEAVE validate_cache band maxRSS 327412
+LEAVE validate_cache render maxRSS 327412
+ENTER validate_cache render ['array:(16529,)', '44100.0'] maxRSS 327412
+ENTER validate_cache band ['array:(16529,)'] maxRSS 327412
+LEAVE validate_cache band maxRSS 327412
+LEAVE validate_cache render maxRSS 327412
+LEAVE validate_cache fx_references maxRSS 327412
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(16530,)'] maxRSS 327412

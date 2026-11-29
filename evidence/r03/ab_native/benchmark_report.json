@@ -1,0 +1,69 @@
+{
+  "artifact_stem": "CNINJA_R03",
+  "assets_sha256": "21d6d90c201effb1c172bd1c871c6dbbc3619b399d0da5c275684fcdc8cf411c",
+  "checkpoints": [
+    {
+      "capture_cost_ms": 21,
+      "cycles_remaining": 4294967280,
+      "elapsed_ms": 191350,
+      "logic_total_ms": 179259,
+      "pad": 65527,
+      "pc": 4452,
+      "state_fnv32": 4031687945,
+      "state_fnv32_hex": "f04ead09",
+      "system": 65527,
+      "tick": 600,
+      "valid": 1129202225,
+      "video_total_ms": 11633
+    },
+    {
+      "capture_cost_ms": 22,
+      "cycles_remaining": 0,
+      "elapsed_ms": 446000,
+      "logic_total_ms": 421648,
+      "pad": 65527,
+      "pc": 4444,
+      "state_fnv32": 1599493437,
+      "state_fnv32_hex": "5f56553d",
+      "system": 65527,
+      "tick": 1200,
+      "valid": 1129202225,
+      "video_total_ms": 23298
+    }
+  ],
+  "checks": {
+    "exact_checkpoints_published": true,
+    "matches_host_play_v1_digests": true,
+    "native_acceptance": true,
+    "source_unchanged": true
+  },
+  "diagnostic_only": true,
+  "exact_elf_sha256": "099484780c2bbd16fa667dd753e1e4f8d5b13cfd1a077136ae1e12fa75dc4a02",
+  "exact_raw_sha256": "7aa231eae0fa3cd7a42b4048fcf6402d9c5107cea68aa05382c3993c318cbec0",
+  "expected_host_digests": {
+    "600": "f04ead09",
+    "1200": "5f56553d"
+  },
+  "final_state_sha256": "36e3dde34b56a006e580f5a7df51401ace0198b659ba4e09b7dc54be9802473f",
+  "host_events_source": {
+    "path": "/workspace/scratch/14c9b4f74bac/cninja_saturn/evidence/r03/host_compare/base/events.csv",
+    "sha256": "02e29db810ff9669863ec913208764a91fb70ed8ba20b82723ff6a63188b2ae6"
+  },
+  "input_schedule": "host_runner play-v1",
+  "native_report": "native_run/report.json",
+  "passed": true,
+  "performance": {
+    "checkpoint_600_digest_overhead_ms_in_elapsed": 21,
+    "elapsed_ms": 254650,
+    "first_tick": 600,
+    "last_tick": 1200,
+    "logic_ms": 242389,
+    "mean_logic_ms_per_update": 403.9816666666667,
+    "mean_video_ms_per_update": 19.441666666666666,
+    "updates": 600,
+    "updates_per_emulated_second": 2.356175142352248,
+    "video_ms": 11665
+  },
+  "state_digest": "fnv1a32-cpu-board-devices-v2",
+  "timing_note": "Logic/video cumulative deltas exclude diagnostic checksum work. Elapsed delta includes the separately reported tick-600 checkpoint cost. All times use the emulated Saturn clock, never host throughput."
+}

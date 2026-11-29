@@ -1,0 +1,58 @@
+{
+  "scope": "Identical immutable R05 application, feature flags and Linux GCC; only unmodified SDK sources/linker/startup changed. Compilation only; runtime intentionally not run.",
+  "old_raw_bytes": 101404,
+  "new_raw_bytes": 106544,
+  "raw_delta_bytes": 5140,
+  "raw_delta_percent": 5.069,
+  "old_elf_verification": {
+    "architecture": "SH-2 ELF32 big-endian",
+    "entry": 100679680,
+    "raw_bytes": 101404,
+    "raw_matches_elf": true,
+    "segments": [
+      {
+        "address": 100679680,
+        "file_bytes": 101404,
+        "memory_bytes": 512280
+      },
+      {
+        "address": 101203968,
+        "file_bytes": 0,
+        "memory_bytes": 40396
+      }
+    ]
+  },
+  "new_elf_verification": {
+    "architecture": "SH-2 ELF32 big-endian",
+    "entry": 100679680,
+    "raw_bytes": 106544,
+    "raw_matches_elf": true,
+    "segments": [
+      {
+        "address": 100679680,
+        "file_bytes": 106544,
+        "memory_bytes": 519216
+      },
+      {
+        "address": 101203968,
+        "file_bytes": 0,
+        "memory_bytes": 40516
+      }
+    ]
+  },
+  "same_application_inputs": true,
+  "same_compiler": true,
+  "old_sdk_provenance": {
+    "archive_sha256": "341209b0216f2e2247f26946a192cfe295d69a38df99c6639c86ee524eed5383",
+    "archive_verified": true,
+    "effective_inputs_match_archive": true,
+    "expected_archive_sha256": "341209b0216f2e2247f26946a192cfe295d69a38df99c6639c86ee524eed5383"
+  },
+  "new_sdk_independent_binding": "compile_2026_7.json",
+  "old_build_receipt_sha256": "83fb0d26d2319f0111aa10577ba2fbf1657ff526029e71e7d9328ee145c18a57",
+  "old_artifacts_sha256": {
+    "CNINJA_R05.raw": "a0a22235b7d2f07ed2ba84e06ec1960f3b8d20b5bcfbd4b749843861b3d5c1ba",
+    "CNINJA_R05.elf": "2d80844625689b2ac126b69d15f8ae8696349892c2180ecb9bd3b846b7c65fbb",
+    "CNINJA_R05.map": "21dc7e60af35ede4f1f3559af552dc7b5b0343cfa529cbaf161c5fd81d7298f6"
+  }
+}

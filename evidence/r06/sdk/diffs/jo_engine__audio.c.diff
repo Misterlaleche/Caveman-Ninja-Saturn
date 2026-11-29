@@ -1,0 +1,586 @@
+--- 2026.3/jo_engine/audio.c
+
++++ 2026.7/jo_engine/audio.c
+
+@@ -42,6 +42,7 @@
+
+ #include "jo/math.h"
+ #include "internal/sega_saturn.h"
+ #include "internal/fs.h"
++#include "internal/audio.h"
+ 
+ #ifdef JO_COMPILE_WITH_AUDIO_SUPPORT
+ 
+@@ -139,6 +140,11 @@
+
+ static unsigned int                 __jo_audio_resident_start = JO_AUDIO_PCM_AREA_END;
+ /** @brief The samples of the music streamed from the CD (0: not reserved yet, see jo_audio_play_music()) */
+ static unsigned int                 __jo_audio_music_sound_ram = 0;
++#ifdef JO_COMPILE_WITH_VIDEO_SUPPORT
++/** @brief The samples of a movie (0: none, see __jo_audio_reserve_movie()) and the start of the resident sounds before */
++static unsigned int                 __jo_audio_movie_sound_ram = 0;
++static unsigned int                 __jo_audio_movie_resident_start;
++#endif
+ static jo_audio_channel             __jo_audio_channels[JO_SOUND_MAX_CHANNEL];
+ /** @brief The direct level and pan of the slots 0 and 1 (their mixer register also sends the outputs of the DSP: the
+  *  reverberation, see __jo_audio_effect_mix) */
+@@ -258,14 +264,58 @@
+
+ static struct
+ {
+     bool                            paused;
++    bool                            restart;        // Resumed in a repeat: the tracks again from their start at the end
++    bool                            played;         // The rest of the tracks seen playing since the resume
++    unsigned char                   wait;           // Frames before the next look at the drive
+     unsigned int                    fad;
+     int                             from_track;
+     int                             to_track;
+     unsigned char                   play_mode;
+ }                                   __jo_audio_cd;
+ 
++/** @brief Drive status: the drive is in standby (stopped) */
++# define JO_AUDIO_CD_DRIVE_STANDBY          (0x02)
++
++/** @brief Called at each frame by jo_core_run() (see jo_audio_play_music()) */
++extern void                         (*__jo_core_music_update)(void);
++
++/** @brief The end of the rest of the tracks after a resume: they are played again from their start, in a repeat (the
++ *  CD block repeats the range it plays: resumed with a repeat, it repeated from the pause position, the range shorter
++ *  at each pause, at last the 8 seconds of the end); the drive looked at every 15 frames */
++static void                         jo_audio_cd_update(void)
++{
++    int                             status;
++
++    if (!__jo_audio_cd.restart || __jo_audio_cd.paused)
++        return;
++    if (__jo_audio_cd.wait > 0)
++    {
++        --__jo_audio_cd.wait;
++        return;
++    }
++    __jo_audio_cd.wait = 15;
++    status = __jo_cd_get_status(JO_NULL);
++    if (status == JO_CD_DRIVE_PLAY)
++        __jo_audio_cd.played = true;
++    else if (__jo_audio_cd.played && (status == JO_CD_DRIVE_PAUSE || status == JO_AUDIO_CD_DRIVE_STANDBY))
++    {
++        __jo_audio_cd.restart = false;
++        __jo_core_music_update = JO_NULL;
++        __jo_cd_play_tracks(__jo_audio_cd.from_track, __jo_audio_cd.to_track, __jo_audio_cd.play_mode);
++    }
++}
++
++/** @brief No restart pending (a new play, a stop) */
++static void                         jo_audio_cd_no_restart(void)
++{
++    if (__jo_audio_cd.restart && __jo_core_music_update == jo_audio_cd_update)
++        __jo_core_music_update = JO_NULL;
++    __jo_audio_cd.restart = false;
++}
++
+ void			    jo_audio_play_cd_track(const int from_track, const int to_track, const bool repeat_infinitely)
+ {
++    jo_audio_cd_no_restart();
+     __jo_audio_cd.paused = false;
+     __jo_audio_cd.from_track = from_track;
+     __jo_audio_cd.to_track = to_track;
+@@ -275,6 +325,7 @@
+
+ 
+ void		        jo_audio_stop_cd(void)
+ {
++    jo_audio_cd_no_restart();
+     __jo_audio_cd.paused = false;
+     __jo_cd_pause();
+ }
+@@ -292,7 +343,18 @@
+
+     if (!__jo_audio_cd.paused)
+         return ;
+     __jo_audio_cd.paused = false;
+-    // (a repeat starts again at the pause position, not at the start of the tracks)
++    // (the rest of the tracks once, then the tracks from their start in a repeat, see jo_audio_cd_update(); the hook of
++    // jo_core_run() taken by a music streamed from the CD: the repeat from the pause position, as before)
++    if (__jo_audio_cd.play_mode == JO_AUDIO_CD_ENDLESS_REPEAT &&
++        (__jo_core_music_update == JO_NULL || __jo_core_music_update == jo_audio_cd_update))
++    {
++        __jo_cd_play_from_fad(__jo_audio_cd.fad, __jo_audio_cd.from_track, __jo_audio_cd.to_track, JO_AUDIO_CD_NO_REPEAT);
++        __jo_audio_cd.restart = true;
++        __jo_audio_cd.played = false;
++        __jo_audio_cd.wait = 15;
++        __jo_core_music_update = jo_audio_cd_update;
++        return;
++    }
+     __jo_cd_play_from_fad(__jo_audio_cd.fad, __jo_audio_cd.from_track, __jo_audio_cd.to_track, __jo_audio_cd.play_mode);
+ }
+ 
+@@ -753,7 +815,10 @@
+
+     if (sound->resident == 0 && length > __jo_audio_resident_start - JO_AUDIO_PCM_AREA_START)
+     {
+         length = __jo_audio_resident_start - JO_AUDIO_PCM_AREA_START;
+-        // (a stereo sound cut: its right channel was not copied, the left one only)
++        // (a stereo sound cut: its right channel was not copied, its left one played alone; the start of the right one
++        // was played after it)
++        if (stereo)
++            length = JO_MIN(length, JO_DIV_BY_2(sound->data_length));
+         stereo = false;
+     }
+     // Stereo data: left channel samples, then right channel samples
+@@ -871,7 +936,7 @@
+
+     jo_audio_channel_on(channel, sound, true);
+ }
+ 
+-void	            jo_audio_set_channel_sample_rate(const unsigned char channel, const unsigned short sample_rate)
++void	            jo_audio_set_channel_sample_rate(const unsigned char channel, const unsigned int sample_rate)
+ {
+     unsigned short  pitch;
+ 
+@@ -1229,29 +1294,21 @@
+
+     JO_ZERO(sound->resident);
+ }
+ 
+-bool                jo_audio_make_resident(jo_sound *sound)
+-{
+-    unsigned int    size;
+-    unsigned int    start;
+-    register unsigned int i;
+-
+-#ifdef JO_DEBUG
+-    if (sound == JO_NULL)
+-    {
+-        jo_core_error("sound is null");
+-        return (false);
+-    }
+-#endif
+-    if (sound->resident != 0)
+-        return (true);
+-    if (sound->data == JO_NULL || sound->data_length == 0)
+-        return (false);
+-    size = JO_AUDIO_ALIGN(sound->data_length);
+-    // (a room for the copied sounds stays before)
++/** @brief Take an area at the end of the sound RAM, before the resident sounds (a resident sound, the samples of the
++ *  music or of a movie): the copied sounds that were there are forgotten (copied again before when they play) and the
++ *  channels that play them stopped
++ *  @param size Size (bytes)
++ *  @return Offset in the sound RAM (aligned on 32 bytes), 0: no room (a room for the copied sounds stays before)
++ */
++JO_LOW_WORK_RAM_CODE
++static unsigned int                 jo_audio_reserve_sound_ram(const unsigned int size)
++{
++    unsigned int                    start;
++    register unsigned int           i;
++
+     if (__jo_audio_resident_start < JO_AUDIO_PCM_AREA_START + JO_AUDIO_COPIED_ROOM + size)
+-        return (false);
++        return (0);
+     start = (__jo_audio_resident_start - size) & ~0x1F;
+-    // The copied sounds that were there are forgotten (they are copied again before when they play)
+     for (JO_ZERO(i); i < JO_AUDIO_CACHE_ENTRIES; ++i)
+         if (__jo_audio_cache[i].data != JO_NULL && __jo_audio_cache[i].offset + __jo_audio_cache[i].size > start)
+             __jo_audio_cache[i].data = JO_NULL;
+@@ -1259,6 +1316,29 @@
+
+         __jo_audio_alloc_next = JO_AUDIO_PCM_AREA_START;
+     jo_audio_stop_channels_in(start, __jo_audio_resident_start);
+     __jo_audio_resident_start = start;
++    return (start);
++}
++
++JO_LOW_WORK_RAM_CODE
++bool                jo_audio_make_resident(jo_sound *sound)
++{
++    unsigned int    size;
++    unsigned int    start;
++
++#ifdef JO_DEBUG
++    if (sound == JO_NULL)
++    {
++        jo_core_error("sound is null");
++        return (false);
++    }
++#endif
++    if (sound->resident != 0)
++        return (true);
++    if (sound->data == JO_NULL || sound->data_length == 0)
++        return (false);
++    size = JO_AUDIO_ALIGN(sound->data_length);
++    if ((start = jo_audio_reserve_sound_ram(size)) == 0)
++        return (false);
+     jo_dma_copy(sound->data, (void *)(JO_SOUND_RAM + start), size);
+     jo_audio_forget_pcm(sound->data);
+     jo_free(sound->data);
+@@ -1267,10 +1347,69 @@
+
+     return (true);
+ }
+ 
++#ifdef JO_COMPILE_WITH_FS_SUPPORT
++static bool                         jo_audio_music_has_buffer(void);
++#endif
++
+ void                jo_audio_free_resident(void)
+ {
++#ifdef JO_COMPILE_WITH_FS_SUPPORT
++    // (the place of a music stopped too: the next one takes it again at the end of the sound RAM; kept, the music played
++    // after the resident sounds of a level was in the middle of the sound RAM, and the next levels had only the room before)
++    if (!jo_audio_music_has_buffer())
++        JO_ZERO(__jo_audio_music_sound_ram);
++#endif
++    // (the samples of a music that plays and of a movie keep their place)
+     __jo_audio_resident_start = __jo_audio_music_sound_ram != 0 ? __jo_audio_music_sound_ram : JO_AUDIO_PCM_AREA_END;
+-}
++#ifdef JO_COMPILE_WITH_VIDEO_SUPPORT
++    if (__jo_audio_movie_sound_ram != 0 && __jo_audio_movie_sound_ram < __jo_audio_resident_start)
++    {
++        __jo_audio_movie_resident_start = __jo_audio_resident_start;
++        __jo_audio_resident_start = __jo_audio_movie_sound_ram;
++    }
++#endif
++}
++
++#ifdef JO_COMPILE_WITH_VIDEO_SUPPORT
++
++unsigned int        __jo_audio_reserve_movie(const unsigned int size)
++{
++    jo_audio_channel    *c;
++
++    if (__jo_audio_movie_sound_ram == 0)
++    {
++        __jo_audio_movie_resident_start = __jo_audio_resident_start;
++        if ((__jo_audio_movie_sound_ram = jo_audio_reserve_sound_ram(size)) == 0)
++            return (0);
++    }
++    // The slots of the last channel play the movie: the channel stays busy
++    if (jo_audio_channel_status(JO_SOUND_MAX_CHANNEL - 1))
++        jo_audio_channel_off(JO_SOUND_MAX_CHANNEL - 1);
++    c = &__jo_audio_channels[JO_SOUND_MAX_CHANNEL - 1];
++    c->active = true;
++    c->end_vblank = __jo_core_vblank_count + JO_AUDIO_LOOP_VBLANKS;
++    c->offset = __jo_audio_movie_sound_ram;
++    c->size = size;
++    c->stereo = true;
++    c->tone = false;
++    c->loop = true;
++    c->rate = 0;
++    c->sound = JO_NULL;
++    return (__jo_audio_movie_sound_ram);
++}
++
++void                __jo_audio_release_movie(void)
++{
++    if (__jo_audio_movie_sound_ram == 0)
++        return;
++    __jo_audio_channels[JO_SOUND_MAX_CHANNEL - 1].active = false;
++    // (given back if nothing was put before it since)
++    if (__jo_audio_resident_start == __jo_audio_movie_sound_ram)
++        __jo_audio_resident_start = __jo_audio_movie_resident_start;
++    __jo_audio_movie_sound_ram = 0;
++}
++
++#endif
+ 
+ void	            jo_audio_stop_sound(const jo_sound * const sound)
+ {
+@@ -1336,6 +1475,7 @@
+
+     return true;
+ }
+ 
++JO_LOW_WORK_RAM_CODE
+ bool                jo_audio_load_pcm(const char * const filename, const jo_sound_mode mode, jo_sound *sound)
+ {
+     char            *pcm;
+@@ -1380,6 +1520,7 @@
+
+     return (format);
+ }
+ 
++JO_LOW_WORK_RAM_CODE
+ bool                jo_audio_load_wav(const char * const filename, jo_sound *sound)
+ {
+     unsigned char   *file;
+@@ -1476,7 +1617,7 @@
+
+         jo_free(p);
+     }
+     // (4 bytes at once: file is the start of a block of jo_malloc(), aligned on 4 bytes; byte by byte, 1.4 % of the loading
+-    // of the rally demo)
++    // of a 3D game)
+     if (bits == 16)
+     {
+         for (JO_ZERO(k); k + 3 < size; k += 4)
+@@ -1501,7 +1642,7 @@
+
+     sound->mode = channels == 2 ? (bits == 8 ? JoSoundStereo8Bit : JoSoundStereo16Bit) : (bits == 8 ? JoSoundMono8Bit : JoSoundMono16Bit);
+     sound->data = (char *)file;
+     sound->data_length = size;
+-    sound->sample_rate = (unsigned short)rate;
++    sound->sample_rate = rate;
+     sound->volume = JO_MAX_AUDIO_VOLUME;
+     JO_ZERO(sound->pan);
+     JO_ZERO(sound->resident);
+@@ -1584,6 +1725,9 @@
+
+     unsigned int                    underruns;
+     volatile bool                   ended;
+     unsigned char                   volume;
++    bool                            starting;       // Read without stopping the game, then played (jo_audio_music_start())
++    unsigned int                    file_size;
++    const char                      *filename;
+ }                                   __jo_audio_music = { .volume = JO_DEFAULT_AUDIO_VOLUME };
+ 
+ static unsigned int                 __jo_audio_music_sector[JO_AUDIO_MUSIC_SECTOR_SIZE / 4];
+@@ -1996,6 +2140,9 @@
+
+     JO_ZERO(timeout);
+     for (;;)
+     {
++        // (the start of the file read before its header: not played again from the start of its samples yet)
++        if (__jo_audio_music.starting && __jo_audio_music.cursor >= __jo_audio_music.data_end)
++            return;
+         if (__jo_audio_music.cursor >= __jo_audio_music.data_end)
+         {
+             if (!__jo_audio_music.loop)
+@@ -2066,11 +2213,86 @@
+
+     }
+ }
+ 
++/** @brief The music has its buffer: it plays (or is paused) */
++static bool                         jo_audio_music_has_buffer(void)
++{
++    return (__jo_audio_music.buffer != JO_NULL);
++}
++
++static bool                         jo_audio_music_header(const unsigned char * const header, const unsigned int size);
++
++/** @brief The header of the file at the start of the buffer: the place of its samples
++ *  @return false if it can't be played (the music is stopped)
++ */
++static bool                         jo_audio_music_read_header(void)
++{
++    JO_ZERO(__jo_audio_music.data_start);
++    JO_ZERO(__jo_audio_music.data_end);
++    if (!jo_audio_music_header(__jo_audio_music.buffer, JO_MIN(__jo_audio_music.in, JO_AUDIO_MUSIC_SECTOR_SIZE)))
++    {
++#ifdef JO_DEBUG
++        jo_core_error("%s: not a PCM or IMA ADPCM WAV file", __jo_audio_music.filename);
++#endif
++        return (false);
++    }
++    if (__jo_audio_music.data_end > __jo_audio_music.file_size)
++        __jo_audio_music.data_end = __jo_audio_music.file_size -
++                                    (__jo_audio_music.file_size - __jo_audio_music.data_start) % __jo_audio_music.block_align;
++    // (a file cut before its first whole block of samples: nothing to play, its reads were started again at each frame)
++    if (__jo_audio_music.data_end <= __jo_audio_music.data_start)
++    {
++#ifdef JO_DEBUG
++        jo_core_error("%s: no samples", __jo_audio_music.filename);
++#endif
++        return (false);
++    }
++    // (the buffer holds the file from its start: the samples from data_start; what was read after them is dropped)
++    __jo_audio_music.out = __jo_audio_music.data_start;
++    if (__jo_audio_music.cursor > __jo_audio_music.data_end)
++    {
++        __jo_audio_music.in -= __jo_audio_music.cursor - __jo_audio_music.data_end;
++        __jo_audio_music.cursor = __jo_audio_music.data_end;
++    }
++    return (true);
++}
++
++/** @brief The start of the music, a little at each frame (the game goes on while the drive seeks and reads): the header
++ *  of the file, then the buffer half full, then the samples of the start decoded and the music played */
++static void                         jo_audio_music_start(void)
++{
++    jo_audio_music_fill(false);
++    if (__jo_audio_music.data_start == 0)
++    {
++        if (__jo_audio_music.in < JO_AUDIO_MUSIC_SECTOR_SIZE && __jo_audio_music.in < __jo_audio_music.file_size)
++            return;
++        if (!jo_audio_music_read_header())
++        {
++            jo_audio_stop_music();
++            return;
++        }
++    }
++    if (__jo_audio_music.paused ||
++        (__jo_audio_music.in - __jo_audio_music.out < JO_AUDIO_MUSIC_BUFFER_SIZE / 2 &&
++         __jo_audio_music.cursor < __jo_audio_music.data_end))
++        return;
++    __jo_audio_music.starting = false;
++    // (twice the samples played per frame, by 8: the decoding catches up a late start in a few frames)
++    __jo_audio_music.frame_samples = __jo_audio_music.rate / jo_core_get_refresh_rate();
++    __jo_audio_music.quota = (2 * __jo_audio_music.frame_samples + 8) & ~7U;
++    jo_audio_ima_tables();
++    JO_ZERO(__jo_audio_music.played_blocks);
++    jo_audio_music_decode(JO_AUDIO_MUSIC_AHEAD, JO_AUDIO_MUSIC_NO_QUOTA);
++    jo_audio_music_key_on();
++    __jo_audio_music.playing = true;
++}
++
+ /** @brief The reads of the music at each frame */
+ static void                         jo_audio_music_update(void)
+ {
+     if (__jo_audio_music.ended)
+         jo_audio_stop_music();
++    else if (__jo_audio_music.starting)
++        jo_audio_music_start();
+     else if (__jo_audio_music.playing && !__jo_audio_music.end_of_data)
+         jo_audio_music_fill(false);
+ }
+@@ -2131,8 +2353,11 @@
+
+         __jo_audio_music.block_align = __jo_audio_music.channels * (bits >> 3);
+         __jo_audio_music.frame_size = __jo_audio_music.block_align;
+     }
++    // (stereo: groups of 8 bytes, 4 of each channel, after the header of the block: another size, the last group was read
++    // past the block)
+     else if (format == 0x11 && bits == 4 && __jo_audio_music.block_align > 4 * __jo_audio_music.channels &&
+-             __jo_audio_music.block_align <= JO_AUDIO_MUSIC_MAX_BLOCK && (__jo_audio_music.block_align & 3) == 0)
++             __jo_audio_music.block_align <= JO_AUDIO_MUSIC_MAX_BLOCK &&
++             (__jo_audio_music.block_align & (4 * __jo_audio_music.channels - 1)) == 0)
+     {
+         __jo_audio_music.format = JoAudioMusicImaAdpcm;
+         __jo_audio_music.samples_per_block = (__jo_audio_music.block_align - 4 * __jo_audio_music.channels) * 2 / __jo_audio_music.channels + 1;
+@@ -2147,8 +2372,6 @@
+
+ {
+     void                            *handle;
+     int                             file_id;
+-    int                             len;
+-    unsigned int                    size;
+ 
+ #ifdef JO_DEBUG
+     if (filename == JO_NULL)
+@@ -2166,40 +2389,31 @@
+
+         return (false);
+     }
+     __jo_audio_music.fad = __jo_fs_get_fad(handle);
+-    size = (unsigned int)__jo_fs_get_file_size(handle);
+-    JO_ZERO(__jo_audio_music.data_start);
+-    JO_ZERO(__jo_audio_music.data_end);
+-    len = __jo_fs_read_sectors(handle, 1, __jo_audio_music_sector, JO_AUDIO_MUSIC_SECTOR_SIZE);
++    __jo_audio_music.file_size = (unsigned int)__jo_fs_get_file_size(handle);
+     __jo_fs_close(handle);
+-    if (len <= 0 || !jo_audio_music_header((unsigned char *)__jo_audio_music_sector, (unsigned int)len))
++    if (__jo_audio_music.file_size == 0)
+     {
+ #ifdef JO_DEBUG
+-        jo_core_error("%s: not a PCM or IMA ADPCM WAV file", filename);
++        jo_core_error("%s: no samples", filename);
+ #endif
+         return (false);
+     }
+-    if (__jo_audio_music.data_end > size)
+-        __jo_audio_music.data_end = size - (size - __jo_audio_music.data_start) % __jo_audio_music.block_align;
+-    if (__jo_audio_music_sound_ram == 0)
+-    {
+-        if (__jo_audio_resident_start < JO_AUDIO_PCM_AREA_START + JO_AUDIO_COPIED_ROOM + JO_AUDIO_MUSIC_SOUND_RAM_SIZE)
+-            return (false);
+-        __jo_audio_music_sound_ram = (__jo_audio_resident_start - JO_AUDIO_MUSIC_SOUND_RAM_SIZE) & ~0x1F;
+-        for (len = 0; len < JO_AUDIO_CACHE_ENTRIES; ++len)
+-            if (__jo_audio_cache[len].data != JO_NULL && __jo_audio_cache[len].offset + __jo_audio_cache[len].size > __jo_audio_music_sound_ram)
+-                __jo_audio_cache[len].data = JO_NULL;
+-        if (__jo_audio_alloc_next > __jo_audio_music_sound_ram)
+-            __jo_audio_alloc_next = JO_AUDIO_PCM_AREA_START;
+-        jo_audio_stop_channels_in(__jo_audio_music_sound_ram, __jo_audio_resident_start);
+-        __jo_audio_resident_start = __jo_audio_music_sound_ram;
+-    }
++    if (__jo_audio_music_sound_ram == 0 &&
++        (__jo_audio_music_sound_ram = jo_audio_reserve_sound_ram(JO_AUDIO_MUSIC_SOUND_RAM_SIZE)) == 0)
++        return (false);
+     if ((__jo_audio_music.buffer = (unsigned char *)jo_malloc(JO_AUDIO_MUSIC_BUFFER_SIZE)) == JO_NULL)
+         return (false);
++    __jo_audio_music.filename = filename;
+     __jo_audio_music.loop = loop;
+     __jo_audio_music.paused = false;
+     __jo_audio_music.ended = false;
+     __jo_audio_music.end_of_data = false;
+-    __jo_audio_music.cursor = __jo_audio_music.data_start;
++    __jo_audio_music.playing = false;
++    // (the file read from its start: its header first, see jo_audio_music_start())
++    __jo_audio_music.starting = true;
++    JO_ZERO(__jo_audio_music.data_start);
++    __jo_audio_music.data_end = __jo_audio_music.file_size;
++    JO_ZERO(__jo_audio_music.cursor);
+     __jo_audio_music.reading_sector = 0xFFFFFFFF;
+     JO_ZERO(__jo_audio_music.in);
+     JO_ZERO(__jo_audio_music.out);
+@@ -2208,18 +2422,10 @@
+
+     JO_ZERO(__jo_audio_music.underruns);
+     JO_ZERO(__jo_audio_music.staged);
+     JO_ZERO(__jo_audio_music.ima_left);
+-    // (twice the samples played per frame, by 8: the decoding catches up a late start in a few frames)
+-    __jo_audio_music.frame_samples = __jo_audio_music.rate / jo_core_get_refresh_rate();
+-    __jo_audio_music.quota = (2 * __jo_audio_music.frame_samples + 8) & ~7U;
+-    jo_audio_ima_tables();
+-    jo_audio_music_fill(true);
+-    JO_ZERO(__jo_audio_music.played_blocks);
+-    jo_audio_music_decode(JO_AUDIO_MUSIC_AHEAD, JO_AUDIO_MUSIC_NO_QUOTA);
+-    jo_audio_music_key_on();
+-    __jo_audio_music.playing = true;
+     __jo_fs_stream_service = jo_audio_music_service;
+     __jo_core_music_update = jo_audio_music_update;
+     __jo_core_music_vblank = jo_audio_music_vblank;
++    jo_audio_music_fill(false);
+     return (true);
+ }
+ 
+@@ -2230,6 +2436,7 @@
+
+     __jo_fs_stream_service = JO_NULL;
+     if (__jo_audio_music.buffer == JO_NULL)
+         return;
++    __jo_audio_music.starting = false;
+     __jo_audio_music.playing = false;
+     jo_audio_music_key_off();
+     __jo_fs_stream_stop();
+@@ -2239,6 +2446,12 @@
+
+ 
+ void                                jo_audio_pause_music(void)
+ {
++    // (paused before it starts: it waits, its file read)
++    if (__jo_audio_music.starting)
++    {
++        __jo_audio_music.paused = true;
++        return;
++    }
+     if (!__jo_audio_music.playing || __jo_audio_music.paused || __jo_audio_music.ended)
+         return;
+     __jo_audio_music.paused = true;
+@@ -2253,6 +2466,11 @@
+
+     unsigned int                    c;
+     short                           *copy;
+ 
++    if (__jo_audio_music.starting)
++    {
++        __jo_audio_music.paused = false;
++        return;
++    }
+     if (!__jo_audio_music.playing || !__jo_audio_music.paused)
+         return;
+     start = __jo_audio_music.played_blocks * JO_AUDIO_MUSIC_BLOCK_SAMPLES;
+@@ -2286,12 +2504,12 @@
+
+ 
+ bool                                jo_audio_is_music_playing(void)
+ {
+-    return (__jo_audio_music.playing && !__jo_audio_music.ended);
++    return ((__jo_audio_music.playing || __jo_audio_music.starting) && !__jo_audio_music.ended);
+ }
+ 
+ bool                                jo_audio_is_music_paused(void)
+ {
+-    return (__jo_audio_music.playing && __jo_audio_music.paused);
++    return ((__jo_audio_music.playing || __jo_audio_music.starting) && __jo_audio_music.paused);
+ }
+ 
+ void                                jo_audio_set_music_volume(const unsigned char volume)

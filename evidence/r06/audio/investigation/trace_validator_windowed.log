@@ -1,0 +1,3 @@
+ENTER validate_cache analyze ["namespace(run=PosixPath('/tmp/cninja_r06_native_20261129/audio_probe_fixed/native_run'), state_json="] maxRSS 81628
+ENTER validate_cache read_native ['/tmp/cninja_r06_native_20261129/audio_probe_fixed/native_run/native/output.wav'] maxRSS 82524
+ENTER validate_native band ['array:(11376223,)'] maxRSS 130128

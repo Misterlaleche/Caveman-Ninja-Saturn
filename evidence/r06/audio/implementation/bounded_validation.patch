@@ -1,0 +1,142 @@
+--- a/tools/audio/validate_cache.py
++++ b/tools/audio/validate_cache.py
+@@ -23,7 +23,23 @@
+ from probe_cache import schedule,packed,sha,dump,NEW_FX,ROOT
+ from extend_assets import convert,ARCHIVE_HASH
+ from ima import decode_blocks
+-from validate_native import RATE,LIMITS,band,read_native,score_window,silence,locate,bind_run
++from validate_native import RATE,LIMITS,LOWPASS,band,score_window,silence,locate,bind_run
++
++def read_native(path,chunk_frames=4*RATE):
++    """The same symmetric 65-tap FIR, with only a bounded input/FFT workspace."""
++    if chunk_frames<1 or len(LOWPASS)%2!=1:raise ValueError('Invalid FIR chunk configuration')
++    halo=(len(LOWPASS)-1)//2
++    with wave.open(str(path),'rb') as w:
++        if (w.getnchannels(),w.getsampwidth(),w.getframerate())!=(2,2,RATE):
++            raise ValueError('Expected 44.1 kHz stereo PCM16')
++        total=w.getnframes();result=np.empty(total,np.float32)
++        for pos in range(0,total,chunk_frames):
++            count=min(chunk_frames,total-pos);first=max(0,pos-halo);last=min(total,pos+count+halo)
++            w.setpos(first);stereo=np.frombuffer(w.readframes(last-first),'<i2').reshape(-1,2)
++            if len(stereo)!=last-first:raise ValueError('Incomplete native WAV')
++            filtered=band(stereo.mean(axis=1).astype(np.float32))
++            result[pos:pos+count]=filtered[pos-first:pos-first+count]
++    return result
+ 
+ def transport(state,fixture,manifest,assets):
+     rows=state['rows'];sound=state.get('sound') or {};cache=state.get('fx_cache') or {};disc=state.get('disc') or {}
+@@ -118,13 +134,21 @@
+         declared_rate=asset['rate'],effective_scsp_rate=effective,pitch=pitch,source_frames=len(source),
+         payload_frames=len(decoded),complete_native_frames=min(map(len,refs.values())))
+ 
+-def locate_fx(native,reference,lo,hi,earliest=False):
++def locate_fx(native,reference,lo,hi,earliest=False,chunk_samples=4*RATE):
+     n=len(reference);lo=max(0,int(lo));hi=min(len(native)-n,int(hi))
+     if hi<lo:raise ValueError('No complete FX window in recording')
+-    series=native[lo:hi+n].astype(np.float64);target=reference.astype(np.float64);target-=target.mean()
+-    sums=np.r_[0,np.cumsum(series)];squares=np.r_[0,np.cumsum(series*series)]
+-    energy=squares[n:]-squares[:-n]-(sums[n:]-sums[:-n])**2/n
+-    scores=correlate(series,target,mode='valid',method='fft')/np.sqrt(np.maximum(energy,1)*float(target@target))
++    if chunk_samples<1:raise ValueError('Expected a positive correlation chunk size')
++    target=reference.astype(np.float64);target-=target.mean();target_energy=float(target@target)
++    # Keep one scalar score per candidate, so global argmax and SciPy's peak
++    # distance/tie handling remain unchanged. Only the much larger FFT and
++    # cumulative-sum workspaces are windowed, with n-1 input overlap.
++    scores=np.empty(hi-lo+1,np.float64)
++    for pos in range(0,len(scores),chunk_samples):
++        count=min(chunk_samples,len(scores)-pos)
++        series=native[lo+pos:lo+pos+count+n-1].astype(np.float64)
++        sums=np.r_[0,np.cumsum(series)];squares=np.r_[0,np.cumsum(series*series)]
++        energy=squares[n:]-squares[:-n]-(sums[n:]-sums[:-n])**2/n
++        scores[pos:pos+count]=correlate(series,target,mode='valid',method='fft')/np.sqrt(np.maximum(energy,1)*target_energy)
+     index=int(np.argmax(scores))
+     if earliest:
+         peaks,_=find_peaks(scores,height=LIMITS['decoded'],distance=max(1,RATE//10))
+--- a/tools/audio/validate_failure.py
++++ b/tools/audio/validate_failure.py
+@@ -12,8 +12,8 @@
+ 
+ import probe_failure as probe
+ from probe_failure import SCHEDULE,ROOT,sha,dump,packed
+-from validate_cache import master,convert,render,fx_references,locate_fx,score,quiet
+-from validate_native import RATE,LIMITS,read_native,locate,bind_run
++from validate_cache import master,convert,render,fx_references,locate_fx,score,quiet,read_native
++from validate_native import RATE,LIMITS,locate,bind_run
+ from ima import decode_blocks
+ 
+ def transport(state,fixture,manifest,assets):
+--- a/tools/audio/probe_failure.py
++++ b/tools/audio/probe_failure.py
+@@ -17,7 +17,7 @@
+         'payload_bytes allocator_bytes').split()
+ SCHEDULE=[dict(label=label,commands=commands,delay_ms=delay) for label,commands,delay in (
+     ('quiet_begin',[],0),('quiet_end',[],2000),('music_start',[15],0),
+-    ('missing_fx',[0x38,0x22],2500),('fx_expired',[],2200),('music_alive',[],5000),
++    ('missing_fx',[0x38,0x22],2500),('fx_expired',[],2200),('music_alive',[],30000),
+     ('music_stop',[3],0),('stop_quiet',[],800),('all_off',[1],0),('done',[],600))]
+ 
+ def prepare(source,out):
+--- a/tests/test_cache_probe.py
++++ b/tests/test_cache_probe.py
+@@ -6,13 +6,16 @@
+ import sys
+ import tempfile
+ import unittest
++import wave
+ import numpy as np
+ from scipy.signal import resample_poly
++from scipy.signal import correlate,find_peaks
+ 
+ ROOT=Path(__file__).resolve().parents[1]
+ sys.path.insert(0,str(ROOT/'tools/audio'))
+ import probe_cache as probe
+ import validate_cache as validator
++from validate_native import read_native as legacy_read_native
+ 
+ class CacheProbe(unittest.TestCase):
+     @classmethod
+@@ -115,4 +118,44 @@
+         # 22050 * (1024 + 462) / 1024, with no fitted clock correction.
+         self.assertEqual(rate,31998.33984375)
+ 
++    def test_windowed_location_matches_full_search_across_boundaries_and_peaks(self):
++        rng=np.random.default_rng(0x263006)
++        reference=rng.normal(size=173).astype(np.float32)
++        native=rng.normal(scale=.01,size=20000).astype(np.float32)
++        # Nearby peaks exercise SciPy's distance arbitration across chunk edges.
++        for at,gain in ((701,2.),(1301,3.),(4352,4.),(9101,2.)):
++            native[at:at+len(reference)]+=reference*gain
++        def previous(lo,hi,earliest):
++            n=len(reference);lo=max(0,int(lo));hi=min(len(native)-n,int(hi))
++            series=native[lo:hi+n].astype(np.float64);target=reference.astype(np.float64);target-=target.mean()
++            sums=np.r_[0,np.cumsum(series)];squares=np.r_[0,np.cumsum(series*series)]
++            energy=squares[n:]-squares[:-n]-(sums[n:]-sums[:-n])**2/n
++            scores=correlate(series,target,mode='valid',method='fft')/np.sqrt(np.maximum(energy,1)*float(target@target))
++            index=int(np.argmax(scores))
++            if earliest:
++                peaks,_=find_peaks(scores,height=validator.LIMITS['decoded'],distance=validator.RATE//10)
++                if len(peaks):index=int(peaks[0])
++            return lo+index,float(scores[index])
++        for lo,hi in ((0,len(native)),(250,8000),(702,1300),(9101,9101)):
++            for earliest in (False,True):
++                expected=previous(lo,hi,earliest)
++                for chunk in (37,173,601,4352,100000):
++                    actual=validator.locate_fx(native,reference,lo,hi,earliest=earliest,chunk_samples=chunk)
++                    self.assertEqual(actual[0],expected[0],(lo,hi,earliest,chunk))
++                    self.assertAlmostEqual(actual[1],expected[1],places=11)
++
++    def test_windowed_fir_preserves_samples_across_chunk_and_file_edges(self):
++        rng=np.random.default_rng(0x44100)
++        stereo=rng.integers(-32768,32768,size=(105337,2),dtype=np.int16)
++        for at in (0,126,127,128,10006,10007,44100,len(stereo)-1):stereo[at]=(-32768,32767)
++        with tempfile.TemporaryDirectory(prefix='cninja_r06_fir_') as temporary:
++            path=Path(temporary)/'native.wav'
++            with wave.open(str(path),'wb') as writer:
++                writer.setparams((2,2,44100,0,'NONE','not compressed'));writer.writeframes(stereo.astype('<i2').tobytes())
++            expected=legacy_read_native(path)
++            for chunk in (127,10007,44100):
++                actual=validator.read_native(path,chunk_frames=chunk)
++                self.assertEqual(actual.shape,expected.shape)
++                np.testing.assert_allclose(actual,expected,rtol=0,atol=.02)
++
+ if __name__=='__main__':unittest.main()

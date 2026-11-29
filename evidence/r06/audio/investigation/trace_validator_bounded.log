@@ -1,0 +1,469 @@
+ENTER validate_cache analyze ["namespace(run=PosixPath('/tmp/cninja_r06_native_20261129/audio_probe_fixed/native_run'), state_json="] maxRSS 81672
+ENTER validate_cache read_native ['/tmp/cninja_r06_native_20261129/audio_probe_fixed/native_run/native/output.wav'] maxRSS 82440
+ENTER validate_cache band ['array:(176432,)'] maxRSS 85128
+LEAVE validate_cache band maxRSS 87440
+ENTER validate_cache band ['array:(176464,)'] maxRSS 89264
+LEAVE validate_cache band maxRSS 90620
+ENTER validate_cache band ['array:(176464,)'] maxRSS 90620
+LEAVE validate_cache band maxRSS 90620
+ENTER validate_cache band ['array:(176464,)'] maxRSS 90620
+LEAVE validate_cache band maxRSS 90620
+ENTER validate_cache band ['array:(176464,)'] maxRSS 90620
+LEAVE validate_cache band maxRSS 92572
+ENTER validate_cache band ['array:(176464,)'] maxRSS 92572
+LEAVE validate_cache band maxRSS 92572
+ENTER validate_cache band ['array:(176464,)'] maxRSS 92572
+LEAVE validate_cache band maxRSS 92572
+ENTER validate_cache band ['array:(176464,)'] maxRSS 92572
+LEAVE validate_cache band maxRSS 94620
+ENTER validate_cache band ['array:(176464,)'] maxRSS 94620
+LEAVE validate_cache band maxRSS 94620
+ENTER validate_cache band ['array:(176464,)'] maxRSS 94620
+LEAVE validate_cache band maxRSS 94620
+ENTER validate_cache band ['array:(176464,)'] maxRSS 94620
+LEAVE validate_cache band maxRSS 96668
+ENTER validate_cache band ['array:(176464,)'] maxRSS 96668
+LEAVE validate_cache band maxRSS 96668
+ENTER validate_cache band ['array:(176464,)'] maxRSS 96668
+LEAVE validate_cache band maxRSS 96668
+ENTER validate_cache band ['array:(176464,)'] maxRSS 96668
+LEAVE validate_cache band maxRSS 98716
+ENTER validate_cache band ['array:(176464,)'] maxRSS 98716
+LEAVE validate_cache band maxRSS 98716
+ENTER validate_cache band ['array:(176464,)'] maxRSS 98716
+LEAVE validate_cache band maxRSS 98716
+ENTER validate_cache band ['array:(176464,)'] maxRSS 98716
+LEAVE validate_cache band maxRSS 100764
+ENTER validate_cache band ['array:(176464,)'] maxRSS 100764
+LEAVE validate_cache band maxRSS 100764
+ENTER validate_cache band ['array:(176464,)'] maxRSS 100764
+LEAVE validate_cache band maxRSS 100764
+ENTER validate_cache band ['array:(176464,)'] maxRSS 100764
+LEAVE validate_cache band maxRSS 102812
+ENTER validate_cache band ['array:(176464,)'] maxRSS 102812
+LEAVE validate_cache band maxRSS 102812
+ENTER validate_cache band ['array:(176464,)'] maxRSS 102812
+LEAVE validate_cache band maxRSS 102812
+ENTER validate_cache band ['array:(176464,)'] maxRSS 102812
+LEAVE validate_cache band maxRSS 104860
+ENTER validate_cache band ['array:(176464,)'] maxRSS 104860
+LEAVE validate_cache band maxRSS 104860
+ENTER validate_cache band ['array:(176464,)'] maxRSS 104860
+LEAVE validate_cache band maxRSS 104860
+ENTER validate_cache band ['array:(176464,)'] maxRSS 104860
+LEAVE validate_cache band maxRSS 106908
+ENTER validate_cache band ['array:(176464,)'] maxRSS 106908
+LEAVE validate_cache band maxRSS 106908
+ENTER validate_cache band ['array:(176464,)'] maxRSS 106908
+LEAVE validate_cache band maxRSS 106908
+ENTER validate_cache band ['array:(176464,)'] maxRSS 106908
+LEAVE validate_cache band maxRSS 108956
+ENTER validate_cache band ['array:(176464,)'] maxRSS 108956
+LEAVE validate_cache band maxRSS 108956
+ENTER validate_cache band ['array:(176464,)'] maxRSS 108956
+LEAVE validate_cache band maxRSS 108956
+ENTER validate_cache band ['array:(176464,)'] maxRSS 108956
+LEAVE validate_cache band maxRSS 111004
+ENTER validate_cache band ['array:(176464,)'] maxRSS 111004
+LEAVE validate_cache band maxRSS 111004
+ENTER validate_cache band ['array:(176464,)'] maxRSS 111004
+LEAVE validate_cache band maxRSS 111004
+ENTER validate_cache band ['array:(176464,)'] maxRSS 111004
+LEAVE validate_cache band maxRSS 113052
+ENTER validate_cache band ['array:(176464,)'] maxRSS 113052
+LEAVE validate_cache band maxRSS 113052
+ENTER validate_cache band ['array:(176464,)'] maxRSS 113052
+LEAVE validate_cache band maxRSS 113052
+ENTER validate_cache band ['array:(176464,)'] maxRSS 113052
+LEAVE validate_cache band maxRSS 115100
+ENTER validate_cache band ['array:(176464,)'] maxRSS 115100
+LEAVE validate_cache band maxRSS 115100
+ENTER validate_cache band ['array:(176464,)'] maxRSS 115100
+LEAVE validate_cache band maxRSS 115100
+ENTER validate_cache band ['array:(176464,)'] maxRSS 115100
+LEAVE validate_cache band maxRSS 117148
+ENTER validate_cache band ['array:(176464,)'] maxRSS 117148
+LEAVE validate_cache band maxRSS 117148
+ENTER validate_cache band ['array:(176464,)'] maxRSS 117148
+LEAVE validate_cache band maxRSS 117148
+ENTER validate_cache band ['array:(176464,)'] maxRSS 117148
+LEAVE validate_cache band maxRSS 119196
+ENTER validate_cache band ['array:(176464,)'] maxRSS 119196
+LEAVE validate_cache band maxRSS 119196
+ENTER validate_cache band ['array:(176464,)'] maxRSS 119196
+LEAVE validate_cache band maxRSS 119196
+ENTER validate_cache band ['array:(176464,)'] maxRSS 119196
+LEAVE validate_cache band maxRSS 121244
+ENTER validate_cache band ['array:(176464,)'] maxRSS 121244
+LEAVE validate_cache band maxRSS 121244
+ENTER validate_cache band ['array:(176464,)'] maxRSS 121244
+LEAVE validate_cache band maxRSS 121244
+ENTER validate_cache band ['array:(176464,)'] maxRSS 121244
+LEAVE validate_cache band maxRSS 123292
+ENTER validate_cache band ['array:(176464,)'] maxRSS 123292
+LEAVE validate_cache band maxRSS 123292
+ENTER validate_cache band ['array:(176464,)'] maxRSS 123292
+LEAVE validate_cache band maxRSS 123292
+ENTER validate_cache band ['array:(176464,)'] maxRSS 123292
+LEAVE validate_cache band maxRSS 125340
+ENTER validate_cache band ['array:(176464,)'] maxRSS 125340
+LEAVE validate_cache band maxRSS 125340
+ENTER validate_cache band ['array:(176464,)'] maxRSS 125340
+LEAVE validate_cache band maxRSS 125340
+ENTER validate_cache band ['array:(176464,)'] maxRSS 125340
+LEAVE validate_cache band maxRSS 127388
+ENTER validate_cache band ['array:(176464,)'] maxRSS 127388
+LEAVE validate_cache band maxRSS 127388
+ENTER validate_cache band ['array:(176464,)'] maxRSS 127388
+LEAVE validate_cache band maxRSS 127388
+ENTER validate_cache band ['array:(176464,)'] maxRSS 127388
+LEAVE validate_cache band maxRSS 129436
+ENTER validate_cache band ['array:(176464,)'] maxRSS 129436
+LEAVE validate_cache band maxRSS 129436
+ENTER validate_cache band ['array:(176464,)'] maxRSS 129436
+LEAVE validate_cache band maxRSS 129436
+ENTER validate_cache band ['array:(176464,)'] maxRSS 129436
+LEAVE validate_cache band maxRSS 131484
+ENTER validate_cache band ['array:(176464,)'] maxRSS 131484
+LEAVE validate_cache band maxRSS 131484
+ENTER validate_cache band ['array:(176464,)'] maxRSS 131484
+LEAVE validate_cache band maxRSS 131484
+ENTER validate_cache band ['array:(86655,)'] maxRSS 131484
+LEAVE validate_cache band maxRSS 131484
+LEAVE validate_cache read_native maxRSS 131484
+ENTER validate_cache fx_references ["{'command': 30, 'hex': '1E', 'pointer': 45231, 'voice_mask': 4096, 'label': '', 'priority_pointer': ", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 131484
+ENTER validate_cache master ["{'command': 30, 'hex': '1E', 'pointer': 45231, 'voice_mask': 4096, 'label': '', 'priority_pointer': "] maxRSS 131484
+LEAVE validate_cache master maxRSS 131484
+ENTER validate_cache render ['array:(8265,)', '22050.0'] maxRSS 131484
+ENTER validate_cache band ['array:(16530,)'] maxRSS 131484
+LEAVE validate_cache band maxRSS 131484
+LEAVE validate_cache render maxRSS 131484
+ENTER validate_cache render ['array:(16529,)', '44100.0'] maxRSS 131484
+ENTER validate_cache band ['array:(16529,)'] maxRSS 131484
+LEAVE validate_cache band maxRSS 131484
+LEAVE validate_cache render maxRSS 131484
+LEAVE validate_cache fx_references maxRSS 131484
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(16530,)'] maxRSS 131484
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 23, 'hex': '17', 'pointer': 43901, 'voice_mask': 8192, 'label': 'F_fuku', 'priority_poin", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 23, 'hex': '17', 'pointer': 43901, 'voice_mask': 8192, 'label': 'F_fuku', 'priority_poin"] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(13733,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(13733,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(13733,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(13733,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(13733,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 33, 'hex': '21', 'pointer': 45258, 'voice_mask': 4096, 'label': '', 'priority_pointer': ", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 33, 'hex': '21', 'pointer': 45258, 'voice_mask': 4096, 'label': '', 'priority_pointer': "] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(14309,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(14309,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(14309,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(14309,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(14309,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 34, 'hex': '22', 'pointer': 45267, 'voice_mask': 4096, 'label': '', 'priority_pointer': ", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 34, 'hex': '22', 'pointer': 45267, 'voice_mask': 4096, 'label': '', 'priority_pointer': "] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(46873,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(46873,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(46873,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(46873,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(46873,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 35, 'hex': '23', 'pointer': 45276, 'voice_mask': 4096, 'label': '', 'priority_pointer': ", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 35, 'hex': '23', 'pointer': 45276, 'voice_mask': 4096, 'label': '', 'priority_pointer': "] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(36726,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(36726,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(36726,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(36726,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(36726,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 39, 'hex': '27', 'pointer': 43848, 'voice_mask': 8192, 'label': 'korogaru', 'priority_po", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 39, 'hex': '27', 'pointer': 43848, 'voice_mask': 8192, 'label': 'korogaru', 'priority_po"] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(20298,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(20298,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(20298,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(20298,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(20298,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 42, 'hex': '2A', 'pointer': 45420, 'voice_mask': 4096, 'label': '', 'priority_pointer': ", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 42, 'hex': '2A', 'pointer': 45420, 'voice_mask': 4096, 'label': '', 'priority_pointer': "] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(24670,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(24670,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(24670,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(24670,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(24670,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 46, 'hex': '2E', 'pointer': 45321, 'voice_mask': 4096, 'label': '', 'priority_pointer': ", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 46, 'hex': '2E', 'pointer': 45321, 'voice_mask': 4096, 'label': '', 'priority_pointer': "] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(26052,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(26052,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(26052,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(26052,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(26052,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 52, 'hex': '34', 'pointer': 45375, 'voice_mask': 4096, 'label': '', 'priority_pointer': ", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 52, 'hex': '34', 'pointer': 45375, 'voice_mask': 4096, 'label': '', 'priority_pointer': "] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(17269,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(17269,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(17269,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(17269,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(17269,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 54, 'hex': '36', 'pointer': 45393, 'voice_mask': 4096, 'label': '', 'priority_pointer': ", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 54, 'hex': '36', 'pointer': 45393, 'voice_mask': 4096, 'label': '', 'priority_pointer': "] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(51314,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(51314,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(51314,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(51314,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(51314,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 55, 'hex': '37', 'pointer': 45402, 'voice_mask': 4096, 'label': '', 'priority_pointer': ", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 55, 'hex': '37', 'pointer': 45402, 'voice_mask': 4096, 'label': '', 'priority_pointer': "] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(27630,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(27630,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(27630,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(27630,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(27630,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 56, 'hex': '38', 'pointer': 45411, 'voice_mask': 4096, 'label': '', 'priority_pointer': ", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 56, 'hex': '38', 'pointer': 45411, 'voice_mask': 4096, 'label': '', 'priority_pointer': "] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(52272,)', '31998.33984375'] maxRSS 241860
+ENTER validate_cache band ['array:(72042,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(72037,)', '44097.71209716797'] maxRSS 241860
+ENTER validate_cache band ['array:(72041,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(72042,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 58, 'hex': '3A', 'pointer': 45429, 'voice_mask': 4096, 'label': '', 'priority_pointer': ", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 58, 'hex': '3A', 'pointer': 45429, 'voice_mask': 4096, 'label': '', 'priority_pointer': "] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(42710,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(42710,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(42710,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(42710,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(42710,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 59, 'hex': '3B', 'pointer': 45438, 'voice_mask': 4096, 'label': '', 'priority_pointer': ", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 59, 'hex': '3B', 'pointer': 45438, 'voice_mask': 4096, 'label': '', 'priority_pointer': "] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(37159,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(37159,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(37159,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(37159,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(37159,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 62, 'hex': '3E', 'pointer': 45465, 'voice_mask': 4096, 'label': '', 'priority_pointer': ", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 62, 'hex': '3E', 'pointer': 45465, 'voice_mask': 4096, 'label': '', 'priority_pointer': "] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(13516,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(13516,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(13516,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(13516,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(13516,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 63, 'hex': '3F', 'pointer': 44108, 'voice_mask': 16384, 'label': 't_nige2', 'priority_po", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 63, 'hex': '3F', 'pointer': 44108, 'voice_mask': 16384, 'label': 't_nige2', 'priority_po"] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(35119,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(35119,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(35119,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(35119,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(35119,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 70, 'hex': '46', 'pointer': 45510, 'voice_mask': 4096, 'label': '', 'priority_pointer': ", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 70, 'hex': '46', 'pointer': 45510, 'voice_mask': 4096, 'label': '', 'priority_pointer': "] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(29111,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(29111,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(29111,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(29111,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(29111,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 74, 'hex': '4A', 'pointer': 44280, 'voice_mask': 16384, 'label': 'kiss', 'priority_point", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 74, 'hex': '4A', 'pointer': 44280, 'voice_mask': 16384, 'label': 'kiss', 'priority_point"] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(39345,)', '22050.0'] maxRSS 241860
+ENTER validate_cache band ['array:(78690,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(78690,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(78690,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(78690,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 76, 'hex': '4C', 'pointer': 44423, 'voice_mask': 8192, 'label': 'j-copter', 'priority_po", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 76, 'hex': '4C', 'pointer': 44423, 'voice_mask': 8192, 'label': 'j-copter', 'priority_po"] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(27747,)', '22050.0'] maxRSS 241860
+ENTER validate_cache band ['array:(55494,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(55494,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(55494,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(55494,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 78, 'hex': '4E', 'pointer': 44452, 'voice_mask': 8192, 'label': 'Jr._pyu', 'priority_poi", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 78, 'hex': '4E', 'pointer': 44452, 'voice_mask': 8192, 'label': 'Jr._pyu', 'priority_poi"] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(2706,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(2706,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(2706,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(2706,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(2706,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 81, 'hex': '51', 'pointer': 44474, 'voice_mask': 8192, 'label': 'hajiki', 'priority_poin", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 81, 'hex': '51', 'pointer': 44474, 'voice_mask': 8192, 'label': 'hajiki', 'priority_poin"] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(16661,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(16661,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(16661,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(16661,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(16661,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 86, 'hex': '56', 'pointer': 44857, 'voice_mask': 16384, 'label': 'ice_b', 'priority_poin", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 86, 'hex': '56', 'pointer': 44857, 'voice_mask': 16384, 'label': 'ice_b', 'priority_poin"] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(23758,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(23758,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(23758,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(23758,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(23758,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache fx_references ["{'command': 88, 'hex': '58', 'pointer': 43788, 'voice_mask': 8192, 'label': 't_wing1', 'priority_poi", '/workspace/scratch/14c9b4f74bac/cninja_r05/data/audio'] maxRSS 241860
+ENTER validate_cache master ["{'command': 88, 'hex': '58', 'pointer': 43788, 'voice_mask': 8192, 'label': 't_wing1', 'priority_poi"] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(27446,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(27446,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+ENTER validate_cache render ['array:(27446,)', '44100.0'] maxRSS 241860
+ENTER validate_cache band ['array:(27446,)'] maxRSS 241860
+LEAVE validate_cache band maxRSS 241860
+LEAVE validate_cache render maxRSS 241860
+LEAVE validate_cache fx_references maxRSS 241860
+ENTER validate_cache locate_fx ['array:(11376223,)', 'array:(27446,)'] maxRSS 241860
+LEAVE validate_cache locate_fx maxRSS 241860
+ENTER validate_cache master ["{'command': 15, 'hex': '0F', 'pointer': 34030, 'voice_mask': 1023, 'label': 'branch.bgm', 'priority_"] maxRSS 241860
+LEAVE validate_cache master maxRSS 241860
+ENTER validate_cache render ['array:(1416809,)', '22050'] maxRSS 241860
+ENTER validate_cache band ['array:(2833618,)'] maxRSS 243996
+LEAVE validate_cache band maxRSS 248808
+LEAVE validate_cache render maxRSS 248808
+ENTER validate_cache render ['array:(1416809,)', '22050'] maxRSS 248808
+ENTER validate_cache band ['array:(2833618,)'] maxRSS 255016
+LEAVE validate_cache band maxRSS 259948
+LEAVE validate_cache render maxRSS 259948
+ENTER validate_cache locate ['array:(11376223,)', 'array:(2833618,)'] maxRSS 259948
+LEAVE validate_cache locate maxRSS 259948
+{"passed": true, "failed_transport": [], "failed_silence": [], "failed_effects": [], "music_passed": true}
+LEAVE validate_cache analyze maxRSS 259948

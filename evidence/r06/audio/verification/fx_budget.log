@@ -1,0 +1,11 @@
+test_actual_catalogue_has_a_bound_for_every_arrival (test_fx_budget.FxBudget.test_actual_catalogue_has_a_bound_for_every_arrival) ... ok
+test_incremental_builder_reproduces_all_payloads_and_metadata (test_fx_budget.FxBudget.test_incremental_builder_reproduces_all_payloads_and_metadata) ... ok
+test_live_total_alone_cannot_prove_fragmented_placement (test_fx_budget.FxBudget.test_live_total_alone_cannot_prove_fragmented_placement) ... ok
+test_overlapping_masks_never_count_as_other_active_intervals (test_fx_budget.FxBudget.test_overlapping_masks_never_count_as_other_active_intervals) ... ok
+test_sample_counter_and_unrepresentable_mask_rejected (test_fx_budget.FxBudget.test_sample_counter_and_unrepresentable_mask_rejected) ... ok
+test_untrusted_capture_input_cannot_partially_replace_output (test_fx_budget.FxBudget.test_untrusted_capture_input_cannot_partially_replace_output) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.746s
+
+OK

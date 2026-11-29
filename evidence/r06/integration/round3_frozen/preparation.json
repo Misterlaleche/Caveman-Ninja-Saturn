@@ -1,0 +1,20 @@
+{
+  "scope": "Native frozen renderer diagnostic only; no CPU steps or audio",
+  "snapshot": "evidence/r06/phases/oracle_round3_native/r05_generic_tick40000_board.json",
+  "expected_snapshot_sha256": "1d751ed84967cdb673e1d2bac4600d17ba1cf259bf05715135cbe4947a6596e9",
+  "expected_selector": 16,
+  "expected_round": 3,
+  "snapshot_tick": 40000,
+  "viewport_xyxy_exclusive": [
+    11,
+    0,
+    331,
+    240
+  ],
+  "viewport_dimensions": [
+    320,
+    240
+  ],
+  "source_is_independent_r05_generic": true,
+  "natural_progression_proof": "evidence/r06/phases/oracle_round3_native/verified.json"
+}

@@ -1,0 +1,427 @@
+{
+  "format_version": 1,
+  "scope": "Task 2 owned source/tools/tests and complete current audio payloads; excludes other agents edits",
+  "git_head": "031ddb488b03074e54d605021ba081696216123e",
+  "files": {
+    "src/sound.c": {
+      "bytes": 17677,
+      "sha256": "8be09e38ed1dc7ac5e6c18c39c87e30a516f8c667136bd62261e6496411b0ccc"
+    },
+    "src/sound.h": {
+      "bytes": 3424,
+      "sha256": "4da894c8e7b5a43f8407b3287cc1dc7d658d86f7504b4087199d344887864a69"
+    },
+    "data/audio/catalog.inc": {
+      "bytes": 4350,
+      "sha256": "0fa47eb0086c84076e113aff0285338ba8b8693559ba55fa544c1a212e716bfe"
+    },
+    "data/audio/manifest.json": {
+      "bytes": 108893,
+      "sha256": "906052f1e264691ea437c01aca54234a48231905789add0ffa84e9f7f4ea6ed9"
+    },
+    "tools/audio/extend_assets.py": {
+      "bytes": 9527,
+      "sha256": "f706b706514c5154adb9501a99ee23adfbd2c1dc85929984fa3e8e85fbafec14"
+    },
+    "tools/audio/fx_budget.py": {
+      "bytes": 2598,
+      "sha256": "37a0825fc5b2d3c448897d4d109d7b3305478813773027480b0aed13b6df247d"
+    },
+    "tools/audio/probe_cache.py": {
+      "bytes": 7644,
+      "sha256": "6c9a23847b0f77f80b3879ee488f9cb4bc264767269674f34ca6729d04860c58"
+    },
+    "tools/audio/probe_cache_fixture.inc": {
+      "bytes": 2656,
+      "sha256": "cfb16e7f8885274454f9b085c5d6efd9a7aee94cfeecce61f41499f7d46fbc88"
+    },
+    "tools/audio/validate_cache.py": {
+      "bytes": 16215,
+      "sha256": "92aac6ef9b164521015eef8a011f89b3cb94a473a04f1747fb4fde0f1cc6e8b0"
+    },
+    "tools/audio/probe_failure.py": {
+      "bytes": 6494,
+      "sha256": "b4b9c34c2a7fddd9aeb60abbe90630e9ada9fa26d1fbab308fc6c431ab2c83ac"
+    },
+    "tools/audio/probe_failure_fixture.inc": {
+      "bytes": 2904,
+      "sha256": "1d928a3c2b0d351a0e313a600998e2c27c1a434a4e3a5bfb681949d4f6dba058"
+    },
+    "tools/audio/validate_failure.py": {
+      "bytes": 9618,
+      "sha256": "0ffed0dcd396576a342ae2ca37705b7d4cb902e36b5956435c70507a3fed89e5"
+    },
+    "tools/audio/verify.py": {
+      "bytes": 7008,
+      "sha256": "365a0c298772d15c46da653088e7bdc1d0dfe0e68c91aba29c4284d82fd1ef85"
+    },
+    "tools/audio/spectral_budget.py": {
+      "bytes": 3124,
+      "sha256": "7949fc34853e0bd7fb47a49d453c0ef78378e66fe602087cc68d5c0fa476171d"
+    },
+    "tests/audio_stub/jo/jo.h": {
+      "bytes": 1388,
+      "sha256": "ea65f85006538bbf99eb39d3d1d1229bf68430fcfca449c2c07f46ffabcdcac9"
+    },
+    "tests/test_sound.c": {
+      "bytes": 7491,
+      "sha256": "4924385c810b926161a6ffe06a4efb73e916aa73918ed5dccf3d70c8bfbda7e5"
+    },
+    "tests/test_sound_native.c": {
+      "bytes": 13280,
+      "sha256": "109d2b7aa76eb071ee13155b23df305faea0a856a601f437619b749e627fc2b8"
+    },
+    "tests/test_audio_assets.py": {
+      "bytes": 5374,
+      "sha256": "80f2f5618a5b4ce437a2aec62a8465ebd7cb86dcc666d709f8a26dd0e068cb4e"
+    },
+    "tests/test_fx_budget.py": {
+      "bytes": 2860,
+      "sha256": "82ea0ae4b40b93c6473802cead9d5fc8cfaaf75658394dc206c26034a8727423"
+    },
+    "tests/test_cache_probe.py": {
+      "bytes": 7412,
+      "sha256": "d8e102dccf3f9915bce4435b0dc878c802505592a1c31caddc921726c734cc72"
+    },
+    "tests/test_failure_probe.py": {
+      "bytes": 4948,
+      "sha256": "b0e7473170f0d4babe25e62e86af36155f800a64ca9ba356bf6ac5605ad15798"
+    }
+  },
+  "payloads": {
+    "M04.WAV": {
+      "bytes": 942708,
+      "sha256": "d63088763f64d792baa5b85446b52cc7582371df95b3c57248e4d2d3025ec4ed",
+      "kind": "music",
+      "new": false
+    },
+    "M05.WAV": {
+      "bytes": 1570980,
+      "sha256": "9092b1af2df81d0caf8c0b0679b096e89c6085c7b48ac933fc5ab13d5cb25f5b",
+      "kind": "music",
+      "new": false
+    },
+    "M06.WAV": {
+      "bytes": 1606060,
+      "sha256": "b0322e8b2bcf21f165973b43ee89e2139122bf7ffb0ca48423c68fde008f10fb",
+      "kind": "music",
+      "new": false
+    },
+    "M07.WAV": {
+      "bytes": 1606060,
+      "sha256": "72475a6d369112e549f564090b9d63bed85ead767810c32d8e7f3f5b8e56a1ae",
+      "kind": "music",
+      "new": false
+    },
+    "M09.WAV": {
+      "bytes": 1606060,
+      "sha256": "c153dd609a8fff9d0e92ff04bb491c3f8c7a6697ce25cfb8bdf1b1ba5a250fc4",
+      "kind": "music",
+      "new": false
+    },
+    "M0A.WAV": {
+      "bytes": 74060,
+      "sha256": "38204de79f8a0d842477195c38ac0183dfb466bdb19aebae02be02e69c64b07e",
+      "kind": "music",
+      "new": false
+    },
+    "M0B.WAV": {
+      "bytes": 68100,
+      "sha256": "424a740504b394d254adcb9bccac91a374b6563880bd3ca48249ad246d4f5175",
+      "kind": "music",
+      "new": false
+    },
+    "M0C.WAV": {
+      "bytes": 1606060,
+      "sha256": "eec19295415dbcf16d98b725b2b52d45d128b7658ea3705abbe308255f9c8a78",
+      "kind": "music",
+      "new": false
+    },
+    "M0D.WAV": {
+      "bytes": 1606060,
+      "sha256": "2e8c322199485eb833f0aa409c0a2bd557e8fe4a98fa1fde08c74098b2e447a5",
+      "kind": "music",
+      "new": false
+    },
+    "M0E.WAV": {
+      "bytes": 1606060,
+      "sha256": "58e7a6fc98bf5bb2e3f4d836af92c3cfbc92a34a19efd9b252791b590b70848b",
+      "kind": "music",
+      "new": false
+    },
+    "M0F.WAV": {
+      "bytes": 712304,
+      "sha256": "aacf72c002319a6a59158b66ef9f81a3b8f4e30ddaf6de3a12c9b90a2dc5f8a3",
+      "kind": "music",
+      "new": false
+    },
+    "M10.WAV": {
+      "bytes": 1606060,
+      "sha256": "5751d902983acd50ea69e04aa14977cd8dcacba7b611495d41ee5fdd1716dd53",
+      "kind": "music",
+      "new": false
+    },
+    "F12.PCM": {
+      "bytes": 26954,
+      "sha256": "ca19d9ba885ed66489178d67240b9e65e67f6c2422f76539d967f2c055e6ac5e",
+      "kind": "fx",
+      "new": false
+    },
+    "F13.PCM": {
+      "bytes": 9884,
+      "sha256": "49d6cc2055637ed6032423b7e41fbeaecc93036a67ab9c58c1db42061a42896f",
+      "kind": "fx",
+      "new": false
+    },
+    "F14.PCM": {
+      "bytes": 10060,
+      "sha256": "7f76b200651f51ee855b09815c123deaa9f3ad4cfeb59ac4fd3cf225f9f4d5bb",
+      "kind": "fx",
+      "new": false
+    },
+    "F17.PCM": {
+      "bytes": 27466,
+      "sha256": "cd00d3fc0c4c9b9e36750f7a1789517096d86a5b27550b75423fed689a070aaa",
+      "kind": "fx",
+      "new": true
+    },
+    "F18.PCM": {
+      "bytes": 3724,
+      "sha256": "a2bfb1ac92fbd364b973e2d5955f69bed952f5272d1fb9cfcf8ea53193075d03",
+      "kind": "fx",
+      "new": false
+    },
+    "F19.PCM": {
+      "bytes": 49239,
+      "sha256": "3f33046e94134db5dbfdcc02e4b2ab64e97817139421c217025b690533569fe9",
+      "kind": "fx",
+      "new": false
+    },
+    "F1A.PCM": {
+      "bytes": 37716,
+      "sha256": "30d7421cdf81c9633209b308b69b34687e24ae6bf4576296f8ec0505061526de",
+      "kind": "fx",
+      "new": false
+    },
+    "F1B.PCM": {
+      "bytes": 8930,
+      "sha256": "c4d7256325d749435611727f25ca182474796047972d2a9dde733d4808bb54af",
+      "kind": "fx",
+      "new": false
+    },
+    "F1C.PCM": {
+      "bytes": 20292,
+      "sha256": "80d8190912d5e2360199d433d48ff1fffc502c4ea46e692e2fcf3ed2c6df649b",
+      "kind": "fx",
+      "new": false
+    },
+    "F1D.PCM": {
+      "bytes": 19914,
+      "sha256": "0b333b029697976e7482e353f227da7f801b1b84000e1ee27793600e403c1dda",
+      "kind": "fx",
+      "new": false
+    },
+    "F1E.PCM": {
+      "bytes": 16530,
+      "sha256": "7677ed207a0a23f79c6accebe28dec95e13fca03516a6a6641047e66d967dd0a",
+      "kind": "fx",
+      "new": false
+    },
+    "F20.PCM": {
+      "bytes": 20178,
+      "sha256": "f6333bb1cdc2376dc00ad5e391f5a28a3d6eb36d44e7cae3328f6b3137ee780e",
+      "kind": "fx",
+      "new": false
+    },
+    "F21.PCM": {
+      "bytes": 28618,
+      "sha256": "34f6345b855a60fd7a806849a5819ecadbfd2eb8e2f7e98bddd2d70eb0309cac",
+      "kind": "fx",
+      "new": true
+    },
+    "F22.PCM": {
+      "bytes": 93746,
+      "sha256": "b2477cb9e02856b710096e8ff2c086d6087cd63d9c8a3fc824e32d1bac899dd5",
+      "kind": "fx",
+      "new": true
+    },
+    "F23.PCM": {
+      "bytes": 73452,
+      "sha256": "ec711b203c644ab590dd100f8d8d823e4801048bf8071d96e2f18db40f24db34",
+      "kind": "fx",
+      "new": true
+    },
+    "F24.PCM": {
+      "bytes": 4000,
+      "sha256": "866390bd1558d115fad500098b6a0b680eeb6107721213a6190eea883e706061",
+      "kind": "fx",
+      "new": false
+    },
+    "F27.PCM": {
+      "bytes": 40596,
+      "sha256": "ed0c5c37ea2b0644ba86ee9d1c32ca9e348a7935a1fd67d7ec6c9b5456348666",
+      "kind": "fx",
+      "new": true
+    },
+    "F2A.PCM": {
+      "bytes": 49340,
+      "sha256": "30b5b791d822200cfbd5beaf0eaeff76757b621721e19b46a0fe996ee986da7b",
+      "kind": "fx",
+      "new": true
+    },
+    "F2C.PCM": {
+      "bytes": 30278,
+      "sha256": "0a49bf013c754e5e6470881b9f05020b6c266fa9cd94c408cb3ea3482ff2def0",
+      "kind": "fx",
+      "new": false
+    },
+    "F2D.PCM": {
+      "bytes": 18626,
+      "sha256": "61de4f06743cee089357a01148c6aef15f2734fa268f7b81ce30926158be1fa8",
+      "kind": "fx",
+      "new": false
+    },
+    "F2E.PCM": {
+      "bytes": 52104,
+      "sha256": "d96430b79f96f62680c02f3ea1e6845c9a707a1229ccf1ab9e237e0ef3ff6550",
+      "kind": "fx",
+      "new": true
+    },
+    "F34.PCM": {
+      "bytes": 34538,
+      "sha256": "d31eb31b0029266164ba93c1bcc017d5100aa3391e9613fcf722b22155b95b8d",
+      "kind": "fx",
+      "new": true
+    },
+    "F36.PCM": {
+      "bytes": 102628,
+      "sha256": "c25220a88a5127681312b519b91a3dcd6d74ecf00ad9a7f3e4ee54d1da1919d6",
+      "kind": "fx",
+      "new": true
+    },
+    "F37.PCM": {
+      "bytes": 55260,
+      "sha256": "ad2f34ab663e89cb5e33a8241f50bd62755a0aef617da36b9eef62b014d49715",
+      "kind": "fx",
+      "new": true
+    },
+    "F38.PCM": {
+      "bytes": 104544,
+      "sha256": "17dc8d04f40904ca8472a8c4cff1c11110bf35e05e5415a4e5d49d0bb53dbbb7",
+      "kind": "fx",
+      "new": true
+    },
+    "F3A.PCM": {
+      "bytes": 85420,
+      "sha256": "232d2f5a3cb90b960cf6c7c0ac8bc8e885b71b40edc33a2dac1e91736cdc35c5",
+      "kind": "fx",
+      "new": true
+    },
+    "F3B.PCM": {
+      "bytes": 74318,
+      "sha256": "dc1c9aaafdcbe4aa36227ef4ea31677088085a5f77ac3138a47de003607bd5b2",
+      "kind": "fx",
+      "new": true
+    },
+    "F3E.PCM": {
+      "bytes": 27032,
+      "sha256": "3639ff03ff8ff90cbdfdcc1da0f241caa2e19000911b8aa8bdfce8a3f9975f40",
+      "kind": "fx",
+      "new": true
+    },
+    "F3F.PCM": {
+      "bytes": 70238,
+      "sha256": "8b031ac513228b4088fd646bd9022c404528e990fcccc3d98df79fab9feeb37d",
+      "kind": "fx",
+      "new": true
+    },
+    "F40.PCM": {
+      "bytes": 32698,
+      "sha256": "d9c7fe8c7245e08896541bdec6c9e03da2939d8f6348456f17aa8a200bed1a02",
+      "kind": "fx",
+      "new": false
+    },
+    "F44.PCM": {
+      "bytes": 8266,
+      "sha256": "b6f159c2f1b777510a72e0c50837bf3eada0ae136416d9c47226a6203735689e",
+      "kind": "fx",
+      "new": false
+    },
+    "F45.PCM": {
+      "bytes": 10856,
+      "sha256": "4b94b108718cf4259e0519f07923a646c5f644f2fc4d24ec8428c15e4d8154d5",
+      "kind": "fx",
+      "new": false
+    },
+    "F46.PCM": {
+      "bytes": 58222,
+      "sha256": "1f1986cbf6f53ab1869cc9f07af5d4566cd26843816e8cf61faf536d65bc3542",
+      "kind": "fx",
+      "new": true
+    },
+    "F48.PCM": {
+      "bytes": 48190,
+      "sha256": "a9337ae23e20784db6f16f2f910927087703b64455d3a66b7dbc36e58da7f912",
+      "kind": "fx",
+      "new": false
+    },
+    "F49.PCM": {
+      "bytes": 28742,
+      "sha256": "2934ff0b7e7191cf11a0acbad0ac41ded99b13e6295c9b18c8d070fd5f611667",
+      "kind": "fx",
+      "new": false
+    },
+    "F4A.PCM": {
+      "bytes": 78690,
+      "sha256": "c33693ec9f7e3a16db3e151a33fa808062fdad55cf0752482feeadb2057252da",
+      "kind": "fx",
+      "new": true
+    },
+    "F4C.PCM": {
+      "bytes": 55494,
+      "sha256": "de77f3469e491691f064daf9d5004e1af39418a47d1c0feecd25ebbb0ec05722",
+      "kind": "fx",
+      "new": true
+    },
+    "F4E.PCM": {
+      "bytes": 5412,
+      "sha256": "1062924b3a8a41a659a1113cc551dcff453b55705cf727b7260bcac7c9dab789",
+      "kind": "fx",
+      "new": true
+    },
+    "F51.PCM": {
+      "bytes": 33322,
+      "sha256": "fae57fa2cd3722cda8a51f62a3bbbd0a3e06e8eb4f584b0ed9e606130b647b64",
+      "kind": "fx",
+      "new": true
+    },
+    "F56.PCM": {
+      "bytes": 47516,
+      "sha256": "ca01fd8ad47d973c74c1eace2e43d7909b4cf06f309aecc978a5b7629190b240",
+      "kind": "fx",
+      "new": true
+    },
+    "F58.PCM": {
+      "bytes": 54892,
+      "sha256": "b93bbff2461941aee5e45e07e04769dc4976674c621ab3989ec40708ac691355",
+      "kind": "fx",
+      "new": true
+    },
+    "F61.PCM": {
+      "bytes": 11360,
+      "sha256": "8d6359f5eaeac5193d8fcf28191c91c74ada7e781b357e0aec2c11c2e60145d8",
+      "kind": "fx",
+      "new": false
+    }
+  },
+  "captures": {
+    "path": "evidence/r06/audio/original_driver_captures.zip",
+    "bytes": 4798249,
+    "sha256": "2f438c2ba158cc49023255d89d75d6e1d86cbcf80582dffc513798c10b88078b"
+  },
+  "frozen_baseline": {
+    "path": "evidence/r06/audio/r05_manifest.json",
+    "sha256": "2bcbb4da4e80a7fcfe9e782b99c0577d6e8be45cbc3009b2dc24edabdd42f845",
+    "preserved_payloads": 32
+  }
+}

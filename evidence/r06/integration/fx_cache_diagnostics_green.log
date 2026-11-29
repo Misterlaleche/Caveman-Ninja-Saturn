@@ -1,0 +1,10 @@
+test_allocator_unsplittable_tails_also_fit_capacity (test_fx_cache_diagnostics.FxCacheDiagnostics.test_allocator_unsplittable_tails_also_fit_capacity) ... ok
+test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) ... ok
+test_exact_elf_extent_and_field_values (test_fx_cache_diagnostics.FxCacheDiagnostics.test_exact_elf_extent_and_field_values) ... ok
+test_legacy_run_and_valid_copied_cache_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_legacy_run_and_valid_copied_cache_pass) ... ok
+test_wrong_extent_magic_or_version_is_rejected (test_fx_cache_diagnostics.FxCacheDiagnostics.test_wrong_extent_magic_or_version_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.051s
+
+OK

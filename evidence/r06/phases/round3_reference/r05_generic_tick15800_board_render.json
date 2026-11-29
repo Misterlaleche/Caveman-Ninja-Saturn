@@ -1,0 +1,23 @@
+{
+  "snapshot": "evidence/r06/phases/oracle_round3/r05_generic_tick15800_board.json",
+  "snapshot_sha256": "f8f876242bb68189732f643a30525b9f23c9242afae4a61a7b66f29a4a283e6d",
+  "ticks": 15800,
+  "images": [
+    {
+      "path": "r05_generic_tick15800_board_256.png",
+      "width": 256,
+      "height": 240,
+      "rgb_sha256": "f31a1c7a2ac06a0b2efd6c3b54486d60241ba66391c9ac5fded48b2a2e20fa77",
+      "png_sha256": "33d491a2743a13dc293186f6395ae25eb7dbd270e0d34d038e60da29fb653409"
+    },
+    {
+      "path": "r05_generic_tick15800_board_320.png",
+      "width": 320,
+      "height": 240,
+      "rgb_sha256": "ef5ee823953aee1b50712e22dcaa92f21d3e556e0ab7b26cb409519be762f9f4",
+      "png_sha256": "62df72aceb22179de231f8ea40a2dadebe4352525ceb0fa926061a1edcb0f29f",
+      "center_matches_256": true
+    }
+  ],
+  "scope": "Static reconstruction of Board snapshot; no unrecorded raster events; not a MAME capture"
+}

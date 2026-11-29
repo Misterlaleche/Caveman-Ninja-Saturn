@@ -1,0 +1,222 @@
+Task 4 native gate review round 1: RED before production correction
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -p test_fx_cache_diagnostics.py -v
+test_allocator_unsplittable_tails_also_fit_capacity (test_fx_cache_diagnostics.FxCacheDiagnostics.test_allocator_unsplittable_tails_also_fit_capacity) ... ok
+test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) ... ok
+test_exact_elf_extent_and_field_values (test_fx_cache_diagnostics.FxCacheDiagnostics.test_exact_elf_extent_and_field_values) ... ok
+test_extent_is_checked_before_identity (test_fx_cache_diagnostics.FxCacheDiagnostics.test_extent_is_checked_before_identity) ... ok
+test_historical_peak_payload_and_allocator_need_not_coincide (test_fx_cache_diagnostics.FxCacheDiagnostics.test_historical_peak_payload_and_allocator_need_not_coincide) ... ok
+test_legacy_run_and_valid_copied_cache_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_legacy_run_and_valid_copied_cache_pass) ... ok
+test_payload_alignment_cannot_be_hidden_by_matching_sums (test_fx_cache_diagnostics.FxCacheDiagnostics.test_payload_alignment_cannot_be_hidden_by_matching_sums) ... 
+  test_payload_alignment_cannot_be_hidden_by_matching_sums (test_fx_cache_diagnostics.FxCacheDiagnostics.test_payload_alignment_cannot_be_hidden_by_matching_sums) (changes={'payload_bytes': 32769, 'current_bytes': 32777}) ... FAIL
+  test_payload_alignment_cannot_be_hidden_by_matching_sums (test_fx_cache_diagnostics.FxCacheDiagnostics.test_payload_alignment_cannot_be_hidden_by_matching_sums) (changes={'peak_payload_bytes': 98305, 'peak_bytes': 98329}) ... FAIL
+test_single_asset_cap_uses_rounded_payload_and_header_tail (test_fx_cache_diagnostics.FxCacheDiagnostics.test_single_asset_cap_uses_rounded_payload_and_header_tail) ... 
+  test_single_asset_cap_uses_rounded_payload_and_header_tail (test_fx_cache_diagnostics.FxCacheDiagnostics.test_single_asset_cap_uses_rounded_payload_and_header_tail) (raw=131041) ... FAIL
+  test_single_asset_cap_uses_rounded_payload_and_header_tail (test_fx_cache_diagnostics.FxCacheDiagnostics.test_single_asset_cap_uses_rounded_payload_and_header_tail) (raw=131055) ... FAIL
+  test_single_asset_cap_uses_rounded_payload_and_header_tail (test_fx_cache_diagnostics.FxCacheDiagnostics.test_single_asset_cap_uses_rounded_payload_and_header_tail) (raw=131056) ... FAIL
+test_unknown_header_is_rejected_before_reading_payload (test_fx_cache_diagnostics.FxCacheDiagnostics.test_unknown_header_is_rejected_before_reading_payload) ... 
+  test_unknown_header_is_rejected_before_reading_payload (test_fx_cache_diagnostics.FxCacheDiagnostics.test_unknown_header_is_rejected_before_reading_payload) (case={'magic': 0}) ... FAIL
+  test_unknown_header_is_rejected_before_reading_payload (test_fx_cache_diagnostics.FxCacheDiagnostics.test_unknown_header_is_rejected_before_reading_payload) (case={'version': 2}) ... FAIL
+test_valid_header_still_requires_readable_payload (test_fx_cache_diagnostics.FxCacheDiagnostics.test_valid_header_still_requires_readable_payload) ... ok
+test_wrong_extent_magic_or_version_is_rejected (test_fx_cache_diagnostics.FxCacheDiagnostics.test_wrong_extent_magic_or_version_is_rejected) ... ok
+
+======================================================================
+FAIL: test_payload_alignment_cannot_be_hidden_by_matching_sums (test_fx_cache_diagnostics.FxCacheDiagnostics.test_payload_alignment_cannot_be_hidden_by_matching_sums) (changes={'payload_bytes': 32769, 'current_bytes': 32777})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 120, in test_payload_alignment_cannot_be_hidden_by_matching_sums
+    self.assertFalse(result['checks']['fx_cache_within_main_ram_budget'])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_payload_alignment_cannot_be_hidden_by_matching_sums (test_fx_cache_diagnostics.FxCacheDiagnostics.test_payload_alignment_cannot_be_hidden_by_matching_sums) (changes={'peak_payload_bytes': 98305, 'peak_bytes': 98329})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 120, in test_payload_alignment_cannot_be_hidden_by_matching_sums
+    self.assertFalse(result['checks']['fx_cache_within_main_ram_budget'])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_single_asset_cap_uses_rounded_payload_and_header_tail (test_fx_cache_diagnostics.FxCacheDiagnostics.test_single_asset_cap_uses_rounded_payload_and_header_tail) (raw=131041)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 133, in test_single_asset_cap_uses_rounded_payload_and_header_tail
+    self.assertEqual(result['checks']['fx_cache_within_main_ram_budget'], fits)
+AssertionError: True != False
+
+======================================================================
+FAIL: test_single_asset_cap_uses_rounded_payload_and_header_tail (test_fx_cache_diagnostics.FxCacheDiagnostics.test_single_asset_cap_uses_rounded_payload_and_header_tail) (raw=131055)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 133, in test_single_asset_cap_uses_rounded_payload_and_header_tail
+    self.assertEqual(result['checks']['fx_cache_within_main_ram_budget'], fits)
+AssertionError: True != False
+
+======================================================================
+FAIL: test_single_asset_cap_uses_rounded_payload_and_header_tail (test_fx_cache_diagnostics.FxCacheDiagnostics.test_single_asset_cap_uses_rounded_payload_and_header_tail) (raw=131056)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 133, in test_single_asset_cap_uses_rounded_payload_and_header_tail
+    self.assertEqual(result['checks']['fx_cache_within_main_ram_budget'], fits)
+AssertionError: True != False
+
+======================================================================
+FAIL: test_unknown_header_is_rejected_before_reading_payload (test_fx_cache_diagnostics.FxCacheDiagnostics.test_unknown_header_is_rejected_before_reading_payload) (case={'magic': 0})
+----------------------------------------------------------------------
+ValueError: Symbol outside high RAM
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 68, in test_unknown_header_is_rejected_before_reading_payload
+    with self.subTest(case=case), self.assertRaisesRegex(ValueError, 'FX cache diagnostic magic or version'):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "FX cache diagnostic magic or version" does not match "Symbol outside high RAM"
+
+======================================================================
+FAIL: test_unknown_header_is_rejected_before_reading_payload (test_fx_cache_diagnostics.FxCacheDiagnostics.test_unknown_header_is_rejected_before_reading_payload) (case={'version': 2})
+----------------------------------------------------------------------
+ValueError: Symbol outside high RAM
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 68, in test_unknown_header_is_rejected_before_reading_payload
+    with self.subTest(case=case), self.assertRaisesRegex(ValueError, 'FX cache diagnostic magic or version'):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "FX cache diagnostic magic or version" does not match "Symbol outside high RAM"
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.055s
+
+FAILED (failures=7)
+exit_code=1
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -p test_native_counters.py -v
+test_address_without_explicit_extent_is_rejected (test_native_counters.NativeCounterTests.test_address_without_explicit_extent_is_rejected) ... 
+  test_address_without_explicit_extent_is_rejected (test_native_counters.NativeCounterTests.test_address_without_explicit_extent_is_rejected) (incomplete={'omit_size': True}) ... FAIL
+  test_address_without_explicit_extent_is_rejected (test_native_counters.NativeCounterTests.test_address_without_explicit_extent_is_rejected) (incomplete={'plain_mapping': True}) ... FAIL
+test_extended_stage_counters_are_read_from_exact_extent (test_native_counters.NativeCounterTests.test_extended_stage_counters_are_read_from_exact_extent) ... ok
+test_original_three_counters_do_not_consume_adjacent_memory (test_native_counters.NativeCounterTests.test_original_three_counters_do_not_consume_adjacent_memory) ... ok
+test_sprite_packet_counters_are_read_without_adjacent_memory (test_native_counters.NativeCounterTests.test_sprite_packet_counters_are_read_without_adjacent_memory) ... ok
+test_unknown_or_misaligned_extent_is_rejected (test_native_counters.NativeCounterTests.test_unknown_or_misaligned_extent_is_rejected) ... ok
+
+======================================================================
+FAIL: test_address_without_explicit_extent_is_rejected (test_native_counters.NativeCounterTests.test_address_without_explicit_extent_is_rejected) (incomplete={'omit_size': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_native_counters.py", line 58, in test_address_without_explicit_extent_is_rejected
+    with self.subTest(incomplete=incomplete), self.assertRaisesRegex(ValueError, "native counter array extent"):
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_address_without_explicit_extent_is_rejected (test_native_counters.NativeCounterTests.test_address_without_explicit_extent_is_rejected) (incomplete={'plain_mapping': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_native_counters.py", line 58, in test_address_without_explicit_extent_is_rejected
+    with self.subTest(incomplete=incomplete), self.assertRaisesRegex(ValueError, "native counter array extent"):
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.055s
+
+FAILED (failures=2)
+exit_code=1
+
+Task 4 native gate review round 1: GREEN after correction
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -p test_fx_cache_diagnostics.py -v
+test_allocator_unsplittable_tails_also_fit_capacity (test_fx_cache_diagnostics.FxCacheDiagnostics.test_allocator_unsplittable_tails_also_fit_capacity) ... ok
+test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) ... ok
+test_exact_elf_extent_and_field_values (test_fx_cache_diagnostics.FxCacheDiagnostics.test_exact_elf_extent_and_field_values) ... ok
+test_extent_is_checked_before_identity (test_fx_cache_diagnostics.FxCacheDiagnostics.test_extent_is_checked_before_identity) ... ok
+test_historical_peak_payload_and_allocator_need_not_coincide (test_fx_cache_diagnostics.FxCacheDiagnostics.test_historical_peak_payload_and_allocator_need_not_coincide) ... ok
+test_legacy_run_and_valid_copied_cache_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_legacy_run_and_valid_copied_cache_pass) ... ok
+test_payload_alignment_cannot_be_hidden_by_matching_sums (test_fx_cache_diagnostics.FxCacheDiagnostics.test_payload_alignment_cannot_be_hidden_by_matching_sums) ... ok
+test_single_asset_cap_uses_rounded_payload_and_header_tail (test_fx_cache_diagnostics.FxCacheDiagnostics.test_single_asset_cap_uses_rounded_payload_and_header_tail) ... ok
+test_unknown_header_is_rejected_before_reading_payload (test_fx_cache_diagnostics.FxCacheDiagnostics.test_unknown_header_is_rejected_before_reading_payload) ... ok
+test_valid_header_still_requires_readable_payload (test_fx_cache_diagnostics.FxCacheDiagnostics.test_valid_header_still_requires_readable_payload) ... ok
+test_wrong_extent_magic_or_version_is_rejected (test_fx_cache_diagnostics.FxCacheDiagnostics.test_wrong_extent_magic_or_version_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.053s
+
+OK
+exit_code=0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -p test_native_counters.py -v
+test_address_without_explicit_extent_is_rejected (test_native_counters.NativeCounterTests.test_address_without_explicit_extent_is_rejected) ... ok
+test_extended_stage_counters_are_read_from_exact_extent (test_native_counters.NativeCounterTests.test_extended_stage_counters_are_read_from_exact_extent) ... ok
+test_original_three_counters_do_not_consume_adjacent_memory (test_native_counters.NativeCounterTests.test_original_three_counters_do_not_consume_adjacent_memory) ... ok
+test_sprite_packet_counters_are_read_without_adjacent_memory (test_native_counters.NativeCounterTests.test_sprite_packet_counters_are_read_without_adjacent_memory) ... ok
+test_unknown_or_misaligned_extent_is_rejected (test_native_counters.NativeCounterTests.test_unknown_or_misaligned_extent_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.057s
+
+OK
+exit_code=0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -p test_audio_acceptance.py -v
+test_clean_playback_passes_with_explicit_control_qualification (test_audio_acceptance.AudioAcceptance.test_clean_playback_passes_with_explicit_control_qualification) ... ok
+test_missing_disabled_or_failed_backend_cannot_pass (test_audio_acceptance.AudioAcceptance.test_missing_disabled_or_failed_backend_cannot_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+exit_code=0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -p test_build_checks.py -v
+test_native_run_requires_clean_exit_and_target (test_build_checks.BuildChecks.test_native_run_requires_clean_exit_and_target) ... ok
+test_raw_must_match_elf (test_build_checks.BuildChecks.test_raw_must_match_elf) ... ok
+test_strict_native_video_gate_requires_measured_evidence (test_build_checks.BuildChecks.test_strict_native_video_gate_requires_measured_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+exit_code=0
+
+Reviewed/fixed source identities
+{
+  "tools/run_mednafen.py": {
+    "reviewed_sha256": "541ea34a92c71c5a704fcd2fa1ef319fb7507fd6dadc797a0571b0c46a9dc16a",
+    "fixed_sha256": "1d064c7e043466a6e5247ab3f403d684c3987122a6bb6884d16216162aecdc70"
+  },
+  "tools/native_state.py": {
+    "reviewed_sha256": "3943c07b76e71043ee656db19049cec77ce05860831a6b0bac73a76dfb4b8923",
+    "fixed_sha256": "b7908b7d1953dd40f3bce7c5cd6a57de48548172934125378811cb51179b690c"
+  },
+  "tests/test_fx_cache_diagnostics.py": {
+    "reviewed_sha256": "4a9588ec075c26151b0408f30c71d54c08608528cfbd0e7cb41c9a14b1d219c7",
+    "fixed_sha256": "2b8bbbf110858b6c45ae33d971142db5285df3483040fc1cd218c21af35372b8"
+  },
+  "tests/test_native_counters.py": {
+    "reviewed_sha256": "d3e8f1a06080fd7de0b38de02342419b6416cd4a13e8095387d1d18062d25a19",
+    "fixed_sha256": "f398a61515b2ad047ed3697967a4a7606242e2179af4a1da739bb11c654c2deb"
+  }
+}
+
+Final positive-history fixture: total reads also cover the historical large payload.
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -p test_fx_cache_diagnostics.py -v
+test_allocator_unsplittable_tails_also_fit_capacity (test_fx_cache_diagnostics.FxCacheDiagnostics.test_allocator_unsplittable_tails_also_fit_capacity) ... ok
+test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) ... ok
+test_exact_elf_extent_and_field_values (test_fx_cache_diagnostics.FxCacheDiagnostics.test_exact_elf_extent_and_field_values) ... ok
+test_extent_is_checked_before_identity (test_fx_cache_diagnostics.FxCacheDiagnostics.test_extent_is_checked_before_identity) ... ok
+test_historical_peak_payload_and_allocator_need_not_coincide (test_fx_cache_diagnostics.FxCacheDiagnostics.test_historical_peak_payload_and_allocator_need_not_coincide) ... ok
+test_legacy_run_and_valid_copied_cache_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_legacy_run_and_valid_copied_cache_pass) ... ok
+test_payload_alignment_cannot_be_hidden_by_matching_sums (test_fx_cache_diagnostics.FxCacheDiagnostics.test_payload_alignment_cannot_be_hidden_by_matching_sums) ... ok
+test_single_asset_cap_uses_rounded_payload_and_header_tail (test_fx_cache_diagnostics.FxCacheDiagnostics.test_single_asset_cap_uses_rounded_payload_and_header_tail) ... ok
+test_unknown_header_is_rejected_before_reading_payload (test_fx_cache_diagnostics.FxCacheDiagnostics.test_unknown_header_is_rejected_before_reading_payload) ... ok
+test_valid_header_still_requires_readable_payload (test_fx_cache_diagnostics.FxCacheDiagnostics.test_valid_header_still_requires_readable_payload) ... ok
+test_wrong_extent_magic_or_version_is_rejected (test_fx_cache_diagnostics.FxCacheDiagnostics.test_wrong_extent_magic_or_version_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.066s
+
+OK
+exit_code=0
+Final tests/test_fx_cache_diagnostics.py sha256=f5b3e8545c68348cfb5b6daab2461cbd33400ed804d084cbc6c2be57ae7b592a

@@ -1,0 +1,36 @@
+build/
+generated/
+data/regions/
+data/decoded/
+__pycache__/
+*.o
+*.elf
+*.iso
+*.bin
+*.BIN
+*.cue
+*.CUE
+.sdk/
+evidence/native_*/
+evidence/board/*/
+evidence/rom/reference/
+evidence/rom/native_review/
+
+# Private inputs and generated artifacts are supplied separately.
+project_sources/
+data/audio/disc/
+*.wav
+*.WAV
+*.pcm
+*.PCM
+*.4bpp
+*.zip
+*.7z
+*.deb
+*.mc0
+*.raw
+*.RAW
+*.pyc
+# Controller input tapes are reproducible test inputs, not game media.
+!evidence/r06/phases/campaign_round3_pads.bin
+!evidence/r06/phases/campaign_branch08_pads.bin

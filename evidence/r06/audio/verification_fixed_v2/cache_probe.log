@@ -1,0 +1,11 @@
+test_32000_reference_uses_fixed_integer_scsp_pitch (test_cache_probe.CacheProbe.test_32000_reference_uses_fixed_integer_scsp_pitch) ... ok
+test_complete_long_effect_passes_and_truncated_tail_or_stretch_fail (test_cache_probe.CacheProbe.test_complete_long_effect_passes_and_truncated_tail_or_stretch_fail) ... ok
+test_plan_has_every_new_effect_before_churn_and_a_complete_music_wrap (test_cache_probe.CacheProbe.test_plan_has_every_new_effect_before_churn_and_a_complete_music_wrap) ... ok
+test_prepare_leaves_retail_unchanged_and_binds_all_copied_sources (test_cache_probe.CacheProbe.test_prepare_leaves_retail_unchanged_and_binds_all_copied_sources) ... ok
+test_priming_silence_rejects_an_audible_sample_burst (test_cache_probe.CacheProbe.test_priming_silence_rejects_an_audible_sample_burst) ... ok
+test_transport_rejects_cache_loss_wrong_order_and_priming_commands (test_cache_probe.CacheProbe.test_transport_rejects_cache_loss_wrong_order_and_priming_commands) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.178s
+
+OK

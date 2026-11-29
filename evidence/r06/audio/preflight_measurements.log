@@ -1,0 +1,199 @@
+17 mask=2000 source=0.311406s tail=18.762880s
+   8000 Hz   4992 B loss=  8.1537% roundtrip= 10.79 dB frames=2492
+  11025 Hz   6880 B loss=  5.1922% roundtrip= 12.70 dB frames=3434
+  16000 Hz   9984 B loss=  2.7099% roundtrip= 15.53 dB frames=4983
+  22050 Hz  13760 B loss=  1.4301% roundtrip= 18.29 dB frames=6867
+  32000 Hz  19936 B loss=  0.5258% roundtrip= 22.59 dB frames=9965
+  36000 Hz  22432 B loss=  0.3041% roundtrip= 24.87 dB frames=11211
+  40000 Hz  24928 B loss=  0.1477% roundtrip= 27.72 dB frames=12457
+  44100 Hz  27488 B loss=  0.0000% roundtrip=999.00 dB frames=13733
+21 mask=1000 source=0.324467s tail=18.749819s
+   8000 Hz   5216 B loss= 10.6376% roundtrip=  9.73 dB frames=2596
+  11025 Hz   7168 B loss=  9.5404% roundtrip= 10.28 dB frames=3578
+  16000 Hz  10400 B loss=  4.0839% roundtrip= 13.90 dB frames=5192
+  22050 Hz  14336 B loss=  1.8502% roundtrip= 17.23 dB frames=7155
+  32000 Hz  20768 B loss=  0.8311% roundtrip= 20.87 dB frames=10383
+  36000 Hz  23392 B loss=  0.3799% roundtrip= 23.50 dB frames=11681
+  40000 Hz  25984 B loss=  0.2234% roundtrip= 25.85 dB frames=12979
+  44100 Hz  28640 B loss=  0.0000% roundtrip=999.00 dB frames=14309
+22 mask=1000 source=1.062880s tail=18.011406s
+   8000 Hz  17024 B loss= 12.2411% roundtrip=  9.12 dB frames=8504
+  11025 Hz  23456 B loss=  8.5105% roundtrip= 10.51 dB frames=11719
+  16000 Hz  34016 B loss=  4.4685% roundtrip= 13.50 dB frames=17007
+  22050 Hz  46880 B loss=  2.0823% roundtrip= 16.68 dB frames=23437
+  32000 Hz  68032 B loss=  0.9149% roundtrip= 20.48 dB frames=34013
+  36000 Hz  76544 B loss=  0.4169% roundtrip= 22.78 dB frames=38264
+  40000 Hz  85056 B loss=  0.2495% roundtrip= 25.50 dB frames=42516
+  44100 Hz  93760 B loss=  0.0000% roundtrip=999.00 dB frames=46873
+27 mask=2000 source=0.460272s tail=18.614014s
+   8000 Hz   7392 B loss=  7.7194% roundtrip= 11.12 dB frames=3683
+  11025 Hz  10176 B loss=  7.4676% roundtrip= 11.26 dB frames=5075
+  16000 Hz  14752 B loss=  7.0651% roundtrip= 11.51 dB frames=7365
+  22050 Hz  20320 B loss=  6.0328% roundtrip= 12.15 dB frames=10149
+  32000 Hz  29472 B loss=  5.2098% roundtrip= 12.80 dB frames=14729
+  36000 Hz  33152 B loss=  4.9531% roundtrip= 13.64 dB frames=16570
+  40000 Hz  36832 B loss=  0.1746% roundtrip= 21.11 dB frames=18411
+  44100 Hz  40608 B loss=  0.0000% roundtrip=999.00 dB frames=20298
+2A mask=1000 source=0.559410s tail=18.514875s
+   8000 Hz   8960 B loss= 18.9589% roundtrip=  7.21 dB frames=4476
+  11025 Hz  12352 B loss=  9.4501% roundtrip= 10.05 dB frames=6168
+  16000 Hz  17920 B loss=  6.0811% roundtrip= 12.16 dB frames=8951
+  22050 Hz  24672 B loss=  3.0940% roundtrip= 14.69 dB frames=12335
+  32000 Hz  35808 B loss=  1.3073% roundtrip= 18.86 dB frames=17902
+  36000 Hz  40288 B loss=  0.7711% roundtrip= 20.65 dB frames=20139
+  40000 Hz  44768 B loss=  0.2987% roundtrip= 24.46 dB frames=22377
+  44100 Hz  49344 B loss=  0.0000% roundtrip=999.00 dB frames=24670
+2E mask=1000 source=0.590748s tail=18.483537s
+   8000 Hz   9472 B loss= 13.2278% roundtrip=  8.78 dB frames=4726
+  11025 Hz  13056 B loss= 11.1220% roundtrip=  9.62 dB frames=6513
+  16000 Hz  18912 B loss=  4.8966% roundtrip= 13.10 dB frames=9452
+  22050 Hz  26080 B loss=  2.2843% roundtrip= 16.36 dB frames=13026
+  32000 Hz  37824 B loss=  1.0028% roundtrip= 19.98 dB frames=18904
+  36000 Hz  42560 B loss=  0.4523% roundtrip= 22.36 dB frames=21267
+  40000 Hz  47264 B loss=  0.2915% roundtrip= 25.11 dB frames=23630
+  44100 Hz  52128 B loss=  0.0000% roundtrip=999.00 dB frames=26052
+37 mask=1000 source=0.626531s tail=18.447755s
+   8000 Hz  10048 B loss= 17.6617% roundtrip=  7.51 dB frames=5013
+  11025 Hz  13824 B loss=  9.0739% roundtrip=  9.39 dB frames=6908
+  16000 Hz  20064 B loss=  6.0915% roundtrip= 12.14 dB frames=10025
+  22050 Hz  27648 B loss=  2.9401% roundtrip= 15.19 dB frames=13815
+  32000 Hz  40128 B loss=  1.2531% roundtrip= 18.93 dB frames=20049
+  36000 Hz  45120 B loss=  0.5755% roundtrip= 21.00 dB frames=22556
+  40000 Hz  50144 B loss=  0.3722% roundtrip= 24.22 dB frames=25062
+  44100 Hz  55264 B loss=  0.0000% roundtrip=999.00 dB frames=27630
+3F mask=4000 source=0.796349s tail=18.277937s
+   8000 Hz  12768 B loss= 18.2069% roundtrip=  7.37 dB frames=6371
+  11025 Hz  17568 B loss= 16.1386% roundtrip=  7.87 dB frames=8780
+  16000 Hz  25504 B loss= 13.0500% roundtrip=  8.81 dB frames=12742
+  22050 Hz  35136 B loss=  9.4117% roundtrip= 10.27 dB frames=17560
+  32000 Hz  50976 B loss=  4.2406% roundtrip= 13.52 dB frames=25484
+  36000 Hz  57344 B loss=  2.7700% roundtrip= 15.33 dB frames=28669
+  40000 Hz  63712 B loss=  1.3722% roundtrip= 18.18 dB frames=31854
+  44100 Hz  70240 B loss=  0.0000% roundtrip=999.00 dB frames=35119
+46 mask=1000 source=0.660113s tail=18.414172s
+   8000 Hz  10592 B loss=  4.0035% roundtrip= 13.14 dB frames=5281
+  11025 Hz  14560 B loss=  2.6466% roundtrip= 14.78 dB frames=7278
+  16000 Hz  21152 B loss=  1.4415% roundtrip= 17.59 dB frames=10562
+  22050 Hz  29120 B loss=  0.6762% roundtrip= 20.67 dB frames=14556
+  32000 Hz  42272 B loss=  0.2889% roundtrip= 24.57 dB frames=21124
+  36000 Hz  47552 B loss=  0.1460% roundtrip= 26.74 dB frames=23765
+  40000 Hz  52832 B loss=  0.0848% roundtrip= 29.66 dB frames=26405
+  44100 Hz  58240 B loss=  0.0000% roundtrip=999.00 dB frames=29111
+3B mask=1000 source=0.842608s tail=18.231678s
+   8000 Hz  13504 B loss=  7.7999% roundtrip= 11.08 dB frames=6741
+  11025 Hz  18592 B loss=  6.3863% roundtrip= 11.90 dB frames=9290
+  16000 Hz  26976 B loss=  3.1169% roundtrip= 15.08 dB frames=13482
+  22050 Hz  37184 B loss=  1.3745% roundtrip= 18.52 dB frames=18580
+  32000 Hz  53952 B loss=  0.6297% roundtrip= 22.20 dB frames=26964
+  36000 Hz  60672 B loss=  0.2789% roundtrip= 24.86 dB frames=30334
+  40000 Hz  67424 B loss=  0.1872% roundtrip= 27.01 dB frames=33705
+  44100 Hz  74336 B loss=  0.0000% roundtrip=999.00 dB frames=37159
+4C mask=2000 source=1.258367s tail=17.815918s
+   8000 Hz  20160 B loss=  0.1821% roundtrip= 27.13 dB frames=10067
+  11025 Hz  27776 B loss=  0.1157% roundtrip= 29.23 dB frames=13874
+  16000 Hz  40288 B loss=  0.0673% roundtrip= 31.64 dB frames=20134
+  22050 Hz  55520 B loss=  0.0390% roundtrip= 33.92 dB frames=27747
+  32000 Hz  80544 B loss=  0.0141% roundtrip= 38.22 dB frames=40268
+  36000 Hz  90624 B loss=  0.0074% roundtrip= 40.64 dB frames=45302
+  40000 Hz 100672 B loss=  0.0035% roundtrip= 43.21 dB frames=50335
+  44100 Hz 111008 B loss=  0.0000% roundtrip=999.00 dB frames=55494
+51 mask=2000 source=0.377800s tail=18.696485s
+   8000 Hz   6048 B loss=  0.2380% roundtrip= 24.28 dB frames=3023
+  11025 Hz   8352 B loss=  0.0358% roundtrip= 34.37 dB frames=4166
+  16000 Hz  12096 B loss=  0.0179% roundtrip= 37.39 dB frames=6045
+  22050 Hz  16672 B loss=  0.0127% roundtrip= 38.79 dB frames=8331
+  32000 Hz  24192 B loss=  0.0035% roundtrip= 43.99 dB frames=12090
+  36000 Hz  27232 B loss=  0.0019% roundtrip= 46.33 dB frames=13601
+  40000 Hz  30240 B loss=  0.0010% roundtrip= 48.68 dB frames=15113
+  44100 Hz  33344 B loss=  0.0000% roundtrip=999.00 dB frames=16661
+58 mask=2000 source=0.622358s tail=18.451927s
+   8000 Hz   9984 B loss=  2.1814% roundtrip= 16.56 dB frames=4979
+  11025 Hz  13728 B loss=  1.8470% roundtrip= 17.29 dB frames=6862
+  16000 Hz  19936 B loss=  1.4104% roundtrip= 18.46 dB frames=9958
+  22050 Hz  27456 B loss=  1.0316% roundtrip= 19.77 dB frames=13723
+  32000 Hz  39840 B loss=  0.5073% roundtrip= 22.83 dB frames=19916
+  36000 Hz  44832 B loss=  0.3244% roundtrip= 24.63 dB frames=22405
+  40000 Hz  49792 B loss=  0.1524% roundtrip= 27.75 dB frames=24895
+  44100 Hz  54912 B loss=  0.0000% roundtrip=999.00 dB frames=27446
+23 mask=1000 source=0.832789s tail=18.241497s
+   8000 Hz  13344 B loss=  5.6473% roundtrip= 12.47 dB frames=6663
+  11025 Hz  18368 B loss=  5.0953% roundtrip= 12.93 dB frames=9182
+  16000 Hz  26656 B loss=  2.4266% roundtrip= 16.19 dB frames=13325
+  22050 Hz  36736 B loss=  1.0298% roundtrip= 19.82 dB frames=18363
+  32000 Hz  53312 B loss=  0.4853% roundtrip= 23.54 dB frames=26650
+  36000 Hz  59968 B loss=  0.2073% roundtrip= 26.46 dB frames=29981
+  40000 Hz  66624 B loss=  0.1555% roundtrip= 28.03 dB frames=33312
+  44100 Hz  73472 B loss=  0.0000% roundtrip=999.00 dB frames=36726
+34 mask=1000 source=0.391587s tail=18.682698s
+   8000 Hz   6272 B loss=  0.9292% roundtrip= 20.30 dB frames=3133
+  11025 Hz   8640 B loss=  0.8043% roundtrip= 20.90 dB frames=4318
+  16000 Hz  12544 B loss=  0.3363% roundtrip= 24.16 dB frames=6266
+  22050 Hz  17280 B loss=  0.1675% roundtrip= 27.67 dB frames=8635
+  32000 Hz  25088 B loss=  0.0561% roundtrip= 31.71 dB frames=12531
+  36000 Hz  28224 B loss=  0.0339% roundtrip= 34.45 dB frames=14098
+  40000 Hz  31328 B loss=  0.0282% roundtrip= 35.65 dB frames=15664
+  44100 Hz  34560 B loss=  0.0000% roundtrip=999.00 dB frames=17269
+36 mask=1000 source=1.163583s tail=17.910703s
+   8000 Hz  18624 B loss=  9.2303% roundtrip= 10.34 dB frames=9309
+  11025 Hz  25664 B loss=  7.5648% roundtrip= 11.27 dB frames=12829
+  16000 Hz  37248 B loss=  3.5113% roundtrip= 14.58 dB frames=18618
+  22050 Hz  51328 B loss=  1.6091% roundtrip= 17.84 dB frames=25657
+  32000 Hz  74496 B loss=  0.7005% roundtrip= 21.51 dB frames=37235
+  36000 Hz  83808 B loss=  0.3273% roundtrip= 23.87 dB frames=41889
+  40000 Hz  93088 B loss=  0.2082% roundtrip= 26.54 dB frames=46544
+  44100 Hz 102656 B loss=  0.0000% roundtrip=999.00 dB frames=51314
+38 mask=1000 source=1.633492s tail=17.440794s
+   8000 Hz  26144 B loss=  3.9919% roundtrip= 13.98 dB frames=13068
+  11025 Hz  36032 B loss=  3.7097% roundtrip= 14.29 dB frames=18010
+  16000 Hz  52288 B loss=  1.7900% roundtrip= 17.55 dB frames=26136
+  22050 Hz  72064 B loss=  0.7320% roundtrip= 21.31 dB frames=36019
+  32000 Hz 104544 B loss=  0.3325% roundtrip= 25.00 dB frames=52272
+  36000 Hz 117632 B loss=  0.1448% roundtrip= 28.05 dB frames=58806
+  40000 Hz 130688 B loss=  0.1230% roundtrip= 29.38 dB frames=65340
+  44100 Hz 144096 B loss=  0.0000% roundtrip=999.00 dB frames=72037
+3A mask=1000 source=0.968481s tail=18.105805s
+   8000 Hz  15520 B loss=  1.4172% roundtrip= 18.48 dB frames=7748
+  11025 Hz  21376 B loss=  1.3831% roundtrip= 18.59 dB frames=10678
+  16000 Hz  31008 B loss=  0.6504% roundtrip= 21.92 dB frames=15496
+  22050 Hz  42720 B loss=  0.2722% roundtrip= 25.64 dB frames=21355
+  32000 Hz  61984 B loss=  0.1040% roundtrip= 29.32 dB frames=30992
+  36000 Hz  69760 B loss=  0.0543% roundtrip= 32.44 dB frames=34866
+  40000 Hz  77504 B loss=  0.0483% roundtrip= 33.32 dB frames=38740
+  44100 Hz  85440 B loss=  0.0000% roundtrip=999.00 dB frames=42710
+3E mask=1000 source=0.306485s tail=18.767800s
+   8000 Hz   4928 B loss= 13.8505% roundtrip=  8.61 dB frames=2452
+  11025 Hz   6784 B loss=  8.6187% roundtrip= 10.45 dB frames=3379
+  16000 Hz   9824 B loss=  4.8197% roundtrip= 13.18 dB frames=4904
+  22050 Hz  13536 B loss=  2.4752% roundtrip= 15.79 dB frames=6758
+  32000 Hz  19616 B loss=  1.0640% roundtrip= 19.81 dB frames=9808
+  36000 Hz  22080 B loss=  0.6050% roundtrip= 21.42 dB frames=11034
+  40000 Hz  24544 B loss=  0.2356% roundtrip= 25.94 dB frames=12260
+  44100 Hz  27040 B loss=  0.0000% roundtrip=999.00 dB frames=13516
+4A mask=4000 source=1.784354s tail=17.289932s
+   8000 Hz  28576 B loss=  0.0874% roundtrip= 30.10 dB frames=14275
+  11025 Hz  39360 B loss=  0.0205% roundtrip= 36.68 dB frames=19673
+  16000 Hz  57120 B loss=  0.0023% roundtrip= 45.04 dB frames=28550
+  22050 Hz  78720 B loss=  0.0013% roundtrip= 48.35 dB frames=39345
+  32000 Hz 114208 B loss=  0.0002% roundtrip= 54.27 dB frames=57100
+  36000 Hz 128480 B loss=  0.0002% roundtrip= 55.22 dB frames=64237
+  40000 Hz 142752 B loss=  0.0001% roundtrip= 56.88 dB frames=71375
+  44100 Hz 157408 B loss=  0.0000% roundtrip=999.00 dB frames=78690
+4E mask=2000 source=0.061361s tail=19.012925s
+   8000 Hz    992 B loss= 19.7463% roundtrip=  7.00 dB frames=491
+  11025 Hz   1376 B loss= 15.8866% roundtrip=  7.94 dB frames=677
+  16000 Hz   1984 B loss=  9.7522% roundtrip=  9.97 dB frames=982
+  22050 Hz   2720 B loss=  5.7422% roundtrip= 11.89 dB frames=1353
+  32000 Hz   3936 B loss=  1.0771% roundtrip= 19.26 dB frames=1964
+  36000 Hz   4448 B loss=  0.3616% roundtrip= 24.28 dB frames=2209
+  40000 Hz   4928 B loss=  0.0338% roundtrip= 30.72 dB frames=2455
+  44100 Hz   5440 B loss=  0.0000% roundtrip=999.00 dB frames=2706
+56 mask=4000 source=0.538730s tail=18.535556s
+   8000 Hz   8640 B loss=  1.2161% roundtrip= 19.15 dB frames=4310
+  11025 Hz  11904 B loss=  1.0878% roundtrip= 19.63 dB frames=5940
+  16000 Hz  17248 B loss=  0.8751% roundtrip= 20.57 dB frames=8620
+  22050 Hz  23776 B loss=  0.6537% roundtrip= 21.74 dB frames=11879
+  32000 Hz  34496 B loss=  0.3856% roundtrip= 23.96 dB frames=17240
+  36000 Hz  38816 B loss=  0.2577% roundtrip= 25.55 dB frames=19395
+  40000 Hz  43104 B loss=  0.1070% roundtrip= 29.04 dB frames=21550
+  44100 Hz  47520 B loss=  0.0000% roundtrip=999.00 dB frames=23758
+/workspace/scratch/14c9b4f74bac/cninja_r05/evidence/r06/audio/preflight_measurements.json

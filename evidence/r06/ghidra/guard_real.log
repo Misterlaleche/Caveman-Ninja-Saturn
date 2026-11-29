@@ -1,0 +1,9 @@
+test_acknowledgement_does_not_accept_falsely_named_cpu (test_ghidra_analysis.GhidraAnalysisTests.test_acknowledgement_does_not_accept_falsely_named_cpu) ... ok
+test_acknowledgement_does_not_accept_mismatched_sla (test_ghidra_analysis.GhidraAnalysisTests.test_acknowledgement_does_not_accept_mismatched_sla) ... ok
+test_real_superset_records_66ff_instruction_length_mismatch (test_ghidra_analysis.GhidraAnalysisTests.test_real_superset_records_66ff_instruction_length_mismatch) ... ok
+test_unacknowledged_superset_never_launches_headless (test_ghidra_analysis.GhidraAnalysisTests.test_unacknowledged_superset_never_launches_headless) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 7.339s
+
+OK

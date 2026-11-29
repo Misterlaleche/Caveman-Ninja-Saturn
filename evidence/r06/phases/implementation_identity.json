@@ -1,0 +1,61 @@
+{
+  "production_and_test_sha256": {
+    "src/board.c": "838fbdd01d7029801828b7f8cb2f183cf93078bc467f29abd6e8fec56989646c",
+    "src/board.h": "d31b0a2f94aa260c909b48785434453a97969a93aa0f3768ddf1768b826b1ea3",
+    "src/native_sprite.inc": "788e313d3276a51f729a887ff832de6cd1369a704ab7526151c10ddb0c028bb2",
+    "tests/test_native_sprite.c": "43522074d3f82da0b67cb4b4b89fb05749884ece9ffd31bc489c8cb2722ac1e9"
+  },
+  "evidence_sha256": {
+    "sprite_oracle/verified.json": "694d4b5c9048a65ce9b0e08531de694a421bc65df28835c99e8cec01953ede07",
+    "oracle_round3_native/verified.json": "0aac30fb58e9867114caa876a1f0291a84325b6a09c39ec3c3e94a32c9a531d2",
+    "oracle_branch08_native/verified.json": "ab7d99682e70d3df29f19431f92b5df7412fb7ffdf235de2096ef89f16a106e9",
+    "renderer_round3_native/renderer.json": "de50d52c7622a182a38564944155a3cf82ab97616e360435a0a5b6f8ab49e559",
+    "renderer_round3_native/snapshot_match.json": "d680dc902739f22ac83aaa4474800db7839fe9d7b86bac2284b2a88a98c76118",
+    "sprite_oracle_review1/verified.json": "5608e7777c9f9021c34681d1f240a37b36ea7f950b4d26f86f025b95b8b116b9",
+    "sprite_review1.log": "4f7f3140a020d88a545f69f989fd70d9951871e74b63a8462112df31861da3be",
+    "scene10_hook.inc": "5635e4f73edf781c77a37c8ba064fbb1f334a8073228433fef131b116e72163e",
+    "scene10_host.py": "99c418a1d2748504de6df5c341f5abca3cc68a19b6a5dfce4355f47fed69808c",
+    "native_scene10.py": "602bae5b3f89beb7062667e1b0ff345aef194dca3baa20477cff79a28943f807",
+    "scene10_events.csv": "7ab4cc15c59f362cf569959f95a0af0d1e72089fc441aef8ad456d6297a2d889",
+    "scene10_host.json": "66d47323641d6409f6ef994d998588e94f6abf370d3902a53a251fae2a99f0fe",
+    "scene10_prepared/preparation_check.json": "03f67f9462087afea478e109a2a070b05376e254f4991a94612c1fdca32abd14",
+    "scene10_prepared/diagnostic_provenance.json": "ffcb14724f6c993209846dd0b4fde045c9f7ca9fd8f81a4d2615db3ec168cec3"
+  },
+  "tape_sha256": {
+    "campaign_round3_pads.bin": "e700957c06c9f5f3f3ae64175ed8f436958cb6c029a9b8bc3842981815c28fd0",
+    "campaign_branch08_pads.bin": "cc39d793106d8a5bfb249b1ea8e6c2784d6c041eb3da9e84a5b567e637e28d73"
+  },
+  "rom_sha256": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+  "graphics_sha256": "81c833df8f0e0092b48fa8384a83ed05b12cf39c1a1652d1726b958eb9b214cf",
+  "review_round_1": {
+    "scope": "Test-only correction; production and existing route/renderer evidence unchanged",
+    "reviewed_test_sha256": "b004c851529831bcea51359ac7ec2eb9cb44464951cb879526ce8ce6e175072c",
+    "current_fixture_oracle": "sprite_oracle_review1/verified.json",
+    "reviewed_copy": ".superpowers/sdd/2026-11-29-cninja-r06/task-3-reviewed-test.c",
+    "checks": 8582,
+    "accelerated_cases": 3354,
+    "effective_budget_sweep": [
+      0,
+      1100
+    ],
+    "adjacent_reject_accept_cycles": [
+      [
+        562,
+        563
+      ],
+      [
+        576,
+        577
+      ],
+      [
+        618,
+        619
+      ],
+      [
+        632,
+        633
+      ]
+    ]
+  },
+  "scene10_scope": "Explicit original-loader diagnostic setup; native execution pending root; independent of natural42k and frozen40000"
+}

@@ -1,0 +1,7 @@
+test_prepare_omits_only_the_intended_disc_member_and_keeps_runtime (test_failure_probe.FailureProbe.test_prepare_omits_only_the_intended_disc_member_and_keeps_runtime) ... ok
+test_transport_requires_exactly_one_expected_failure_without_stopping_fx (test_failure_probe.FailureProbe.test_transport_requires_exactly_one_expected_failure_without_stopping_fx) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.016s
+
+OK

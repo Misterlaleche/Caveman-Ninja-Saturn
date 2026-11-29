@@ -1,0 +1,213 @@
+Picked up JAVA_TOOL_OPTIONS: -Dapplication.settingsdir=/tmp/cninja_r06_ghidra/runtime_state/settings -Dapplication.cachedir=/tmp/cninja_r06_ghidra/runtime_state/cache -Dapplication.tempdir=/tmp/cninja_r06_ghidra/runtime_state/temp -Djava.io.tmpdir=/tmp/cninja_r06_ghidra/runtime_state/temp -Djava.util.prefs.userRoot=/tmp/cninja_r06_ghidra/runtime_state/preferences
+Picked up JAVA_TOOL_OPTIONS: -Dapplication.settingsdir=/tmp/cninja_r06_ghidra/runtime_state/settings -Dapplication.cachedir=/tmp/cninja_r06_ghidra/runtime_state/cache -Dapplication.tempdir=/tmp/cninja_r06_ghidra/runtime_state/temp -Djava.io.tmpdir=/tmp/cninja_r06_ghidra/runtime_state/temp -Djava.util.prefs.userRoot=/tmp/cninja_r06_ghidra/runtime_state/preferences
+Picked up JAVA_TOOL_OPTIONS: -Dapplication.settingsdir=/tmp/cninja_r06_ghidra/runtime_state/settings -Dapplication.cachedir=/tmp/cninja_r06_ghidra/runtime_state/cache -Dapplication.tempdir=/tmp/cninja_r06_ghidra/runtime_state/temp -Djava.io.tmpdir=/tmp/cninja_r06_ghidra/runtime_state/temp -Djava.util.prefs.userRoot=/tmp/cninja_r06_ghidra/runtime_state/preferences
+Picked up JAVA_TOOL_OPTIONS: -Dapplication.settingsdir=/tmp/cninja_r06_ghidra/runtime_state/settings -Dapplication.cachedir=/tmp/cninja_r06_ghidra/runtime_state/cache -Dapplication.tempdir=/tmp/cninja_r06_ghidra/runtime_state/temp -Djava.io.tmpdir=/tmp/cninja_r06_ghidra/runtime_state/temp -Djava.util.prefs.userRoot=/tmp/cninja_r06_ghidra/runtime_state/preferences
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode)
+INFO  Using log config file: jar:file:/workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /tmp/cninja_r06_ghidra/analysis.log (LoggingInitialization)  
+INFO  Loading user preferences: /tmp/cninja_r06_ghidra/runtime_state/settings/agent-ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (996 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 151 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 151 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+INFO  Loaded 117 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Starting cache cleanup: /tmp/cninja_r06_ghidra/runtime_state/cache/agent-ghidra/fscache2 (FileCacheMaintenanceDaemon)  
+INFO  Finished cache cleanup, estimated storage used: 0 (FileCacheMaintenanceDaemon)  
+INFO  Headless startup complete (3772 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 96 extension points (47 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /workspace/scratch/14c9b4f74bac/cninja_r05/tools/ghidra
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Creating project: /tmp/cninja_r06_ghidra/projects/cninja_world4 (HeadlessAnalyzer)  
+INFO  Creating project: /tmp/cninja_r06_ghidra/projects/cninja_world4 (DefaultProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: /tmp/cninja_r06_ghidra/projects/cninja_world4 (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///workspace/scratch/14c9b4f74bac/cninja_r05/data/regions/maincpu.bin (HeadlessAnalyzer)  
+INFO  Successfully applied "-loader-baseAddr" to "Base Address" (old: "null", new: "0") (ProgramLoader)  
+INFO  Using Loader: Raw Binary (ProgramLoader)  
+INFO  Using Language/Compiler: 68000:BE:32:default:default (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib64] (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: PrepareCavemanNinja.java  (HeadlessAnalyzer)  
+INFO  SCRIPT: /workspace/scratch/14c9b4f74bac/cninja_r05/tools/ghidra/PrepareCavemanNinja.java (HeadlessAnalyzer)  
+INFO  PrepareCavemanNinja.java> VECTOR 00 table=0x0000 target=0x00188000 role=initial_sp (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 01 table=0x0004 target=0x00000166 role=reset (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 02 table=0x0008 target=0x00000102 role=exception_2 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 03 table=0x000c target=0x0000010c role=exception_3 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 04 table=0x0010 target=0x00000116 role=exception_4 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 05 table=0x0014 target=0x00000120 role=exception_5 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 06 table=0x0018 target=0x0000012a role=exception_6 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 07 table=0x001c target=0x00000134 role=exception_7 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 08 table=0x0020 target=0x0000013e role=exception_8 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 09 table=0x0024 target=0x00000148 role=exception_9 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 10 table=0x0028 target=0x00000152 role=exception_10 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 11 table=0x002c target=0x0000015c role=exception_11 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 12 table=0x0030 target=0x00000100 role=exception_12 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 13 table=0x0034 target=0x00000100 role=exception_13 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 14 table=0x0038 target=0x00000100 role=exception_14 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 15 table=0x003c target=0x00000100 role=exception_15 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 16 table=0x0040 target=0x00000100 role=exception_16 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 17 table=0x0044 target=0x00000100 role=exception_17 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 18 table=0x0048 target=0x00000100 role=exception_18 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 19 table=0x004c target=0x00000100 role=exception_19 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 20 table=0x0050 target=0x00000100 role=exception_20 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 21 table=0x0054 target=0x00000100 role=exception_21 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 22 table=0x0058 target=0x00000100 role=exception_22 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 23 table=0x005c target=0x00000100 role=exception_23 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 24 table=0x0060 target=0x00000100 role=exception_24 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 25 table=0x0064 target=0x00000100 role=irq_level_1 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 26 table=0x0068 target=0x00000100 role=irq_level_2 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 27 table=0x006c target=0x00025e34 role=irq_level_3 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 28 table=0x0070 target=0x00025e0c role=irq_level_4 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 29 table=0x0074 target=0x00000fe4 role=irq_level_5 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 30 table=0x0078 target=0x00000100 role=irq_level_6 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 31 table=0x007c target=0x00000100 role=irq_level_7 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 32 table=0x0080 target=0x00000100 role=exception_32 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 33 table=0x0084 target=0x00000100 role=exception_33 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 34 table=0x0088 target=0x00000100 role=exception_34 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 35 table=0x008c target=0x00000100 role=exception_35 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 36 table=0x0090 target=0x00000100 role=exception_36 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 37 table=0x0094 target=0x00000100 role=exception_37 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 38 table=0x0098 target=0x00000100 role=exception_38 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 39 table=0x009c target=0x00000100 role=exception_39 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 40 table=0x00a0 target=0x00000100 role=exception_40 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 41 table=0x00a4 target=0x00000100 role=exception_41 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 42 table=0x00a8 target=0x00000100 role=exception_42 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 43 table=0x00ac target=0x00000100 role=exception_43 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 44 table=0x00b0 target=0x00000100 role=exception_44 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 45 table=0x00b4 target=0x00000100 role=exception_45 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 46 table=0x00b8 target=0x00000100 role=exception_46 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 47 table=0x00bc target=0x00000100 role=exception_47 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 48 table=0x00c0 target=0x00000100 role=exception_48 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 49 table=0x00c4 target=0x00000100 role=exception_49 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 50 table=0x00c8 target=0x00000100 role=exception_50 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 51 table=0x00cc target=0x00000100 role=exception_51 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 52 table=0x00d0 target=0x00000100 role=exception_52 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 53 table=0x00d4 target=0x00000100 role=exception_53 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 54 table=0x00d8 target=0x00000100 role=exception_54 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 55 table=0x00dc target=0x00000100 role=exception_55 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 56 table=0x00e0 target=0x00000100 role=exception_56 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 57 table=0x00e4 target=0x00000100 role=exception_57 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 58 table=0x00e8 target=0x00000100 role=exception_58 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 59 table=0x00ec target=0x00000100 role=exception_59 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 60 table=0x00f0 target=0x00000100 role=exception_60 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 61 table=0x00f4 target=0x00000100 role=exception_61 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 62 table=0x00f8 target=0x00000100 role=exception_62 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> VECTOR 63 table=0x00fc target=0x00000100 role=exception_63 (GhidraScript)  
+INFO  PrepareCavemanNinja.java> SEEDED 0x000166 entry_reset disassembled=true function=true (GhidraScript)  
+INFO  PrepareCavemanNinja.java> SEEDED 0x000102 entry_exception_2 disassembled=true function=true (GhidraScript)  
+INFO  PrepareCavemanNinja.java> SEEDED 0x00010c entry_exception_3 disassembled=true function=true (GhidraScript)  
+INFO  PrepareCavemanNinja.java> SEEDED 0x000116 entry_exception_4 disassembled=true function=true (GhidraScript)  
+INFO  PrepareCavemanNinja.java> SEEDED 0x000120 entry_exception_5 disassembled=true function=true (GhidraScript)  
+INFO  PrepareCavemanNinja.java> SEEDED 0x00012a entry_exception_6 disassembled=true function=true (GhidraScript)  
+INFO  PrepareCavemanNinja.java> SEEDED 0x000134 entry_exception_7 disassembled=true function=true (GhidraScript)  
+INFO  PrepareCavemanNinja.java> SEEDED 0x00013e entry_exception_8 disassembled=true function=true (GhidraScript)  
+INFO  PrepareCavemanNinja.java> SEEDED 0x000148 entry_exception_9 disassembled=true function=true (GhidraScript)  
+INFO  PrepareCavemanNinja.java> SEEDED 0x000152 entry_exception_10 disassembled=true function=true (GhidraScript)  
+INFO  PrepareCavemanNinja.java> SEEDED 0x00015c entry_exception_11 disassembled=true function=true (GhidraScript)  
+INFO  PrepareCavemanNinja.java> SEEDED 0x000100 entry_shared_exception disassembled=true function=true (GhidraScript)  
+INFO  PrepareCavemanNinja.java> SEEDED 0x025e34 entry_irq_level_3 disassembled=true function=true (GhidraScript)  
+INFO  PrepareCavemanNinja.java> SEEDED 0x025e0c entry_irq_level_4 disassembled=true function=true (GhidraScript)  
+INFO  PrepareCavemanNinja.java> SEEDED 0x000fe4 entry_irq_level_5 disassembled=true function=true (GhidraScript)  
+INFO  ANALYZING all memory and code: file:///workspace/scratch/14c9b4f74bac/cninja_r05/data/regions/maincpu.bin (HeadlessAnalyzer)  
+INFO  Packed database cache: /tmp/cninja_r06_ghidra/runtime_state/cache/agent-ghidra/packed-db-cache (PackedDatabaseCache)  
+WARN  374 NOP constructors found (SleighCompile)  
+WARN  Use -n switch to list each individually (SleighCompile)  
+WARN  663 unnecessary extensions/truncations were converted to copies (SleighCompile)  
+WARN  Use -u switch to list each individually (SleighCompile)  
+WARN  14 operations wrote to temporaries that were not read (SleighCompile)  
+WARN  Use -t switch to list each individually (SleighCompile)  
+WARN  ia.sinc:1028: Unreferenced table: 'pcRelSimm32' (SleighCompile)  
+WARN  ia.sinc:1029: Unreferenced table: 'pcRelSimm32_32' (SleighCompile)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+INFO  No functions detected that make variadic function calls with format strings containing format specifiers (FormatStringAnalyzer)  
+INFO  -----------------------------------------------------
+    68000 Constant Reference Analyzer          1.175 secs
+    ASCII Strings                              0.374 secs
+    Apply Data Archives                        4.801 secs
+    Call Convention ID                         0.002 secs
+    Call-Fixup Installer                       0.007 secs
+    Create Address Tables                      0.017 secs
+    Create Address Tables - One Time           1.720 secs
+    Create Function                            0.178 secs
+    Data Reference                             0.871 secs
+    Decompiler Switch Analysis                 1.359 secs
+    Demangler GNU                              0.033 secs
+    Disassemble                                0.028 secs
+    Disassemble Entry Points                   0.003 secs
+    Embedded Media                             0.026 secs
+    External Entry References                  0.000 secs
+    Function ID                                0.036 secs
+    Function Start Search                      0.030 secs
+    Non-Returning Functions - Discovered       0.178 secs
+    Reference                                  1.491 secs
+    Shared Return Calls                        0.078 secs
+    Source Language Support                    0.002 secs
+    Stack                                      0.387 secs
+    Subroutine References                      0.855 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       0.072 secs
+-----------------------------------------------------
+     Total Time   13 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///workspace/scratch/14c9b4f74bac/cninja_r05/data/regions/maincpu.bin (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportCavemanNinja.java '/tmp/cninja_r06_ghidra'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /workspace/scratch/14c9b4f74bac/cninja_r05/tools/ghidra/ExportCavemanNinja.java (HeadlessAnalyzer)  
+WARN  Decompiling 00000166, pcode error at 000002d4: Unable to resolve constructor at 000002d4 (DecompileCallback)  
+WARN  Decompiling 00000166, pcode error at 4ef9024a: Could not follow disassembly flow into non-existing memory at 4ef9024a (DecompileCallback)  
+WARN  Decompiling 00000166, pcode error at 46fc2530: Could not follow disassembly flow into non-existing memory at 46fc2530 (DecompileCallback)  
+WARN  Decompiling 00000166, pcode error at 4eb901de: Could not follow disassembly flow into non-existing memory at 4eb901de (DecompileCallback)  
+INFO  ExportCavemanNinja.java> EXPORTED 0x000166 entry_reset decompiled=true (GhidraScript)  
+INFO  ExportCavemanNinja.java> EXPORTED 0x000100 entry_shared_exception decompiled=true (GhidraScript)  
+WARN  Decompiling 00000fe4, pcode error at 08f9108c: Could not follow disassembly flow into non-existing memory at 08f9108c (DecompileCallback)  
+WARN  Decompiling 00000fe4, pcode error at 33c01023: Invalid instruction address (improperly aligned) (DecompileCallback)  
+WARN  Decompiling 00000fe4, pcode error at 08f91126: Could not follow disassembly flow into non-existing memory at 08f91126 (DecompileCallback)  
+WARN  Decompiling 00000fe4, pcode error at 08b90ff2: Could not follow disassembly flow into non-existing memory at 08b90ff2 (DecompileCallback)  
+INFO  ExportCavemanNinja.java> EXPORTED 0x000fe4 entry_irq_level_5 decompiled=true (GhidraScript)  
+INFO  ExportCavemanNinja.java> EXPORTED 0x025e0c entry_irq_level_4 decompiled=true (GhidraScript)  
+INFO  ExportCavemanNinja.java> EXPORTED 0x025e34 entry_irq_level_3 decompiled=true (GhidraScript)  
+INFO  ExportCavemanNinja.java> EXPORTED 0x000484 FUN_00000484 decompiled=true (GhidraScript)  
+INFO  ExportCavemanNinja.java> EXPORTED 0x00313e FUN_0000313e decompiled=true (GhidraScript)  
+INFO  ExportCavemanNinja.java> EXPORTED 0x025d0c FUN_00025d0c decompiled=true (GhidraScript)  
+INFO  ExportCavemanNinja.java> EXPORTED 0x011e0a FUN_00011e0a decompiled=true (GhidraScript)  
+WARN  Decompiling 000225ba, pcode error at e38a59fe: Could not follow disassembly flow into non-existing memory at e38a59fe (DecompileCallback)  
+WARN  Decompiling 000225ba, pcode error at 4ebb260e: Could not follow disassembly flow into non-existing memory at 4ebb260e (DecompileCallback)  
+WARN  Decompiling 000225ba, pcode error at 08fb25e8: Could not follow disassembly flow into non-existing memory at 08fb25e8 (DecompileCallback)  
+WARN  Decompiling 000225ba, pcode error at 33fe269b: Invalid instruction address (improperly aligned) (DecompileCallback)  
+WARN  Decompiling 000225ba, pcode error at 43fb268a: Could not follow disassembly flow into non-existing memory at 43fb268a (DecompileCallback)  
+INFO  ExportCavemanNinja.java> EXPORTED 0x0225ba FUN_000225ba decompiled=false (GhidraScript)  
+INFO  ExportCavemanNinja.java> EXPORTED 0x001148 FUN_00001148 decompiled=true (GhidraScript)  
+INFO  ExportCavemanNinja.java> EXPORT_COMPLETE functions=566 instructions=21522 (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///workspace/scratch/14c9b4f74bac/cninja_r05/data/regions/maincpu.bin (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///workspace/scratch/14c9b4f74bac/cninja_r05/data/regions/maincpu.bin (HeadlessAnalyzer)  
+INFO  /maincpu.bin: file created (agent) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /maincpu.bin (cninja_world4:/maincpu.bin) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  

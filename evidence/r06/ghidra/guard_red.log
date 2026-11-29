@@ -1,0 +1,33 @@
+test_acknowledgement_does_not_accept_falsely_named_cpu (test_ghidra_analysis.GhidraAnalysisTests.test_acknowledgement_does_not_accept_falsely_named_cpu) ... FAIL
+test_acknowledgement_does_not_accept_mismatched_sla (test_ghidra_analysis.GhidraAnalysisTests.test_acknowledgement_does_not_accept_mismatched_sla) ... FAIL
+test_real_superset_records_66ff_instruction_length_mismatch (test_ghidra_analysis.GhidraAnalysisTests.test_real_superset_records_66ff_instruction_length_mismatch) ... skipped 'Set CN_GHIDRA_DIR and CN_GHIDRA_JDK for real Ghidra/MC68000 probe'
+test_unacknowledged_superset_never_launches_headless (test_ghidra_analysis.GhidraAnalysisTests.test_unacknowledged_superset_never_launches_headless) ... FAIL
+
+======================================================================
+FAIL: test_acknowledgement_does_not_accept_falsely_named_cpu (test_ghidra_analysis.GhidraAnalysisTests.test_acknowledgement_does_not_accept_falsely_named_cpu)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_ghidra_analysis.py", line 88, in test_acknowledgement_does_not_accept_falsely_named_cpu
+    self.assertIn("language binding mismatch", result.stderr.lower())
+AssertionError: 'language binding mismatch' not found in 'usage: run_analysis.py [-h] --ghidra-dir ghidra_dir --jdk-dir jdk_dir\n                       [--analysis-seconds analysis_seconds] [--output output]\nrun_analysis.py: error: unrecognized arguments: --allow-superset-analysis\n'
+
+======================================================================
+FAIL: test_acknowledgement_does_not_accept_mismatched_sla (test_ghidra_analysis.GhidraAnalysisTests.test_acknowledgement_does_not_accept_mismatched_sla)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_ghidra_analysis.py", line 78, in test_acknowledgement_does_not_accept_mismatched_sla
+    self.assertIn("language binding mismatch", result.stderr.lower())
+AssertionError: 'language binding mismatch' not found in 'usage: run_analysis.py [-h] --ghidra-dir ghidra_dir --jdk-dir jdk_dir\n                       [--analysis-seconds analysis_seconds] [--output output]\nrun_analysis.py: error: unrecognized arguments: --allow-superset-analysis\n'
+
+======================================================================
+FAIL: test_unacknowledged_superset_never_launches_headless (test_ghidra_analysis.GhidraAnalysisTests.test_unacknowledged_superset_never_launches_headless)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_ghidra_analysis.py", line 65, in test_unacknowledged_superset_never_launches_headless
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.233s
+
+FAILED (failures=3, skipped=1)

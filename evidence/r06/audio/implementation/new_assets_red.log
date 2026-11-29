@@ -1,0 +1,17 @@
+test_all_music_ids_and_rom_controls (test_audio_assets.AudioAssetsTests.test_all_music_ids_and_rom_controls) ... ok
+test_generated_catalog_tracks_payload (test_audio_assets.AudioAssetsTests.test_generated_catalog_tracks_payload) ... ok
+test_observed_route_effects_have_original_driver_payloads (test_audio_assets.AudioAssetsTests.test_observed_route_effects_have_original_driver_payloads) ... FAIL
+test_payload_hashes_formats_and_memory (test_audio_assets.AudioAssetsTests.test_payload_hashes_formats_and_memory) ... ok
+
+======================================================================
+FAIL: test_observed_route_effects_have_original_driver_payloads (test_audio_assets.AudioAssetsTests.test_observed_route_effects_have_original_driver_payloads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_audio_assets.py", line 21, in test_observed_route_effects_have_original_driver_payloads
+    self.assertTrue(required<=effects,sorted(required-effects))
+AssertionError: False is not true : [23, 33, 34, 35, 39, 42, 46, 52, 54, 55, 56, 58, 59, 62, 63, 70, 74, 76, 78, 81, 86, 88]
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.060s
+
+FAILED (failures=1)

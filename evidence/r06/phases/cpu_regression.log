@@ -1,0 +1,23 @@
+mkdir -p build/tests
+cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_FAST_POLLS=1 -I src tests/test_board.c src/board.c src/core/src/m68k/*.c -o build/tests/board_fast
+build/tests/board_fast
+poll differential: 721920 cases, 247760 actually accelerated
+poll2 differential: 1155072 cases, 347056 actually accelerated
+1877223 checks, 0 failures
+mkdir -p build/tests
+cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -I src tests/test_native_blocks.c src/board.c src/core/src/m68k/*.c -o build/tests/native_blocks
+build/tests/native_blocks
+native blocks: 224450 checks, 0 failures
+cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -I src tests/test_native_sort.c src/board.c src/core/src/m68k/*.c -o build/tests/native_sort
+build/tests/native_sort
+native sort: 363691 checks, 0 failures, 128102 accelerated comparisons
+mkdir -p build/tests
+cc -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -I src tests/test_rom_fetch.c src/board.c src/core/src/m68k/*.c -o build/tests/rom_fetch
+build/tests/rom_fetch
+ROM fetch contract: 0 failures
+cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_NATIVE_BLOCKS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_stage.c src/board.c src/core/src/m68k/*.c -o build/tests/native_stage
+build/tests/native_stage
+2048 stage loop differential/guard cases passed
+cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_FAST_POLLS=1 -DCN_NATIVE_BLOCKS=1 -DCN_SLICE_EXEC=1 -I src tests/test_sort_prefix.c src/board.c src/core/src/m68k/*.c -Wl,--wrap=m68k_exec_move -o build/tests/sort_prefix
+build/tests/sort_prefix
+sort prefix: 1900 checks, 0 failures

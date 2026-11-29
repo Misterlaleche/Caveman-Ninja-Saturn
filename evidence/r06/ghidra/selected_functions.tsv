@@ -1,0 +1,17 @@
+requested_address	function_entry	function_name	status
+0x000440	0x000432	FUN_00000432	Ghidra-inferred boundaries and prototype
+0x000484	0x000484	FUN_00000484	Ghidra-inferred boundaries and prototype
+0x000800	none	none	No containing function inferred; address may be code or data
+0x0008d0	none	none	No containing function inferred; address may be code or data
+0x0009f8	none	none	No containing function inferred; address may be code or data
+0x0016b0	0x00165a	FUN_0000165a	Ghidra-inferred boundaries and prototype
+0x0017cc	0x00165a	FUN_0000165a	Ghidra-inferred boundaries and prototype
+0x00184c	0x00165a	FUN_0000165a	Ghidra-inferred boundaries and prototype
+0x001bba	none	none	No containing function inferred; address may be code or data
+0x033a00	none	none	No containing function inferred; address may be code or data
+0x033aac	none	none	No containing function inferred; address may be code or data
+0x033aec	none	none	No containing function inferred; address may be code or data
+0x033af4	none	none	No containing function inferred; address may be code or data
+0x033b8c	none	none	No containing function inferred; address may be code or data
+0x033c4e	none	none	No containing function inferred; address may be code or data
+0x033c74	0x033c74	FUN_00033c74	Ghidra-inferred boundaries and prototype

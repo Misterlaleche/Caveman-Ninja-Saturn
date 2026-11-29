@@ -1,0 +1,9 @@
+test_extended_stage_counters_are_read_from_exact_extent (test_native_counters.NativeCounterTests.test_extended_stage_counters_are_read_from_exact_extent) ... ok
+test_original_three_counters_do_not_consume_adjacent_memory (test_native_counters.NativeCounterTests.test_original_three_counters_do_not_consume_adjacent_memory) ... ok
+test_sprite_packet_counters_are_read_without_adjacent_memory (test_native_counters.NativeCounterTests.test_sprite_packet_counters_are_read_without_adjacent_memory) ... ok
+test_unknown_or_misaligned_extent_is_rejected (test_native_counters.NativeCounterTests.test_unknown_or_misaligned_extent_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.077s
+
+OK

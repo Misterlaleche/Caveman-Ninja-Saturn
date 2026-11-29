@@ -1,0 +1,108 @@
+{
+  "assets_path": "/workspace/scratch/14c9b4f74bac/cninja_r05/data/graphics/GRAPH.BIN",
+  "assets_sha256": "81c833df8f0e0092b48fa8384a83ed05b12cf39c1a1652d1726b958eb9b214cf",
+  "benchmark_script_sha256": "10d2af32574c0e06a5ac921893dfc990ae72902d606bee973931857c9344e936",
+  "copied_and_modified_files": [
+    "src/main.c"
+  ],
+  "diagnostic_only": true,
+  "emulated_memory_writes": true,
+  "extracted_digest_sha256": "56931c6294cdbe99809e5b18fa198c06cd6206ed78301da087d8cd972ee9110f",
+  "extracted_inputs_sha256": "2a0ea913a8cd3fb5acc56e5f76ab79a9b31b69320e6bf530a09bc9ee1603ce77",
+  "generated_main_sha256": "21fa32508bce102d5ae1d041597e0ab654990ffee39180b4d33dc289c00a185c",
+  "generated_source": "/workspace/scratch/14c9b4f74bac/cninja_r05/evidence/r06/phases/scene10_prepared/generated_source",
+  "graphics_mode": "stream",
+  "input_schedule": "host_runner play-v1",
+  "original_main_sha256": "6d13b42a9f6926b17df92aee549f4d0c9993f6c30a3a9ddaeb5406a20d5c482c",
+  "other_source_files": "read-only links",
+  "rom_patches": false,
+  "rom_sha256": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+  "source": "/workspace/scratch/14c9b4f74bac/cninja_r05",
+  "state_digest": "fnv1a32-cpu-board-devices-v2",
+  "state_loads": false,
+  "scene_hook_sha256": "5635e4f73edf781c77a37c8ba064fbb1f334a8073228433fef131b116e72163e",
+  "diagnostic_wrapper_sha256": "602bae5b3f89beb7062667e1b0ff345aef194dca3baa20477cff79a28943f807",
+  "host_reference": {
+    "host_report": "/workspace/scratch/14c9b4f74bac/cninja_r05/evidence/r06/phases/scene10_host.json",
+    "host_report_sha256": "66d47323641d6409f6ef994d998588e94f6abf370d3902a53a251fae2a99f0fe",
+    "host_events": "/workspace/scratch/14c9b4f74bac/cninja_r05/evidence/r06/phases/scene10_events.csv",
+    "host_events_sha256": "7ab4cc15c59f362cf569959f95a0af0d1e72089fc441aef8ad456d6297a2d889",
+    "independent_stream": {
+      "bytes": 65092800,
+      "sha256": "181ee5cb6b0aa437ee45af7e2b4b09e460431b10bc27ca0eddee3f254152f695",
+      "probe": [
+        5808,
+        505,
+        3,
+        2
+      ]
+    },
+    "guest_source_sha256": {
+      "board.c": "838fbdd01d7029801828b7f8cb2f183cf93078bc467f29abd6e8fec56989646c",
+      "board.h": "d31b0a2f94aa260c909b48785434453a97969a93aa0f3768ddf1768b826b1ea3",
+      "core/include/m68k.h": "7cfa9b375263cb2bcbf78e884bf34527eb9caf642c0faaf767c74b33659c1c94",
+      "core/src/m68k/m68k.c": "89b2ceb7d8671a7e95c618a836839ba628b92d64d79e97fd704bc8604e714289",
+      "core/src/m68k/m68k_internal.h": "90be1b52d99224cbbfd16d33645696758198d3fe0c45e3bc6dba1b1365f5ffd8",
+      "core/src/m68k/ops_arith.c": "0a331a6e6fc3778be6ad689f822c0d54420663c693989d37afa3d5cb3404e99e",
+      "core/src/m68k/ops_bit.c": "7a0cf826822a9f51727ec4c4660b4f68189c5fbe57c0a7a635896eb3103b33ee",
+      "core/src/m68k/ops_control.c": "dfc5efb985ef22d0ef07a645660ee9e4518f84e18eb71df7cf89d384379cbff2",
+      "core/src/m68k/ops_logic.c": "1912091e26208ae7fd2151dc24934093f8f2af79fc534a09fd3905aafdecc0bd",
+      "core/src/m68k/ops_move.c": "e36c29f4051de06154103dc36c4b1b8b07cad060b3a53d8de4c13b38a7be73f0",
+      "deco104_table.inc": "e2a5ed57f03451d14fc69f5164a357db9c9c067b27c79edaf5a7b72374aa4805",
+      "native_sort.inc": "9183516f74d9c861e9a5ee8a9d665b2d5572ff80634d052214c093cfe6b329e6",
+      "native_sprite.inc": "788e313d3276a51f729a887ff832de6cd1369a704ab7526151c10ddb0c028bb2",
+      "native_stage.inc": "d3bcb91a15e1b1a4efa19a75bb573f3a7c59e971b3ec5773f6e0643fa57ec708"
+    },
+    "checkpoints": [
+      {
+        "frame": "600",
+        "pad": "fff7",
+        "system": "fff7",
+        "pc": "00116c",
+        "cycles_remaining": "-16",
+        "state_fnv32": "79e7c95a"
+      },
+      {
+        "frame": "1200",
+        "pad": "fff7",
+        "system": "fff7",
+        "pc": "001164",
+        "cycles_remaining": "-10",
+        "state_fnv32": "9c522427"
+      }
+    ]
+  },
+  "selector_intervention": {
+    "original_pc": "0x0016b0",
+    "armed_tick": 500,
+    "expected_instruction_tick": 505,
+    "writes": [
+      {
+        "address": "0x1bc000",
+        "bits": 16,
+        "value": 16
+      },
+      {
+        "address": "0x1bc006",
+        "bits": 16,
+        "value": 3
+      }
+    ],
+    "round_rom_word": "0x033c56",
+    "completion_condition_skipped": false
+  },
+  "probe_words": [
+    "pc",
+    "instruction_tick",
+    "round",
+    "write_count"
+  ],
+  "expected_probe": [
+    5808,
+    505,
+    3,
+    2
+  ],
+  "native_counter_extent_bytes": 28,
+  "scope": "Explicit scene10 ordinary-loader initialization; not natural traversal, a saved state or a retail build."
+}

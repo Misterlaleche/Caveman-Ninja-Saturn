@@ -1,0 +1,1 @@
+sound_red: tests/test_sound.c:38: reset: Assertion `loaded==0' failed.

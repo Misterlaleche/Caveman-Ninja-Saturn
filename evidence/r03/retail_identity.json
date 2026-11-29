@@ -1,0 +1,50 @@
+{
+  "retail": true,
+  "elf": "build/r03_final/CNINJA_R03.elf",
+  "checkpoint": "evidence/r03/retail_native/checkpoints/086.mc0",
+  "checkpoint_sha256": "1bf2b415f08828c2a34ac520cca4e75189392cde93ff494b146c0c979111c240",
+  "completed_ticks": 1210,
+  "retail_acceptance": true,
+  "method": "Read-only native_state.py section decoding and adjacent-byte swap for each 16-bit Mednafen WorkRAML/WorkRAMH word. Compared loaded bytes directly to repository inputs and immutable readelf -SW section ranges directly to the release ELF.",
+  "artifacts_sha256": {
+    "CNINJA_R03.bin": "2390c3ef27f1682c308d6b0fc0128fd96c70f15ee271b181cddbe5540208d398",
+    "CNINJA_R03.cue": "d1d28a1a694a1db15071a7c5038db1ae0afe26532a842712f4d7f0f066747bf2",
+    "CNINJA_R03.elf": "ba48fd32ee099ce532e7ff0893ba5de1ec22c98827423ab92904973b8986ea4e",
+    "CNINJA_R03.iso": "cb51a218df9e51771221ed5dacbd637b22bf7f9f5dda3c7d17235b93c3599228",
+    "CNINJA_R03.raw": "17ff9591d7a6b208bc23191e7ca41d71ac79961d01c52bfef99ba4f56c5bdf55"
+  },
+  "artifacts_match_build_receipt": true,
+  "elf_sections_match_ram": {
+    "JO_START": true,
+    ".text": true,
+    ".rodata": true
+  },
+  "loaded_inputs": {
+    "program": {
+      "source": "data/regions/maincpu.bin",
+      "bytes": 786432,
+      "loaded_sha256": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+      "input_sha256": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+      "identical": true
+    },
+    "asset_bank": {
+      "source": "data/ASSET.BIN",
+      "bytes": 572832,
+      "loaded_sha256": "21d6d90c201effb1c172bd1c871c6dbbc3619b399d0da5c275684fcdc8cf411c",
+      "input_sha256": "21d6d90c201effb1c172bd1c871c6dbbc3619b399d0da5c275684fcdc8cf411c",
+      "identical": true
+    }
+  },
+  "program_start": "0x00200000",
+  "asset_bank_start": "0x6061de0",
+  "asset_bank_end_exclusive": "0x60edb80",
+  "stack_reservation_start": "0x60fbc00",
+  "stack_boundary_reference": "tools/verify_elf.py",
+  "bytes_between_asset_end_and_stack_reservation": 57472,
+  "native_fused_iterations": {
+    "sprite_clear": 150757,
+    "strided_clear": 40121,
+    "object_sort": 18683
+  },
+  "limits": "One retained emulated Saturn snapshot. Bank-end margin measures address separation, not free heap or peak stack consumption. No physical console or all-route measurement."
+}

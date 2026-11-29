@@ -1,0 +1,1019 @@
+--- 2026.3/jo_engine/fs.c
+
++++ 2026.7/jo_engine/fs.c
+
+@@ -63,13 +63,9 @@
+
+ # define JO_OPEN_MAX						(1)
+ #endif
+ 
+-/** @brief Maximum sector fetched once (for jo_fs_read_file_async())
++/** @brief Sectors taken at most by each call to jo_fs_do_background_jobs() (the ones already read by the drive)
+  */
+ # define JO_MAXIMUM_SECTOR_FETCHED_ONCE_ASYNC     (8)
+-
+-/** @brief Size of each read jo(for jo_fs_do_background_jobs())
+- */
+-# define JO_READ_SIZE_ASYNC                       (JO_MAXIMUM_SECTOR_FETCHED_ONCE_ASYNC * JO_SECTOR_SIZE)
+ 
+ #ifdef JO_COMPILE_WITH_FS_SUPPORT
+ 
+@@ -192,6 +188,9 @@
+
+ 
+ /** @brief Command timeout (loop count) */
+ # define JO_CD_TIMEOUT                      (0x400000)
++/** @brief The initialization of the CD block and the reading of the root directory, tried this many times (a pause of
++ *  JO_CD_TIMEOUT reads of a register between them, about a second) */
++# define JO_FS_INIT_ATTEMPTS                (4)
+ 
+ /** @brief A directory: this bit of jo_fs_dir_entry.fad (the frame addresses are under 2^24: 20 bytes an entry, not 24,
+  *  1 KB of RAM less) */
+@@ -229,7 +228,11 @@
+
+ static unsigned int             __jo_cd_play_next_fad = 0; // Next sector expected from the current read
+ static unsigned int             __jo_cd_play_end_fad = 0; // End of the current read (exclusive)
+ static bool                     __jo_cd_initialized = false;
++/** @brief The root directory read (see jo_fs_try_init()) */
++static bool                     __jo_fs_ready = false;
+ static unsigned char            __jo_cd_sector_buffer[JO_SECTOR_SIZE] __attribute__((aligned(4)));
++/** @brief The directory sector in __jo_cd_sector_buffer (0: none, see jo_fs_find_in_directory()) */
++static unsigned int             __jo_cd_sector_buffer_dir_fad = 0;
+ /** @brief The end of the files of the disc (the read ahead stops there, see __jo_fs_read_sectors()) */
+ static unsigned int             __jo_fs_data_end_fad = 0;
+ /** @brief A read a little after the position of the drive: the sectors between are read and dropped (no seek) */
+@@ -245,6 +248,8 @@
+
+ /** @brief Called by the reads of files while they wait for the drive (the music keeps its buffer filled) */
+ void                            (*__jo_fs_stream_service)(void) = JO_NULL;
+ static bool                     __jo_fs_stream_service_running = false;
++/** @brief The reads of the music at each frame (core.c), done while jo_fs_wait_background_jobs() waits */
++extern void                     (*__jo_core_music_update)(void);
+ 
+ /** @brief Send a command to the CD block
+  *  @param cr1 Command register 1 (JO_CD_CR1_VALUE())
+@@ -399,6 +404,93 @@
+
+ static unsigned int     __jo_fs_stat_bytes = 0;
+ static unsigned int     __jo_fs_stat_files = 0;
+ 
++/** @brief Transfer n sectors of the buffer partition (they are there: jo_cd_sector_count())
++ *  @param n Sector count
++ *  @param out Output buffer (moved after the bytes stored)
++ *  @param out_bytes Bytes to store (the rest of the sectors is skipped; decreased by the bytes stored)
++ *  @return 0 if succeed, -1 if failed
++ */
++static int                      jo_cd_get_sectors(const unsigned int n, unsigned char **out, unsigned int *out_bytes)
++{
++    unsigned char               *buf;
++    unsigned int                bytes;
++    register unsigned int       i;
++    register unsigned int       w;
++    register unsigned int       b;
++    unsigned int                value;
++
++    // Get then delete n sectors from partition 0
++    if (jo_cd_command(JO_CD_CR1_VALUE(JO_CD_COMMAND_GET_THEN_DELETE, 0), 0, JO_CD_PARTITION << 8, n, JO_CD_HIRQ_DRDY, JO_NULL) < 0)
++    {
++        jo_cd_stop_read();
++        return (-1);
++    }
++    buf = *out;
++    bytes = *out_bytes;
++    JO_ZERO(i);
++    // Fast path: the n sectors fit in an aligned buffer, the DMA controller reads them
++    if (bytes >= n * JO_SECTOR_SIZE && ((unsigned int)buf & 3) == 0)
++    {
++        __jo_dma_read_port32(&JO_CD_DATA, buf, n * JO_SECTOR_SIZE);
++        buf += n * JO_SECTOR_SIZE;
++        bytes -= n * JO_SECTOR_SIZE;
++        i = n;
++    }
++    for (; i < n; ++i)
++    {
++        // Fast path: a whole sector in an aligned buffer (4 words per iteration)
++        if (bytes >= JO_SECTOR_SIZE && ((unsigned int)buf & 3) == 0)
++        {
++            __jo_uint32_alias   *d32 = (__jo_uint32_alias *)buf;
++
++            for (JO_ZERO(w); w < JO_SECTOR_SIZE / 4; w += 4)
++            {
++                d32[0] = JO_CD_DATA;
++                d32[1] = JO_CD_DATA;
++                d32[2] = JO_CD_DATA;
++                d32[3] = JO_CD_DATA;
++                d32 += 4;
++            }
++            buf += JO_SECTOR_SIZE;
++            bytes -= JO_SECTOR_SIZE;
++            continue;
++        }
++        for (JO_ZERO(w); w < JO_SECTOR_SIZE / 4; ++w)
++        {
++            value = JO_CD_DATA;
++            if (bytes >= 4)
++            {
++                if (((unsigned int)buf & 3) == 0)
++                    *(__jo_uint32_alias *)buf = value;
++                else
++                {
++                    buf[0] = value >> 24;
++                    buf[1] = value >> 16;
++                    buf[2] = value >> 8;
++                    buf[3] = value;
++                }
++                buf += 4;
++                bytes -= 4;
++            }
++            else
++            {
++                for (JO_ZERO(b); b < bytes; ++b)
++                {
++                    buf[b] = value >> 24;
++                    value <<= 8;
++                }
++                buf += bytes;
++                JO_ZERO(bytes);
++            }
++        }
++    }
++    jo_cd_end_transfer();
++    *out = buf;
++    *out_bytes = bytes;
++    __jo_cd_play_next_fad += n;
++    return (0);
++}
++
+ /** @brief Read sectors
+  *  @param fad First sector (frame address)
+  *  @param count Sector count
+@@ -415,11 +507,6 @@
+
+     unsigned int                timeout;
+     int                         available;
+     unsigned int                n;
+-    register unsigned int       i;
+-    register unsigned int       w;
+-    register unsigned int       b;
+-    unsigned int                value;
+-
+     unsigned int                start;
+ 
+     if (jo_cd_init() < 0)
+@@ -434,6 +521,7 @@
+
+     if (__jo_cd_play_end_fad && !__jo_cd_stream_owner && fad > __jo_cd_play_next_fad && fad - __jo_cd_play_next_fad <= JO_CD_SKIP_MAX &&
+         fad + count <= __jo_cd_play_end_fad)
+     {
++        JO_ZERO(__jo_cd_sector_buffer_dir_fad);
+         while (__jo_cd_play_next_fad < fad)
+             if (jo_cd_read_sectors(__jo_cd_play_next_fad, 1, __jo_cd_sector_buffer, JO_SECTOR_SIZE, read_ahead_end) < 0)
+                 return (-1);
+@@ -471,69 +559,9 @@
+
+         n = (unsigned int)available;
+         if (n > count - done)
+             n = count - done;
+-        // Get then delete n sectors from partition 0
+-        if (jo_cd_command(JO_CD_CR1_VALUE(JO_CD_COMMAND_GET_THEN_DELETE, 0), 0, JO_CD_PARTITION << 8, n, JO_CD_HIRQ_DRDY, JO_NULL) < 0)
+-        {
+-            jo_cd_stop_read();
++        if (jo_cd_get_sectors(n, &buf, &bytes) < 0)
+             return (-1);
+-        }
+-        JO_ZERO(i);
+-        // Fast path: the n sectors fit in an aligned buffer, the DMA controller reads them
+-        if (bytes >= n * JO_SECTOR_SIZE && ((unsigned int)buf & 3) == 0)
+-        {
+-            __jo_dma_read_port32(&JO_CD_DATA, buf, n * JO_SECTOR_SIZE);
+-            buf += n * JO_SECTOR_SIZE;
+-            bytes -= n * JO_SECTOR_SIZE;
+-            i = n;
+-        }
+-        for (; i < n; ++i)
+-        {
+-            // Fast path: a whole sector in an aligned buffer (4 words per iteration)
+-            if (bytes >= JO_SECTOR_SIZE && ((unsigned int)buf & 3) == 0)
+-            {
+-                unsigned int    *d32 = (unsigned int *)buf;
+-
+-                for (JO_ZERO(w); w < JO_SECTOR_SIZE / 4; w += 4)
+-                {
+-                    d32[0] = JO_CD_DATA;
+-                    d32[1] = JO_CD_DATA;
+-                    d32[2] = JO_CD_DATA;
+-                    d32[3] = JO_CD_DATA;
+-                    d32 += 4;
+-                }
+-                buf += JO_SECTOR_SIZE;
+-                bytes -= JO_SECTOR_SIZE;
+-                continue;
+-            }
+-            for (JO_ZERO(w); w < JO_SECTOR_SIZE / 4; ++w)
+-            {
+-                value = JO_CD_DATA;
+-                if (bytes >= 4)
+-                {
+-                    if (((unsigned int)buf & 3) == 0)
+-                        *(unsigned int *)buf = value;
+-                    else
+-                    {
+-                        buf[0] = value >> 24;
+-                        buf[1] = value >> 16;
+-                        buf[2] = value >> 8;
+-                        buf[3] = value;
+-                    }
+-                    buf += 4;
+-                    bytes -= 4;
+-                }
+-                else
+-                {
+-                    for (JO_ZERO(b); b < bytes; ++b)
+-                        buf[b] = value >> (24 - JO_MULT_BY_8(b));
+-                    buf += bytes;
+-                    JO_ZERO(bytes);
+-                }
+-            }
+-        }
+-        jo_cd_end_transfer();
+         done += n;
+-        __jo_cd_play_next_fad += n;
+     }
+     if (__jo_cd_play_next_fad >= __jo_cd_play_end_fad)
+     {
+@@ -542,6 +570,85 @@
+
+     }
+     __jo_fs_stat_vblanks += jo_core_get_vblank_count() - start;
+     return (0);
++}
++
++/** @brief The VBLANKs without a sector in jo_cd_take_sectors(): the read is started again after (a lost command). A time,
++ *  not a count of calls: jo_fs_wait_background_jobs() calls it in a loop, the 300 calls of the count before took less than
++ *  the seek of the drive, the read was started again and again and the wait never ended */
++# define JO_CD_TAKE_RETRY               (300)
++/** @brief The VBLANK of the start of the read or of the last sector taken (see jo_cd_take_sectors()) */
++static unsigned int             __jo_cd_take_vblank = 0;
++
++/** @brief Take the sectors already read by the drive, without waiting for them (see jo_fs_do_background_jobs())
++ *  @param fad First sector (frame address)
++ *  @param count Sector count wanted (at most)
++ *  @param buf Output buffer
++ *  @param bytes Bytes to store in buf (the rest of the sectors is skipped)
++ *  @param read_ahead_end Last sector (exclusive) that can be read in advance
++ *  @return The sectors stored (0: not read yet, or the music reads its own sectors), -1 if failed
++ *  @remarks The read of the music (__jo_fs_stream_read()) is not stopped: its sectors come first, the drive is taken
++ *  back when they are read (its buffer is filled, the file has the drive until the music needs it again)
++ */
++static int                      jo_cd_take_sectors(const unsigned int fad, unsigned int count, unsigned char *buf, unsigned int bytes,
++                                                   unsigned int read_ahead_end)
++{
++    int                         available;
++    unsigned int                n;
++
++    if (jo_cd_init() < 0)
++        return (-1);
++    if (count == 0)
++        return (0);
++    if (__jo_cd_stream_owner && __jo_fs_stream_service != JO_NULL)
++        return (0);
++    if (read_ahead_end < fad + count)
++        read_ahead_end = fad + count;
++    // (a little after the sectors read in advance (the next file on the disc): the sectors between are dropped, a seek
++    // costs more)
++    while (__jo_cd_play_end_fad && !__jo_cd_stream_owner && fad > __jo_cd_play_next_fad &&
++           fad - __jo_cd_play_next_fad <= JO_CD_SKIP_MAX && fad + count <= __jo_cd_play_end_fad)
++    {
++        unsigned char           *dropped;
++        unsigned int            none;
++
++        if ((available = jo_cd_sector_count()) < 0)
++            return (-1);
++        if (available == 0)
++            return (0);
++        n = JO_MIN((unsigned int)available, fad - __jo_cd_play_next_fad);
++        dropped = __jo_cd_sector_buffer;
++        JO_ZERO(__jo_cd_sector_buffer_dir_fad);
++        JO_ZERO(none);
++        if (jo_cd_get_sectors(n, &dropped, &none) < 0)
++            return (-1);
++    }
++    if (__jo_cd_stream_owner || fad != __jo_cd_play_next_fad || fad + count > __jo_cd_play_end_fad)
++    {
++        if (jo_cd_start_read(fad, read_ahead_end - fad) < 0)
++            return (-1);
++        __jo_cd_take_vblank = jo_core_get_vblank_count();
++    }
++    if ((available = jo_cd_sector_count()) < 0)
++        return (-1);
++    if (available == 0)
++    {
++        if (jo_core_get_vblank_count() - __jo_cd_take_vblank > JO_CD_TAKE_RETRY)
++            jo_cd_stop_read();
++        return (0);
++    }
++    __jo_cd_take_vblank = jo_core_get_vblank_count();
++    n = (unsigned int)available;
++    if (n > count)
++        n = count;
++    if (jo_cd_get_sectors(n, &buf, &bytes) < 0)
++        return (-1);
++    __jo_fs_stat_bytes += n * JO_SECTOR_SIZE;
++    if (__jo_cd_play_next_fad >= __jo_cd_play_end_fad)
++    {
++        JO_ZERO(__jo_cd_play_next_fad);
++        JO_ZERO(__jo_cd_play_end_fad);
++    }
++    return ((int)n);
+ }
+ 
+ /*
+@@ -654,6 +761,80 @@
+
+     return (p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24));
+ }
+ 
++/** @brief Read a record of a directory
++ *  @param record Record (in __jo_cd_sector_buffer)
++ *  @param entry Output: name (without the version ";1"), FAD (JO_FS_DIRECTORY_FAD_FLAG for a directory), size
++ */
++static void                     jo_fs_read_record(const unsigned char * const record, jo_fs_dir_entry * const entry)
++{
++    unsigned int                name_length;
++    register unsigned int       i;
++
++    entry->fad = jo_fs_read_le32(&record[JO_ISO9660_RECORD_EXTENT]) + JO_CD_FIRST_FAD;
++    entry->size = jo_fs_read_le32(&record[JO_ISO9660_RECORD_SIZE]);
++    if (entry->fad + (entry->size + JO_SECTOR_SIZE - 1) / JO_SECTOR_SIZE > __jo_fs_data_end_fad)
++        __jo_fs_data_end_fad = entry->fad + (entry->size + JO_SECTOR_SIZE - 1) / JO_SECTOR_SIZE;
++    if (record[JO_ISO9660_RECORD_FLAGS] & JO_ISO9660_FLAG_DIRECTORY)
++        entry->fad |= JO_FS_DIRECTORY_FAD_FLAG;
++    name_length = record[JO_ISO9660_RECORD_NAME_LENGTH];
++    if (name_length == 1 && record[JO_ISO9660_RECORD_NAME] == JO_ISO9660_CURRENT_DIRECTORY)
++    {
++        entry->name[0] = '.';
++        entry->name[1] = '\0';
++    }
++    else if (name_length == 1 && record[JO_ISO9660_RECORD_NAME] == JO_ISO9660_PARENT_DIRECTORY)
++    {
++        entry->name[0] = '.';
++        entry->name[1] = '.';
++        entry->name[2] = '\0';
++    }
++    else
++    {
++        for (JO_ZERO(i); i < name_length && i < JO_FS_FILENAME_LENGTH && record[JO_ISO9660_RECORD_NAME + i] != ';'; ++i)
++            entry->name[i] = record[JO_ISO9660_RECORD_NAME + i];
++        // Files without extension are stored as "NAME."
++        if (i > 0 && entry->name[i - 1] == '.')
++            --i;
++        // A 12 characters name is not terminated
++        if (i < JO_FS_FILENAME_LENGTH)
++            entry->name[i] = '\0';
++    }
++}
++
++/** @brief The next record of a sector of a directory
++ *  @param pos Position of the record in __jo_cd_sector_buffer
++ *  @return The record, JO_NULL at the end of the records of the sector (or a damaged record)
++ */
++static  __jo_force_inline const unsigned char   *jo_fs_record_at(const unsigned int pos)
++{
++    const unsigned char         *record;
++    unsigned int                length;
++
++    // (a record never crosses a sector, and holds a name: a damaged one was read after the buffer)
++    if (pos + JO_ISO9660_RECORD_NAME >= JO_SECTOR_SIZE)
++        return (JO_NULL);
++    record = &__jo_cd_sector_buffer[pos];
++    length = record[JO_ISO9660_RECORD_LENGTH];
++    if (length <= JO_ISO9660_RECORD_NAME || pos + length > JO_SECTOR_SIZE ||
++        (unsigned int)JO_ISO9660_RECORD_NAME + record[JO_ISO9660_RECORD_NAME_LENGTH] > length)
++        return (JO_NULL);
++    return (record);
++}
++
++/** @brief Compare a name of the directory table with a file name
++ *  @param name Name in the table (JO_FS_FILENAME_LENGTH characters: not terminated at this length)
++ *  @param filename File name
++ *  @return true if they are the same
++ */
++static bool                     jo_fs_name_is(const char * const name, const char * const filename)
++{
++    register int                j;
++
++    for (JO_ZERO(j); j < JO_FS_FILENAME_LENGTH && name[j] == filename[j] && name[j]; ++j)
++        ;
++    return (j == JO_FS_FILENAME_LENGTH ? filename[j] == '\0' : name[j] == filename[j]);
++}
++
+ /** @brief Load a directory in the current directory table
+  *  @param fad First sector of the directory
+  *  @param size Directory size in bytes
+@@ -667,62 +848,69 @@
+
+     unsigned int                pos;
+     int                         count;
+     const unsigned char         *record;
+-    unsigned int                record_length;
+-    unsigned int                name_length;
+-    jo_fs_dir_entry             *entry;
+-    register unsigned int       i;
+ 
+     JO_ZERO(count);
+     sectors = (size + JO_SECTOR_SIZE - 1) / JO_SECTOR_SIZE;
+     for (JO_ZERO(s); s < sectors; ++s)
+     {
++        JO_ZERO(__jo_cd_sector_buffer_dir_fad);
+         if (jo_cd_read_sectors(fad + s, 1, __jo_cd_sector_buffer, JO_SECTOR_SIZE, fad + sectors) < 0)
+             return (-1);
+-        for (JO_ZERO(pos); pos < JO_SECTOR_SIZE;)
+-        {
+-            record = &__jo_cd_sector_buffer[pos];
+-            record_length = record[JO_ISO9660_RECORD_LENGTH];
+-            // (a record never crosses a sector: a damaged one was read after the buffer)
+-            if (record_length == 0 || pos + record_length > JO_SECTOR_SIZE ||
+-                (unsigned int)JO_ISO9660_RECORD_NAME + record[JO_ISO9660_RECORD_NAME_LENGTH] > record_length)
+-                break;
++        for (JO_ZERO(pos); (record = jo_fs_record_at(pos)) != JO_NULL; pos += record[JO_ISO9660_RECORD_LENGTH])
++        {
+             if (count >= JO_FS_MAX_FILES)
+                 return (count);
+-            entry = &__jo_fs_dir[count];
+-            entry->fad = jo_fs_read_le32(&record[JO_ISO9660_RECORD_EXTENT]) + JO_CD_FIRST_FAD;
+-            entry->size = jo_fs_read_le32(&record[JO_ISO9660_RECORD_SIZE]);
+-            if (entry->fad + (entry->size + JO_SECTOR_SIZE - 1) / JO_SECTOR_SIZE > __jo_fs_data_end_fad)
+-                __jo_fs_data_end_fad = entry->fad + (entry->size + JO_SECTOR_SIZE - 1) / JO_SECTOR_SIZE;
+-            if (record[JO_ISO9660_RECORD_FLAGS] & JO_ISO9660_FLAG_DIRECTORY)
+-                entry->fad |= JO_FS_DIRECTORY_FAD_FLAG;
+-            name_length = record[JO_ISO9660_RECORD_NAME_LENGTH];
+-            if (name_length == 1 && record[JO_ISO9660_RECORD_NAME] == JO_ISO9660_CURRENT_DIRECTORY)
+-            {
+-                entry->name[0] = '.';
+-                entry->name[1] = '\0';
+-            }
+-            else if (name_length == 1 && record[JO_ISO9660_RECORD_NAME] == JO_ISO9660_PARENT_DIRECTORY)
+-            {
+-                entry->name[0] = '.';
+-                entry->name[1] = '.';
+-                entry->name[2] = '\0';
+-            }
+-            else
+-            {
+-                for (JO_ZERO(i); i < name_length && i < JO_FS_FILENAME_LENGTH && record[JO_ISO9660_RECORD_NAME + i] != ';'; ++i)
+-                    entry->name[i] = record[JO_ISO9660_RECORD_NAME + i];
+-                // Files without extension are stored as "NAME."
+-                if (i > 0 && entry->name[i - 1] == '.')
+-                    --i;
+-                // A 12 characters name is not terminated
+-                if (i < JO_FS_FILENAME_LENGTH)
+-                    entry->name[i] = '\0';
+-            }
++            jo_fs_read_record(record, &__jo_fs_dir[count]);
+             ++count;
+-            pos += record_length;
+         }
+     }
+     return (count);
++}
++
++/** @brief Find a file in a directory of the disc without loading the directory in the table (the current directory stays)
++ *  @param fad First sector of the directory
++ *  @param size Directory size in bytes
++ *  @param filename File name
++ *  @param entry Output: the file
++ *  @return 1 if found, 0 if not found, -1 if a read failed
++ *  @remarks The sector of the file stays in __jo_cd_sector_buffer: the next file of the directory is found there first,
++ *  without reading the CD
++ */
++static int                      jo_fs_find_in_directory(const unsigned int fad, const unsigned int size, const char * const filename,
++                                                        jo_fs_dir_entry * const entry)
++{
++    unsigned int                sectors;
++    unsigned int                first;
++    unsigned int                k;
++    unsigned int                s;
++    unsigned int                pos;
++    const unsigned char         *record;
++
++    sectors = (size + JO_SECTOR_SIZE - 1) / JO_SECTOR_SIZE;
++    // (the sector already in the buffer first, then the others)
++    first = __jo_cd_sector_buffer_dir_fad >= fad && __jo_cd_sector_buffer_dir_fad < fad + sectors ? __jo_cd_sector_buffer_dir_fad - fad : 0;
++    for (JO_ZERO(k); k < sectors; ++k)
++    {
++        s = first + k < sectors ? first + k : first + k - sectors;
++        if (__jo_cd_sector_buffer_dir_fad != fad + s)
++        {
++            JO_ZERO(__jo_cd_sector_buffer_dir_fad);
++            if (jo_cd_read_sectors(fad + s, 1, __jo_cd_sector_buffer, JO_SECTOR_SIZE, fad + sectors) < 0)
++                return (-1);
++            __jo_cd_sector_buffer_dir_fad = fad + s;
++            // (all the files of the sector seen, as when the directory is loaded: the read ahead after a file goes on to the
++            // end of the files, see __jo_fs_read_sectors())
++            for (JO_ZERO(pos); (record = jo_fs_record_at(pos)) != JO_NULL; pos += record[JO_ISO9660_RECORD_LENGTH])
++                jo_fs_read_record(record, entry);
++        }
++        for (JO_ZERO(pos); (record = jo_fs_record_at(pos)) != JO_NULL; pos += record[JO_ISO9660_RECORD_LENGTH])
++        {
++            jo_fs_read_record(record, entry);
++            if (jo_fs_name_is(entry->name, filename))
++                return (1);
++        }
++    }
++    return (0);
+ }
+ 
+ /** @brief Load the root directory of the disc
+@@ -731,6 +919,7 @@
+
+ static int                      jo_fs_load_root_directory(void)
+ {
+     // Primary volume descriptor
++    JO_ZERO(__jo_cd_sector_buffer_dir_fad);
+     if (jo_cd_read_sectors(JO_CD_FIRST_FAD + JO_ISO9660_PVD_SECTOR, 1, __jo_cd_sector_buffer, JO_SECTOR_SIZE, 0) < 0)
+         return (-1);
+     // Standard identifier: "CD001"
+@@ -741,6 +930,22 @@
+
+     return (jo_fs_load_directory(__jo_fs_dir_fad, __jo_fs_dir_size));
+ }
+ 
++/** @brief Initialize the CD block and read the root directory once (see jo_fs_init())
++ *  @return true if the files of the disc are known */
++static bool                     jo_fs_try_init(void)
++{
++    __jo_cd_initialized = false;
++    if (jo_cd_init() == 0 && (__jo_fs_dir_count = jo_fs_load_root_directory()) > 2)
++    {
++        __jo_fs_ready = true;
++        return (true);
++    }
++    jo_cd_stop_read();
++    if (__jo_fs_dir_count < 0)
++        JO_ZERO(__jo_fs_dir_count);
++    return (false);
++}
++
+ /*
+ ** Internal file API
+ */
+@@ -748,19 +953,15 @@
+
+ int                             __jo_fs_get_file_id(const char * const filename)
+ {
+     register int                i;
+-    register int                j;
+-    const char                  *name;
+ 
+     if (filename == JO_NULL)
+         return (-1);
++    // (the CD not read by jo_fs_init(): tried again at each file, the game does not stay without its files)
++    if (!__jo_fs_ready)
++        jo_fs_try_init();
+     for (JO_ZERO(i); i < __jo_fs_dir_count; ++i)
+-    {
+-        name = __jo_fs_dir[i].name;
+-        for (JO_ZERO(j); j < JO_FS_FILENAME_LENGTH && name[j] == filename[j] && name[j]; ++j)
+-            ;
+-        if (j == JO_FS_FILENAME_LENGTH ? filename[j] == '\0' : name[j] == filename[j])
++        if (jo_fs_name_is(__jo_fs_dir[i].name, filename))
+             return (i);
+-    }
+     return (-1);
+ }
+ 
+@@ -913,6 +1114,33 @@
+
+     return (bytes);
+ }
+ 
++/** @brief Read the sectors of a file already read by the drive, without waiting (see jo_cd_take_sectors())
++ *  @return Bytes stored in buf (0: none yet), -1 if failed
++ */
++static int                      __jo_fs_take_sectors(jo_fs_handle * const h, int sector_count, void *buf, const int buf_size)
++{
++    int                         remaining_bytes;
++    int                         bytes;
++    int                         n;
++
++    if (h->position >= h->sector_count || sector_count <= 0)
++        return (0);
++    if (sector_count > h->sector_count - h->position)
++        sector_count = h->sector_count - h->position;
++    remaining_bytes = h->size - h->position * JO_SECTOR_SIZE;
++    bytes = sector_count * JO_SECTOR_SIZE;
++    if (bytes > remaining_bytes)
++        bytes = remaining_bytes;
++    if (bytes > buf_size)
++        bytes = buf_size;
++    if ((n = jo_cd_take_sectors(h->fad + h->position, sector_count, (unsigned char *)buf, bytes,
++                                JO_MAX(h->fad + h->sector_count, __jo_fs_data_end_fad))) <= 0)
++        return (n);
++    h->position += n;
++    // (the bytes stored: whole sectors, the end of the file in the last one)
++    return (JO_MIN(n * JO_SECTOR_SIZE, bytes));
++}
++
+ /*
+ ** Jo Engine file API
+ */
+@@ -935,6 +1163,7 @@
+
+ int								jo_fs_init()
+ {
+     register int                i;
++    int                         attempt;
+ 
+ #ifdef JO_DEBUG
+     if (!JO_IS_ARRAY_INSIDE_USER_RAM_AREA(__jo_fs_dir) ||
+@@ -949,17 +1178,20 @@
+
+         __jo_fs_background_jobs[i].active = false;
+     for (JO_ZERO(i); i < JO_OPEN_MAX; ++i)
+         __jo_fs_handles[i].used = false;
+-    __jo_cd_initialized = false;
+-    if (jo_cd_init() < 0 || (__jo_fs_dir_count = jo_fs_load_root_directory()) <= 2)
+-    {
+-        if (__jo_fs_dir_count < 0)
+-            JO_ZERO(__jo_fs_dir_count);
+-#ifdef JO_DEBUG
+-        jo_core_error("Fail to read the CD");
+-#endif
+-        return (0);
+-    }
+-    return (1);
++    // (tried again: just after the boot, the drive can be busy, a command rejected or the first sector late; on a
++    // console with an optical drive emulator, a game sometimes stayed on a black screen, no file read)
++    for (JO_ZERO(attempt); attempt < JO_FS_INIT_ATTEMPTS; ++attempt)
++    {
++        if (attempt > 0)
++            for (JO_ZERO(i); i < JO_CD_TIMEOUT; ++i)
++                (void)JO_CD_HIRQ;
++        if (jo_fs_try_init())
++            return (1);
++    }
++#ifdef JO_DEBUG
++    jo_core_error("Fail to read the CD");
++#endif
++    return (0);
+ }
+ 
+ void                    jo_fs_do_background_jobs(void)
+@@ -967,28 +1199,40 @@
+
+     register int        i;
+     int                 nbyte;
+     jo_fs_handle        *handle;
+-
++    __jo_fs_background_job *job;
++
++    // (the first job only: the files one after the other, the drive does not go back and forth between them)
+     for (JO_ZERO(i); i < JO_MAX_FS_BACKGROUND_JOBS; ++i)
+     {
+-        if (!__jo_fs_background_jobs[i].active)
++        job = &__jo_fs_background_jobs[i];
++        if (!job->active)
+             continue;
+-        handle = (jo_fs_handle *)__jo_fs_background_jobs[i].handle;
+-        nbyte = __jo_fs_read_sectors(handle, JO_MAXIMUM_SECTOR_FETCHED_ONCE_ASYNC, __jo_fs_background_jobs[i].ptr, JO_READ_SIZE_ASYNC);
+-        if (nbyte < 0)
+-            JO_ZERO(nbyte);
+-        else
+-            nbyte = JO_MAXIMUM_SECTOR_FETCHED_ONCE_ASYNC * JO_SECTOR_SIZE;
++        handle = (jo_fs_handle *)job->handle;
++        // (the sectors already read by the drive: no wait, the game goes on; a failed read is tried again next time)
++        nbyte = __jo_fs_take_sectors(handle, JO_MAXIMUM_SECTOR_FETCHED_ONCE_ASYNC, job->ptr,
++                                     job->file_length - (int)(job->ptr - job->contents));
++        if (nbyte > 0)
++            job->ptr += nbyte;
+         if (handle->position >= handle->sector_count)
+         {
+             __jo_fs_close(handle);
+             --__jo_fs_background_job_count;
+-            JO_ZERO(__jo_fs_background_jobs[i].contents[__jo_fs_background_jobs[i].file_length]);
+-            __jo_fs_background_jobs[i].active = false;
+-            __jo_fs_background_jobs[i].callback(__jo_fs_background_jobs[i].contents, __jo_fs_background_jobs[i].file_length, __jo_fs_background_jobs[i].token);
+-        }
+-        else
+-            __jo_fs_background_jobs[i].ptr += nbyte;
+-        return ; //TODO
++            JO_ZERO(job->contents[job->file_length]);
++            job->active = false;
++            job->callback(job->contents, job->file_length, job->token);
++        }
++        return ;
++    }
++}
++
++void                    jo_fs_wait_background_jobs(void)
++{
++    // (the music keeps its buffer filled: its read goes first, see jo_cd_take_sectors())
++    while (__jo_fs_background_job_count)
++    {
++        if (__jo_core_music_update != JO_NULL)
++            __jo_core_music_update();
++        jo_fs_do_background_jobs();
+     }
+ }
+ 
+@@ -996,7 +1240,6 @@
+
+ {
+     register int        i;
+     int			        fid;
+-    int                 nsct;
+ 
+ #ifdef JO_DEBUG
+     if (callback == JO_NULL)
+@@ -1025,10 +1268,11 @@
+
+             return (false);
+         }
+         __jo_fs_background_jobs[i].file_length = __jo_fs_get_file_size(__jo_fs_background_jobs[i].handle);
+-        nsct = __jo_fs_get_sector_count(__jo_fs_background_jobs[i].handle);
++        // (the file and its null character, as a buffer of the caller: the reads stop at the end of the file, see
++        // __jo_fs_take_sectors(). Whole sectors before: up to 2 KB more for each file, kept with a sound loaded this way)
+         if (buf != JO_NULL)
+             __jo_fs_background_jobs[i].contents = buf;
+-        else if ((__jo_fs_background_jobs[i].contents = jo_malloc(JO_SECTOR_SIZE * nsct + 1)) == JO_NULL)
++        else if ((__jo_fs_background_jobs[i].contents = jo_malloc(__jo_fs_background_jobs[i].file_length + 1)) == JO_NULL)
+         {
+ #ifdef JO_DEBUG
+             jo_core_error("%s: Out of memory", filename);
+@@ -1123,6 +1367,7 @@
+
+  *  @return false if the read failed
+  */
+ static bool             jo_fs_fill_read_buffer(jo_file * const file);
++static bool             jo_fs_read_sectors_to(jo_file * const file, char * const buffer, const int sector_count);
+ 
+ /** @brief Read bytes of a file as they are on the CD
+  *  @param file File
+@@ -1140,9 +1385,26 @@
+
+     JO_ZERO(readed);
+     while (nbytes > 0 && *read < size)
+     {
+-        // The read buffer is empty: read the next sectors
+-        if (file->read_index >= file->read_buffer_size && !jo_fs_fill_read_buffer(file))
+-            break;
++        if (file->read_index >= file->read_buffer_size)
++        {
++            // The read buffer is empty (the next byte is the first one of a sector): the whole sectors wanted go straight
++            // to the output (no copy, the DMA when it is aligned), the rest through the read buffer
++            n = JO_MIN(nbytes, (unsigned int)(size - *read)) / JO_SECTOR_SIZE;
++            if (n > 0)
++            {
++                if (!jo_fs_read_sectors_to(file, buffer, (int)n))
++                    break;
++                n *= JO_SECTOR_SIZE;
++                buffer += n;
++                nbytes -= n;
++                *read += n;
++                readed += n;
++                continue;
++            }
++            // The read buffer is empty: read the next sectors
++            if (!jo_fs_fill_read_buffer(file))
++                break;
++        }
+         // Copy what is available in the read buffer at once
+         n = file->read_buffer_size - file->read_index;
+         if (n > nbytes)
+@@ -1405,28 +1667,20 @@
+
+     }
+ }
+ 
+-char                    *jo_fs_read_file_ptr(const char *const filename, void *buf, int *len)
+-{
+-    int			        fid;
++/** @brief Read a whole file of the directory table (see jo_fs_read_file_ptr())
++ *  @param fid File identifier
++ *  @param filename File name (for the errors)
++ *  @param buf Output buffer (JO_NULL: allocated)
++ *  @param len Output: file length
++ *  @return The contents, JO_NULL if failed
++ */
++JO_LOW_WORK_RAM_CODE
++static char             *jo_fs_read_file_id(const int fid, const char *const filename, void *buf, int *len)
++{
+     int			        fsize;
+     int                 retry;
+     char                *stream;
+ 
+-#ifdef JO_DEBUG
+-    if (filename == JO_NULL)
+-    {
+-        jo_core_error("filename is null");
+-        return (JO_NULL);
+-    }
+-#endif
+-    fid = __jo_fs_get_file_id(filename);
+-    if (fid < 0)
+-    {
+-#ifdef JO_DEBUG
+-        jo_core_error("%s: File not found", filename);
+-#endif
+-        return (JO_NULL);
+-    }
+     fsize = __jo_fs_dir[fid].size;
+     // Its first sectors read: a compressed file is read decompressed (see jo_fs_open()), the others go on with a read of
+     // their next sectors in place
+@@ -1510,10 +1764,34 @@
+
+     return stream;
+ }
+ 
++JO_LOW_WORK_RAM_CODE
++char                    *jo_fs_read_file_ptr(const char *const filename, void *buf, int *len)
++{
++    int			        fid;
++
++#ifdef JO_DEBUG
++    if (filename == JO_NULL)
++    {
++        jo_core_error("filename is null");
++        return (JO_NULL);
++    }
++#endif
++    fid = __jo_fs_get_file_id(filename);
++    if (fid < 0)
++    {
++#ifdef JO_DEBUG
++        jo_core_error("%s: File not found", filename);
++#endif
++        return (JO_NULL);
++    }
++    return (jo_fs_read_file_id(fid, filename, buf, len));
++}
++
+ char*					jo_fs_read_file_in_dir(const char *const filename, const char *const sub_dir, int *len)
+ {
+     char                *stream;
+     int                 fid;
++    int                 found;
+ 
+     // (a directory not found: no read in the current directory, and no move to its parent after it)
+     if (sub_dir != JO_NULL)
+@@ -1525,6 +1803,29 @@
+
+             jo_core_error("%s: Directory not found", sub_dir);
+ #endif
+             return (JO_NULL);
++        }
++        // The file found in the directory, read from the entry after the table: the table of the current directory stays.
++        // (Before: the table of the directory loaded, then the one of its parent again, the drive went 3 times to the
++        // directories and the file, 400 ms for a small file; the next file of the same directory is found in the sector
++        // read, see jo_fs_find_in_directory())
++        if (filename != JO_NULL && __jo_fs_dir_count < JO_FS_MAX_FILES)
++        {
++            found = jo_fs_find_in_directory(JO_FS_ENTRY_FAD(&__jo_fs_dir[fid]), __jo_fs_dir[fid].size, filename,
++                                            &__jo_fs_dir[__jo_fs_dir_count]);
++            if (found == 0)
++            {
++#ifdef JO_DEBUG
++                jo_core_error("%s: File not found", filename);
++#endif
++                return (JO_NULL);
++            }
++            if (found > 0)
++            {
++                ++__jo_fs_dir_count;
++                stream = jo_fs_read_file_id(__jo_fs_dir_count - 1, filename, JO_NULL, len);
++                --__jo_fs_dir_count;
++                return (stream);
++            }
+         }
+         // (a failed read: still in the current directory, no move to its parent after)
+         if (!jo_fs_cd(sub_dir))
+@@ -1536,6 +1837,7 @@
+
+     return stream;
+ }
+ 
++JO_LOW_WORK_RAM_CODE
+ bool                    jo_fs_open(jo_file * const file, const char *const filename)
+ {
+ #ifdef JO_DEBUG
+@@ -1570,16 +1872,29 @@
+
+  */
+ static bool             jo_fs_fill_read_buffer(jo_file * const file)
+ {
++    // (an unsigned division: a shift. The signed one called a routine of libgcc, linked by every program that reads files)
++    if (!jo_fs_read_sectors_to(file, file->read_buffer, (int)((unsigned int)file->read_buffer_size / JO_SECTOR_SIZE)))
++        return (false);
++    JO_ZERO(file->read_index);
++    return (true);
++}
++
++/** @brief Read the next sectors of a file (retried a few times)
++ *  @param file File
++ *  @param buffer Output (sector_count x 2048 bytes)
++ *  @param sector_count Sectors to read
++ *  @return false if the read failed
++ */
++static bool             jo_fs_read_sectors_to(jo_file * const file, char * const buffer, const int sector_count)
++{
+     int                 retry;
+ 
+-    for (retry = JO_READ_RETRY_COUNT; __jo_fs_read_sectors(file->handle, file->read_buffer_size / JO_SECTOR_SIZE,
+-                                                            file->read_buffer, file->read_buffer_size) < 0; --retry)
++    for (retry = JO_READ_RETRY_COUNT; __jo_fs_read_sectors(file->handle, sector_count, buffer, sector_count * JO_SECTOR_SIZE) < 0; --retry)
+     {
+         if (!retry)
+             return (false);
+         jo_spin_wait(JO_READ_SPIN_WAIT);
+     }
+-    JO_ZERO(file->read_index);
+     return (true);
+ }
+ 
+@@ -1613,7 +1928,7 @@
+
+     file->read_index = file->read_buffer_size;
+     // Skip the whole buffers without reading them
+     buffers = nbytes / file->read_buffer_size;
+-    if (buffers > 0 && !__jo_fs_seek_sector(file->handle, ((jo_fs_handle *)file->handle)->position + buffers * (file->read_buffer_size / JO_SECTOR_SIZE)))
++    if (buffers > 0 && !__jo_fs_seek_sector(file->handle, ((jo_fs_handle *)file->handle)->position + buffers * (int)((unsigned int)file->read_buffer_size / JO_SECTOR_SIZE)))
+     {
+ #ifdef JO_DEBUG
+         jo_core_error("Seek failed");
+@@ -1655,6 +1970,75 @@
+
+     return (jo_fs_read_raw(file, buffer, nbytes, &file->read, file->size));
+ }
+ 
++int                     jo_fs_read_available(jo_file * const file, void * const buffer, unsigned int nbytes)
++{
++    char                *out;
++    int                 done;
++    int                 got;
++    unsigned int        n;
++
++#ifdef JO_DEBUG
++    if (file == JO_NULL)
++    {
++        jo_core_error("file is null");
++        return (-1);
++    }
++    if (buffer == JO_NULL)
++    {
++        jo_core_error("buffer is null");
++        return (-1);
++    }
++#endif
++    // (a compressed file: its bytes come from the decompression, not from the sectors)
++    if (file->lz != JO_NULL)
++        return (-1);
++    out = (char *)buffer;
++    JO_ZERO(done);
++    while (nbytes > 0 && file->read < file->size)
++    {
++        // The bytes left in the read buffer
++        if (file->read_index < file->read_buffer_size)
++        {
++            n = (unsigned int)(file->read_buffer_size - file->read_index);
++            if (n > nbytes)
++                n = nbytes;
++            if (n > (unsigned int)(file->size - file->read))
++                n = (unsigned int)(file->size - file->read);
++            jo_memcpy(out, file->read_buffer + file->read_index, n);
++            file->read_index += (int)n;
++            file->read += (int)n;
++            out += n;
++            nbytes -= n;
++            done += (int)n;
++            continue;
++        }
++        // The whole sectors wanted that the drive has read: straight to the output (the DMA when it is aligned)
++        n = JO_MIN(nbytes, (unsigned int)(file->size - file->read)) / JO_SECTOR_SIZE;
++        if (n > 0)
++        {
++            if ((got = __jo_fs_take_sectors((jo_fs_handle *)file->handle, (int)n, out, (int)(n * JO_SECTOR_SIZE))) < 0)
++                return (-1);
++            if (got == 0)
++                break;
++            file->read += got;
++            out += got;
++            nbytes -= (unsigned int)got;
++            done += got;
++            continue;
++        }
++        // Less than a sector wanted: the next sector at the end of the read buffer (the bytes after the end of the file
++        // are never copied: file->size)
++        if ((got = __jo_fs_take_sectors((jo_fs_handle *)file->handle, 1, file->read_buffer + file->read_buffer_size - JO_SECTOR_SIZE,
++                                        JO_SECTOR_SIZE)) < 0)
++            return (-1);
++        if (got == 0)
++            break;
++        file->read_index = file->read_buffer_size - JO_SECTOR_SIZE;
++    }
++    return (done);
++}
++
++JO_LOW_WORK_RAM_CODE
+ void                    jo_fs_close(jo_file * const file)
+ {
+ #ifdef JO_DEBUG

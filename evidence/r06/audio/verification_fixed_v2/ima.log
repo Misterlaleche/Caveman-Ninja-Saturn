@@ -1,0 +1,8 @@
+test_block_predictor_nibbles_and_clipping (test_ima.ImaTests.test_block_predictor_nibbles_and_clipping) ... ok
+test_shipping_decodes_match_preflight (test_ima.ImaTests.test_shipping_decodes_match_preflight) ... ok
+test_steep_transition_preserves_sign_in_packed_sdk_table (test_ima.ImaTests.test_steep_transition_preserves_sign_in_packed_sdk_table) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.604s
+
+OK

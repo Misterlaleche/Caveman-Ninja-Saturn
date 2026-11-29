@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "peak_rss_kib": 259948,
+  "frames": 11376223,
+  "seconds": 257.9642403628118,
+  "report_sha256": "6bd5bfabb69e1c4fb2c9a8091387900c6d45ebc6c164b08a1f9b9db7bfc47e1f",
+  "effects": 22,
+  "min_source_correlation": 0.9999814685131143,
+  "min_decoded_correlation": 0.9999981655633279,
+  "music_passed": true,
+  "silences": {
+    "initial_quiet": true,
+    "priming": true
+  },
+  "hashes": {
+    "tools/audio/validate_cache.py": "365fd8eb7e32d0ade73154b6f7eda68373f0c8242189e792c5e3112b42b5a664",
+    "tools/audio/validate_failure.py": "3abd7fbf354aca837ee89643a24c2e798ae7a165e4fe23c587590c63afbadc33",
+    "tools/audio/probe_failure.py": "dad48bc7d2338237df83cb1b01324a3bcd3746bf9b4110b4cc256d57f62a7a36",
+    "tests/test_cache_probe.py": "9e678b519bdd32f9db19c3adcc141feaaeba8afac20ada5895b3b57dd67cbe50"
+  },
+  "note": "Instrumentation wrappers only log boundaries/RSS and return unchanged values. Root will reproduce the official CLI report from the same run."
+}

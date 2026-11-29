@@ -1,0 +1,75 @@
+Picked up JAVA_TOOL_OPTIONS: -Dapplication.settingsdir=/tmp/cninja_r06_ghidra_final/runtime_state/settings -Dapplication.cachedir=/tmp/cninja_r06_ghidra_final/runtime_state/cache -Dapplication.tempdir=/tmp/cninja_r06_ghidra_final/runtime_state/temp -Djava.io.tmpdir=/tmp/cninja_r06_ghidra_final/runtime_state/temp -Djava.util.prefs.userRoot=/tmp/cninja_r06_ghidra_final/runtime_state/preferences
+Picked up JAVA_TOOL_OPTIONS: -Dapplication.settingsdir=/tmp/cninja_r06_ghidra_final/runtime_state/settings -Dapplication.cachedir=/tmp/cninja_r06_ghidra_final/runtime_state/cache -Dapplication.tempdir=/tmp/cninja_r06_ghidra_final/runtime_state/temp -Djava.io.tmpdir=/tmp/cninja_r06_ghidra_final/runtime_state/temp -Djava.util.prefs.userRoot=/tmp/cninja_r06_ghidra_final/runtime_state/preferences
+Picked up JAVA_TOOL_OPTIONS: -Dapplication.settingsdir=/tmp/cninja_r06_ghidra_final/runtime_state/settings -Dapplication.cachedir=/tmp/cninja_r06_ghidra_final/runtime_state/cache -Dapplication.tempdir=/tmp/cninja_r06_ghidra_final/runtime_state/temp -Djava.io.tmpdir=/tmp/cninja_r06_ghidra_final/runtime_state/temp -Djava.util.prefs.userRoot=/tmp/cninja_r06_ghidra_final/runtime_state/preferences
+Picked up JAVA_TOOL_OPTIONS: -Dapplication.settingsdir=/tmp/cninja_r06_ghidra_final/runtime_state/settings -Dapplication.cachedir=/tmp/cninja_r06_ghidra_final/runtime_state/cache -Dapplication.tempdir=/tmp/cninja_r06_ghidra_final/runtime_state/temp -Djava.io.tmpdir=/tmp/cninja_r06_ghidra_final/runtime_state/temp -Djava.util.prefs.userRoot=/tmp/cninja_r06_ghidra_final/runtime_state/preferences
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode)
+INFO  Using log config file: jar:file:/workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /tmp/cninja_r06_ghidra_final/phase_analysis.log (LoggingInitialization)  
+INFO  Loading user preferences: /tmp/cninja_r06_ghidra_final/runtime_state/settings/agent-ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (955 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 151 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 151 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+INFO  Loaded 117 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2260 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /workspace/scratch/14c9b4f74bac/cninja_r05/evidence/r06/ghidra
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /workspace/scratch/14c9b4f74bac/cninja_r05/tools/stages (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: /tmp/cninja_r06_ghidra_final/projects/cninja_world4 (HeadlessAnalyzer)  
+INFO  Opening project: /tmp/cninja_r06_ghidra_final/projects/cninja_world4 (HeadlessProject)  
+INFO  REPORT: Processing read-only project file: /maincpu.bin (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportStageListing.java '/tmp/cninja_r06_ghidra_final/phase_full'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /workspace/scratch/14c9b4f74bac/cninja_r05/tools/stages/ExportStageListing.java (HeadlessAnalyzer)  
+INFO  ExportStageListing.java> EXPORTED_STAGE_LISTING instructions=21522 (GhidraScript)  
+INFO  REPORT: Execute script: ExportR06PhaseEvidence.java '/workspace/scratch/14c9b4f74bac/cninja_r05/evidence/r06/ghidra'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /workspace/scratch/14c9b4f74bac/cninja_r05/evidence/r06/ghidra/ExportR06PhaseEvidence.java (HeadlessAnalyzer)  
+INFO  ExportR06PhaseEvidence.java> R06_PHASE_EXPORT_COMPLETE ranges=4 functions=4 (GhidraScript)  
+INFO  REPORT: Execute script: ExportR06DirectedEvidence.java '/workspace/scratch/14c9b4f74bac/cninja_r05/evidence/r06/ghidra/directed'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /workspace/scratch/14c9b4f74bac/cninja_r05/evidence/r06/ghidra/ExportR06DirectedEvidence.java (HeadlessAnalyzer)  
+WARN  Decompiling 0001cfa2, pcode error at 4dfbd03a: Could not follow disassembly flow into non-existing memory at 4dfbd03a (DecompileCallback)  
+WARN  Decompiling 0001d060, pcode error at 6002d02a: Could not follow disassembly flow into non-existing memory at 6002d02a (DecompileCallback)  
+WARN  Decompiling 0001d060, pcode error at 70031f70: Could not follow disassembly flow into non-existing memory at 70031f70 (DecompileCallback)  
+WARN  Decompiling 0001d060, pcode error at 703d1f51: Invalid instruction address (improperly aligned) (DecompileCallback)  
+WARN  Decompiling 0001d060, pcode error at 317dd116: Could not follow disassembly flow into non-existing memory at 317dd116 (DecompileCallback)  
+WARN  Decompiling 0001d35a, pcode error at 0001d3dc: Unable to resolve constructor at 0001d3dc (DecompileCallback)  
+WARN  Decompiling 0001d35a, pcode error at 4efbd652: Could not follow disassembly flow into non-existing memory at 4efbd652 (DecompileCallback)  
+WARN  Decompiling 0001d3e2, pcode error at 0001d41a: Unable to resolve constructor at 0001d41a (DecompileCallback)  
+WARN  Decompiling 0001d3e2, pcode error at 4efbd652: Could not follow disassembly flow into non-existing memory at 4efbd652 (DecompileCallback)  
+WARN  Decompiling 0001d422, pcode error at 0001d474: Unable to resolve constructor at 0001d474 (DecompileCallback)  
+WARN  Decompiling 0001d422, pcode error at 08e9d471: Invalid instruction address (improperly aligned) (DecompileCallback)  
+WARN  Decompiling 0001d422, pcode error at 0001d45e: Unable to resolve constructor at 0001d45e (DecompileCallback)  
+WARN  Decompiling 0001d422, pcode error at 317dd5ba: Could not follow disassembly flow into non-existing memory at 317dd5ba (DecompileCallback)  
+WARN  Decompiling 0001d422, pcode error at 117dd4de: Could not follow disassembly flow into non-existing memory at 117dd4de (DecompileCallback)  
+WARN  Decompiling 0001d52c, pcode error at 5269d566: Could not follow disassembly flow into non-existing memory at 5269d566 (DecompileCallback)  
+WARN  Decompiling 0001d52c, pcode error at 4ebad5b9: Invalid instruction address (improperly aligned) (DecompileCallback)  
+INFO  ExportR06DirectedEvidence.java> R06_DIRECTED_EXPORT_COMPLETE functions=14 (GhidraScript)  
+INFO  REPORT: Discarding changes to the following read-only file: /maincpu.bin (HeadlessAnalyzer)  

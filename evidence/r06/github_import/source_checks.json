@@ -1,0 +1,548 @@
+{
+  "scope": "Fresh selected source-only checks for GitHub import; not full suite or native release acceptance",
+  "passed": true,
+  "results": [
+    {
+      "command": [
+        "make",
+        "test-r06",
+        "BUILD=/tmp/cninja_github_source_checks"
+      ],
+      "exit_code": 0,
+      "seconds": 1.973
+    },
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DCN_SOUND_TEST=1",
+        "-Isrc",
+        "tests/test_sound.c",
+        "src/sound.c",
+        "-o",
+        "/tmp/cninja_github_source_checks/sound"
+      ],
+      "exit_code": 0,
+      "seconds": 0.208
+    },
+    {
+      "command": [
+        "/tmp/cninja_github_source_checks/sound"
+      ],
+      "exit_code": 0,
+      "seconds": 0.001
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_package_r06.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.707
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_fx_cache_diagnostics.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.228
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_native_counters.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.144
+    }
+  ],
+  "log_sha256": "6ba9bd56917ffa1fb46528348fad25cb03eaa4924091a7150251c682fc0d8abc",
+  "source_identity": {
+    "all_matched": true,
+    "files": [
+      {
+        "path": "src/board.h",
+        "sha256": "d31b0a2f94aa260c909b48785434453a97969a93aa0f3768ddf1768b826b1ea3"
+      },
+      {
+        "path": "src/native_sprite.inc",
+        "sha256": "788e313d3276a51f729a887ff832de6cd1369a704ab7526151c10ddb0c028bb2"
+      },
+      {
+        "path": "src/video.h",
+        "sha256": "96bee36d2be9d175296c1291c0583511558fe71723ea17649bbbfe6b3e95d029"
+      },
+      {
+        "path": "src/board.c",
+        "sha256": "838fbdd01d7029801828b7f8cb2f183cf93078bc467f29abd6e8fec56989646c"
+      },
+      {
+        "path": "src/sound.h",
+        "sha256": "4da894c8e7b5a43f8407b3287cc1dc7d658d86f7504b4087199d344887864a69"
+      },
+      {
+        "path": "src/assets.h",
+        "sha256": "215ae37f06dc4cdc6d5fdec6507e1895ff9d47b163d74e0506c0b935fe356d02"
+      },
+      {
+        "path": "src/main.c",
+        "sha256": "6d13b42a9f6926b17df92aee549f4d0c9993f6c30a3a9ddaeb5406a20d5c482c"
+      },
+      {
+        "path": "src/assets.c",
+        "sha256": "e5cf5a4c314ff1c5e37f6491b9ff959757fad77389cb9007b13d6f595f056c92"
+      },
+      {
+        "path": "src/deco104_table.inc",
+        "sha256": "e2a5ed57f03451d14fc69f5164a357db9c9c067b27c79edaf5a7b72374aa4805"
+      },
+      {
+        "path": "src/disc.h",
+        "sha256": "a82b79b1b51558aa8f6d629cb1e9a8bf103412c5e6d458087aff41c8a1dcd312"
+      },
+      {
+        "path": "src/sound.c",
+        "sha256": "731a915dd0b2c571e60bc6d4c0e5528d8c80001dcda5bb1e92758647bde2ed5e"
+      },
+      {
+        "path": "src/video.c",
+        "sha256": "bee3bf3fc12408dc4ac62b12f730d2ef9796cfbbd5b565dc8e1c9938057879b3"
+      },
+      {
+        "path": "src/native_sort.inc",
+        "sha256": "9183516f74d9c861e9a5ee8a9d665b2d5572ff80634d052214c093cfe6b329e6"
+      },
+      {
+        "path": "src/native_stage.inc",
+        "sha256": "d3bcb91a15e1b1a4efa19a75bb573f3a7c59e971b3ec5773f6e0643fa57ec708"
+      },
+      {
+        "path": "src/disc.c",
+        "sha256": "78f187415e5fb5770f21e87cc298a0088487d3b99a01b0e81900aff596ef4151"
+      },
+      {
+        "path": "src/cadence.h",
+        "sha256": "dc36d1e98ca7f8a332ab1f76e1f1b6997251d3781d6fea6aa3960dbc61743f0f"
+      },
+      {
+        "path": "src/core/LICENSE",
+        "sha256": "dc49155c3d9e9284a51a392dbb130a66d873fe2279c870cce3311c16a8b34330"
+      },
+      {
+        "path": "src/core/include/m68k.h",
+        "sha256": "7cfa9b375263cb2bcbf78e884bf34527eb9caf642c0faaf767c74b33659c1c94"
+      },
+      {
+        "path": "src/core/src/m68k/m68k_internal.h",
+        "sha256": "90be1b52d99224cbbfd16d33645696758198d3fe0c45e3bc6dba1b1365f5ffd8"
+      },
+      {
+        "path": "src/core/src/m68k/ops_move.c",
+        "sha256": "e36c29f4051de06154103dc36c4b1b8b07cad060b3a53d8de4c13b38a7be73f0"
+      },
+      {
+        "path": "src/core/src/m68k/ops_bit.c",
+        "sha256": "7a0cf826822a9f51727ec4c4660b4f68189c5fbe57c0a7a635896eb3103b33ee"
+      },
+      {
+        "path": "src/core/src/m68k/ops_logic.c",
+        "sha256": "1912091e26208ae7fd2151dc24934093f8f2af79fc534a09fd3905aafdecc0bd"
+      },
+      {
+        "path": "src/core/src/m68k/ops_arith.c",
+        "sha256": "0a331a6e6fc3778be6ad689f822c0d54420663c693989d37afa3d5cb3404e99e"
+      },
+      {
+        "path": "src/core/src/m68k/m68k.c",
+        "sha256": "89b2ceb7d8671a7e95c618a836839ba628b92d64d79e97fd704bc8604e714289"
+      },
+      {
+        "path": "src/core/src/m68k/ops_control.c",
+        "sha256": "dfc5efb985ef22d0ef07a645660ee9e4518f84e18eb71df7cf89d384379cbff2"
+      },
+      {
+        "path": "tools/package_r04.py",
+        "sha256": "fa0407934ca0921883c6fa7feb2548c7b5d15a01e1a182989c6e6ecb197680c7"
+      },
+      {
+        "path": "tools/native_keys.c",
+        "sha256": "c3c30c648278b71bb8baf4278a23e66603892f615002d756339d4471b295d4df"
+      },
+      {
+        "path": "tools/pack_assets.py",
+        "sha256": "8ca78d69361efb0ee1020253357620c859759c0c6d505b2ce043dd6b573213e5"
+      },
+      {
+        "path": "tools/build_saturn.py",
+        "sha256": "aca225b05d7e9a7148be8cc813e39de1b199cfd4c6552f5d09a68669e5b77fcd"
+      },
+      {
+        "path": "tools/compare_native_blocks.py",
+        "sha256": "23cb466ab812c799e257658e27c674f2263b22fccf830b2d84b8ab140c997a94"
+      },
+      {
+        "path": "tools/verify_elf.py",
+        "sha256": "68d38c944b5516202c9495ee44ec4b2089af443f51041bf16b5fdb66ab9767c6"
+      },
+      {
+        "path": "tools/host_runner.c",
+        "sha256": "728be8f7916587449f2969b9919da389c7922165e02af5d79eae98e5f63fefc0"
+      },
+      {
+        "path": "tools/run_mednafen.py",
+        "sha256": "1d064c7e043466a6e5247ab3f403d684c3987122a6bb6884d16216162aecdc70"
+      },
+      {
+        "path": "tools/verify_disc.py",
+        "sha256": "fc1ee020ba4771cb05d3c0168bd0081d619bcfe2262128ea53e054ede979100b"
+      },
+      {
+        "path": "tools/package_r06.py",
+        "sha256": "d3382758833dd4d285b5c4a579d4e3935846d5b34bb570bff2ec35ac39a97ce1"
+      },
+      {
+        "path": "tools/package_r03.py",
+        "sha256": "b7c24ea3a97dc92d576aea96813136ee1bc689884729c0f7b43af58ad5e9cf3f"
+      },
+      {
+        "path": "tools/import_rom.py",
+        "sha256": "ea208bee7af9871e5a57969239f5d805b6826d8b3e97f903a6842578afa07028"
+      },
+      {
+        "path": "tools/package_r05.py",
+        "sha256": "3a2729d49b187830c8dd548be99e129dca8aaacf37f1139438c5c7afa2c96e1a"
+      },
+      {
+        "path": "tools/native_state.py",
+        "sha256": "b7908b7d1953dd40f3bce7c5cd6a57de48548172934125378811cb51179b690c"
+      },
+      {
+        "path": "tools/reference_video.py",
+        "sha256": "f8b0e096a950fe51b23517fe8760d96de5d07a14091218ce26f846fa10f3e56b"
+      },
+      {
+        "path": "tools/ghidra/run_analysis.py",
+        "sha256": "25c7de360d4fad1dfa431c6a872d4d6f853a33f8699b1eb916b5ad97006c480e"
+      },
+      {
+        "path": "tools/ghidra/ExportCavemanNinja.java",
+        "sha256": "29937ba9cf29e21591155dcfd94beca4c8383ae5e11059975a0a7e175fe09aae"
+      },
+      {
+        "path": "tools/ghidra/PrepareCavemanNinja.java",
+        "sha256": "af32ce7aa7dc43c11d8460a3742dae3981eb6c4d91ea57377826a112ec8b02c4"
+      },
+      {
+        "path": "tools/benchmark/README.md",
+        "sha256": "839199d05e88f2f71c33b7801f3d8678ed869742b3c94f1258d1b14c8b431ff2"
+      },
+      {
+        "path": "tools/benchmark/fixed_input.py",
+        "sha256": "10d2af32574c0e06a5ac921893dfc990ae72902d606bee973931857c9344e936"
+      },
+      {
+        "path": "tools/audio/trace_controls.lua",
+        "sha256": "80ebe6abf47e46afedfb09f91adcb38dea206b3aa4c7f1a74c4bc956c257a2aa"
+      },
+      {
+        "path": "tools/audio/validate_failure.py",
+        "sha256": "3abd7fbf354aca837ee89643a24c2e798ae7a165e4fe23c587590c63afbadc33"
+      },
+      {
+        "path": "tools/audio/compare_native.py",
+        "sha256": "7e163006c35dcf37b5367d7d414f707c86935a2eb130a3821b07418da15e7f8e"
+      },
+      {
+        "path": "tools/audio/trace_boot.lua",
+        "sha256": "3a4e76fe1422d994bb5f9f63f7d6b9c65dc5b189d1a24036eb5777bd5cd75c78"
+      },
+      {
+        "path": "tools/audio/probe_failure.py",
+        "sha256": "dad48bc7d2338237df83cb1b01324a3bcd3746bf9b4110b4cc256d57f62a7a36"
+      },
+      {
+        "path": "tools/audio/probe_fixture.inc",
+        "sha256": "436b5d614415d7f047fa90db4464e4e50b0468ace5ec34b7d4ad33a987164cbe"
+      },
+      {
+        "path": "tools/audio/validate_native.py",
+        "sha256": "3b41685ae2d3214cb9e85496fb0b46db17213afffe088f7c896687377596933c"
+      },
+      {
+        "path": "tools/audio/validate_cache.py",
+        "sha256": "365fd8eb7e32d0ade73154b6f7eda68373f0c8242189e792c5e3112b42b5a664"
+      },
+      {
+        "path": "tools/audio/capture.py",
+        "sha256": "5dae3d9f31aa070b2b792921393b3ff897deb72215ecfbfb7dd3a4df84e66553"
+      },
+      {
+        "path": "tools/audio/fx_budget.py",
+        "sha256": "37a0825fc5b2d3c448897d4d109d7b3305478813773027480b0aed13b6df247d"
+      },
+      {
+        "path": "tools/audio/probe_failure_fixture.inc",
+        "sha256": "1d928a3c2b0d351a0e313a600998e2c27c1a434a4e3a5bfb681949d4f6dba058"
+      },
+      {
+        "path": "tools/audio/ima.py",
+        "sha256": "d78b837c152636da429cb2c4acd31a16668ae5738b909f26e55be13923bf4ab5"
+      },
+      {
+        "path": "tools/audio/probe_native.py",
+        "sha256": "7d75197144def7a5d83e1082805ee1c9588240a273cd305042c138cd39d820b8"
+      },
+      {
+        "path": "tools/audio/build_assets.py",
+        "sha256": "8e6bad5026bfaccbedb697573d7ce65abe713f1935ff4d2c665f7029b1c34090"
+      },
+      {
+        "path": "tools/audio/probe_cache_fixture.inc",
+        "sha256": "cfb16e7f8885274454f9b085c5d6efd9a7aee94cfeecce61f41499f7d46fbc88"
+      },
+      {
+        "path": "tools/audio/trace_board.c",
+        "sha256": "8d4f03a3652fe6f26ba60be45f03b3acb2e52692a67359656dee94bbfecb2dcc"
+      },
+      {
+        "path": "tools/audio/extend_assets.py",
+        "sha256": "f706b706514c5154adb9501a99ee23adfbd2c1dc85929984fa3e8e85fbafec14"
+      },
+      {
+        "path": "tools/audio/verify.py",
+        "sha256": "8aa50edb487be3f915ccb6d88c50a1dabeedee5de039b8298acdf49f80809a76"
+      },
+      {
+        "path": "tools/audio/probe_cache.py",
+        "sha256": "65c92d4eaa4b3f17b5e9ec0bf9a68b4678e6dbba0d06d37817c6437726bb5391"
+      },
+      {
+        "path": "tools/audio/spectral_budget.py",
+        "sha256": "7949fc34853e0bd7fb47a49d453c0ef78378e66fe602087cc68d5c0fa476171d"
+      },
+      {
+        "path": "tools/audio/trace.lua",
+        "sha256": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23"
+      },
+      {
+        "path": "tools/stages/inspect_tables.py",
+        "sha256": "5ef08835620656e8bb6a8ff3e8997105a3bc76dee70e8200fad84ae6d5ff521a"
+      },
+      {
+        "path": "tools/stages/probe_scenes.py",
+        "sha256": "40c60db632f39eac3caa51c1254901d650eb32994865c575b83bd9e6e9af49e5"
+      },
+      {
+        "path": "tools/stages/ExportStageListing.java",
+        "sha256": "ff4f3b258e65d50b0184adc1d2a8d7b75d7ef2a539d8d0b6117bca5808cef06c"
+      },
+      {
+        "path": "tools/graphics/run_replay.py",
+        "sha256": "22e739b213c018926133f75be1999f69ccbe1972ce95154b22215ddb8e933e7d"
+      },
+      {
+        "path": "tools/graphics/compare_frozen.py",
+        "sha256": "e1a2901fe5ff14a5829a2cb12ae3eef50aa534de05f01422aefb63cee7110c3c"
+      },
+      {
+        "path": "tools/graphics/pack_stream.py",
+        "sha256": "4e3de909313b31b7e04b1dfa8d1d9c1b32f3ce0acf5189fbfc92639805eebd85"
+      },
+      {
+        "path": "tools/graphics/freeze_snapshot.py",
+        "sha256": "f06fd2c4e88a84412bf49679cf4bfbde70565b33034baf1d75fa49577d51f401"
+      },
+      {
+        "path": "tools/graphics/replay.c",
+        "sha256": "0a8342ce3caf051a5f574e43d77c6750b15ce5fb380a14261b82a8e8ac4f2fce"
+      },
+      {
+        "path": "tools/graphics/build_fixture.py",
+        "sha256": "b72803adb9c301ff09583ac9b6e92a10b502efa39f014749c777473435ceb4f0"
+      },
+      {
+        "path": "tests/test_disc.c",
+        "sha256": "24240d837643e925e89a14dd669d49d2f1b8f00102e9a54b91d2d47c7cb00a7c"
+      },
+      {
+        "path": "tests/test_cadence.c",
+        "sha256": "a1f57a1886b0aa2b08ebdf9c61ead281d1fb1dbacc98df43b8314ac20c168e9f"
+      },
+      {
+        "path": "tests/test_rom_fetch.c",
+        "sha256": "4af0df8b9365ff20e22ad5c275848112d6ac174280e18758af9b7a54dad6ef19"
+      },
+      {
+        "path": "tests/test_fx_budget.py",
+        "sha256": "82ea0ae4b40b93c6473802cead9d5fc8cfaaf75658394dc206c26034a8727423"
+      },
+      {
+        "path": "tests/test_asset_pack.py",
+        "sha256": "8dc1ead41deb58d46d38297f17191b24d32c733276f98156a3d5e9ec5b05dfe7"
+      },
+      {
+        "path": "tests/test_disc_payloads.py",
+        "sha256": "dc02c73790d788513eacd3c445c13ca444f019187b868f4f282a571f1bf398d2"
+      },
+      {
+        "path": "tests/test_fx_cache_diagnostics.py",
+        "sha256": "f5b3e8545c68348cfb5b6daab2461cbd33400ed804d084cbc6c2be57ae7b592a"
+      },
+      {
+        "path": "tests/test_build_checks.py",
+        "sha256": "7deb507d102c6c96ac516c2fdb8174ceb6e59c8d4a31dbd76e8e57aea1738432"
+      },
+      {
+        "path": "tests/test_graphics_video.py",
+        "sha256": "1d831c43f4ddc4ca7d1189006169c6e668cc03cbab0ecb05aea2123d818b8e5e"
+      },
+      {
+        "path": "tests/test_package_r05.py",
+        "sha256": "d52f19d238d83cc9fca433a5e4d164afb63b86a30ecaf944ef5ebc3e6e46daee"
+      },
+      {
+        "path": "tests/test_sort_prefix.c",
+        "sha256": "948c7042124e653bc6811e66e3e1683b3ef8d5e5869096f61bec3017c2c0e256"
+      },
+      {
+        "path": "tests/test_graphics_stream.py",
+        "sha256": "6bbf6c65a3a5af0e8b5a37ce82af051ed6816445a4963855fb79a353048787b4"
+      },
+      {
+        "path": "tests/test_rom_import.py",
+        "sha256": "a175fb7f2e8513b76f31f5b502c26e7e8ebfd70723327ee5a027d2e2e6e7848d"
+      },
+      {
+        "path": "tests/test_audio_probe.py",
+        "sha256": "e3ed7623994c17f78b2558015ae2a9f771d4c0a6aa075daae730e882abad77ab"
+      },
+      {
+        "path": "tests/test_ghidra_analysis.py",
+        "sha256": "5c4f2f34d073f6d8ee95ffb9ef260f116cd9aae51a146316c55e1f61f3a9f1df"
+      },
+      {
+        "path": "tests/test_sound_native.c",
+        "sha256": "109d2b7aa76eb071ee13155b23df305faea0a856a601f437619b749e627fc2b8"
+      },
+      {
+        "path": "tests/test_native_stage.c",
+        "sha256": "700bb9e766ad53f0d75ae718f9711e14bdf5ad0e618c220ad1bc9cb17cc85656"
+      },
+      {
+        "path": "tests/test_audio_assets.py",
+        "sha256": "80f2f5618a5b4ce437a2aec62a8465ebd7cb86dcc666d709f8a26dd0e068cb4e"
+      },
+      {
+        "path": "tests/test_board.c",
+        "sha256": "6b5ae18f9bdae81982ebc2886e334bc1a78cffa5edcae6aa2ff8b98092dfeb28"
+      },
+      {
+        "path": "tests/test_ima.py",
+        "sha256": "a3c0d075e8de8c5a8dc18c301c5e7ce009ccf79d9ab183e0e814bf3cc43e2536"
+      },
+      {
+        "path": "tests/test_failure_probe.py",
+        "sha256": "b0e7473170f0d4babe25e62e86af36155f800a64ca9ba356bf6ac5605ad15798"
+      },
+      {
+        "path": "tests/test_audio_run_binding.py",
+        "sha256": "93ddaeb11e06a521bf0726f7f8cb10bfa61ced3e15b2e9dbd7d3452eecaef0c8"
+      },
+      {
+        "path": "tests/test_native_sprite.c",
+        "sha256": "43522074d3f82da0b67cb4b4b89fb05749884ece9ffd31bc489c8cb2722ac1e9"
+      },
+      {
+        "path": "tests/test_sound.c",
+        "sha256": "4924385c810b926161a6ffe06a4efb73e916aa73918ed5dccf3d70c8bfbda7e5"
+      },
+      {
+        "path": "tests/graphics_video_harness.c",
+        "sha256": "56ed751ab987755c54ebeccfd7f7ef176f5180190bd9a341538eaf88bdb9caa1"
+      },
+      {
+        "path": "tests/test_native_blocks.c",
+        "sha256": "3f6262d6f1bece6fe8ed03cc85853e9990ae8074f67edd257c86b035fb11d9b5"
+      },
+      {
+        "path": "tests/test_native_sort.c",
+        "sha256": "00b9d1a6f5a85cc80719915cdab06fe1e669ba2d7906e03de2cb6d78d6f6f473"
+      },
+      {
+        "path": "tests/test_package_r06.py",
+        "sha256": "f77a23f463b48880275c67531f0dc547790ef4555f0c0097536cfb872c5cb925"
+      },
+      {
+        "path": "tests/test_audio_acceptance.py",
+        "sha256": "f39370c466a959bee830fd4546326db31fd22ea102129be9a9f610eaf5eaa030"
+      },
+      {
+        "path": "tests/test_graphics_hud_rows.py",
+        "sha256": "cb5f1515077e5ceb22548df32a9201c50bf1e9fc19d7d33be152ffe476ce0894"
+      },
+      {
+        "path": "tests/test_slice_exec.c",
+        "sha256": "af048ec57f8b76fe7e4f9a1c3dc417d569ec6c40243abf9ea7888c987ec50ccd"
+      },
+      {
+        "path": "tests/test_sound_heap.c",
+        "sha256": "73b0d0f2d15f3b0f887125c4d9b1215aaeeb3870de87dbd982a9b5d978b1b84d"
+      },
+      {
+        "path": "tests/test_ghidra_workflow.py",
+        "sha256": "fed37df86379832b2c3dc10a60582ff433bc367a21c2352d96ec9c28984771f8"
+      },
+      {
+        "path": "tests/test_cache_probe.py",
+        "sha256": "9e678b519bdd32f9db19c3adcc141feaaeba8afac20ada5895b3b57dd67cbe50"
+      },
+      {
+        "path": "tests/test_native_counters.py",
+        "sha256": "f398a61515b2ad047ed3697967a4a7606242e2179af4a1da739bb11c654c2deb"
+      },
+      {
+        "path": "tests/test_native_identity.py",
+        "sha256": "eb63d9af9cb8176f334cb49ba771ef891e1679ba6be67208e5362eec9bc7575b"
+      },
+      {
+        "path": "tests/disc_stub/jo/jo.h",
+        "sha256": "9cfc8f5e43d3c8f031159f2d813a2ad1964c9aad9c4887e2af804d365fefb91c"
+      },
+      {
+        "path": "tests/disc_stub/internal/fs.h",
+        "sha256": "343c14ef53964dd2b5207cca3541a4f369f318b1173b000ed6dcf0c73fde2071"
+      },
+      {
+        "path": "tests/audio_stub/jo/jo.h",
+        "sha256": "ea65f85006538bbf99eb39d3d1d1229bf68430fcfca449c2c07f46ffabcdcac9"
+      }
+    ],
+    "documentation_links_resolve": true
+  }
+}

@@ -1,0 +1,55 @@
+
+COMMAND ["make", "test-r06", "BUILD=/tmp/cninja_github_source_checks"]
+mkdir -p /tmp/cninja_github_source_checks/tests
+cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_sprite.c src/board.c src/core/src/m68k/*.c -o /tmp/cninja_github_source_checks/tests/native_sprite
+/tmp/cninja_github_source_checks/tests/native_sprite
+sprite loops: 8582 differential/guard cases passed; 3354 accelerated
+
+COMMAND ["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-DCN_SOUND_TEST=1", "-Isrc", "tests/test_sound.c", "src/sound.c", "-o", "/tmp/cninja_github_source_checks/sound"]
+
+COMMAND ["/tmp/cninja_github_source_checks/sound"]
+sound: lazy load, silent priming, ordered commands, LRU, bounded accounting, mask replacement and failure scope PASS
+
+COMMAND ["python3", "-m", "unittest", "discover", "-s", "tests", "-p", "test_package_r06.py", "-v"]
+test_accepts_complete_benchmark_and_rejects_changed_raw_fields (test_package_r06.BenchmarkReceiptTests.test_accepts_complete_benchmark_and_rejects_changed_raw_fields) ... ok
+test_rejects_changed_timing_breakdown_at_same_cadence (test_package_r06.BenchmarkReceiptTests.test_rejects_changed_timing_breakdown_at_same_cadence) ... ok
+test_uses_original_graphics_and_rejects_substituted_pngs (test_package_r06.FrozenComparisonTests.test_uses_original_graphics_and_rejects_substituted_pngs) ... ok
+test_catalog_rejects_substituted_effect_command_and_preserved_payload (test_package_r06.ReleaseGateTests.test_catalog_rejects_substituted_effect_command_and_preserved_payload) ... ok
+test_ghidra_requires_acknowledged_superset_and_actual_instruction_mismatch (test_package_r06.ReleaseGateTests.test_ghidra_requires_acknowledged_superset_and_actual_instruction_mismatch) ... ok
+test_oracle_requires_current_guest_dependencies_even_if_audio_changed (test_package_r06.ReleaseGateTests.test_oracle_requires_current_guest_dependencies_even_if_audio_changed) ... ok
+test_retail_requires_all_cache_and_launch_checks (test_package_r06.ReleaseGateTests.test_retail_requires_all_cache_and_launch_checks) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.580s
+
+OK
+
+COMMAND ["python3", "-m", "unittest", "discover", "-s", "tests", "-p", "test_fx_cache_diagnostics.py", "-v"]
+test_allocator_unsplittable_tails_also_fit_capacity (test_fx_cache_diagnostics.FxCacheDiagnostics.test_allocator_unsplittable_tails_also_fit_capacity) ... ok
+test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) ... ok
+test_exact_elf_extent_and_field_values (test_fx_cache_diagnostics.FxCacheDiagnostics.test_exact_elf_extent_and_field_values) ... ok
+test_extent_is_checked_before_identity (test_fx_cache_diagnostics.FxCacheDiagnostics.test_extent_is_checked_before_identity) ... ok
+test_historical_peak_payload_and_allocator_need_not_coincide (test_fx_cache_diagnostics.FxCacheDiagnostics.test_historical_peak_payload_and_allocator_need_not_coincide) ... ok
+test_legacy_run_and_valid_copied_cache_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_legacy_run_and_valid_copied_cache_pass) ... ok
+test_payload_alignment_cannot_be_hidden_by_matching_sums (test_fx_cache_diagnostics.FxCacheDiagnostics.test_payload_alignment_cannot_be_hidden_by_matching_sums) ... ok
+test_single_asset_cap_uses_rounded_payload_and_header_tail (test_fx_cache_diagnostics.FxCacheDiagnostics.test_single_asset_cap_uses_rounded_payload_and_header_tail) ... ok
+test_unknown_header_is_rejected_before_reading_payload (test_fx_cache_diagnostics.FxCacheDiagnostics.test_unknown_header_is_rejected_before_reading_payload) ... ok
+test_valid_header_still_requires_readable_payload (test_fx_cache_diagnostics.FxCacheDiagnostics.test_valid_header_still_requires_readable_payload) ... ok
+test_wrong_extent_magic_or_version_is_rejected (test_fx_cache_diagnostics.FxCacheDiagnostics.test_wrong_extent_magic_or_version_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.080s
+
+OK
+
+COMMAND ["python3", "-m", "unittest", "discover", "-s", "tests", "-p", "test_native_counters.py", "-v"]
+test_address_without_explicit_extent_is_rejected (test_native_counters.NativeCounterTests.test_address_without_explicit_extent_is_rejected) ... ok
+test_extended_stage_counters_are_read_from_exact_extent (test_native_counters.NativeCounterTests.test_extended_stage_counters_are_read_from_exact_extent) ... ok
+test_original_three_counters_do_not_consume_adjacent_memory (test_native_counters.NativeCounterTests.test_original_three_counters_do_not_consume_adjacent_memory) ... ok
+test_sprite_packet_counters_are_read_without_adjacent_memory (test_native_counters.NativeCounterTests.test_sprite_packet_counters_are_read_without_adjacent_memory) ... ok
+test_unknown_or_misaligned_extent_is_rejected (test_native_counters.NativeCounterTests.test_unknown_or_misaligned_extent_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.054s
+
+OK

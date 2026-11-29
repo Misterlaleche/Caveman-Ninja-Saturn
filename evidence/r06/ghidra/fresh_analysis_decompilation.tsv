@@ -1,0 +1,12 @@
+entry	name	completed	error
+0x000166	entry_reset	true	
+0x000100	entry_shared_exception	true	
+0x000fe4	entry_irq_level_5	true	
+0x025e0c	entry_irq_level_4	true	
+0x025e34	entry_irq_level_3	true	
+0x000484	FUN_00000484	true	
+0x00313e	FUN_0000313e	true	
+0x025d0c	FUN_00025d0c	true	
+0x011e0a	FUN_00011e0a	true	
+0x0225ba	FUN_000225ba	false	Low-level Error: Bad instruction count exceeded:     ...     No pcode could be generated at address: r0x43fb268a
+0x001148	FUN_00001148	true	

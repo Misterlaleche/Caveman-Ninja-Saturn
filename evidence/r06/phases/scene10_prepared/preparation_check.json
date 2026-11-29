@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "scope": "Prepare-only static provenance/anchor verification; no native build or emulator run",
+  "generated_main_sha256": "21fa32508bce102d5ae1d041597e0ab654990ffee39180b4d33dc289c00a185c",
+  "retail_main_sha256": "6d13b42a9f6926b17df92aee549f4d0c9993f6c30a3a9ddaeb5406a20d5c482c",
+  "wrapper_sha256": "602bae5b3f89beb7062667e1b0ff345aef194dca3baa20477cff79a28943f807",
+  "hook_sha256": "5635e4f73edf781c77a37c8ba064fbb1f334a8073228433fef131b116e72163e",
+  "host_events_sha256": "7ab4cc15c59f362cf569959f95a0af0d1e72089fc441aef8ad456d6297a2d889",
+  "changed_copies": [
+    "src/main.c"
+  ],
+  "expected_probe": [
+    5808,
+    505,
+    3,
+    2
+  ],
+  "counters_extent_bytes": 28
+}

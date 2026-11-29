@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "description": "Observed pinned Jo Engine 2026.3 allocator/startup layout; activate derivation only when receipt binds these exact SDK files to the supplied ELF",
+  "source_sha256": {
+    "jo_engine/core.c": "17ec9c3b9c35c17a21fbdce9a9b1e535972e8a0913371c4e390a618dae8a961f",
+    "jo_engine/malloc.c": "8642d97aca73a37ce735eab92834d07f639f9779c8e7a903169e2c3e352aee68",
+    "jo_engine/jo/sega_saturn.h": "a7b3c7ada91e85fe96b2c438e5ad59dbbc70fcc5f84d84e0b5158916178f6156",
+    "jo_engine/jo/math.h": "779b3fa6ff2412316cf108956527ef87055f371e01e564de586e17b223a880ed",
+    "jo_engine/start.S": "a77c303e2b5c3a9f2ca1333bdbf308e88f01a66c1fcd641da1daaf8ad3f78904",
+    "Compiler/COMMON/jo.linker": "75936bcce8df53f67b5f35bde5eb0cefc64481d760562815785749b3e18f9155"
+  },
+  "rules": {
+    "master_stack_bottom": 101694464,
+    "master_stack_top": 101710848,
+    "high_heap_alignment": 16,
+    "minimum_high_heap_zone_bytes": 1024,
+    "memory_zone_bytes": 16,
+    "memory_zone_fields": [
+      "begin",
+      "high",
+      "end",
+      "first_free"
+    ],
+    "memory_block_header_bytes": 8,
+    "memory_block_zone_signed_short_offset": 0,
+    "memory_block_size_unsigned_int_offset": 4,
+    "free_block_zone": -1,
+    "usage_formula": "floor((total_zone_bytes - free_zone_bytes) * 100 / total_zone_bytes)",
+    "fragmentation_semantics": "Number of all allocator blocks below zone.high, including allocated and free blocks; excludes unused tails"
+  },
+  "evidence": {
+    "core.c": "jo_init_memory registers global_memory, align16(__bend)..__jo_work_start, and align16(__jo_work_end)..stack_bottom, with zones shorter than1024 omitted; optional guard/RAM-card macros change this.",
+    "malloc.c": "jo_memory_zone contains four 32-bit pointers; jo_memory_block contains short zone then unsigned int size. jo_memory_usage_percent aggregates registered zone capacity/free blocks/tails.",
+    "start.S": "JO_START .stack_top literal loads master r15 from0x060ffc00.",
+    "jo.linker": "JO_WORK follows .bss aligned0x4000; assert __jo_work_end <=0x060fbc00.",
+    "jo/math.h": "JO_PERCENT_USED performs unsigned used*100/total integer division."
+  },
+  "limits": [
+    "The profile does not infer peak heap or stack usage.",
+    "Static .bss includes global_memory; adding static section totals and allocator totals would double-count that embedded zone.",
+    "Only the supplied closed snapshot may establish actual registered zones and allocator block state."
+  ]
+}

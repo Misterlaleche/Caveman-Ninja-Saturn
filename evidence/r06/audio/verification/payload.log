@@ -1,0 +1,11 @@
+test_all_music_ids_and_rom_controls (test_audio_assets.AudioAssetsTests.test_all_music_ids_and_rom_controls) ... ok
+test_generated_catalog_tracks_payload (test_audio_assets.AudioAssetsTests.test_generated_catalog_tracks_payload) ... ok
+test_new_payloads_match_independent_preflight_measurements (test_audio_assets.AudioAssetsTests.test_new_payloads_match_independent_preflight_measurements) ... ok
+test_observed_route_effects_have_original_driver_payloads (test_audio_assets.AudioAssetsTests.test_observed_route_effects_have_original_driver_payloads) ... ok
+test_payload_hashes_formats_and_memory (test_audio_assets.AudioAssetsTests.test_payload_hashes_formats_and_memory) ... ok
+test_r05_payloads_preserved_against_frozen_manifest (test_audio_assets.AudioAssetsTests.test_r05_payloads_preserved_against_frozen_manifest) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.049s
+
+OK

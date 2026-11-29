@@ -1,0 +1,1099 @@
+{
+  "format_version": 1,
+  "assets": [
+    {
+      "command": 18,
+      "hex": "12",
+      "voice_mask": 8192,
+      "rate": 22050,
+      "bits": 16,
+      "frames": 13477,
+      "bytes": 26954,
+      "reserved32": 26976,
+      "source": "R05 byte-identical",
+      "sha256": "ca19d9ba885ed66489178d67240b9e65e67f6c2422f76539d967f2c055e6ac5e"
+    },
+    {
+      "command": 19,
+      "hex": "13",
+      "voice_mask": 8192,
+      "rate": 16000,
+      "bits": 16,
+      "frames": 4942,
+      "bytes": 9884,
+      "reserved32": 9888,
+      "source": "R05 byte-identical",
+      "sha256": "49d6cc2055637ed6032423b7e41fbeaecc93036a67ab9c58c1db42061a42896f"
+    },
+    {
+      "command": 20,
+      "hex": "14",
+      "voice_mask": 8192,
+      "rate": 22050,
+      "bits": 16,
+      "frames": 5030,
+      "bytes": 10060,
+      "reserved32": 10080,
+      "source": "R05 byte-identical",
+      "sha256": "7f76b200651f51ee855b09815c123deaa9f3ad4cfeb59ac4fd3cf225f9f4d5bb"
+    },
+    {
+      "command": 23,
+      "hex": "17",
+      "voice_mask": 8192,
+      "source": "isolated original driver R06",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 13733,
+      "bytes": 27466,
+      "reserved32": 27488,
+      "duration_seconds": 0.31140589569161,
+      "per_slot_65535_valid": true,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "quantization_snr_db": null,
+      "resample_roundtrip_snr_db": null,
+      "payload_sha256": "cd00d3fc0c4c9b9e36750f7a1789517096d86a5b27550b75423fed689a070aaa"
+    },
+    {
+      "command": 24,
+      "hex": "18",
+      "voice_mask": 8192,
+      "rate": 11025,
+      "bits": 16,
+      "frames": 1862,
+      "bytes": 3724,
+      "reserved32": 3744,
+      "source": "R05 byte-identical",
+      "sha256": "a2bfb1ac92fbd364b973e2d5955f69bed952f5272d1fb9cfcf8ea53193075d03"
+    },
+    {
+      "command": 25,
+      "hex": "19",
+      "voice_mask": 49152,
+      "rate": 8000,
+      "bits": 8,
+      "frames": 49239,
+      "bytes": 49239,
+      "reserved32": 49248,
+      "source": "R05 byte-identical",
+      "sha256": "3f33046e94134db5dbfdcc02e4b2ab64e97817139421c217025b690533569fe9"
+    },
+    {
+      "command": 26,
+      "hex": "1A",
+      "voice_mask": 24576,
+      "rate": 11025,
+      "bits": 16,
+      "frames": 18858,
+      "bytes": 37716,
+      "reserved32": 37728,
+      "source": "R05 byte-identical",
+      "sha256": "30d7421cdf81c9633209b308b69b34687e24ae6bf4576296f8ec0505061526de"
+    },
+    {
+      "command": 27,
+      "hex": "1B",
+      "voice_mask": 16384,
+      "rate": 22050,
+      "bits": 16,
+      "frames": 4465,
+      "bytes": 8930,
+      "reserved32": 8960,
+      "source": "R05 byte-identical",
+      "sha256": "c4d7256325d749435611727f25ca182474796047972d2a9dde733d4808bb54af"
+    },
+    {
+      "command": 28,
+      "hex": "1C",
+      "voice_mask": 8192,
+      "rate": 11025,
+      "bits": 16,
+      "frames": 10146,
+      "bytes": 20292,
+      "reserved32": 20320,
+      "source": "R05 byte-identical",
+      "sha256": "80d8190912d5e2360199d433d48ff1fffc502c4ea46e692e2fcf3ed2c6df649b"
+    },
+    {
+      "command": 29,
+      "hex": "1D",
+      "voice_mask": 16384,
+      "rate": 11025,
+      "bits": 16,
+      "frames": 9957,
+      "bytes": 19914,
+      "reserved32": 19936,
+      "source": "R05 byte-identical",
+      "sha256": "0b333b029697976e7482e353f227da7f801b1b84000e1ee27793600e403c1dda"
+    },
+    {
+      "command": 30,
+      "hex": "1E",
+      "voice_mask": 4096,
+      "rate": 22050,
+      "bits": 16,
+      "frames": 8265,
+      "bytes": 16530,
+      "reserved32": 16544,
+      "source": "R05 byte-identical",
+      "sha256": "7677ed207a0a23f79c6accebe28dec95e13fca03516a6a6641047e66d967dd0a"
+    },
+    {
+      "command": 32,
+      "hex": "20",
+      "voice_mask": 4096,
+      "rate": 22050,
+      "bits": 16,
+      "frames": 10089,
+      "bytes": 20178,
+      "reserved32": 20192,
+      "source": "R05 byte-identical",
+      "sha256": "f6333bb1cdc2376dc00ad5e391f5a28a3d6eb36d44e7cae3328f6b3137ee780e"
+    },
+    {
+      "command": 33,
+      "hex": "21",
+      "voice_mask": 4096,
+      "source": "isolated original driver R06",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 14309,
+      "bytes": 28618,
+      "reserved32": 28640,
+      "duration_seconds": 0.3244671201814059,
+      "per_slot_65535_valid": true,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "quantization_snr_db": null,
+      "resample_roundtrip_snr_db": null,
+      "payload_sha256": "34f6345b855a60fd7a806849a5819ecadbfd2eb8e2f7e98bddd2d70eb0309cac"
+    },
+    {
+      "command": 34,
+      "hex": "22",
+      "voice_mask": 4096,
+      "source": "isolated original driver R06",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 46873,
+      "bytes": 93746,
+      "reserved32": 93760,
+      "duration_seconds": 1.0628798185941044,
+      "per_slot_65535_valid": true,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "quantization_snr_db": null,
+      "resample_roundtrip_snr_db": null,
+      "payload_sha256": "b2477cb9e02856b710096e8ff2c086d6087cd63d9c8a3fc824e32d1bac899dd5"
+    },
+    {
+      "command": 36,
+      "hex": "24",
+      "voice_mask": 8192,
+      "rate": 11025,
+      "bits": 16,
+      "frames": 2000,
+      "bytes": 4000,
+      "reserved32": 4000,
+      "source": "R05 byte-identical",
+      "sha256": "866390bd1558d115fad500098b6a0b680eeb6107721213a6190eea883e706061"
+    },
+    {
+      "command": 39,
+      "hex": "27",
+      "voice_mask": 8192,
+      "source": "isolated original driver R06",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 20298,
+      "bytes": 40596,
+      "reserved32": 40608,
+      "duration_seconds": 0.4602721088435374,
+      "per_slot_65535_valid": true,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "quantization_snr_db": null,
+      "resample_roundtrip_snr_db": null,
+      "payload_sha256": "ed0c5c37ea2b0644ba86ee9d1c32ca9e348a7935a1fd67d7ec6c9b5456348666"
+    },
+    {
+      "command": 42,
+      "hex": "2A",
+      "voice_mask": 4096,
+      "source": "isolated original driver R06",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 24670,
+      "bytes": 49340,
+      "reserved32": 49344,
+      "duration_seconds": 0.5594104308390022,
+      "per_slot_65535_valid": true,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "quantization_snr_db": null,
+      "resample_roundtrip_snr_db": null,
+      "payload_sha256": "30b5b791d822200cfbd5beaf0eaeff76757b621721e19b46a0fe996ee986da7b"
+    },
+    {
+      "command": 44,
+      "hex": "2C",
+      "voice_mask": 8192,
+      "rate": 22050,
+      "bits": 16,
+      "frames": 15139,
+      "bytes": 30278,
+      "reserved32": 30304,
+      "source": "R05 byte-identical",
+      "sha256": "0a49bf013c754e5e6470881b9f05020b6c266fa9cd94c408cb3ea3482ff2def0"
+    },
+    {
+      "command": 45,
+      "hex": "2D",
+      "voice_mask": 4096,
+      "rate": 11025,
+      "bits": 16,
+      "frames": 9313,
+      "bytes": 18626,
+      "reserved32": 18656,
+      "source": "R05 byte-identical",
+      "sha256": "61de4f06743cee089357a01148c6aef15f2734fa268f7b81ce30926158be1fa8"
+    },
+    {
+      "command": 46,
+      "hex": "2E",
+      "voice_mask": 4096,
+      "source": "isolated original driver R06",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 26052,
+      "bytes": 52104,
+      "reserved32": 52128,
+      "duration_seconds": 0.5907482993197279,
+      "per_slot_65535_valid": true,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "quantization_snr_db": null,
+      "resample_roundtrip_snr_db": null,
+      "payload_sha256": "d96430b79f96f62680c02f3ea1e6845c9a707a1229ccf1ab9e237e0ef3ff6550"
+    },
+    {
+      "command": 55,
+      "hex": "37",
+      "voice_mask": 4096,
+      "source": "isolated original driver R06",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 27630,
+      "bytes": 55260,
+      "reserved32": 55264,
+      "duration_seconds": 0.6265306122448979,
+      "per_slot_65535_valid": true,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "quantization_snr_db": null,
+      "resample_roundtrip_snr_db": null,
+      "payload_sha256": "ad2f34ab663e89cb5e33a8241f50bd62755a0aef617da36b9eef62b014d49715"
+    },
+    {
+      "command": 59,
+      "hex": "3B",
+      "voice_mask": 4096,
+      "source": "isolated original driver R06",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 37159,
+      "bytes": 74318,
+      "reserved32": 74336,
+      "duration_seconds": 0.8426077097505669,
+      "per_slot_65535_valid": true,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "quantization_snr_db": null,
+      "resample_roundtrip_snr_db": null,
+      "payload_sha256": "dc1c9aaafdcbe4aa36227ef4ea31677088085a5f77ac3138a47de003607bd5b2"
+    },
+    {
+      "command": 63,
+      "hex": "3F",
+      "voice_mask": 16384,
+      "source": "isolated original driver R06",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 35119,
+      "bytes": 70238,
+      "reserved32": 70240,
+      "duration_seconds": 0.7963492063492064,
+      "per_slot_65535_valid": true,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "quantization_snr_db": null,
+      "resample_roundtrip_snr_db": null,
+      "payload_sha256": "8b031ac513228b4088fd646bd9022c404528e990fcccc3d98df79fab9feeb37d"
+    },
+    {
+      "command": 64,
+      "hex": "40",
+      "voice_mask": 8192,
+      "rate": 16000,
+      "bits": 16,
+      "frames": 16349,
+      "bytes": 32698,
+      "reserved32": 32704,
+      "source": "R05 byte-identical",
+      "sha256": "d9c7fe8c7245e08896541bdec6c9e03da2939d8f6348456f17aa8a200bed1a02"
+    },
+    {
+      "command": 68,
+      "hex": "44",
+      "voice_mask": 4096,
+      "rate": 11025,
+      "bits": 16,
+      "frames": 4133,
+      "bytes": 8266,
+      "reserved32": 8288,
+      "source": "R05 byte-identical",
+      "sha256": "b6f159c2f1b777510a72e0c50837bf3eada0ae136416d9c47226a6203735689e"
+    },
+    {
+      "command": 69,
+      "hex": "45",
+      "voice_mask": 4096,
+      "rate": 11025,
+      "bits": 16,
+      "frames": 5428,
+      "bytes": 10856,
+      "reserved32": 10880,
+      "source": "R05 byte-identical",
+      "sha256": "4b94b108718cf4259e0519f07923a646c5f644f2fc4d24ec8428c15e4d8154d5"
+    },
+    {
+      "command": 70,
+      "hex": "46",
+      "voice_mask": 4096,
+      "source": "isolated original driver R06",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 29111,
+      "bytes": 58222,
+      "reserved32": 58240,
+      "duration_seconds": 0.6601133786848072,
+      "per_slot_65535_valid": true,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "quantization_snr_db": null,
+      "resample_roundtrip_snr_db": null,
+      "payload_sha256": "1f1986cbf6f53ab1869cc9f07af5d4566cd26843816e8cf61faf536d65bc3542"
+    },
+    {
+      "command": 72,
+      "hex": "48",
+      "voice_mask": 24576,
+      "rate": 22050,
+      "bits": 16,
+      "frames": 24095,
+      "bytes": 48190,
+      "reserved32": 48192,
+      "source": "R05 byte-identical",
+      "sha256": "a9337ae23e20784db6f16f2f910927087703b64455d3a66b7dbc36e58da7f912"
+    },
+    {
+      "command": 73,
+      "hex": "49",
+      "voice_mask": 8192,
+      "rate": 11025,
+      "bits": 16,
+      "frames": 14371,
+      "bytes": 28742,
+      "reserved32": 28768,
+      "source": "R05 byte-identical",
+      "sha256": "2934ff0b7e7191cf11a0acbad0ac41ded99b13e6295c9b18c8d070fd5f611667"
+    },
+    {
+      "command": 76,
+      "hex": "4C",
+      "voice_mask": 8192,
+      "source": "isolated original driver R06",
+      "rate": 22050,
+      "bits": 16,
+      "frames": 27747,
+      "bytes": 55494,
+      "reserved32": 55520,
+      "duration_seconds": 1.2583673469387755,
+      "per_slot_65535_valid": true,
+      "source_spectral_energy_above_nyquist_percent": 0.03903243894414004,
+      "quantization_snr_db": null,
+      "resample_roundtrip_snr_db": 33.91657085948935,
+      "payload_sha256": "de77f3469e491691f064daf9d5004e1af39418a47d1c0feecd25ebbb0ec05722"
+    },
+    {
+      "command": 81,
+      "hex": "51",
+      "voice_mask": 8192,
+      "source": "isolated original driver R06",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 16661,
+      "bytes": 33322,
+      "reserved32": 33344,
+      "duration_seconds": 0.37780045351473923,
+      "per_slot_65535_valid": true,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "quantization_snr_db": null,
+      "resample_roundtrip_snr_db": null,
+      "payload_sha256": "fae57fa2cd3722cda8a51f62a3bbbd0a3e06e8eb4f584b0ed9e606130b647b64"
+    },
+    {
+      "command": 88,
+      "hex": "58",
+      "voice_mask": 8192,
+      "source": "isolated original driver R06",
+      "rate": 44100,
+      "bits": 16,
+      "frames": 27446,
+      "bytes": 54892,
+      "reserved32": 54912,
+      "duration_seconds": 0.6223582766439909,
+      "per_slot_65535_valid": true,
+      "source_spectral_energy_above_nyquist_percent": 0.0,
+      "quantization_snr_db": null,
+      "resample_roundtrip_snr_db": null,
+      "payload_sha256": "b93bbff2461941aee5e45e07e04769dc4976674c621ab3989ec40708ac691355"
+    },
+    {
+      "command": 97,
+      "hex": "61",
+      "voice_mask": 8192,
+      "rate": 11025,
+      "bits": 16,
+      "frames": 5680,
+      "bytes": 11360,
+      "reserved32": 11360,
+      "source": "R05 byte-identical",
+      "sha256": "8d6359f5eaeac5193d8fcf28191c91c74ada7e781b357e0aec2c11c2e60145d8"
+    }
+  ],
+  "fx_count": 33,
+  "new_fx_count": 13,
+  "resident_bytes": 0,
+  "main_cache_capacity_bytes_including_alloc_headers": 131072,
+  "music_work_buffer_bytes": 262144,
+  "music_scsp_ring_reserved32": 65568,
+  "raw_disc_fx_payload_bytes": 1110053,
+  "peak_single_read_bytes": 93746,
+  "pcm_sample_limit": 49239,
+  "scsp": {
+    "copied_pool_bytes": 454624,
+    "subsets_enumerated": 1066,
+    "maximum_simultaneous_channels": 3,
+    "maximum_live_bytes": {
+      "commands": [
+        "22",
+        "3F",
+        "4C"
+      ],
+      "bytes": 219520,
+      "channels": 3
+    },
+    "worst_fragmentation_bound": 407040,
+    "all_fragmentation_bounds_pass": true,
+    "per_asset": [
+      {
+        "command": "12",
+        "incoming_bytes": 26976,
+        "other_active": {
+          "commands": [
+            "22",
+            "3F"
+          ],
+          "bytes": 164000,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 244928,
+        "copied_pool_headroom": 209696,
+        "passes": true
+      },
+      {
+        "command": "13",
+        "incoming_bytes": 9888,
+        "other_active": {
+          "commands": [
+            "22",
+            "3F"
+          ],
+          "bytes": 164000,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 193664,
+        "copied_pool_headroom": 260960,
+        "passes": true
+      },
+      {
+        "command": "14",
+        "incoming_bytes": 10080,
+        "other_active": {
+          "commands": [
+            "22",
+            "3F"
+          ],
+          "bytes": 164000,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 194240,
+        "copied_pool_headroom": 260384,
+        "passes": true
+      },
+      {
+        "command": "17",
+        "incoming_bytes": 27488,
+        "other_active": {
+          "commands": [
+            "22",
+            "3F"
+          ],
+          "bytes": 164000,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 246464,
+        "copied_pool_headroom": 208160,
+        "passes": true
+      },
+      {
+        "command": "18",
+        "incoming_bytes": 3744,
+        "other_active": {
+          "commands": [
+            "22",
+            "3F"
+          ],
+          "bytes": 164000,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 175232,
+        "copied_pool_headroom": 279392,
+        "passes": true
+      },
+      {
+        "command": "19",
+        "incoming_bytes": 49248,
+        "other_active": {
+          "commands": [
+            "22",
+            "4C"
+          ],
+          "bytes": 149280,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 297024,
+        "copied_pool_headroom": 157600,
+        "passes": true
+      },
+      {
+        "command": "1A",
+        "incoming_bytes": 37728,
+        "other_active": {
+          "commands": [
+            "22"
+          ],
+          "bytes": 93760,
+          "channels": 1
+        },
+        "sufficient_copied_pool_bytes": 169216,
+        "copied_pool_headroom": 285408,
+        "passes": true
+      },
+      {
+        "command": "1B",
+        "incoming_bytes": 8960,
+        "other_active": {
+          "commands": [
+            "22",
+            "4C"
+          ],
+          "bytes": 149280,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 176160,
+        "copied_pool_headroom": 278464,
+        "passes": true
+      },
+      {
+        "command": "1C",
+        "incoming_bytes": 20320,
+        "other_active": {
+          "commands": [
+            "22",
+            "3F"
+          ],
+          "bytes": 164000,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 224960,
+        "copied_pool_headroom": 229664,
+        "passes": true
+      },
+      {
+        "command": "1D",
+        "incoming_bytes": 19936,
+        "other_active": {
+          "commands": [
+            "22",
+            "4C"
+          ],
+          "bytes": 149280,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 209088,
+        "copied_pool_headroom": 245536,
+        "passes": true
+      },
+      {
+        "command": "1E",
+        "incoming_bytes": 16544,
+        "other_active": {
+          "commands": [
+            "3F",
+            "4C"
+          ],
+          "bytes": 125760,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 175392,
+        "copied_pool_headroom": 279232,
+        "passes": true
+      },
+      {
+        "command": "20",
+        "incoming_bytes": 20192,
+        "other_active": {
+          "commands": [
+            "3F",
+            "4C"
+          ],
+          "bytes": 125760,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 186336,
+        "copied_pool_headroom": 268288,
+        "passes": true
+      },
+      {
+        "command": "21",
+        "incoming_bytes": 28640,
+        "other_active": {
+          "commands": [
+            "3F",
+            "4C"
+          ],
+          "bytes": 125760,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 211680,
+        "copied_pool_headroom": 242944,
+        "passes": true
+      },
+      {
+        "command": "22",
+        "incoming_bytes": 93760,
+        "other_active": {
+          "commands": [
+            "3F",
+            "4C"
+          ],
+          "bytes": 125760,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 407040,
+        "copied_pool_headroom": 47584,
+        "passes": true
+      },
+      {
+        "command": "24",
+        "incoming_bytes": 4000,
+        "other_active": {
+          "commands": [
+            "22",
+            "3F"
+          ],
+          "bytes": 164000,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 176000,
+        "copied_pool_headroom": 278624,
+        "passes": true
+      },
+      {
+        "command": "27",
+        "incoming_bytes": 40608,
+        "other_active": {
+          "commands": [
+            "22",
+            "3F"
+          ],
+          "bytes": 164000,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 285824,
+        "copied_pool_headroom": 168800,
+        "passes": true
+      },
+      {
+        "command": "2A",
+        "incoming_bytes": 49344,
+        "other_active": {
+          "commands": [
+            "3F",
+            "4C"
+          ],
+          "bytes": 125760,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 273792,
+        "copied_pool_headroom": 180832,
+        "passes": true
+      },
+      {
+        "command": "2C",
+        "incoming_bytes": 30304,
+        "other_active": {
+          "commands": [
+            "22",
+            "3F"
+          ],
+          "bytes": 164000,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 254912,
+        "copied_pool_headroom": 199712,
+        "passes": true
+      },
+      {
+        "command": "2D",
+        "incoming_bytes": 18656,
+        "other_active": {
+          "commands": [
+            "3F",
+            "4C"
+          ],
+          "bytes": 125760,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 181728,
+        "copied_pool_headroom": 272896,
+        "passes": true
+      },
+      {
+        "command": "2E",
+        "incoming_bytes": 52128,
+        "other_active": {
+          "commands": [
+            "3F",
+            "4C"
+          ],
+          "bytes": 125760,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 282144,
+        "copied_pool_headroom": 172480,
+        "passes": true
+      },
+      {
+        "command": "37",
+        "incoming_bytes": 55264,
+        "other_active": {
+          "commands": [
+            "3F",
+            "4C"
+          ],
+          "bytes": 125760,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 291552,
+        "copied_pool_headroom": 163072,
+        "passes": true
+      },
+      {
+        "command": "3B",
+        "incoming_bytes": 74336,
+        "other_active": {
+          "commands": [
+            "3F",
+            "4C"
+          ],
+          "bytes": 125760,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 348768,
+        "copied_pool_headroom": 105856,
+        "passes": true
+      },
+      {
+        "command": "3F",
+        "incoming_bytes": 70240,
+        "other_active": {
+          "commands": [
+            "22",
+            "4C"
+          ],
+          "bytes": 149280,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 360000,
+        "copied_pool_headroom": 94624,
+        "passes": true
+      },
+      {
+        "command": "40",
+        "incoming_bytes": 32704,
+        "other_active": {
+          "commands": [
+            "22",
+            "3F"
+          ],
+          "bytes": 164000,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 262112,
+        "copied_pool_headroom": 192512,
+        "passes": true
+      },
+      {
+        "command": "44",
+        "incoming_bytes": 8288,
+        "other_active": {
+          "commands": [
+            "3F",
+            "4C"
+          ],
+          "bytes": 125760,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 150624,
+        "copied_pool_headroom": 304000,
+        "passes": true
+      },
+      {
+        "command": "45",
+        "incoming_bytes": 10880,
+        "other_active": {
+          "commands": [
+            "3F",
+            "4C"
+          ],
+          "bytes": 125760,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 158400,
+        "copied_pool_headroom": 296224,
+        "passes": true
+      },
+      {
+        "command": "46",
+        "incoming_bytes": 58240,
+        "other_active": {
+          "commands": [
+            "3F",
+            "4C"
+          ],
+          "bytes": 125760,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 300480,
+        "copied_pool_headroom": 154144,
+        "passes": true
+      },
+      {
+        "command": "48",
+        "incoming_bytes": 48192,
+        "other_active": {
+          "commands": [
+            "22"
+          ],
+          "bytes": 93760,
+          "channels": 1
+        },
+        "sufficient_copied_pool_bytes": 190144,
+        "copied_pool_headroom": 264480,
+        "passes": true
+      },
+      {
+        "command": "49",
+        "incoming_bytes": 28768,
+        "other_active": {
+          "commands": [
+            "22",
+            "3F"
+          ],
+          "bytes": 164000,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 250304,
+        "copied_pool_headroom": 204320,
+        "passes": true
+      },
+      {
+        "command": "4C",
+        "incoming_bytes": 55520,
+        "other_active": {
+          "commands": [
+            "22",
+            "3F"
+          ],
+          "bytes": 164000,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 330560,
+        "copied_pool_headroom": 124064,
+        "passes": true
+      },
+      {
+        "command": "51",
+        "incoming_bytes": 33344,
+        "other_active": {
+          "commands": [
+            "22",
+            "3F"
+          ],
+          "bytes": 164000,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 264032,
+        "copied_pool_headroom": 190592,
+        "passes": true
+      },
+      {
+        "command": "58",
+        "incoming_bytes": 54912,
+        "other_active": {
+          "commands": [
+            "22",
+            "3F"
+          ],
+          "bytes": 164000,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 328736,
+        "copied_pool_headroom": 125888,
+        "passes": true
+      },
+      {
+        "command": "61",
+        "incoming_bytes": 11360,
+        "other_active": {
+          "commands": [
+            "22",
+            "3F"
+          ],
+          "bytes": 164000,
+          "channels": 2
+        },
+        "sufficient_copied_pool_bytes": 198080,
+        "copied_pool_headroom": 256544,
+        "passes": true
+      }
+    ]
+  },
+  "proof": "After legitimate mask replacements stop, k still-active disjoint PCM intervals divide the copied pool into at most k+1 free gaps. Pool >= sum(active aligned sizes)+(k+1)*incoming aligned size guarantees at least one full incoming-sized gap, independent of positions, cache history or expiry. Sizes rounded up to 32 conservatively dominate Jo's 4-byte copy alignment. Every compatible subset of up to four source masks is enumerated. Jo's placement loop scans to the end of overlapping active intervals and wraps; 30 attempts exceed the number needed for at most three other FX intervals. Music ring is reserved before any FX upload.",
+  "lifetime": "Each command retains its own static jo_sound. Main-RAM data buffers may be evicted after synchronous jo_audio_play_sound_on_channel returns; the PCM copy in SCSP continues. Evict via jo_audio_free_pcm, which forgets the data-address cache and releases WRAM but does not stop a channel. Never free or reuse the jo_sound record for another command. No make_resident/free_resident/SCSP register access is needed.",
+  "routes": [
+    {
+      "path": "evidence/r06/phases/renderer_round3/sound_events.csv",
+      "sha256": "191b4dd8d7062abc500ee3d58062b838a028952a06cb78233423822b010f2120",
+      "fx_events": 3542,
+      "hits": 2868,
+      "misses": 564,
+      "hit_percent": 83.56643356643356,
+      "payload_read_bytes": 13675608,
+      "evictions": 558,
+      "peak_heap_bytes_including_headers": 130912,
+      "uncataloged_events": {
+        "23": 1,
+        "34": 3,
+        "36": 13,
+        "38": 2,
+        "3A": 48,
+        "3E": 3,
+        "4A": 13,
+        "4E": 24,
+        "56": 3
+      },
+      "misses_by_command": {
+        "12": 23,
+        "14": 22,
+        "17": 5,
+        "18": 41,
+        "19": 18,
+        "1B": 42,
+        "1C": 12,
+        "1D": 15,
+        "1E": 54,
+        "20": 50,
+        "21": 54,
+        "22": 4,
+        "24": 3,
+        "27": 11,
+        "2A": 25,
+        "2C": 2,
+        "2D": 20,
+        "2E": 4,
+        "37": 6,
+        "3B": 1,
+        "3F": 2,
+        "40": 23,
+        "44": 9,
+        "45": 9,
+        "46": 9,
+        "48": 13,
+        "49": 21,
+        "51": 8,
+        "58": 10,
+        "61": 48
+      }
+    },
+    {
+      "path": "evidence/r06/phases/renderer_08/sound_events.csv",
+      "sha256": "57c4d583871e39af3e966ab5a55ca234c09d1acb8da70c64430832d68f3a7530",
+      "fx_events": 2107,
+      "hits": 1622,
+      "misses": 372,
+      "hit_percent": 81.34403209628887,
+      "payload_read_bytes": 8347733,
+      "evictions": 366,
+      "peak_heap_bytes_including_headers": 131016,
+      "uncataloged_events": {
+        "23": 1,
+        "34": 3,
+        "36": 13,
+        "38": 2,
+        "3A": 48,
+        "3E": 2,
+        "4A": 17,
+        "4E": 24,
+        "56": 3
+      },
+      "misses_by_command": {
+        "12": 18,
+        "14": 29,
+        "17": 2,
+        "18": 31,
+        "19": 11,
+        "1B": 19,
+        "1C": 11,
+        "1D": 14,
+        "1E": 45,
+        "20": 35,
+        "21": 36,
+        "22": 2,
+        "24": 6,
+        "27": 2,
+        "2A": 6,
+        "2C": 2,
+        "2D": 8,
+        "2E": 3,
+        "37": 7,
+        "3B": 1,
+        "3F": 2,
+        "40": 8,
+        "44": 8,
+        "45": 6,
+        "46": 4,
+        "48": 7,
+        "49": 11,
+        "4C": 4,
+        "51": 10,
+        "58": 1,
+        "61": 23
+      }
+    }
+  ]
+}

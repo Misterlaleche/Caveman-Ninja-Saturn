@@ -1,0 +1,19 @@
+entry	source	seed_kind	disassembled	function_created
+0x001bba	0x001af0	original_intro_dispatch_pointer	true	true
+0x001d5c	0x001ae8	original_intro_dispatch_pointer	true	true
+0x001e74	0x001aec	original_intro_dispatch_pointer	true	true
+0x01cfa2	0x0339d4 (table 0x0336ac + type 0xca * 4)	original_object_dispatch_pointer	true	true
+0x01d060	0x01d03c	original_object_state_bra_target	true	true
+0x01d0ca	0x01d040	original_object_state_bra_target	true	true
+0x01d29e	0x01d044	original_object_state_bra_target	true	true
+0x01d35a	0x01d048	original_object_state_bra_target	true	true
+0x01d35a	0x01d04c	original_object_state_bra_target	true	false
+0x01d3e2	0x01d050	original_object_state_bra_target	true	true
+0x01d422	0x01d054	original_object_state_bra_target	true	true
+0x01d52c	0x01d058	original_object_state_bra_target	true	true
+0x01d5e4	0x01d05c	original_object_state_bra_target	true	true
+0x01cfdc	return site after JSR 0x1274	exact_jsr_continuation	true	false
+0x01d0a0	return site after JSR 0x1274	exact_jsr_continuation	true	false
+0x00315a	R06 interpreter profile / exact original branch	observed_code_address	true	false
+0x00326a	R06 interpreter profile / exact original branch	observed_code_address	true	false
+0x0032f0	R06 interpreter profile / exact original branch	observed_code_address	true	false

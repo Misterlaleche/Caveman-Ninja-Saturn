@@ -1,0 +1,5 @@
+start	end_inclusive	decoded_instructions	decoded_bytes	range_bytes
+0x000440	0x000570	75	303	305
+0x000800	0x000b80	3	6	897
+0x0016b0	0x001cc0	228	1185	1553
+0x033a00	0x033ce0	83	340	737

@@ -1,0 +1,6 @@
+/tmp/cninja_r06_audio_tests/probe_source/src/main.c:28:1: warning: missing initializer for field 'status' of 'CnRuntimeStats' {aka 'volatile struct <anonymous>'} [-Wmissing-field-initializers]
+ volatile CnRuntimeStats cn_stats = {0x434e5231u, 1};
+ ^~~~~~~~
+/tmp/cninja_r06_audio_tests/probe_source/src/main.c:22:30: note: 'status' declared here
+     uint32_t magic, version, status, error;
+                              ^~~~~~

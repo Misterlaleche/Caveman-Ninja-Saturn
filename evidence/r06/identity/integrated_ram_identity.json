@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "scope": "One retained emulated Saturn state; exact full MAIN and named immutable ELF section bytes",
+  "identity_pass": true,
+  "state": {
+    "gzip": true,
+    "encoded_bytes": 1376636,
+    "decoded_bytes": 4993580,
+    "encoded_sha256": "be423d8ce083f06a62de3d777b823a09aabc1cf05024de77393f417581c7aa04",
+    "decoded_sha256": "f9ab6d54a198b147bac864abec880c3f9d73ffd2498bb6a05a2cd4581984d49f",
+    "preview_width": 341,
+    "preview_height": 240,
+    "section_count": 18,
+    "field_count": 776
+  },
+  "ram_fields": {
+    "low": {
+      "section": "MAIN",
+      "field": "WorkRAML",
+      "bytes": 1048576,
+      "decoded_state_payload_offset": 2863606,
+      "stored_sha256": "c37b9141b16e1ec9d96d4028fe7172ada22846f8a7d4138b1c7a5eda9659c25c",
+      "saturn_address_order_sha256": "99c988167a0b1c027d182868fefc2f2344b5c35de6023f0c4becbd6b7715a307",
+      "transform": "swap adjacent bytes within each 16-bit word, relative to field start"
+    },
+    "high": {
+      "section": "MAIN",
+      "field": "WorkRAMH",
+      "bytes": 1048576,
+      "decoded_state_payload_offset": 3912195,
+      "stored_sha256": "d8ecc4dade05f2d7725ea2dc5f37ef84b493e27f81a8145f4571f56abdf7fad1",
+      "saturn_address_order_sha256": "b368039c21c31ca9851d3026a75ab79c53b6a366ce15d20684e23b9b21a54901",
+      "transform": "swap adjacent bytes within each 16-bit word, relative to field start"
+    }
+  },
+  "elf": {
+    "sha256": "91921a74689c8ecb2d6d67b7fedb961e73c47b185ef3970ff20ffef8d96f5fa2",
+    "bytes": 155960,
+    "architecture": "ELF32 big-endian SH-2",
+    "entry": "0x06004000",
+    "segments": [
+      {
+        "offset": 128,
+        "address": 100679680,
+        "file_bytes": 105964,
+        "memory_bytes": 517756,
+        "flags": 7,
+        "alignment": 128
+      },
+      {
+        "offset": 114688,
+        "address": 101203968,
+        "file_bytes": 0,
+        "memory_bytes": 40396,
+        "flags": 6,
+        "alignment": 128
+      }
+    ]
+  },
+  "main_program": {
+    "address": "0x00200000",
+    "end_exclusive": "0x002c0000",
+    "bytes": 786432,
+    "identical": true,
+    "mismatched_bytes": 0,
+    "expected_sha256": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+    "loaded_sha256": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+    "first_differences": []
+  },
+  "immutable_sections": {
+    "JO_START": {
+      "address": "0x06004000",
+      "end_exclusive": "0x06004058",
+      "bytes": 88,
+      "identical": true,
+      "mismatched_bytes": 0,
+      "expected_sha256": "1a44e1adc73a984f90d8d41f4584c33d4393fd1f1985ecb7b86e6d988fe99215",
+      "loaded_sha256": "1a44e1adc73a984f90d8d41f4584c33d4393fd1f1985ecb7b86e6d988fe99215",
+      "first_differences": [],
+      "elf_file_offset": 128
+    },
+    ".text": {
+      "address": "0x06004060",
+      "end_exclusive": "0x0601a4a4",
+      "bytes": 91204,
+      "identical": true,
+      "mismatched_bytes": 0,
+      "expected_sha256": "77999212a2cd9d2ff0ee479d3940f832dfe5cf4b1f995849b2effa7c6071c76a",
+      "loaded_sha256": "77999212a2cd9d2ff0ee479d3940f832dfe5cf4b1f995849b2effa7c6071c76a",
+      "first_differences": [],
+      "elf_file_offset": 224
+    },
+    ".rodata": {
+      "address": "0x0601a4c0",
+      "end_exclusive": "0x0601d7bc",
+      "bytes": 13052,
+      "identical": true,
+      "mismatched_bytes": 0,
+      "expected_sha256": "d7b32df998740f2769ed213b0ebb93725c4cff3b9a9d4e9f44882d9a13ec4565",
+      "loaded_sha256": "d7b32df998740f2769ed213b0ebb93725c4cff3b9a9d4e9f44882d9a13ec4565",
+      "first_differences": [],
+      "elf_file_offset": 91456
+    }
+  },
+  "runtime": {
+    "present": true,
+    "address": "0x0601dd14",
+    "magic": "0x434e5231",
+    "version": 1,
+    "status": 4,
+    "error": 0,
+    "completed_ticks": 1208,
+    "marker_valid": true,
+    "scope": "Observed mutable metadata only; not a gameplay/acceptance gate"
+  },
+  "memory_geometry": {
+    "scope": "ELF section geometry plus explicitly verified SDK allocator layout; no peak-use estimate",
+    "allocated_sections": {
+      "JO_START": {
+        "start": "0x06004000",
+        "end_exclusive": "0x06004058",
+        "bytes": 88,
+        "type": "PROGBITS",
+        "writable": false,
+        "elf_file_offset": 128
+      },
+      ".text": {
+        "start": "0x06004060",
+        "end_exclusive": "0x0601a4a4",
+        "bytes": 91204,
+        "type": "PROGBITS",
+        "writable": false,
+        "elf_file_offset": 224
+      },
+      ".rodata": {
+        "start": "0x0601a4c0",
+        "end_exclusive": "0x0601d7bc",
+        "bytes": 13052,
+        "type": "PROGBITS",
+        "writable": false,
+        "elf_file_offset": 91456
+      },
+      ".data": {
+        "start": "0x0601d7c0",
+        "end_exclusive": "0x0601ddec",
+        "bytes": 1580,
+        "type": "PROGBITS",
+        "writable": true,
+        "elf_file_offset": 104512
+      },
+      ".bss": {
+        "start": "0x0601ddf0",
+        "end_exclusive": "0x0608267c",
+        "bytes": 411788,
+        "type": "NOBITS",
+        "writable": true,
+        "elf_file_offset": null
+      },
+      "JO_WORK": {
+        "start": "0x06084000",
+        "end_exclusive": "0x0608ddcc",
+        "bytes": 40396,
+        "type": "NOBITS",
+        "writable": true,
+        "elf_file_offset": null
+      }
+    },
+    "allocated_section_bytes_sum": 558108,
+    "low_work_ram": {
+      "start": "0x00200000",
+      "end_exclusive": "0x00300000",
+      "bytes": 1048576
+    },
+    "main_loaded_range": {
+      "start": "0x00200000",
+      "end_exclusive": "0x002c0000",
+      "bytes": 786432
+    },
+    "high_work_ram": {
+      "start": "0x06000000",
+      "end_exclusive": "0x06100000",
+      "bytes": 1048576
+    },
+    "static_address_extent": {
+      "start": "0x06004000",
+      "end_exclusive": "0x0608ddcc",
+      "bytes": 564684
+    },
+    "sdk_layout_verified": true,
+    "limits": [
+      "Static section totals include embedded allocator storage; do not add them to heap capacity.",
+      "Allocator usage percent divides by registered heap-zone capacity, not all WorkRAM.",
+      "Stack reservation is an address limit, not observed peak stack depth or remaining stack.",
+      "Unused address gaps are not automatically free heap."
+    ],
+    "linker_symbols": {
+      "__bstart": "0x0601ddf0",
+      "__bend": "0x0608267c",
+      "__jo_work_start": "0x06084000",
+      "__jo_work_end": "0x0608ddcc",
+      "_end": "0x0608267c"
+    },
+    "startup_stack_top_literal": {
+      "elf_address": "0x0600403c",
+      "value": "0x060ffc00"
+    },
+    "memory_layout_profile_sha256": "fc691b5276a220831104b847e9301b1dac13920a866418768a3e73a5482dfcec",
+    "sdk_source_hash_matches": {
+      "jo_engine/core.c": true,
+      "jo_engine/malloc.c": true,
+      "jo_engine/jo/sega_saturn.h": true,
+      "jo_engine/jo/math.h": true,
+      "jo_engine/start.S": true,
+      "Compiler/COMMON/jo.linker": true
+    },
+    "master_stack_reservation": {
+      "start": "0x060fbc00",
+      "end_exclusive": "0x060ffc00",
+      "bytes": 16384
+    },
+    "expected_heap_zones": [
+      {
+        "start": "0x06058a40",
+        "end_exclusive": "0x0605ca40",
+        "bytes": 16384,
+        "source": "global_memory inside .bss"
+      },
+      {
+        "start": "0x06082680",
+        "end_exclusive": "0x06084000",
+        "bytes": 6528,
+        "source": "gap after .bss"
+      },
+      {
+        "start": "0x0608ddd0",
+        "end_exclusive": "0x060fbc00",
+        "bytes": 450096,
+        "source": "after JO_WORK before master stack"
+      }
+    ],
+    "expected_heap_capacity_bytes": 473008,
+    "embedded_heap_bytes_already_in_bss": 16384,
+    "compile_memory_defines": [
+      "JO_GLOBAL_MEMORY_SIZE_FOR_MALLOC=16384"
+    ],
+    "runtime_heap": {
+      "examined": true,
+      "zones": [
+        {
+          "start": "0x06058a40",
+          "end_exclusive": "0x0605ca40",
+          "bytes": 16384,
+          "index": 0,
+          "high": "0x0605c08c",
+          "first_free": "0x0605c08c",
+          "free_bytes": 2484,
+          "used_including_headers": 13900,
+          "blocks": [
+            {
+              "start": "0x06058a40",
+              "end_exclusive": "0x06058a54",
+              "bytes": 20,
+              "free": false,
+              "header_bytes": 8
+            },
+            {
+              "start": "0x06058a54",
+              "end_exclusive": "0x06058a68",
+              "bytes": 20,
+              "free": false,
+              "header_bytes": 8
+            },
+            {
+              "start": "0x06058a68",
+              "end_exclusive": "0x06058a7c",
+              "bytes": 20,
+              "free": false,
+              "header_bytes": 8
+            },
+            {
+              "start": "0x06058a7c",
+              "end_exclusive": "0x0605b1e4",
+              "bytes": 10088,
+              "free": false,
+              "header_bytes": 8
+            },
+            {
+              "start": "0x0605b1e4",
+              "end_exclusive": "0x0605c08c",
+              "bytes": 3752,
+              "free": false,
+              "header_bytes": 8
+            }
+          ]
+        },
+        {
+          "start": "0x06082680",
+          "end_exclusive": "0x06084000",
+          "bytes": 6528,
+          "index": 1,
+          "high": "0x06082680",
+          "first_free": "0x06082680",
+          "free_bytes": 6528,
+          "used_including_headers": 0,
+          "blocks": []
+        },
+        {
+          "start": "0x0608ddd0",
+          "end_exclusive": "0x060fbc00",
+          "bytes": 450096,
+          "index": 2,
+          "high": "0x060ef088",
+          "first_free": "0x0608ddd0",
+          "free_bytes": 90528,
+          "used_including_headers": 359568,
+          "blocks": [
+            {
+              "start": "0x0608ddd0",
+              "end_exclusive": "0x06095dd8",
+              "bytes": 32776,
+              "free": true,
+              "header_bytes": 8
+            },
+            {
+              "start": "0x06095dd8",
+              "end_exclusive": "0x06098860",
+              "bytes": 10888,
+              "free": false,
+              "header_bytes": 8
+            },
+            {
+              "start": "0x06098860",
+              "end_exclusive": "0x06099e80",
+              "bytes": 5664,
+              "free": true,
+              "header_bytes": 8
+            },
+            {
+              "start": "0x06099e80",
+              "end_exclusive": "0x060d9e88",
+              "bytes": 262152,
+              "free": false,
+              "header_bytes": 8
+            },
+            {
+              "start": "0x060d9e88",
+              "end_exclusive": "0x060dbef0",
+              "bytes": 8296,
+              "free": false,
+              "header_bytes": 8
+            },
+            {
+              "start": "0x060dbef0",
+              "end_exclusive": "0x060deb58",
+              "bytes": 11368,
+              "free": false,
+              "header_bytes": 8
+            },
+            {
+              "start": "0x060deb58",
+              "end_exclusive": "0x060ea7a0",
+              "bytes": 48200,
+              "free": false,
+              "header_bytes": 8
+            },
+            {
+              "start": "0x060ea7a0",
+              "end_exclusive": "0x060ef088",
+              "bytes": 18664,
+              "free": false,
+              "header_bytes": 8
+            }
+          ]
+        }
+      ],
+      "registered_capacity_bytes": 473008,
+      "free_bytes_including_reusable_blocks_and_unused_tails": 99540,
+      "used_bytes_including_headers": 373468,
+      "recomputed_usage_percent": 78,
+      "recomputed_fragmentation_block_count": 13,
+      "registered_zones_match_derived_geometry": true,
+      "sampled_cn_memory_stats": {
+        "usage_percent": 82,
+        "fragments": 12,
+        "samples": 5
+      },
+      "sample_matches_current_allocator": false,
+      "sampling_note": "cn_memory_stats may precede the snapshot; any difference is reported, not silently normalized"
+    }
+  },
+  "additional_readonly_allocated_sections_not_compared": [],
+  "excluded": [
+    "mutable .data",
+    ".bss",
+    "JO_WORK",
+    "heap",
+    "stack",
+    "inter-section padding",
+    "graphics/audio files and caches",
+    "disc CUE/BIN identity",
+    "physical hardware"
+  ],
+  "limitations": [
+    "Byte identity covers only this snapshot and the explicitly compared ranges.",
+    "Does not establish uninterrupted execution, natural phase completion, performance or sound/video correctness.",
+    "Byte order and address mappings are explicit, not selected heuristically to obtain a match.",
+    "Malformed, ambiguous, unsupported or truncated input is an error, never an identity pass."
+  ],
+  "native_run_context": {
+    "report": "/tmp/cninja_r06_native_20261129/integrated/native_run/report.json",
+    "report_sha256": "d78a1a73b1fd52268c98961d513ea9ff28a547ecffe70f77bae3b045aa8519b0",
+    "retained_state_reference": "/tmp/cninja_r06_native_20261129/integrated/native_run/checkpoints/078.mc0",
+    "retained_state_hash_verified": true,
+    "original_acceptance": {
+      "passed": true,
+      "checks": {
+        "process_exited_cleanly": true,
+        "application_running_without_load_error": true,
+        "requested_tick_reached": true,
+        "native_320x240_noninterlaced": true,
+        "video_without_reported_losses": true,
+        "assets_without_reported_losses": true,
+        "stream_cache_without_failures": true,
+        "stream_disc_without_failures": true,
+        "audio_backend_ready": true,
+        "audio_transport_without_losses": true,
+        "audio_commands_have_assets": true,
+        "audio_music_and_effects_exercised": true,
+        "fx_cache_versioned_telemetry": true,
+        "fx_cache_within_main_ram_budget": true,
+        "fx_cache_loaded_without_failures": true,
+        "fx_copied_pool_has_music_reservation": true,
+        "launched_inputs_unchanged": true
+      },
+      "qualifications": {
+        "unsupported_audio_controls": 1,
+        "all_audio_controls_implemented": false
+      }
+    },
+    "scope": "Preserved original run acceptance; independent of this byte-identity result"
+  },
+  "label": "R06 integrated exact completed run",
+  "inputs": {
+    "state": "/tmp/cninja_r06_native_20261129/integrated/native_run/checkpoints/078.mc0",
+    "elf": "/tmp/cninja_r06_native_20261129/integrated/build/CNINJA_R06.elf",
+    "program": "/workspace/scratch/14c9b4f74bac/cninja_r05/data/regions/maincpu.bin",
+    "receipt": "/tmp/cninja_r06_native_20261129/integrated/build/build_receipt.json",
+    "run_report": "/tmp/cninja_r06_native_20261129/integrated/native_run/report.json"
+  },
+  "analyzer_sha256": "abea090d8deebb05406cb313b7fe6a1df1bf2263e58df3d9747f3933cf67ea3d",
+  "build_receipt_sha256": "a88395e058d4b31d5cd11e9d79118ef2ed18fdd1e3b834c6d3c0cca1a6b8fd2e"
+}

@@ -1,0 +1,2 @@
+saved native sequence: failures=5 open_failures=0 music=1 loads=35 evictions=35
+shared_heap: tests/test_sound_heap.c:90: main: Assertion `cn_sound_stats.load_failures==0 && cn_fx_cache_stats.failures==0 && music_buffer && !open_failures' failed.

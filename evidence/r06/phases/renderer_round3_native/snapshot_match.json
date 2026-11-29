@@ -1,0 +1,30 @@
+[
+  {
+    "tick": 15800,
+    "generic_r05": "evidence/r06/phases/oracle_round3_native/r05_generic_tick15800_board.json",
+    "production_renderer": "evidence/r06/phases/renderer_round3_native/tick15800_board.json",
+    "sha256": "f8f876242bb68189732f643a30525b9f23c9242afae4a61a7b66f29a4a283e6d",
+    "equal": true
+  },
+  {
+    "tick": 23000,
+    "generic_r05": "evidence/r06/phases/oracle_round3_native/r05_generic_tick23000_board.json",
+    "production_renderer": "evidence/r06/phases/renderer_round3_native/tick23000_board.json",
+    "sha256": "b2cc19e077d5233a3276810e0a4b8e52195738c6597785cd324b5854c05c03af",
+    "equal": true
+  },
+  {
+    "tick": 40000,
+    "generic_r05": "evidence/r06/phases/oracle_round3_native/r05_generic_tick40000_board.json",
+    "production_renderer": "evidence/r06/phases/renderer_round3_native/tick40000_board.json",
+    "sha256": "1d751ed84967cdb673e1d2bac4600d17ba1cf259bf05715135cbe4947a6596e9",
+    "equal": true
+  },
+  {
+    "tick": 42000,
+    "generic_r05": "evidence/r06/phases/oracle_round3_native/r05_generic_tick42000_board.json",
+    "production_renderer": "evidence/r06/phases/renderer_round3_native/tick42000_board.json",
+    "sha256": "a8c0edcf74ea6152614bd3fb6e11865acb35ceb8c2bdb5e53f7aa248c1a5269f",
+    "equal": true
+  }
+]

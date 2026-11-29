@@ -1,0 +1,47 @@
+{
+  "repository": "https://github.com/sp00nznet/neogeorecomp",
+  "commit": "af96b2b4b39b42b392b17bcaa6a74a5f27088202",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "tools/m68krecomp/decode.c",
+      "git_blob_sha": "497db4977300dc32b41f18f7e45bc160aa1dba5b",
+      "source_url": "https://github.com/sp00nznet/neogeorecomp/blob/af96b2b4b39b42b392b17bcaa6a74a5f27088202/tools/m68krecomp/decode.c"
+    },
+    {
+      "path": "tools/m68krecomp/decode.h",
+      "git_blob_sha": "f8ed7db1351f8677dfeb64361b0b24de196f4528",
+      "source_url": "https://github.com/sp00nznet/neogeorecomp/blob/af96b2b4b39b42b392b17bcaa6a74a5f27088202/tools/m68krecomp/decode.h"
+    },
+    {
+      "path": "tools/m68krecomp/emit.c",
+      "git_blob_sha": "01c016db1d53eb0f36a4b1cf5e1c9fb6a235033b",
+      "source_url": "https://github.com/sp00nznet/neogeorecomp/blob/af96b2b4b39b42b392b17bcaa6a74a5f27088202/tools/m68krecomp/emit.c"
+    },
+    {
+      "path": "tools/m68krecomp/recomp.h",
+      "git_blob_sha": "4fc49b388f57a9da8199690900afa7f79fdb82c1",
+      "source_url": "https://github.com/sp00nznet/neogeorecomp/blob/af96b2b4b39b42b392b17bcaa6a74a5f27088202/tools/m68krecomp/recomp.h"
+    },
+    {
+      "path": "include/neogeorecomp/cpu.h",
+      "git_blob_sha": "feeaf7799e2773a773b1bbe84e7ce02a0636338d",
+      "source_url": "https://github.com/sp00nznet/neogeorecomp/blob/af96b2b4b39b42b392b17bcaa6a74a5f27088202/include/neogeorecomp/cpu.h"
+    },
+    {
+      "path": "include/neogeorecomp/bus.h",
+      "git_blob_sha": "5b7cb2d22f7a7d9afee6cd1c4967ea3de3141f07",
+      "source_url": "https://github.com/sp00nznet/neogeorecomp/blob/af96b2b4b39b42b392b17bcaa6a74a5f27088202/include/neogeorecomp/bus.h"
+    },
+    {
+      "path": "include/neogeorecomp/recomp.h",
+      "git_blob_sha": "bb32570492ad9a6298936efd49a0d3eb3b6508c1",
+      "source_url": "https://github.com/sp00nznet/neogeorecomp/blob/af96b2b4b39b42b392b17bcaa6a74a5f27088202/include/neogeorecomp/recomp.h"
+    },
+    {
+      "path": "LICENSE",
+      "git_blob_sha": "accf335ccc1e19d141bd94fbd52011d5d8d31af9",
+      "source_url": "https://github.com/sp00nznet/neogeorecomp/blob/af96b2b4b39b42b392b17bcaa6a74a5f27088202/LICENSE"
+    }
+  ]
+}

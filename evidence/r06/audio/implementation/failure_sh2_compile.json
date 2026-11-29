@@ -1,0 +1,194 @@
+{
+  "command": [
+    "/workspace/scratch/14c9b4f74bac/baseline_src/.sdk/joengine-2026.3/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+    "-m2",
+    "-mb",
+    "-O2",
+    "-std=gnu11",
+    "-fms-extensions",
+    "-fno-common",
+    "-fno-builtin",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-Werror=incompatible-pointer-types",
+    "-I/workspace/scratch/14c9b4f74bac/baseline_src/.sdk/joengine-2026.3/jo_engine",
+    "-I/workspace/scratch/14c9b4f74bac/baseline_src/.sdk/joengine-2026.3/Compiler/WINDOWS/sh-elf/include",
+    "-I/tmp/cninja_r06_audio_tests/failure_source/src",
+    "-DCN_SATURN",
+    "-DCN_AUDIO=1",
+    "-DJO_FRAMERATE=1",
+    "-DJO_FRAMERATE_DYNAMIC",
+    "-DJO_COMPILE_WITH_FS_SUPPORT",
+    "-DJO_COMPILE_WITH_PRINTF_SUPPORT",
+    "-DJO_COMPILE_WITH_AUDIO_SUPPORT",
+    "-DJO_NTSC_VERSION",
+    "-DJO_MAX_SPRITE=16",
+    "-DJO_MAP_MAX_LAYER=8",
+    "-DJO_MAX_SPRITE_ANIM=16",
+    "-DJO_MAX_FS_BACKGROUND_JOBS=2",
+    "-DCN_STREAM_ASSETS=1",
+    "-DCN_FAST_POLLS=1",
+    "-DCN_NATIVE_BLOCKS=1",
+    "-DCN_SLICE_EXEC=1",
+    "-DNDEBUG",
+    "-c",
+    "/tmp/cninja_r06_audio_tests/failure_source/src/main.c",
+    "-o",
+    "/tmp/cninja_r06_audio_tests/failure_main.o"
+  ],
+  "exit_code": 0,
+  "output": "/tmp/cninja_r06_audio_tests/failure_source/src/main.c:28:1: warning: missing initializer for field 'status' of 'CnRuntimeStats' {aka 'volatile struct <anonymous>'} [-Wmissing-field-initializers]\n volatile CnRuntimeStats cn_stats = {0x434e5231u, 1};\n ^~~~~~~~\n/tmp/cninja_r06_audio_tests/failure_source/src/main.c:22:30: note: 'status' declared here\n     uint32_t magic, version, status, error;\n                              ^~~~~~\n",
+  "symbols": [
+    "00000000 00000410 D _cn_audio_failure_probe",
+    "00000000 00000008 B _cn_audio_prime_window",
+    "00000014 00000008 B _cn_audio_timing"
+  ],
+  "fixture": {
+    "binding": "a5c9e9213e721d6f166a8ecebb2dc6d42596aec87e48194e6ca1e26ea06179d5",
+    "diagnostic_main_sha256": "4e8e0984ae48dd7478e756c821fe7386efcc879bfa7bd02b3c3abaff267092b1",
+    "expected_error": 65570,
+    "expected_missing_filename": "F22.PCM",
+    "forbidden_launcher_args": [
+      "--require-clean-audio",
+      "--require-fx-cache"
+    ],
+    "format_version": 1,
+    "generator_sha256": "b4b9c34c2a7fddd9aeb60abbe90630e9ada9fa26d1fbab308fc6c431ab2c83ac",
+    "minimum_schedule_ms": 13100,
+    "original_inputs": {
+      "data/audio/catalog.inc": "0fa47eb0086c84076e113aff0285338ba8b8693559ba55fa544c1a212e716bfe",
+      "data/audio/disc/F38.PCM": "17dc8d04f40904ca8472a8c4cff1c11110bf35e05e5415a4e5d49d0bb53dbbb7",
+      "data/audio/disc/M04.WAV": "d63088763f64d792baa5b85446b52cc7582371df95b3c57248e4d2d3025ec4ed",
+      "data/audio/disc/M0F.WAV": "aacf72c002319a6a59158b66ef9f81a3b8f4e30ddaf6de3a12c9b90a2dc5f8a3",
+      "data/audio/manifest.json": "906052f1e264691ea437c01aca54234a48231905789add0ffa84e9f7f4ea6ed9",
+      "src/assets.c": "e5cf5a4c314ff1c5e37f6491b9ff959757fad77389cb9007b13d6f595f056c92",
+      "src/assets.h": "215ae37f06dc4cdc6d5fdec6507e1895ff9d47b163d74e0506c0b935fe356d02",
+      "src/board.c": "838fbdd01d7029801828b7f8cb2f183cf93078bc467f29abd6e8fec56989646c",
+      "src/board.h": "d31b0a2f94aa260c909b48785434453a97969a93aa0f3768ddf1768b826b1ea3",
+      "src/cadence.h": "dc36d1e98ca7f8a332ab1f76e1f1b6997251d3781d6fea6aa3960dbc61743f0f",
+      "src/core/LICENSE": "dc49155c3d9e9284a51a392dbb130a66d873fe2279c870cce3311c16a8b34330",
+      "src/core/include/m68k.h": "7cfa9b375263cb2bcbf78e884bf34527eb9caf642c0faaf767c74b33659c1c94",
+      "src/core/src/m68k/m68k.c": "89b2ceb7d8671a7e95c618a836839ba628b92d64d79e97fd704bc8604e714289",
+      "src/core/src/m68k/m68k_internal.h": "90be1b52d99224cbbfd16d33645696758198d3fe0c45e3bc6dba1b1365f5ffd8",
+      "src/core/src/m68k/ops_arith.c": "0a331a6e6fc3778be6ad689f822c0d54420663c693989d37afa3d5cb3404e99e",
+      "src/core/src/m68k/ops_bit.c": "7a0cf826822a9f51727ec4c4660b4f68189c5fbe57c0a7a635896eb3103b33ee",
+      "src/core/src/m68k/ops_control.c": "dfc5efb985ef22d0ef07a645660ee9e4518f84e18eb71df7cf89d384379cbff2",
+      "src/core/src/m68k/ops_logic.c": "1912091e26208ae7fd2151dc24934093f8f2af79fc534a09fd3905aafdecc0bd",
+      "src/core/src/m68k/ops_move.c": "e36c29f4051de06154103dc36c4b1b8b07cad060b3a53d8de4c13b38a7be73f0",
+      "src/deco104_table.inc": "e2a5ed57f03451d14fc69f5164a357db9c9c067b27c79edaf5a7b72374aa4805",
+      "src/disc.c": "78f187415e5fb5770f21e87cc298a0088487d3b99a01b0e81900aff596ef4151",
+      "src/disc.h": "a82b79b1b51558aa8f6d629cb1e9a8bf103412c5e6d458087aff41c8a1dcd312",
+      "src/main.c": "6d13b42a9f6926b17df92aee549f4d0c9993f6c30a3a9ddaeb5406a20d5c482c",
+      "src/native_sort.inc": "9183516f74d9c861e9a5ee8a9d665b2d5572ff80634d052214c093cfe6b329e6",
+      "src/native_sprite.inc": "788e313d3276a51f729a887ff832de6cd1369a704ab7526151c10ddb0c028bb2",
+      "src/native_stage.inc": "d3bcb91a15e1b1a4efa19a75bb573f3a7c59e971b3ec5773f6e0643fa57ec708",
+      "src/sound.c": "8be09e38ed1dc7ac5e6c18c39c87e30a516f8c667136bd62261e6496411b0ccc",
+      "src/sound.h": "4da894c8e7b5a43f8407b3287cc1dc7d658d86f7504b4087199d344887864a69",
+      "src/video.c": "bee3bf3fc12408dc4ac62b12f730d2ef9796cfbbd5b565dc8e1c9938057879b3",
+      "src/video.h": "96bee36d2be9d175296c1291c0583511558fe71723ea17649bbbfe6b3e95d029",
+      "tools/build_saturn.py": "aca225b05d7e9a7148be8cc813e39de1b199cfd4c6552f5d09a68669e5b77fcd",
+      "tools/verify_disc.py": "fc1ee020ba4771cb05d3c0168bd0081d619bcfe2262128ea53e054ede979100b",
+      "tools/verify_elf.py": "68d38c944b5516202c9495ee44ec4b2089af443f51041bf16b5fdb66ab9767c6"
+    },
+    "prime_symbol": "cn_audio_prime_window",
+    "prime_symbol_bytes": 8,
+    "probe_magic": 1128678966,
+    "probe_row_fields": [
+      "step",
+      "tick",
+      "before_ms",
+      "after_ms",
+      "command_count",
+      "command_word",
+      "before_music",
+      "after_music",
+      "before_fx",
+      "after_fx",
+      "underruns",
+      "failures",
+      "error",
+      "graph_reads",
+      "graph_sectors",
+      "cache_bytes",
+      "cache_peak",
+      "cache_hits",
+      "cache_misses",
+      "cache_evictions",
+      "cache_loads",
+      "cache_failures",
+      "payload_bytes",
+      "allocator_bytes"
+    ],
+    "probe_symbol": "cn_audio_failure_probe",
+    "probe_symbol_bytes": 1040,
+    "profile": "r06_missing_fx",
+    "purpose": "Unmodified runtime/catalogue. Only the disc omits F22.PCM; F38 must finish naturally while M0F and GRAPH continue.",
+    "required_launcher_args": [
+      "--record-audio"
+    ],
+    "schedule": [
+      {
+        "commands": [],
+        "delay_ms": 0,
+        "label": "quiet_begin"
+      },
+      {
+        "commands": [],
+        "delay_ms": 2000,
+        "label": "quiet_end"
+      },
+      {
+        "commands": [
+          15
+        ],
+        "delay_ms": 0,
+        "label": "music_start"
+      },
+      {
+        "commands": [
+          56,
+          34
+        ],
+        "delay_ms": 2500,
+        "label": "missing_fx"
+      },
+      {
+        "commands": [],
+        "delay_ms": 2200,
+        "label": "fx_expired"
+      },
+      {
+        "commands": [],
+        "delay_ms": 5000,
+        "label": "music_alive"
+      },
+      {
+        "commands": [
+          3
+        ],
+        "delay_ms": 0,
+        "label": "music_stop"
+      },
+      {
+        "commands": [],
+        "delay_ms": 800,
+        "label": "stop_quiet"
+      },
+      {
+        "commands": [
+          1
+        ],
+        "delay_ms": 0,
+        "label": "all_off"
+      },
+      {
+        "commands": [],
+        "delay_ms": 600,
+        "label": "done"
+      }
+    ],
+    "suggested_native_seconds": 75,
+    "template_sha256": "1d928a3c2b0d351a0e313a600998e2c27c1a434a4e3a5bfb681949d4f6dba058"
+  }
+}

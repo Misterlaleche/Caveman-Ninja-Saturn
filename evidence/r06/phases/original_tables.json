@@ -1,0 +1,376 @@
+{
+  "scope": "Read-only original table and exact instruction evidence; labels describe selectors, not independently verified level names",
+  "program": "/workspace/scratch/14c9b4f74bac/cninja_r05/data/regions/maincpu.bin",
+  "sha256": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+  "instruction_signatures": {
+    "0x001812": "0c790006001bc08666000030",
+    "0x001824": "4eb9000467324eb900044552",
+    "0x033b52": "08f9000000184d7233f9001bc08000184d6c",
+    "0x033b64": "3039001bc080064000040c79003800184d6c6600000606400008",
+    "0x033c34": "70003039001bc080e28845fa000e4e7133f20000001bc0064e75"
+  },
+  "selector_device_write": "0x1bc000",
+  "selector_device_read": "0x1bc080",
+  "round_device_write": "0x1bc006",
+  "round_device_read": "0x1bc086",
+  "round_lookup_function": "0x033c34",
+  "round_table": "0x033c4e",
+  "selectors": [
+    {
+      "selector": 0,
+      "selector_hex": "0x00",
+      "round": 1,
+      "round_word_rom_address": "0x033c4e",
+      "intro_call": "0x001b34",
+      "initialization_record": "0x000930",
+      "normal_loader_probed": true
+    },
+    {
+      "selector": 4,
+      "selector_hex": "0x04",
+      "round": 2,
+      "round_word_rom_address": "0x033c50",
+      "intro_call": "0x001b36",
+      "initialization_record": "0x000962",
+      "normal_loader_probed": true
+    },
+    {
+      "selector": 8,
+      "selector_hex": "0x08",
+      "round": 2,
+      "round_word_rom_address": "0x033c52",
+      "intro_call": "0x001d5c",
+      "initialization_record": "0x000994",
+      "normal_loader_probed": true
+    },
+    {
+      "selector": 12,
+      "selector_hex": "0x0c",
+      "round": 2,
+      "round_word_rom_address": "0x033c54",
+      "intro_call": "0x001e74",
+      "initialization_record": "0x0009c6",
+      "normal_loader_probed": true
+    },
+    {
+      "selector": 16,
+      "selector_hex": "0x10",
+      "round": 3,
+      "round_word_rom_address": "0x033c56",
+      "intro_call": "0x001bba",
+      "initialization_record": "0x0009f8",
+      "normal_loader_probed": true
+    },
+    {
+      "selector": 20,
+      "selector_hex": "0x14",
+      "round": 3,
+      "round_word_rom_address": "0x033c58",
+      "intro_call": "0x001da2",
+      "initialization_record": "0x000a2a",
+      "normal_loader_probed": true
+    },
+    {
+      "selector": 24,
+      "selector_hex": "0x18",
+      "round": 3,
+      "round_word_rom_address": "0x033c5a",
+      "intro_call": "0x001eba",
+      "initialization_record": "0x000a5c",
+      "normal_loader_probed": true
+    },
+    {
+      "selector": 28,
+      "selector_hex": "0x1c",
+      "round": 4,
+      "round_word_rom_address": "0x033c5c",
+      "intro_call": "0x001c50",
+      "initialization_record": "0x000a8e",
+      "normal_loader_probed": true
+    },
+    {
+      "selector": 32,
+      "selector_hex": "0x20",
+      "round": 4,
+      "round_word_rom_address": "0x033c5e",
+      "intro_call": "0x001de8",
+      "initialization_record": "0x000ac0",
+      "normal_loader_probed": true
+    },
+    {
+      "selector": 36,
+      "selector_hex": "0x24",
+      "round": 4,
+      "round_word_rom_address": "0x033c60",
+      "intro_call": "0x001f00",
+      "initialization_record": "0x000af2",
+      "normal_loader_probed": true
+    },
+    {
+      "selector": 40,
+      "selector_hex": "0x28",
+      "round": 4,
+      "round_word_rom_address": "0x033c62",
+      "intro_call": "0x001cd4",
+      "initialization_record": "0x000b24",
+      "normal_loader_probed": true
+    },
+    {
+      "selector": 44,
+      "selector_hex": "0x2c",
+      "round": 5,
+      "round_word_rom_address": "0x033c64",
+      "intro_call": "0x001cd6",
+      "initialization_record": "0x000b56",
+      "normal_loader_probed": true
+    },
+    {
+      "selector": 48,
+      "selector_hex": "0x30",
+      "round": 5,
+      "round_word_rom_address": "0x033c66",
+      "intro_call": "0x001e2e",
+      "initialization_record": "0x000b88",
+      "normal_loader_probed": true
+    },
+    {
+      "selector": 52,
+      "selector_hex": "0x34",
+      "round": 5,
+      "round_word_rom_address": "0x033c68",
+      "intro_call": "0x001f46",
+      "initialization_record": "0x000bba",
+      "normal_loader_probed": true
+    },
+    {
+      "selector": 56,
+      "selector_hex": "0x38",
+      "round": 5,
+      "round_word_rom_address": "0x033c6a",
+      "intro_call": "0x001d5a",
+      "initialization_record": "0x000bec",
+      "normal_loader_probed": true
+    },
+    {
+      "selector": 60,
+      "selector_hex": "0x3c",
+      "round": 6,
+      "round_word_rom_address": "0x033c6c",
+      "intro_call": "0x001b34",
+      "initialization_record": "0x000c1e",
+      "normal_loader_probed": false
+    },
+    {
+      "selector": 64,
+      "selector_hex": "0x40",
+      "round": 6,
+      "round_word_rom_address": "0x033c6e",
+      "intro_call": "0x001b34",
+      "initialization_record": "0x000930",
+      "normal_loader_probed": false
+    },
+    {
+      "selector": 68,
+      "selector_hex": "0x44",
+      "round": 6,
+      "round_word_rom_address": "0x033c70",
+      "intro_call": "0x001b34",
+      "initialization_record": "0x000930",
+      "normal_loader_probed": false
+    },
+    {
+      "selector": 72,
+      "selector_hex": "0x48",
+      "round": 6,
+      "round_word_rom_address": "0x033c72",
+      "intro_call": "0x001b34",
+      "initialization_record": "0x000930",
+      "normal_loader_probed": false
+    }
+  ],
+  "original_attract_table": {
+    "rom_address": "0x002f52",
+    "selectors": [
+      0,
+      8,
+      24
+    ],
+    "fourth_demo_assignment_pc": "0x04720c",
+    "fourth_selector": 4
+  },
+  "exit_object_table": {
+    "rom_address": "0x033b8c",
+    "record_bytes": 8,
+    "records": [
+      {
+        "rom_address": "0x033b8c",
+        "x_threshold": 128,
+        "y_threshold": 128,
+        "round": 2,
+        "selector": 4
+      },
+      {
+        "rom_address": "0x033b94",
+        "x_threshold": 24,
+        "y_threshold": 16,
+        "round": 2,
+        "selector": 8
+      },
+      {
+        "rom_address": "0x033b9c",
+        "x_threshold": 24,
+        "y_threshold": 16,
+        "round": 2,
+        "selector": 12
+      },
+      {
+        "rom_address": "0x033ba4",
+        "x_threshold": 128,
+        "y_threshold": 128,
+        "round": 3,
+        "selector": 16
+      },
+      {
+        "rom_address": "0x033bac",
+        "x_threshold": 128,
+        "y_threshold": 128,
+        "round": 3,
+        "selector": 16
+      },
+      {
+        "rom_address": "0x033bb4",
+        "x_threshold": 24,
+        "y_threshold": 16,
+        "round": 3,
+        "selector": 20
+      },
+      {
+        "rom_address": "0x033bbc",
+        "x_threshold": 24,
+        "y_threshold": 16,
+        "round": 3,
+        "selector": 24
+      },
+      {
+        "rom_address": "0x033bc4",
+        "x_threshold": 128,
+        "y_threshold": 128,
+        "round": 4,
+        "selector": 28
+      },
+      {
+        "rom_address": "0x033bcc",
+        "x_threshold": 128,
+        "y_threshold": 128,
+        "round": 4,
+        "selector": 28
+      },
+      {
+        "rom_address": "0x033bd4",
+        "x_threshold": 24,
+        "y_threshold": 16,
+        "round": 4,
+        "selector": 32
+      },
+      {
+        "rom_address": "0x033bdc",
+        "x_threshold": 24,
+        "y_threshold": 16,
+        "round": 4,
+        "selector": 36
+      },
+      {
+        "rom_address": "0x033be4",
+        "x_threshold": 128,
+        "y_threshold": 16,
+        "round": 4,
+        "selector": 40
+      },
+      {
+        "rom_address": "0x033bec",
+        "x_threshold": 128,
+        "y_threshold": 16,
+        "round": 4,
+        "selector": 40
+      },
+      {
+        "rom_address": "0x033bf4",
+        "x_threshold": 128,
+        "y_threshold": 128,
+        "round": 5,
+        "selector": 44
+      },
+      {
+        "rom_address": "0x033bfc",
+        "x_threshold": 24,
+        "y_threshold": 16,
+        "round": 5,
+        "selector": 48
+      },
+      {
+        "rom_address": "0x033c04",
+        "x_threshold": 24,
+        "y_threshold": 16,
+        "round": 5,
+        "selector": 52
+      },
+      {
+        "rom_address": "0x033c0c",
+        "x_threshold": 24,
+        "y_threshold": 128,
+        "round": 5,
+        "selector": 56
+      },
+      {
+        "rom_address": "0x033c14",
+        "x_threshold": 24,
+        "y_threshold": 128,
+        "round": 5,
+        "selector": 56
+      },
+      {
+        "rom_address": "0x033c1c",
+        "x_threshold": 24,
+        "y_threshold": 12,
+        "round": 6,
+        "selector": 60
+      },
+      {
+        "rom_address": "0x033c24",
+        "x_threshold": 24,
+        "y_threshold": 12,
+        "round": 6,
+        "selector": 64
+      },
+      {
+        "rom_address": "0x033c2c",
+        "x_threshold": 24,
+        "y_threshold": 12,
+        "round": 6,
+        "selector": 68
+      }
+    ]
+  },
+  "completion_dispatch": {
+    "round_compare_pc": "0x001812",
+    "round": 6,
+    "calls": [
+      "0x046732",
+      "0x044552"
+    ],
+    "regular_loader_bypassed": "0x00184c",
+    "routine_selector_base": "0x3c",
+    "routine_table_rom_address": "0x046726",
+    "routine_table_values": [
+      13,
+      14,
+      16
+    ],
+    "known_exit_selectors": [
+      60,
+      64,
+      68
+    ],
+    "selector_0x48_note": "Round table contains6, but no corresponding fourth entry precedes the completion routine; not claimed to be a playable scene"
+  }
+}

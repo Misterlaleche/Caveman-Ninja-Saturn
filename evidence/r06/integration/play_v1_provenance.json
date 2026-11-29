@@ -1,0 +1,12 @@
+{
+  "source": {
+    "path": "/workspace/scratch/14c9b4f74bac/cninja_saturn/evidence/r04/host_compare_accepted/base/events.csv",
+    "sha256": "02e29db810ff9669863ec913208764a91fb70ed8ba20b82723ff6a63188b2ae6"
+  },
+  "copied_bytes_unchanged": true,
+  "checkpoints": {
+    "600": "f04ead09",
+    "1200": "5f56553d"
+  },
+  "source_report_sha256": "785cde0738754abbc4f8399878def06485c4ced965adb09cac55a45d7fb44a78"
+}

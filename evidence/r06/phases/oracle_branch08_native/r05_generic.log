@@ -1,0 +1,7 @@
+state,tick=1,selector=00,round=0,attract=0,demo=0,p1x=0,p1y=0,p2x=0,p2y=0,state_fnv32=867fb8fc
+state,tick=362,selector=00,round=1,attract=0,demo=0,p1x=0,p1y=0,p2x=0,p2y=0,state_fnv32=924199b4
+state,tick=9149,selector=04,round=2,attract=0,demo=0,p1x=928,p1y=224,p2x=992,p2y=224,state_fnv32=84579448
+state,tick=15020,selector=08,round=2,attract=0,demo=0,p1x=1392,p1y=107,p2x=1392,p2y=107,state_fnv32=f33d7d88
+state,tick=15800,selector=08,round=2,attract=0,demo=0,p1x=240,p1y=806,p2x=240,p2y=886,state_fnv32=62840b3d
+state,tick=23000,selector=08,round=2,attract=0,demo=0,p1x=240,p1y=141,p2x=240,p2y=182,state_fnv32=03701970
+completed,ticks=23000,record_bytes=54244

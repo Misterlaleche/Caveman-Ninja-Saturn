@@ -1,0 +1,249 @@
+{
+  "passed": true,
+  "frames": 1200,
+  "scenario": "play-v1",
+  "rom_sha256": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+  "source_sha256": {
+    "tools/host_runner.c": "f90f0ea9127d92cfecdc40cfdd4d7a5dcec47ebb4dec1b5f1dd8c316fea28ba4",
+    "src/board.c": "b4192ff20fa6f67f90c70cc5176836cc3daa995659ad00223ee1fa32cb7cfa4e",
+    "src/core/src/m68k/m68k.c": "3389d8c08a0f3d313bcf7a294bbaf396b8a95ab5a1b62a200633481b904ed6ab",
+    "src/core/src/m68k/ops_arith.c": "0a331a6e6fc3778be6ad689f822c0d54420663c693989d37afa3d5cb3404e99e",
+    "src/core/src/m68k/ops_bit.c": "7a0cf826822a9f51727ec4c4660b4f68189c5fbe57c0a7a635896eb3103b33ee",
+    "src/core/src/m68k/ops_control.c": "dfc5efb985ef22d0ef07a645660ee9e4518f84e18eb71df7cf89d384379cbff2",
+    "src/core/src/m68k/ops_logic.c": "1912091e26208ae7fd2151dc24934093f8f2af79fc534a09fd3905aafdecc0bd",
+    "src/core/src/m68k/ops_move.c": "e36c29f4051de06154103dc36c4b1b8b07cad060b3a53d8de4c13b38a7be73f0",
+    "src/assets.h": "8b0c31583a9382021c56fe36831c9f6c01198f9a25bc3f04deabdd07507fb2c6",
+    "src/board.h": "2d7c8fe0cb090607d3a9f5391178a94b04b3d214d0de53b8ea95d08a4d33da57",
+    "src/cadence.h": "dc36d1e98ca7f8a332ab1f76e1f1b6997251d3781d6fea6aa3960dbc61743f0f",
+    "src/core/include/m68k.h": "d999c0fb0572185c5689b970d91da719181c40e6852626e545a42b3ef30ccfb9",
+    "src/core/src/m68k/m68k_internal.h": "90be1b52d99224cbbfd16d33645696758198d3fe0c45e3bc6dba1b1365f5ffd8",
+    "src/video.h": "f27b06f7df182c48c610ada91783058c0ced26ff60ef5cce86ece3bc44ddd677",
+    "src/deco104_table.inc": "e2a5ed57f03451d14fc69f5164a357db9c9c067b27c79edaf5a7b72374aa4805",
+    "src/native_sort.inc": "9088663f546c54efb33635b045b61880eef25af95e217f0504eeff15e565b3c9"
+  },
+  "sources_unchanged": true,
+  "commands": [
+    [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/tools/host_runner.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/board.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/m68k.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_arith.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_bit.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_control.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_logic.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_move.c",
+      "-o",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/evidence/r03/host_compare/base_runner"
+    ],
+    [
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/evidence/r03/host_compare/base_runner",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/data/regions/maincpu.bin",
+      "1200",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/evidence/r03/host_compare/base",
+      "play",
+      "quiet"
+    ],
+    [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-DCN_FAST_POLLS=1",
+      "-I",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/tools/host_runner.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/board.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/m68k.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_arith.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_bit.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_control.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_logic.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_move.c",
+      "-o",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/evidence/r03/host_compare/polls_runner"
+    ],
+    [
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/evidence/r03/host_compare/polls_runner",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/data/regions/maincpu.bin",
+      "1200",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/evidence/r03/host_compare/polls",
+      "play",
+      "quiet"
+    ],
+    [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-I",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/tools/host_runner.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/board.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/m68k.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_arith.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_bit.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_control.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_logic.c",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_move.c",
+      "-o",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/evidence/r03/host_compare/native_runner"
+    ],
+    [
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/evidence/r03/host_compare/native_runner",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/data/regions/maincpu.bin",
+      "1200",
+      "/workspace/scratch/14c9b4f74bac/cninja_saturn/evidence/r03/host_compare/native",
+      "play",
+      "quiet"
+    ]
+  ],
+  "compared_files": 23,
+  "differences": [],
+  "all_native_blocks_exercised": true,
+  "native_fused_iterations": [
+    170615,
+    47970,
+    21022
+  ],
+  "final_state_fnv32": {
+    "base": "5f56553d",
+    "polls": "5f56553d",
+    "native": "5f56553d"
+  },
+  "file_sha256": {
+    "events.csv": {
+      "base": "02e29db810ff9669863ec913208764a91fb70ed8ba20b82723ff6a63188b2ae6",
+      "polls": "02e29db810ff9669863ec913208764a91fb70ed8ba20b82723ff6a63188b2ae6",
+      "native": "02e29db810ff9669863ec913208764a91fb70ed8ba20b82723ff6a63188b2ae6"
+    },
+    "usage.json": {
+      "base": "0e67f7318053488b20c5efec1cf848d71d66267a12ad7cac4c599ef67cf1c912",
+      "polls": "0e67f7318053488b20c5efec1cf848d71d66267a12ad7cac4c599ef67cf1c912",
+      "native": "0e67f7318053488b20c5efec1cf848d71d66267a12ad7cac4c599ef67cf1c912"
+    },
+    "snapshots/frame_000000.json": {
+      "base": "315caa4c0478c459c1a9bb7cf1858fc991bad83429eebeb2bf21b4cb72a8d907",
+      "polls": "315caa4c0478c459c1a9bb7cf1858fc991bad83429eebeb2bf21b4cb72a8d907",
+      "native": "315caa4c0478c459c1a9bb7cf1858fc991bad83429eebeb2bf21b4cb72a8d907"
+    },
+    "snapshots/frame_000060.json": {
+      "base": "f4cd54d70e834eb5cc9c0dd3b6020765dce857da51780884e623c2eb8f2bafee",
+      "polls": "f4cd54d70e834eb5cc9c0dd3b6020765dce857da51780884e623c2eb8f2bafee",
+      "native": "f4cd54d70e834eb5cc9c0dd3b6020765dce857da51780884e623c2eb8f2bafee"
+    },
+    "snapshots/frame_000120.json": {
+      "base": "8f21d31c60e9aca32b6b4a8d591cb1a0d54ff65e07000ab481911b11bad1f316",
+      "polls": "8f21d31c60e9aca32b6b4a8d591cb1a0d54ff65e07000ab481911b11bad1f316",
+      "native": "8f21d31c60e9aca32b6b4a8d591cb1a0d54ff65e07000ab481911b11bad1f316"
+    },
+    "snapshots/frame_000180.json": {
+      "base": "a36c33a0e7e589326c16c9e25b3326a2d496a301a717bad8f777b73c7b38ea4f",
+      "polls": "a36c33a0e7e589326c16c9e25b3326a2d496a301a717bad8f777b73c7b38ea4f",
+      "native": "a36c33a0e7e589326c16c9e25b3326a2d496a301a717bad8f777b73c7b38ea4f"
+    },
+    "snapshots/frame_000240.json": {
+      "base": "e5088657db508f170b715639c1c8e198186b7ecc0b1cb6b03160cd87b4f9fbcb",
+      "polls": "e5088657db508f170b715639c1c8e198186b7ecc0b1cb6b03160cd87b4f9fbcb",
+      "native": "e5088657db508f170b715639c1c8e198186b7ecc0b1cb6b03160cd87b4f9fbcb"
+    },
+    "snapshots/frame_000300.json": {
+      "base": "a4e0fa842513585a7d54f55db8cc52c8c0a653a2f9e5a679846681e670f3a08e",
+      "polls": "a4e0fa842513585a7d54f55db8cc52c8c0a653a2f9e5a679846681e670f3a08e",
+      "native": "a4e0fa842513585a7d54f55db8cc52c8c0a653a2f9e5a679846681e670f3a08e"
+    },
+    "snapshots/frame_000360.json": {
+      "base": "9d40b6538dffe7da4b806befc50807255d5f1b891dad0ba97634b112887c491f",
+      "polls": "9d40b6538dffe7da4b806befc50807255d5f1b891dad0ba97634b112887c491f",
+      "native": "9d40b6538dffe7da4b806befc50807255d5f1b891dad0ba97634b112887c491f"
+    },
+    "snapshots/frame_000420.json": {
+      "base": "b258ba1e81bfaa0b6245b333a6f924660f5da82583bd5b75e58632d66b59d475",
+      "polls": "b258ba1e81bfaa0b6245b333a6f924660f5da82583bd5b75e58632d66b59d475",
+      "native": "b258ba1e81bfaa0b6245b333a6f924660f5da82583bd5b75e58632d66b59d475"
+    },
+    "snapshots/frame_000480.json": {
+      "base": "1fa5bd508a74841e06dfc191d0cd2efdb9ac1594ea5fbe89709087ee6568699d",
+      "polls": "1fa5bd508a74841e06dfc191d0cd2efdb9ac1594ea5fbe89709087ee6568699d",
+      "native": "1fa5bd508a74841e06dfc191d0cd2efdb9ac1594ea5fbe89709087ee6568699d"
+    },
+    "snapshots/frame_000540.json": {
+      "base": "aa4f860c85cebd72129cd0b97091c197363ce5bb9048d311d63458a6f41b7707",
+      "polls": "aa4f860c85cebd72129cd0b97091c197363ce5bb9048d311d63458a6f41b7707",
+      "native": "aa4f860c85cebd72129cd0b97091c197363ce5bb9048d311d63458a6f41b7707"
+    },
+    "snapshots/frame_000600.json": {
+      "base": "a25bd304ad2d72cd08e6331569de5cd19d159221628bb09f23316de4276f696c",
+      "polls": "a25bd304ad2d72cd08e6331569de5cd19d159221628bb09f23316de4276f696c",
+      "native": "a25bd304ad2d72cd08e6331569de5cd19d159221628bb09f23316de4276f696c"
+    },
+    "snapshots/frame_000660.json": {
+      "base": "19a3b2692675f069f419d0042bf2965bd5cb9b183769219da9e54aa5a1f275ef",
+      "polls": "19a3b2692675f069f419d0042bf2965bd5cb9b183769219da9e54aa5a1f275ef",
+      "native": "19a3b2692675f069f419d0042bf2965bd5cb9b183769219da9e54aa5a1f275ef"
+    },
+    "snapshots/frame_000720.json": {
+      "base": "a3a136cc6df905f0c10728ce769b8382455f6bd5114a85e404fa8c1639cf11e0",
+      "polls": "a3a136cc6df905f0c10728ce769b8382455f6bd5114a85e404fa8c1639cf11e0",
+      "native": "a3a136cc6df905f0c10728ce769b8382455f6bd5114a85e404fa8c1639cf11e0"
+    },
+    "snapshots/frame_000780.json": {
+      "base": "8b9e6adbd8523497acac059fadae619fea0e5410c700b93c4c6c10da2aef2384",
+      "polls": "8b9e6adbd8523497acac059fadae619fea0e5410c700b93c4c6c10da2aef2384",
+      "native": "8b9e6adbd8523497acac059fadae619fea0e5410c700b93c4c6c10da2aef2384"
+    },
+    "snapshots/frame_000840.json": {
+      "base": "f238a062844270d68f5dacfd8c225d3de9a8fd275696e52f5d9560e9cab93310",
+      "polls": "f238a062844270d68f5dacfd8c225d3de9a8fd275696e52f5d9560e9cab93310",
+      "native": "f238a062844270d68f5dacfd8c225d3de9a8fd275696e52f5d9560e9cab93310"
+    },
+    "snapshots/frame_000900.json": {
+      "base": "a13fdac602d85f9ce7381202160668032931b649328080b75dd74195c4a4983d",
+      "polls": "a13fdac602d85f9ce7381202160668032931b649328080b75dd74195c4a4983d",
+      "native": "a13fdac602d85f9ce7381202160668032931b649328080b75dd74195c4a4983d"
+    },
+    "snapshots/frame_000960.json": {
+      "base": "6d5c104ce750a3a8a2e00f50c5b09fbab08f6748f39addcc8c7dcc50ef66c432",
+      "polls": "6d5c104ce750a3a8a2e00f50c5b09fbab08f6748f39addcc8c7dcc50ef66c432",
+      "native": "6d5c104ce750a3a8a2e00f50c5b09fbab08f6748f39addcc8c7dcc50ef66c432"
+    },
+    "snapshots/frame_001020.json": {
+      "base": "577882c4e3f7a59386b9eb4c38aba7997df6518a373c06ffd99660364bfe33aa",
+      "polls": "577882c4e3f7a59386b9eb4c38aba7997df6518a373c06ffd99660364bfe33aa",
+      "native": "577882c4e3f7a59386b9eb4c38aba7997df6518a373c06ffd99660364bfe33aa"
+    },
+    "snapshots/frame_001080.json": {
+      "base": "ff9ba8921b9a65e24be29d90a5c5a9c7414be432ac535d30cba5cc7f54c6a3de",
+      "polls": "ff9ba8921b9a65e24be29d90a5c5a9c7414be432ac535d30cba5cc7f54c6a3de",
+      "native": "ff9ba8921b9a65e24be29d90a5c5a9c7414be432ac535d30cba5cc7f54c6a3de"
+    },
+    "snapshots/frame_001140.json": {
+      "base": "0ad718cb5eeb427cd15467d96a060e4cb92425955975532f810401f01fdebed3",
+      "polls": "0ad718cb5eeb427cd15467d96a060e4cb92425955975532f810401f01fdebed3",
+      "native": "0ad718cb5eeb427cd15467d96a060e4cb92425955975532f810401f01fdebed3"
+    },
+    "snapshots/frame_001200.json": {
+      "base": "6056f68d9fc9cd7f0f519e3c08ba13c544fca2a64da45dca81cb21e5cac2676b",
+      "polls": "6056f68d9fc9cd7f0f519e3c08ba13c544fca2a64da45dca81cb21e5cac2676b",
+      "native": "6056f68d9fc9cd7f0f519e3c08ba13c544fca2a64da45dca81cb21e5cac2676b"
+    }
+  },
+  "limits": [
+    "Host replay does not measure Saturn speed.",
+    "Quiet mode disables per-instruction fault observers to exercise native blocks.",
+    "Periodic snapshots and per-frame FNV32 digests supplement whole-state unit tests; they are not proof of every possible game route."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "method": "Tick deltas divided by emulated Saturn elapsed_ms deltas; not host throughput. Medians use sampled per-update counters.",
+  "windows": {
+    "attract": {
+      "first_tick": 28,
+      "last_tick": 149,
+      "emulated_milliseconds": 17534,
+      "updates_per_emulated_second": 6.900878293601004,
+      "sampled_logic_median_ms": 126.0,
+      "sampled_video_median_ms": 18.5
+    },
+    "gameplay": {
+      "first_tick": 604,
+      "last_tick": 1200,
+      "emulated_milliseconds": 269124,
+      "updates_per_emulated_second": 2.214592529837547,
+      "sampled_logic_median_ms": 438.5,
+      "sampled_video_median_ms": 19.0
+    }
+  }
+}

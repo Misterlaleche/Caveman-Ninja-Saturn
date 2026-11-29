@@ -1,0 +1,43 @@
+test_extended_stage_counters_are_read_from_exact_extent (test_native_counters.NativeCounterTests.test_extended_stage_counters_are_read_from_exact_extent) ... ok
+test_original_three_counters_do_not_consume_adjacent_memory (test_native_counters.NativeCounterTests.test_original_three_counters_do_not_consume_adjacent_memory) ... ok
+test_sprite_packet_counters_are_read_without_adjacent_memory (test_native_counters.NativeCounterTests.test_sprite_packet_counters_are_read_without_adjacent_memory) ... ERROR
+test_unknown_or_misaligned_extent_is_rejected (test_native_counters.NativeCounterTests.test_unknown_or_misaligned_extent_is_rejected) ... 
+  test_unknown_or_misaligned_extent_is_rejected (test_native_counters.NativeCounterTests.test_unknown_or_misaligned_extent_is_rejected) (size=4) ... FAIL
+  test_unknown_or_misaligned_extent_is_rejected (test_native_counters.NativeCounterTests.test_unknown_or_misaligned_extent_is_rejected) (size=16) ... FAIL
+
+======================================================================
+ERROR: test_sprite_packet_counters_are_read_without_adjacent_memory (test_native_counters.NativeCounterTests.test_sprite_packet_counters_are_read_without_adjacent_memory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_native_counters.py", line 42, in test_sprite_packet_counters_are_read_without_adjacent_memory
+    self.assertEqual(self.inspect_count(28),
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_native_counters.py", line 30, in inspect_count
+    return native_state.inspect(path, symbols)["native_fused_iterations"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tools/native_state.py", line 90, in inspect
+    raise ValueError("Unknown native counter array extent in ELF")
+ValueError: Unknown native counter array extent in ELF
+
+======================================================================
+FAIL: test_unknown_or_misaligned_extent_is_rejected (test_native_counters.NativeCounterTests.test_unknown_or_misaligned_extent_is_rejected) (size=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_native_counters.py", line 49, in test_unknown_or_misaligned_extent_is_rejected
+    with self.subTest(size=size), self.assertRaises(ValueError):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unknown_or_misaligned_extent_is_rejected (test_native_counters.NativeCounterTests.test_unknown_or_misaligned_extent_is_rejected) (size=16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_native_counters.py", line 49, in test_unknown_or_misaligned_extent_is_rejected
+    with self.subTest(size=size), self.assertRaises(ValueError):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.090s
+
+FAILED (failures=2, errors=1)

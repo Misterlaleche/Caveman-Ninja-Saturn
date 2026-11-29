@@ -1,0 +1,55 @@
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+test_all_chars_keeps_the_full_region_and_other_explicit_selections (test_asset_pack.AssetPackTests.test_all_chars_keeps_the_full_region_and_other_explicit_selections) ... ok
+test_memory_overflow_fails_without_silently_dropping_assets (test_asset_pack.AssetPackTests.test_memory_overflow_fails_without_silently_dropping_assets) ... ok
+test_native_reader_preserves_lookup_and_rejects_damaged_bank (test_asset_pack.AssetPackTests.test_native_reader_preserves_lookup_and_rejects_damaged_bank) ... ok
+test_out_of_range_id_is_not_wrapped_into_another_asset (test_asset_pack.AssetPackTests.test_out_of_range_id_is_not_wrapped_into_another_asset) ... ok
+test_selected_original_ids_keep_their_exact_linear_pixels (test_asset_pack.AssetPackTests.test_selected_original_ids_keep_their_exact_linear_pixels) ... ok
+test_snapshot_respects_disabled_planes_bank_select_and_sprite_chain (test_asset_pack.AssetPackTests.test_snapshot_respects_disabled_planes_bank_select_and_sprite_chain) ... ok
+test_vdp2_capacity_is_checked_separately_from_main_ram (test_asset_pack.AssetPackTests.test_vdp2_capacity_is_checked_separately_from_main_ram) ... ok
+test_wrong_decoded_length_is_rejected_before_output (test_asset_pack.AssetPackTests.test_wrong_decoded_length_is_rejected_before_output) ... ok
+test_native_run_requires_clean_exit_and_target (test_build_checks.BuildChecks.test_native_run_requires_clean_exit_and_target) ... ok
+test_raw_must_match_elf (test_build_checks.BuildChecks.test_raw_must_match_elf) ... ok
+test_strict_native_video_gate_requires_measured_evidence (test_build_checks.BuildChecks.test_strict_native_video_gate_requires_measured_evidence) ... ok
+test_existing_exports_are_rejected_without_touching_them (test_ghidra_workflow.GhidraWorkflowTests.test_existing_exports_are_rejected_without_touching_them) ... ok
+test_global_flip_keeps_native_center_in_wide_output (test_rom_import.ReferenceVideoTests.test_global_flip_keeps_native_center_in_wide_output) ... ok
+test_hidden_higher_sprite_still_blocks_lower_sprite (test_rom_import.ReferenceVideoTests.test_hidden_higher_sprite_still_blocks_lower_sprite) ... ok
+test_palette_is_xbgr888_in_big_endian_words_without_contrast_filter (test_rom_import.ReferenceVideoTests.test_palette_is_xbgr888_in_big_endian_words_without_contrast_filter) ... ok
+test_pf2_split_pens_and_all_sprite_priority_classes (test_rom_import.ReferenceVideoTests.test_pf2_split_pens_and_all_sprite_priority_classes) ... ok
+test_pf4_zero_pen_is_opaque_and_hud_is_above_sprites (test_rom_import.ReferenceVideoTests.test_pf4_zero_pen_is_opaque_and_hud_is_above_sprites) ... ok
+test_row_and_column_scroll_address_the_unscrolled_line_then_scrolled_column (test_rom_import.ReferenceVideoTests.test_row_and_column_scroll_address_the_unscrolled_line_then_scrolled_column) ... ok
+test_sprite_height_alignment_vertical_flip_and_flash (test_rom_import.ReferenceVideoTests.test_sprite_height_alignment_vertical_flip_and_flash) ... ok
+test_sprite_origin_keeps_256_transform_and_visible_y8 (test_rom_import.ReferenceVideoTests.test_sprite_origin_keeps_256_transform_and_visible_y8) ... ok
+test_tile_code_bank_changes_the_pixel_source (test_rom_import.ReferenceVideoTests.test_tile_code_bank_changes_the_pixel_source) ... ok
+test_16x16_tile_swapped_eight_pixel_halves (test_rom_import.RomImportTests.test_16x16_tile_swapped_eight_pixel_halves) ... ok
+test_archive_bytes_are_checked_against_manifest_not_zip_crc (test_rom_import.RomImportTests.test_archive_bytes_are_checked_against_manifest_not_zip_crc) ... ok
+test_archive_missing_required_member_is_rejected (test_rom_import.RomImportTests.test_archive_missing_required_member_is_rejected) ... ok
+test_character_planes_msb_first_and_saturn_high_nibble_first (test_rom_import.RomImportTests.test_character_planes_msb_first_and_saturn_high_nibble_first) ... ok
+test_character_stride_uses_whole_region_half_for_planes (test_rom_import.RomImportTests.test_character_stride_uses_whole_region_half_for_planes) ... ok
+test_crc_and_sha1_and_size_are_all_enforced (test_rom_import.RomImportTests.test_crc_and_sha1_and_size_are_all_enforced) ... ok
+test_maincpu_interleaves_even_and_odd_roms_without_word_swap (test_rom_import.RomImportTests.test_maincpu_interleaves_even_and_odd_roms_without_word_swap) ... ok
+test_oki1_unused_half_is_zero_filled (test_rom_import.RomImportTests.test_oki1_unused_half_is_zero_filled) ... ok
+test_tiles2_continues_each_rom_into_its_second_half (test_rom_import.RomImportTests.test_tiles2_continues_each_rom_into_its_second_half) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.848s
+
+OK
+mkdir -p build/tests
+cc -std=c11 -Wall -Wextra -Werror -I src tests/test_cadence.c -o build/tests/cadence
+build/tests/cadence
+cc -std=c11 -O2 -Wall -Wextra -Werror -I src tests/test_board.c src/board.c src/core/src/m68k/*.c -o build/tests/board
+build/tests/board
+107 checks, 0 failures
+mkdir -p build/tests
+cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_FAST_POLLS=1 -I src tests/test_board.c src/board.c src/core/src/m68k/*.c -o build/tests/board_fast
+build/tests/board_fast
+poll differential: 721920 cases, 247760 actually accelerated
+poll2 differential: 1155072 cases, 347056 actually accelerated
+1877223 checks, 0 failures
+mkdir -p build/tests
+cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -I src tests/test_native_blocks.c src/board.c src/core/src/m68k/*.c -o build/tests/native_blocks
+build/tests/native_blocks
+native blocks: 224450 checks, 0 failures
+cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -I src tests/test_native_sort.c src/board.c src/core/src/m68k/*.c -o build/tests/native_sort
+build/tests/native_sort
+native sort: 363691 checks, 0 failures, 128102 accelerated comparisons

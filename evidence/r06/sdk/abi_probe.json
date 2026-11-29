@@ -1,0 +1,109 @@
+{
+  "compiler": "/workspace/scratch/14c9b4f74bac/baseline_src/.sdk/joengine-2026.3/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+  "compiler_sha256": "02e24e5ebc1bed33b47138f51491812156c4fc66fd10b85ccd37485de48d75f1",
+  "fields": [
+    "sizeof",
+    "data",
+    "data_length",
+    "mode",
+    "current_playing_channel",
+    "sample_rate",
+    "volume",
+    "pan",
+    "resident",
+    "reverb"
+  ],
+  "versions": {
+    "2026.3": {
+      "layout": {
+        "sizeof": 28,
+        "data": 0,
+        "data_length": 4,
+        "mode": 8,
+        "current_playing_channel": 12,
+        "sample_rate": 14,
+        "volume": 16,
+        "pan": 17,
+        "resident": 20,
+        "reverb": 24
+      },
+      "commands": [
+        [
+          "/workspace/scratch/14c9b4f74bac/baseline_src/.sdk/joengine-2026.3/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+          "-m2",
+          "-mb",
+          "-std=gnu11",
+          "-c",
+          "/tmp/cninja_r06_sdk_abi/2026.3/probe.c",
+          "-o",
+          "/tmp/cninja_r06_sdk_abi/2026.3/probe.o"
+        ],
+        [
+          "/workspace/scratch/14c9b4f74bac/baseline_src/.sdk/joengine-2026.3/Compiler/LINUX/bin/sh-none-elf-objcopy",
+          "-O",
+          "binary",
+          "-j",
+          ".rodata",
+          "/tmp/cninja_r06_sdk_abi/2026.3/probe.o",
+          "/tmp/cninja_r06_sdk_abi/2026.3/probe.bin"
+        ]
+      ],
+      "logs": [
+        "In file included from /tmp/cninja_r06_sdk_abi/2026.3/probe.c:4:\n/tmp/cninja_r06_sdk_abi/2026.3/types.h:121:13: warning: declaration does not declare anything\n     jo_pos3D;\n             ^\n/tmp/cninja_r06_sdk_abi/2026.3/types.h:130:28: warning: declaration does not declare anything\n     jo_2d_object_attributes;\n                            ^\n/tmp/cninja_r06_sdk_abi/2026.3/types.h:148:13: warning: declaration does not declare anything\n     jo_pos3D;\n             ^\n/tmp/cninja_r06_sdk_abi/2026.3/types.h:156:19: warning: declaration does not declare anything\n     jo_pos3D_fixed;\n                   ^\n/tmp/cninja_r06_sdk_abi/2026.3/types.h:171:19: warning: declaration does not declare anything\n     jo_pos3D_fixed;\n                   ^\n",
+        ""
+      ],
+      "header_sha256": {
+        "audio.h": "418f502a533c56a56929365fdb4a1ea5adbab1621dc84a03bce88fe3490a2b08",
+        "types.h": "00b2899fd41d0e7f18461fcb85417e37f6ef8d8420fb20cfe2eb4c9eab6a599d"
+      },
+      "probe_source": "#include <stddef.h>\n#include <stdbool.h>\n#define JO_COMPILE_WITH_AUDIO_SUPPORT\n#include \"types.h\"\n#include \"audio.h\"\nconst unsigned int jo_sound_layout[] = { sizeof(jo_sound), offsetof(jo_sound,data), offsetof(jo_sound,data_length), offsetof(jo_sound,mode), offsetof(jo_sound,current_playing_channel), offsetof(jo_sound,sample_rate), offsetof(jo_sound,volume), offsetof(jo_sound,pan), offsetof(jo_sound,resident), offsetof(jo_sound,reverb) };\n",
+      "raw_layout_hex": "0000001c0000000000000004000000080000000c0000000e00000010000000110000001400000018"
+    },
+    "2026.7": {
+      "layout": {
+        "sizeof": 32,
+        "data": 0,
+        "data_length": 4,
+        "mode": 8,
+        "current_playing_channel": 12,
+        "sample_rate": 16,
+        "volume": 20,
+        "pan": 21,
+        "resident": 24,
+        "reverb": 28
+      },
+      "commands": [
+        [
+          "/workspace/scratch/14c9b4f74bac/baseline_src/.sdk/joengine-2026.3/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+          "-m2",
+          "-mb",
+          "-std=gnu11",
+          "-c",
+          "/tmp/cninja_r06_sdk_abi/2026.7/probe.c",
+          "-o",
+          "/tmp/cninja_r06_sdk_abi/2026.7/probe.o"
+        ],
+        [
+          "/workspace/scratch/14c9b4f74bac/baseline_src/.sdk/joengine-2026.3/Compiler/LINUX/bin/sh-none-elf-objcopy",
+          "-O",
+          "binary",
+          "-j",
+          ".rodata",
+          "/tmp/cninja_r06_sdk_abi/2026.7/probe.o",
+          "/tmp/cninja_r06_sdk_abi/2026.7/probe.bin"
+        ]
+      ],
+      "logs": [
+        "In file included from /tmp/cninja_r06_sdk_abi/2026.7/probe.c:4:\n/tmp/cninja_r06_sdk_abi/2026.7/types.h:132:13: warning: declaration does not declare anything\n     jo_pos3D;\n             ^\n/tmp/cninja_r06_sdk_abi/2026.7/types.h:141:28: warning: declaration does not declare anything\n     jo_2d_object_attributes;\n                            ^\n/tmp/cninja_r06_sdk_abi/2026.7/types.h:159:13: warning: declaration does not declare anything\n     jo_pos3D;\n             ^\n/tmp/cninja_r06_sdk_abi/2026.7/types.h:167:19: warning: declaration does not declare anything\n     jo_pos3D_fixed;\n                   ^\n/tmp/cninja_r06_sdk_abi/2026.7/types.h:182:19: warning: declaration does not declare anything\n     jo_pos3D_fixed;\n                   ^\n",
+        ""
+      ],
+      "header_sha256": {
+        "audio.h": "2454467558b5aec0cacb427d9c7bb87e00b855cbc9ed3d7cc99e6e77100ee916",
+        "types.h": "cdac998eeaea8a90525204b8b56c96b7f6a69e4582a45bb7f055da203ac2119b"
+      },
+      "probe_source": "#include <stddef.h>\n#include <stdbool.h>\n#define JO_COMPILE_WITH_AUDIO_SUPPORT\n#include \"types.h\"\n#include \"audio.h\"\nconst unsigned int jo_sound_layout[] = { sizeof(jo_sound), offsetof(jo_sound,data), offsetof(jo_sound,data_length), offsetof(jo_sound,mode), offsetof(jo_sound,current_playing_channel), offsetof(jo_sound,sample_rate), offsetof(jo_sound,volume), offsetof(jo_sound,pan), offsetof(jo_sound,resident), offsetof(jo_sound,reverb) };\n",
+      "raw_layout_hex": "000000200000000000000004000000080000000c000000100000001400000015000000180000001c"
+    }
+  },
+  "script_sha256": "9cfdfc5c74a55ae1f6c937930dee0c75042ebb671ea41e0abca44d37687efd3e"
+}

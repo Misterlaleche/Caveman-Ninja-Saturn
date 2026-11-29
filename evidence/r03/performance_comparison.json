@@ -1,0 +1,38 @@
+{
+  "method": "Identical play-v1 inputs, same resource bank, exact completed ticks600 and1200 in diagnostic Saturn builds. Times are emulated Saturn milliseconds, not host speed.",
+  "baseline": {
+    "checkpoint_600_digest_overhead_ms_in_elapsed": 21,
+    "elapsed_ms": 287516,
+    "first_tick": 600,
+    "last_tick": 1200,
+    "logic_ms": 275318,
+    "mean_logic_ms_per_update": 458.86333333333334,
+    "mean_video_ms_per_update": 19.36,
+    "updates": 600,
+    "updates_per_emulated_second": 2.0868403845351216,
+    "video_ms": 11616
+  },
+  "native": {
+    "checkpoint_600_digest_overhead_ms_in_elapsed": 21,
+    "elapsed_ms": 254650,
+    "first_tick": 600,
+    "last_tick": 1200,
+    "logic_ms": 242389,
+    "mean_logic_ms_per_update": 403.9816666666667,
+    "mean_video_ms_per_update": 19.441666666666666,
+    "updates": 600,
+    "updates_per_emulated_second": 2.356175142352248,
+    "video_ms": 11665
+  },
+  "logic_time_reduction_percent": 11.960351302857063,
+  "cadence_increase_percent": 12.90634203809149,
+  "same_state_digests": [
+    "f04ead09",
+    "5f56553d"
+  ],
+  "assets_sha256": "21d6d90c201effb1c172bd1c871c6dbbc3619b399d0da5c275684fcdc8cf411c",
+  "physical_saturn_tested": false,
+  "baseline_passed": true,
+  "native_passed": true,
+  "native_artifact_stem": "CNINJA_R03"
+}

@@ -1,0 +1,24 @@
+{
+  "lazy_start": {
+    "command": [
+      "/tmp/cninja_r06_audio_tests/sound_red"
+    ],
+    "exit_code": -6,
+    "expected_failure": "loaded==0"
+  },
+  "new_assets": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_audio_assets.py",
+      "-v"
+    ],
+    "exit_code": 1,
+    "expected_failure": "22 observed FX absent"
+  }
+}

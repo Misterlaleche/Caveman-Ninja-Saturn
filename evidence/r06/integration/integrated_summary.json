@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "r05_integrated": {
+    "checkpoint_600_digest_overhead_ms_in_elapsed": 22,
+    "elapsed_ms": 230804,
+    "first_tick": 600,
+    "last_tick": 1200,
+    "logic_ms": 203058,
+    "mean_logic_ms_per_update": 338.43,
+    "mean_video_ms_per_update": 44.37166666666667,
+    "updates": 600,
+    "updates_per_emulated_second": 2.599608325678931,
+    "video_ms": 26623
+  },
+  "r06_integrated": {
+    "checkpoint_600_digest_overhead_ms_in_elapsed": 22,
+    "elapsed_ms": 230715,
+    "first_tick": 600,
+    "last_tick": 1200,
+    "logic_ms": 201251,
+    "mean_logic_ms_per_update": 335.41833333333335,
+    "mean_video_ms_per_update": 44.93666666666667,
+    "updates": 600,
+    "updates_per_emulated_second": 2.6006111436187505,
+    "video_ms": 26962
+  },
+  "logic_reduction_percent": 0.8898935279575304,
+  "cadence_change_percent": 0.03857573196368591,
+  "interpretation": "Small logic improvement; integrated cadence effectively unchanged in this measured sequence. No claim of meaningful gameplay speedup or physical-console testing.",
+  "r06_cache": {
+    "magic": 1128683587,
+    "version": 1,
+    "capacity_bytes": 131072,
+    "current_bytes": 111256,
+    "peak_bytes": 128568,
+    "payload_bytes": 111200,
+    "peak_payload_bytes": 128512,
+    "allocator_bytes": 56,
+    "peak_allocator_bytes": 56,
+    "cached_assets": 7,
+    "peak_cached_assets": 7,
+    "hits": 79,
+    "misses": 9,
+    "evictions": 2,
+    "loads": 9,
+    "failures": 0,
+    "read_bytes": 157890,
+    "max_asset_bytes": 104544,
+    "music_ring_primed": 1,
+    "prime_failures": 0
+  },
+  "memory": {
+    "usage_percent": 82,
+    "fragments": 12,
+    "samples": 5
+  },
+  "checks": {
+    "process_exited_cleanly": true,
+    "application_running_without_load_error": true,
+    "requested_tick_reached": true,
+    "native_320x240_noninterlaced": true,
+    "video_without_reported_losses": true,
+    "assets_without_reported_losses": true,
+    "stream_cache_without_failures": true,
+    "stream_disc_without_failures": true,
+    "audio_backend_ready": true,
+    "audio_transport_without_losses": true,
+    "audio_commands_have_assets": true,
+    "audio_music_and_effects_exercised": true,
+    "fx_cache_versioned_telemetry": true,
+    "fx_cache_within_main_ram_budget": true,
+    "fx_cache_loaded_without_failures": true,
+    "fx_copied_pool_has_music_reservation": true,
+    "launched_inputs_unchanged": true
+  },
+  "qualifications": {
+    "unsupported_audio_controls": 1,
+    "all_audio_controls_implemented": false
+  },
+  "state_sha256": "be423d8ce083f06a62de3d777b823a09aabc1cf05024de77393f417581c7aa04",
+  "source_freeze_sha256": "997d91d8696c90e32ebf94edf095f7be903f99527111749e2234eaf4fce7dd02"
+}

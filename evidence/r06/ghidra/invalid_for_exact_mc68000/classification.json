@@ -1,0 +1,13 @@
+{
+  "classification": "invalid_as_exact_mc68000_analysis",
+  "reason": "Ghidra 12.2 binds 68000:BE:32:default to Motorola 32-bit 68040 and 68040.sla; 66ff is decoded with the later-CPU long displacement. The headless invocation really ran, but its output must not be accepted as exact base-CPU disassembly.",
+  "original_project": "/tmp/cninja_r06_ghidra",
+  "rom_unchanged": true,
+  "replacement_policy": "Explicitly acknowledged superset analysis with a real independent fixture and block-level MC68000 verification.",
+  "preserved_files_sha256": {
+    "fresh_analysis_decompilation.tsv": "d96f7a9cf0fdb666691cc859b7207c9940a179fd2e2588ebcd35e0ed3bc6d6a0",
+    "fresh_analysis.log": "ae7f3c85664cbf9f6420fa328a5f6a4a593a826cf68cfe730b5e87a2fae6aeb4",
+    "phase_export_manifest.json": "361af582946cbd4f0fcbaf2415f48031ce04fe5b9ba31ca0f0c384a7b4f37cbb",
+    "fresh_analysis_manifest.json": "208ca9161552a91e37dc8c22f91c5861445bffb810ea960cc89443ee36b9e0f9"
+  }
+}

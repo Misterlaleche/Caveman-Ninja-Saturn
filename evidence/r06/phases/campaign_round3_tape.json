@@ -1,0 +1,29 @@
+{
+  "bytes": 168000,
+  "ticks": 42000,
+  "sha256": "e700957c06c9f5f3f3ae64175ed8f436958cb6c029a9b8bc3842981815c28fd0",
+  "r05_prefix_ticks": 9149,
+  "r05_full_tape_sha256": "d78c7db2ef1bb13a504d8542cdb849d74dbbc6af9dcc7155447912df5127624e",
+  "r05_prefix_sha256": "2f7682061cdd1d51ae56563070c94a40336a6a74d854e0322454e6d3f62daf2f",
+  "generator_source_sha256": "72bd5f4c83801ec622c46bc96eccce789567acc7e572d8517bb4c54e7f1316d0",
+  "segments": [
+    {
+      "ticks": "1..9149",
+      "source": "R05 fixed input tape"
+    },
+    {
+      "ticks": "9150..23000",
+      "mode": 3,
+      "jump": 31,
+      "attack": 18
+    },
+    {
+      "ticks": "23001..42000",
+      "mode": 5,
+      "jump": 90,
+      "attack": 18
+    }
+  ],
+  "interpretation": "Feedback generator may read positions to select buttons; replay consumes only fixed active-low pad/system words. No emulated ROM/PC/RAM/devices mutation.",
+  "generator_source": "campaign_generator.c"
+}

@@ -1,0 +1,310 @@
+{
+  "checks": {
+    "command_compile": {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Isrc",
+        "-DCN_SOUND_TEST=1",
+        "tests/test_sound.c",
+        "src/sound.c",
+        "-o",
+        "/tmp/cninja_r06_audio_tests/verification/sound"
+      ],
+      "exit_code": 0
+    },
+    "command_contract": {
+      "command": [
+        "/tmp/cninja_r06_audio_tests/verification/sound"
+      ],
+      "exit_code": 0
+    },
+    "native_compile": {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Isrc",
+        "-DCN_SATURN",
+        "-DCN_AUDIO=1",
+        "-Itests/audio_stub",
+        "tests/test_sound_native.c",
+        "src/sound.c",
+        "-o",
+        "/tmp/cninja_r06_audio_tests/verification/native"
+      ],
+      "exit_code": 0
+    },
+    "native_contract": {
+      "command": [
+        "/tmp/cninja_r06_audio_tests/verification/native"
+      ],
+      "exit_code": 0
+    },
+    "disabled_compile": {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Isrc",
+        "-c",
+        "src/sound.c",
+        "-o",
+        "/tmp/cninja_r06_audio_tests/verification/disabled.o"
+      ],
+      "exit_code": 0
+    },
+    "payload": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_audio_assets.py",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    "ima": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_ima.py",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    "fx_budget": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_fx_budget.py",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    "cache_probe": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_cache_probe.py",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    "failure_probe": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_failure_probe.py",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    "fx_cache_diagnostics": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_fx_cache_diagnostics.py",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    "actual_sh2_compile": {
+      "command": [
+        "/workspace/scratch/14c9b4f74bac/baseline_src/.sdk/joengine-2026.3/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+        "-m2",
+        "-mb",
+        "-O2",
+        "-std=gnu11",
+        "-fms-extensions",
+        "-fno-common",
+        "-fno-builtin",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "-I/workspace/scratch/14c9b4f74bac/baseline_src/.sdk/joengine-2026.3/jo_engine",
+        "-I/workspace/scratch/14c9b4f74bac/baseline_src/.sdk/joengine-2026.3/Compiler/WINDOWS/sh-elf/include",
+        "-Isrc",
+        "-DCN_SATURN",
+        "-DCN_AUDIO=1",
+        "-DJO_FRAMERATE=1",
+        "-DJO_COMPILE_WITH_FS_SUPPORT",
+        "-DJO_COMPILE_WITH_AUDIO_SUPPORT",
+        "-DJO_NTSC_VERSION",
+        "-DJO_MAX_SPRITE=16",
+        "-DJO_MAP_MAX_LAYER=8",
+        "-DJO_MAX_SPRITE_ANIM=16",
+        "-DNDEBUG",
+        "-c",
+        "src/sound.c",
+        "-o",
+        "/tmp/cninja_r06_audio_tests/verification/sound_sh2.o"
+      ],
+      "exit_code": 0
+    },
+    "actual_sh2_abi_compile": {
+      "command": [
+        "/workspace/scratch/14c9b4f74bac/baseline_src/.sdk/joengine-2026.3/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+        "-m2",
+        "-mb",
+        "-O2",
+        "-std=gnu11",
+        "-fms-extensions",
+        "-fno-common",
+        "-fno-builtin",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "-I/workspace/scratch/14c9b4f74bac/baseline_src/.sdk/joengine-2026.3/jo_engine",
+        "-I/workspace/scratch/14c9b4f74bac/baseline_src/.sdk/joengine-2026.3/Compiler/WINDOWS/sh-elf/include",
+        "-Isrc",
+        "-DCN_SATURN",
+        "-DCN_AUDIO=1",
+        "-DJO_FRAMERATE=1",
+        "-DJO_COMPILE_WITH_FS_SUPPORT",
+        "-DJO_COMPILE_WITH_AUDIO_SUPPORT",
+        "-DJO_NTSC_VERSION",
+        "-DJO_MAX_SPRITE=16",
+        "-DJO_MAP_MAX_LAYER=8",
+        "-DJO_MAX_SPRITE_ANIM=16",
+        "-DNDEBUG",
+        "-c",
+        "/tmp/cninja_r06_audio_tests/verification/cache_abi.c",
+        "-o",
+        "/tmp/cninja_r06_audio_tests/verification/cache_abi.o"
+      ],
+      "exit_code": 0
+    },
+    "actual_sh2_abi_extract": {
+      "command": [
+        "/workspace/scratch/14c9b4f74bac/baseline_src/.sdk/joengine-2026.3/Compiler/LINUX/bin/sh-none-elf-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.cnabi",
+        "/tmp/cninja_r06_audio_tests/verification/cache_abi.o",
+        "/tmp/cninja_r06_audio_tests/verification/cache_abi.bin"
+      ],
+      "exit_code": 0
+    }
+  },
+  "capture_prefixes": [
+    {
+      "capture": "coin_isolated",
+      "end_seconds": 2.598,
+      "frames_compared": 114571,
+      "mismatching_stereo_frames": 0,
+      "chip_events_compared": 2591,
+      "chip_events_equal": true
+    },
+    {
+      "capture": "start04",
+      "end_seconds": 4.072,
+      "frames_compared": 179575,
+      "mismatching_stereo_frames": 0,
+      "chip_events_compared": 4956,
+      "chip_events_equal": true
+    },
+    {
+      "capture": "music05",
+      "end_seconds": 4.109,
+      "frames_compared": 181206,
+      "mismatching_stereo_frames": 0,
+      "chip_events_compared": 5251,
+      "chip_events_equal": true
+    }
+  ],
+  "native_scsp_emulation_tested_here": false,
+  "hardware_saturn_tested": false,
+  "note": "Native contract uses real PCM files and stub Jo hardware. Audible Saturn output and stream underruns require the integrated native run.",
+  "payload_bytes": 16279857,
+  "resident_bytes": 0,
+  "fx_cache_abi": {
+    "size_bytes": 80,
+    "field_offsets": {
+      "magic": 0,
+      "version": 4,
+      "capacity_bytes": 8,
+      "current_bytes": 12,
+      "peak_bytes": 16,
+      "payload_bytes": 20,
+      "peak_payload_bytes": 24,
+      "allocator_bytes": 28,
+      "peak_allocator_bytes": 32,
+      "cached_assets": 36,
+      "peak_cached_assets": 40,
+      "hits": 44,
+      "misses": 48,
+      "evictions": 52,
+      "loads": 56,
+      "failures": 60,
+      "read_bytes": 64,
+      "max_asset_bytes": 68,
+      "music_ring_primed": 72,
+      "prime_failures": 76
+    },
+    "compiler_sha256": "02e24e5ebc1bed33b47138f51491812156c4fc66fd10b85ccd37485de48d75f1",
+    "source_sha256": "a48336d0d10894993c5d44d87cd5d9b2dd2f0ed3c8a50dc7c7dab9f2396a29dc",
+    "object_sha256": "5398ce5ca9d4b392a31509556d43f566b5e2f55b9517d3ea5b4a20e7eaed3074"
+  },
+  "sources": {
+    "src/sound.c": "8be09e38ed1dc7ac5e6c18c39c87e30a516f8c667136bd62261e6496411b0ccc",
+    "src/sound.h": "4da894c8e7b5a43f8407b3287cc1dc7d658d86f7504b4087199d344887864a69",
+    "data/audio/catalog.inc": "0fa47eb0086c84076e113aff0285338ba8b8693559ba55fa544c1a212e716bfe",
+    "data/audio/manifest.json": "906052f1e264691ea437c01aca54234a48231905789add0ffa84e9f7f4ea6ed9",
+    "tools/audio/trace.lua": "ea08e1a1c0ea93f11041dd6d18b0405a9b4baad95e4e4dcfb9874308bea63e23",
+    "tools/audio/build_assets.py": "8e6bad5026bfaccbedb697573d7ce65abe713f1935ff4d2c665f7029b1c34090",
+    "tools/audio/ima.py": "d78b837c152636da429cb2c4acd31a16668ae5738b909f26e55be13923bf4ab5",
+    "tools/audio/extend_assets.py": "f706b706514c5154adb9501a99ee23adfbd2c1dc85929984fa3e8e85fbafec14",
+    "tools/audio/fx_budget.py": "37a0825fc5b2d3c448897d4d109d7b3305478813773027480b0aed13b6df247d",
+    "tools/audio/probe_cache.py": "6c9a23847b0f77f80b3879ee488f9cb4bc264767269674f34ca6729d04860c58",
+    "tools/audio/probe_cache_fixture.inc": "cfb16e7f8885274454f9b085c5d6efd9a7aee94cfeecce61f41499f7d46fbc88",
+    "tools/audio/validate_cache.py": "92aac6ef9b164521015eef8a011f89b3cb94a473a04f1747fb4fde0f1cc6e8b0",
+    "tools/audio/probe_failure.py": "b4b9c34c2a7fddd9aeb60abbe90630e9ada9fa26d1fbab308fc6c431ab2c83ac",
+    "tools/audio/probe_failure_fixture.inc": "1d928a3c2b0d351a0e313a600998e2c27c1a434a4e3a5bfb681949d4f6dba058",
+    "tools/audio/validate_failure.py": "0ffed0dcd396576a342ae2ca37705b7d4cb902e36b5956435c70507a3fed89e5",
+    "tests/test_sound.c": "4924385c810b926161a6ffe06a4efb73e916aa73918ed5dccf3d70c8bfbda7e5",
+    "tests/test_sound_native.c": "109d2b7aa76eb071ee13155b23df305faea0a856a601f437619b749e627fc2b8",
+    "tests/audio_stub/jo/jo.h": "ea65f85006538bbf99eb39d3d1d1229bf68430fcfca449c2c07f46ffabcdcac9"
+  }
+}

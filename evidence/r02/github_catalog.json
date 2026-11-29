@@ -1,0 +1,200 @@
+{
+  "checked_on": "2026-11-27",
+  "project": "Caveman Ninja / Joe & Mac World ver.4 -> Sega Saturn 320x240",
+  "scope": "Public GitHub source inspection; isolated emitter compilation experiment recorded separately. No production CPU or audio replacement in this research.",
+  "finding": "No ready public 68000-to-SH-2 game translator was verified in the repositories examined. Reusable route: original 68000 instructions -> generated C/C++ -> SH-2 cross-compiler; board/runtime integration remains project work.",
+  "preferred_component": {
+    "repository": "sp00nznet/neogeorecomp",
+    "commit": "af96b2b4b39b42b392b17bcaa6a74a5f27088202",
+    "component": "tools/m68krecomp/decode.c + emit.c",
+    "reason": "Small C frontend and MIT-licensed source; evaluate only the translator with a Saturn-specific dispatcher and the existing CNinja bus/IRQ model.",
+    "not_selected": "Full Neo Geo execution and hardware runtime",
+    "dispatcher_pointer_bytes_32bit": 4456448
+  },
+  "candidates": [
+    {
+      "repository": "sp00nznet/neogeorecomp",
+      "url": "https://github.com/sp00nznet/neogeorecomp",
+      "commit": "af96b2b4b39b42b392b17bcaa6a74a5f27088202",
+      "direction": "68000 -> C",
+      "license": "MIT for inspected project code",
+      "inspected": [
+        "LICENSE",
+        "tools/m68krecomp/decode.c",
+        "tools/m68krecomp/emit.c",
+        "tools/m68krecomp/recomp.c",
+        "include/neogeorecomp/cpu.h",
+        "include/neogeorecomp/bus.h",
+        "src/exec.c",
+        "docs/recompiler.md",
+        "docs/architecture.md"
+      ],
+      "integration_limits": [
+        "Replace Neo Geo memory map, hardware runtime and large dispatch tables",
+        "Check event/IRQ boundaries against CN scanline scheduler",
+        "Preserve DECO104 access side effects and MC68000 odd-address exceptions",
+        "Host-PC game benchmarks are not Saturn performance evidence"
+      ]
+    },
+    {
+      "repository": "mstan/m68k-recomp-core",
+      "url": "https://github.com/mstan/m68k-recomp-core",
+      "commit": "6326f4f70d9f3b144fa9d39786da61f87c3ed172",
+      "direction": "68000-family -> C",
+      "license": "Aggregate PolyForm-Noncommercial-1.0.0; additional MIT grant covers only contributions owned by Matthew Stanley (see LICENSE-SCOPE.md).",
+      "license_scope_blob_sha": "f3900ec49caccc22c29a28b8efbe07732b7a2d42",
+      "inspected": [
+        "README.md",
+        "LICENSE-SCOPE.md",
+        "profiles/genesis/code_generator.c"
+      ],
+      "integration_limits": [
+        "Consumer owns ROM discovery policy, board bindings and scheduler",
+        "Runtime README reports incomplete MC68000 group-zero fault frames",
+        "Nominal division timing is not fully operand-dependent",
+        "No verified SH-2 game build in this research"
+      ]
+    },
+    {
+      "repository": "YuutaTsubasa/ChaotixRecompiled",
+      "url": "https://github.com/YuutaTsubasa/ChaotixRecompiled",
+      "commit": "f5ce29f1325fa75d4f1abfe2aad5a27e1808404b",
+      "direction": "68000 and SH-2 are separate inputs -> C++17 for host",
+      "license": "MIT for inspected project code",
+      "inspected": [
+        "tools/recompiler/emit_m68k.cpp",
+        "tools/recompiler/emit_sh2.cpp",
+        "src/cpu/m68k/m68k.h",
+        "src/cpu/m68k/m68k_ops.h",
+        "src/game/recomp_api.h",
+        "LICENSE"
+      ],
+      "integration_limits": [
+        "Separate game/32X hooks and bank assumptions",
+        "IRQ/STOP/budget observations occur at block boundaries",
+        "16-bit bus helpers align addresses rather than proving full address-error behavior",
+        "emit_sh2.cpp is a SH-2 frontend, not a 68000-to-SH-2 output backend"
+      ]
+    },
+    {
+      "repository": "OriginalSwayze/beyond-oasis-recomp",
+      "url": "https://github.com/OriginalSwayze/beyond-oasis-recomp",
+      "commit": "6e5fb6e4ed0cb576cf386b8a2b9a49e3eb42f6b0",
+      "direction": "68000 -> C via JavaScript build tools",
+      "license": "MIT for inspected project code",
+      "inspected": [
+        "LICENSE",
+        "tools/recomp.mjs",
+        "tools/lib/codegen.mjs",
+        "README.md"
+      ],
+      "integration_limits": [
+        "Emitter imports per-game patch/address configuration",
+        "Several privileged/exception/rare instructions fall back to interpreter",
+        "Mega Drive runtime and sound do not implement the CNinja board"
+      ]
+    }
+  ],
+  "other_findings": [
+    {
+      "repository": "0skarzer0/gens4all-naomi",
+      "component": "gens4all/src/cpu/m68k/fame/src/famesh4.c",
+      "url": "https://github.com/0skarzer0/gens4all-naomi/blob/12e7ddac184e99c62deaf9d60ada3301098c04e3/gens4all/src/cpu/m68k/fame/src/famesh4.c",
+      "kind": "Generator of a 68000 interpreter in SH-4 assembly, not AOT translation of a game ROM",
+      "limit": "Uses SHAD, SHLD, PREF and little-endian assumptions; requires an SH-2 port and license review."
+    },
+    {
+      "repository": "Yabause/yabause",
+      "component": "yabause/src/c68k",
+      "kind": "Portable C interpreter",
+      "limit": "No verified Saturn-host port; normal 65,536-pointer jump table would occupy 256 KiB on 32-bit; optional switch must be measured.",
+      "license": "GPL-2.0-or-later in inspected file headers"
+    },
+    {
+      "repository": "notaz/picodrive",
+      "component": "cpu/fame",
+      "kind": "Portable FAME/C interpreter",
+      "limit": "Not an AOT game recompiler; PicoDrive specializations and 256 KiB table; file-specific licensing needs review."
+    },
+    {
+      "repository": "notaz/cyclone68000",
+      "url": "https://github.com/notaz/cyclone68000",
+      "kind": "Generator of an ARM32 68000 interpreter",
+      "limit": "No SH-2 backend verified"
+    },
+    {
+      "repository": "sonsegajp/SaturnRecomp",
+      "url": "https://github.com/sonsegajp/SaturnRecomp",
+      "kind": "Saturn SH-2 interpreter/recompilation research for PC",
+      "limit": "README says a complete public AOT emitter is absent; no verified 68000-to-SH-2 backend"
+    },
+    {
+      "repository": "vs-sr-dev/saturnkit",
+      "url": "https://github.com/vs-sr-dev/saturnkit",
+      "kind": "SH-2 -> C++ for host",
+      "limit": "Wrong translation direction for this target; 68000 sound is emulated with Musashi"
+    },
+    {
+      "repository": "callumjenkins/saturn-recomp",
+      "url": "https://github.com/callumjenkins/saturn-recomp",
+      "kind": "SH-2 -> C++ for host",
+      "limit": "Wrong translation direction for this target; 68000 sound is emulated with Musashi"
+    },
+    {
+      "repository": "tmcleroy/satrecomp",
+      "url": "https://github.com/tmcleroy/satrecomp",
+      "kind": "SH-2 recompilation plus 68000 constant-opcode C++ wrappers around Ymir handlers",
+      "limit": "68000 reference path depends on Ymir and an unpublished reference-build patch; no SH-2 backend verified"
+    },
+    {
+      "repository": "CrownParkComputing/Lotus2-Native",
+      "url": "https://github.com/CrownParkComputing/Lotus2-Native",
+      "kind": "Search-index lead describing m68k2c.py",
+      "limit": "Direct GitHub repository and file API returned404; web open timed out. Current availability/code/license not verified; not recommended as an accessible candidate."
+    }
+  ],
+  "baseline": {
+    "source": "evidence/release/performance_windows.json",
+    "environment": "Mednafen emulated Saturn; not physical Saturn",
+    "gameplay_tick_window": [
+      604,
+      1200
+    ],
+    "updates_per_emulated_second": 2.214592529837547,
+    "candidate_performance_measured": false
+  },
+  "primary_saturn_reference": {
+    "repository": "Misterlaleche/WWF-WrestleFest-Saturn",
+    "url": "https://github.com/Misterlaleche/WWF-WrestleFest-Saturn",
+    "commit": "cda2354e68c6034f90b2f3c828bf72f38de40d01",
+    "role": "Native per-game 68000 reconstruction and Saturn platform infrastructure; not a generic ROM translator",
+    "priority": "Primary architecture/platform reference; keep Caveman Ninja R01 board and use external emitter only as a component",
+    "inspected": [
+      "makefile",
+      "core_sources.mk",
+      "core/include/wf_actor.h",
+      "core/include/wf_r17_m68k_shadow.h",
+      "core/src/wf_r17_actions_r11.c",
+      "core/src/arcade_cpu_final_bridge.c",
+      "port/wf_jo_audio.c",
+      "port/wf_jo_audio.h",
+      "port/wf_jo_assets.c",
+      "port/wf_jo_texture_cache.h",
+      "sdk/jo_engine/audio.c",
+      "sdk/jo_engine/internal/cd_stream_async.h",
+      "tests/cpu_recovery/README.md",
+      "tests/cpu_recovery/codegen.py",
+      "tools/compare_native_traces.py",
+      "tools/audio_reference/PROVENANCE.json",
+      "docs/STATUS.md",
+      "docs/PROVENANCE.md"
+    ],
+    "limits": [
+      "WWF actor layouts, ROM addresses, game logic and sound command map are specific",
+      "Published build requires 4 MB expansion; CN R01 does not",
+      "WWF sound reference is Z80-based and is not the CN HuC6280 board",
+      "No new build or benchmark performed in this source review"
+    ],
+    "review": "evidence/r02/wrestlefest_reuse.md"
+  }
+}

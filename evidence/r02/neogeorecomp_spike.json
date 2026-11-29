@@ -1,0 +1,526 @@
+{
+  "checked_date_utc": "2026-11-27",
+  "scope": "8 synthetic instruction encodings; no game ROM translated; no production integration",
+  "upstream": {
+    "repository": "https://github.com/sp00nznet/neogeorecomp",
+    "commit": "af96b2b4b39b42b392b17bcaa6a74a5f27088202",
+    "license": "MIT",
+    "files": [
+      {
+        "path": "tools/m68krecomp/decode.c",
+        "git_blob_sha": "497db4977300dc32b41f18f7e45bc160aa1dba5b",
+        "source_url": "https://github.com/sp00nznet/neogeorecomp/blob/af96b2b4b39b42b392b17bcaa6a74a5f27088202/tools/m68krecomp/decode.c",
+        "bytes": 18367,
+        "sha256": "f768acba63ae2b84abb59ccf392c375cb7f71f313e68e8604846bed2d84ebf1d",
+        "git_blob_verified": true
+      },
+      {
+        "path": "tools/m68krecomp/decode.h",
+        "git_blob_sha": "f8ed7db1351f8677dfeb64361b0b24de196f4528",
+        "source_url": "https://github.com/sp00nznet/neogeorecomp/blob/af96b2b4b39b42b392b17bcaa6a74a5f27088202/tools/m68krecomp/decode.h",
+        "bytes": 2708,
+        "sha256": "8ff0abcc74fe47dd17454e1712f575eb39005d7578c5de33bc612e1d715f5638",
+        "git_blob_verified": true
+      },
+      {
+        "path": "tools/m68krecomp/emit.c",
+        "git_blob_sha": "01c016db1d53eb0f36a4b1cf5e1c9fb6a235033b",
+        "source_url": "https://github.com/sp00nznet/neogeorecomp/blob/af96b2b4b39b42b392b17bcaa6a74a5f27088202/tools/m68krecomp/emit.c",
+        "bytes": 20990,
+        "sha256": "33d193c17d68bc4d308758d05d8f1f886ebdda2d36ae240643e5ff2ef6a06cf8",
+        "git_blob_verified": true
+      },
+      {
+        "path": "tools/m68krecomp/recomp.h",
+        "git_blob_sha": "4fc49b388f57a9da8199690900afa7f79fdb82c1",
+        "source_url": "https://github.com/sp00nznet/neogeorecomp/blob/af96b2b4b39b42b392b17bcaa6a74a5f27088202/tools/m68krecomp/recomp.h",
+        "bytes": 571,
+        "sha256": "68db1438e6c2773b1cf972f13538411a3f40c9c3e06153f05d923aace2b8f31e",
+        "git_blob_verified": true
+      },
+      {
+        "path": "include/neogeorecomp/cpu.h",
+        "git_blob_sha": "feeaf7799e2773a773b1bbe84e7ce02a0636338d",
+        "source_url": "https://github.com/sp00nznet/neogeorecomp/blob/af96b2b4b39b42b392b17bcaa6a74a5f27088202/include/neogeorecomp/cpu.h",
+        "bytes": 14160,
+        "sha256": "7b90b34d01d461f672ad08e7d8417e1ff500af56a3b24869d5e343f4cf3c9de5",
+        "git_blob_verified": true
+      },
+      {
+        "path": "include/neogeorecomp/bus.h",
+        "git_blob_sha": "5b7cb2d22f7a7d9afee6cd1c4967ea3de3141f07",
+        "source_url": "https://github.com/sp00nznet/neogeorecomp/blob/af96b2b4b39b42b392b17bcaa6a74a5f27088202/include/neogeorecomp/bus.h",
+        "bytes": 3451,
+        "sha256": "39df125fa54437b52e0c7051902e8c461cc25079403b8e4ceae1164ad9fdd7c2",
+        "git_blob_verified": true
+      },
+      {
+        "path": "include/neogeorecomp/recomp.h",
+        "git_blob_sha": "bb32570492ad9a6298936efd49a0d3eb3b6508c1",
+        "source_url": "https://github.com/sp00nznet/neogeorecomp/blob/af96b2b4b39b42b392b17bcaa6a74a5f27088202/include/neogeorecomp/recomp.h",
+        "bytes": 579,
+        "sha256": "357a4d378dbb7522d3f92503893d07b1c7338e45a17c0a9c5efe62ddd2c28853",
+        "git_blob_verified": true
+      },
+      {
+        "path": "LICENSE",
+        "git_blob_sha": "accf335ccc1e19d141bd94fbd52011d5d8d31af9",
+        "source_url": "https://github.com/sp00nznet/neogeorecomp/blob/af96b2b4b39b42b392b17bcaa6a74a5f27088202/LICENSE",
+        "bytes": 1066,
+        "sha256": "b74f1450f6b98e06888f4ea0dd1710518ccb87c5b344a3e779e918c13773251e",
+        "git_blob_verified": true
+      }
+    ]
+  },
+  "reference_core": {
+    "name": "Rocket 68 from current port",
+    "files": [
+      {
+        "path": "src/core/src/m68k/m68k.c",
+        "sha256": "3389d8c08a0f3d313bcf7a294bbaf396b8a95ab5a1b62a200633481b904ed6ab"
+      },
+      {
+        "path": "src/core/src/m68k/ops_arith.c",
+        "sha256": "0a331a6e6fc3778be6ad689f822c0d54420663c693989d37afa3d5cb3404e99e"
+      },
+      {
+        "path": "src/core/src/m68k/ops_bit.c",
+        "sha256": "7a0cf826822a9f51727ec4c4660b4f68189c5fbe57c0a7a635896eb3103b33ee"
+      },
+      {
+        "path": "src/core/src/m68k/ops_control.c",
+        "sha256": "dfc5efb985ef22d0ef07a645660ee9e4518f84e18eb71df7cf89d384379cbff2"
+      },
+      {
+        "path": "src/core/src/m68k/ops_logic.c",
+        "sha256": "1912091e26208ae7fd2151dc24934093f8f2af79fc534a09fd3905aafdecc0bd"
+      },
+      {
+        "path": "src/core/src/m68k/ops_move.c",
+        "sha256": "e36c29f4051de06154103dc36c4b1b8b07cad060b3a53d8de4c13b38a7be73f0"
+      },
+      {
+        "path": "src/core/include/m68k.h",
+        "sha256": "d999c0fb0572185c5689b970d91da719181c40e6852626e545a42b3ef30ccfb9"
+      },
+      {
+        "path": "src/core/src/m68k/m68k_internal.h",
+        "sha256": "90be1b52d99224cbbfd16d33645696758198d3fe0c45e3bc6dba1b1365f5ffd8"
+      },
+      {
+        "path": "src/core/LICENSE",
+        "sha256": "dc49155c3d9e9284a51a392dbb130a66d873fe2279c870cce3311c16a8b34330"
+      }
+    ]
+  },
+  "emission": {
+    "samples": [
+      {
+        "name": "moveq_negative",
+        "opcode": "70ff",
+        "decoded": "moveq",
+        "bytes": 2,
+        "base_cycles": 4
+      },
+      {
+        "name": "addq_word",
+        "opcode": "5240",
+        "decoded": "addq",
+        "bytes": 2,
+        "base_cycles": 4
+      },
+      {
+        "name": "ram_read_postincrement",
+        "opcode": "3018",
+        "decoded": "move",
+        "bytes": 2,
+        "base_cycles": 8
+      },
+      {
+        "name": "ram_write_indirect",
+        "opcode": "3280",
+        "decoded": "move",
+        "bytes": 2,
+        "base_cycles": 8
+      },
+      {
+        "name": "mmio_read_word",
+        "opcode": "3039",
+        "decoded": "move",
+        "bytes": 6,
+        "base_cycles": 16
+      },
+      {
+        "name": "mmio_write_word",
+        "opcode": "33c0",
+        "decoded": "move",
+        "bytes": 6,
+        "base_cycles": 16
+      },
+      {
+        "name": "bne_short",
+        "opcode": "6602",
+        "decoded": "bcc",
+        "bytes": 2,
+        "base_cycles": 10
+      },
+      {
+        "name": "dbra",
+        "opcode": "51c8",
+        "decoded": "dbcc",
+        "bytes": 4,
+        "base_cycles": 12
+      }
+    ]
+  },
+  "compiler": {
+    "version": "sh-none-elf-gcc-8.2.0 (GCC) 8.2.0",
+    "flags": [
+      "-m2",
+      "-mb",
+      "-O2",
+      "-std=c11",
+      "-ffreestanding",
+      "-fno-common",
+      "-fno-builtin"
+    ],
+    "executable_sha256": "02e24e5ebc1bed33b47138f51491812156c4fc66fd10b85ccd37485de48d75f1"
+  },
+  "object": {
+    "path": "experiments/neogeorecomp/build/generated_sh2.o",
+    "sha256": "a84d3afcd476131937c9a41597c05b0089c3137ae719a3f96638b901d1c62933",
+    "file_bytes": 2772,
+    "elf_class": 32,
+    "endianness": "big",
+    "type": "ET_REL",
+    "machine": "EM_SH (42)",
+    "flags": 2,
+    "text_bytes": 1084,
+    "allocated_bytes": 1116,
+    "sections": [
+      {
+        "name": "",
+        "type": 0,
+        "flags": 0,
+        "bytes": 0
+      },
+      {
+        "name": ".text",
+        "type": 1,
+        "flags": 6,
+        "bytes": 1084
+      },
+      {
+        "name": ".rela.text",
+        "type": 4,
+        "flags": 64,
+        "bytes": 396
+      },
+      {
+        "name": ".data",
+        "type": 1,
+        "flags": 3,
+        "bytes": 0
+      },
+      {
+        "name": ".bss",
+        "type": 8,
+        "flags": 3,
+        "bytes": 0
+      },
+      {
+        "name": ".rodata",
+        "type": 1,
+        "flags": 2,
+        "bytes": 32
+      },
+      {
+        "name": ".rela.rodata",
+        "type": 4,
+        "flags": 64,
+        "bytes": 96
+      },
+      {
+        "name": ".comment",
+        "type": 1,
+        "flags": 48,
+        "bytes": 18
+      },
+      {
+        "name": ".symtab",
+        "type": 2,
+        "flags": 0,
+        "bytes": 368
+      },
+      {
+        "name": ".strtab",
+        "type": 3,
+        "flags": 0,
+        "bytes": 210
+      },
+      {
+        "name": ".shstrtab",
+        "type": 3,
+        "flags": 0,
+        "bytes": 71
+      }
+    ],
+    "functions": [
+      {
+        "name": "_spike_case0",
+        "bytes": 80
+      },
+      {
+        "name": "_spike_case1",
+        "bytes": 128
+      },
+      {
+        "name": "_spike_case6",
+        "bytes": 88
+      },
+      {
+        "name": "_spike_case7",
+        "bytes": 116
+      },
+      {
+        "name": "_spike_case2",
+        "bytes": 188
+      },
+      {
+        "name": "_spike_case3",
+        "bytes": 164
+      },
+      {
+        "name": "_spike_case5",
+        "bytes": 152
+      },
+      {
+        "name": "_spike_case4",
+        "bytes": 168
+      }
+    ],
+    "undefined_symbols": [
+      "_ng_cycles",
+      "_ng_icount",
+      "_ng_cpu",
+      "_ng_rmap",
+      "_ng_r16_slow",
+      "_ng_wmap",
+      "_ng_w16_slow"
+    ]
+  },
+  "host": {
+    "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "comparison": {
+      "cases": [
+        {
+          "name": "moveq_negative",
+          "variants": 8,
+          "semantic_failures": 0,
+          "timing_calibration_mismatches": 0,
+          "reference_cycles_min": 4,
+          "reference_cycles_max": 4
+        },
+        {
+          "name": "addq_word",
+          "variants": 8,
+          "semantic_failures": 0,
+          "timing_calibration_mismatches": 0,
+          "reference_cycles_min": 4,
+          "reference_cycles_max": 4
+        },
+        {
+          "name": "ram_read_postincrement",
+          "variants": 8,
+          "semantic_failures": 0,
+          "timing_calibration_mismatches": 0,
+          "reference_cycles_min": 8,
+          "reference_cycles_max": 8
+        },
+        {
+          "name": "ram_write_indirect",
+          "variants": 8,
+          "semantic_failures": 0,
+          "timing_calibration_mismatches": 0,
+          "reference_cycles_min": 8,
+          "reference_cycles_max": 8
+        },
+        {
+          "name": "mmio_read_word",
+          "variants": 8,
+          "semantic_failures": 0,
+          "timing_calibration_mismatches": 0,
+          "reference_cycles_min": 16,
+          "reference_cycles_max": 16
+        },
+        {
+          "name": "mmio_write_word",
+          "variants": 8,
+          "semantic_failures": 0,
+          "timing_calibration_mismatches": 0,
+          "reference_cycles_min": 16,
+          "reference_cycles_max": 16
+        },
+        {
+          "name": "bne_short",
+          "variants": 8,
+          "semantic_failures": 0,
+          "timing_calibration_mismatches": 0,
+          "reference_cycles_min": 8,
+          "reference_cycles_max": 10
+        },
+        {
+          "name": "dbra",
+          "variants": 8,
+          "semantic_failures": 0,
+          "timing_calibration_mismatches": 0,
+          "reference_cycles_min": 10,
+          "reference_cycles_max": 14
+        }
+      ],
+      "total_cases": 64,
+      "semantic_failures": 0,
+      "timing_calibration_mismatches": 0,
+      "mmio_reads": 8,
+      "mmio_writes": 8
+    }
+  },
+  "timing_adapter": "Exact-opcode whitelist in samples.h, referenced to current Rocket 68; BNE/DBRA path adjustments retained from emitter. Calibration only, not independent or complete timing validation.",
+  "mmio_scope": "Simulated callbacks at 0x1bc000 and 0x1bc0a8; values, ordered events and read/write side-effect counters compared. This is not a DECO104 implementation.",
+  "claims": {
+    "source_to_sh2_object": true,
+    "host_semantics_for_fixtures": true,
+    "sh2_execution_tested": false,
+    "linked_saturn_executable": false,
+    "irq_or_rte_tested": false,
+    "full_game_coverage": false,
+    "speed_or_fps_measured": false
+  },
+  "limitations": [
+    "Synthetic examples, not actual ROM blocks or execution-frequency coverage.",
+    "Host semantics only; the SH-2 object was not executed.",
+    "Relocatable object retains CPU, cycle, mapping and slow-bus external symbols; no runtime integration.",
+    "The upstream 64-bit cycle/counter and page-table interfaces remain in emitted code.",
+    "No IRQ, RTE, exceptions, odd-address, self-modifying-code or dispatcher conformance.",
+    "No speed, FPS, code expansion or memory prediction for the full 768 KiB program."
+  ],
+  "experiment_total_bytes": 209145,
+  "commands": [
+    {
+      "name": "host_emitter_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "emit_fixture.c",
+        "vendor/tools/m68krecomp/decode.c",
+        "vendor/tools/m68krecomp/emit.c",
+        "-o",
+        "/workspace/scratch/14c9b4f74bac/cninja_saturn/experiments/neogeorecomp/build/emit_fixture"
+      ],
+      "returncode": 0,
+      "stdout": "experiments/neogeorecomp/build/host_emitter_compile.stdout",
+      "stderr": "experiments/neogeorecomp/build/host_emitter_compile.stderr"
+    },
+    {
+      "name": "emit",
+      "argv": [
+        "/workspace/scratch/14c9b4f74bac/cninja_saturn/experiments/neogeorecomp/build/emit_fixture",
+        "generated_cases.c"
+      ],
+      "returncode": 0,
+      "stdout": "experiments/neogeorecomp/build/emit.stdout",
+      "stderr": "experiments/neogeorecomp/build/emit.stderr"
+    },
+    {
+      "name": "sh_gcc_version",
+      "argv": [
+        "/workspace/scratch/3072c1898e51/r17_perf09/work/sdk/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "experiments/neogeorecomp/build/sh_gcc_version.stdout",
+      "stderr": "experiments/neogeorecomp/build/sh_gcc_version.stderr"
+    },
+    {
+      "name": "sh_compile",
+      "argv": [
+        "/workspace/scratch/3072c1898e51/r17_perf09/work/sdk/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+        "-m2",
+        "-mb",
+        "-O2",
+        "-std=c11",
+        "-ffreestanding",
+        "-fno-common",
+        "-fno-builtin",
+        "-Ivendor/include",
+        "-c",
+        "generated_cases.c",
+        "-o",
+        "/workspace/scratch/14c9b4f74bac/cninja_saturn/experiments/neogeorecomp/build/generated_sh2.o"
+      ],
+      "returncode": 0,
+      "stdout": "experiments/neogeorecomp/build/sh_compile.stdout",
+      "stderr": "experiments/neogeorecomp/build/sh_compile.stderr"
+    },
+    {
+      "name": "elf_inspect",
+      "argv": [
+        "readelf",
+        "-h",
+        "-S",
+        "-s",
+        "/workspace/scratch/14c9b4f74bac/cninja_saturn/experiments/neogeorecomp/build/generated_sh2.o"
+      ],
+      "returncode": 0,
+      "stdout": "experiments/neogeorecomp/build/elf_inspect.stdout",
+      "stderr": "experiments/neogeorecomp/build/elf_inspect.stderr"
+    },
+    {
+      "name": "host_cc_version",
+      "argv": [
+        "/usr/bin/cc",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "experiments/neogeorecomp/build/host_cc_version.stdout",
+      "stderr": "experiments/neogeorecomp/build/host_cc_version.stderr"
+    },
+    {
+      "name": "host_compare_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Ivendor/include",
+        "-I/workspace/scratch/14c9b4f74bac/cninja_saturn/src",
+        "compare_host.c",
+        "generated_cases.c",
+        "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/m68k.c",
+        "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_arith.c",
+        "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_bit.c",
+        "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_control.c",
+        "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_logic.c",
+        "/workspace/scratch/14c9b4f74bac/cninja_saturn/src/core/src/m68k/ops_move.c",
+        "-o",
+        "/workspace/scratch/14c9b4f74bac/cninja_saturn/experiments/neogeorecomp/build/compare_host"
+      ],
+      "returncode": 0,
+      "stdout": "experiments/neogeorecomp/build/host_compare_compile.stdout",
+      "stderr": "experiments/neogeorecomp/build/host_compare_compile.stderr"
+    },
+    {
+      "name": "host_compare",
+      "argv": [
+        "/workspace/scratch/14c9b4f74bac/cninja_saturn/experiments/neogeorecomp/build/compare_host"
+      ],
+      "returncode": 0,
+      "stdout": "experiments/neogeorecomp/build/host_compare.stdout",
+      "stderr": "experiments/neogeorecomp/build/host_compare.stderr"
+    }
+  ]
+}

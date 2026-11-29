@@ -1,0 +1,13 @@
+state,tick=1,selector=00,round=0,attract=0,demo=0,p1x=0,p1y=0,p2x=0,p2y=0,state_fnv32=867fb8fc
+state,tick=362,selector=00,round=1,attract=0,demo=0,p1x=0,p1y=0,p2x=0,p2y=0,state_fnv32=924199b4
+state,tick=9149,selector=04,round=2,attract=0,demo=0,p1x=928,p1y=224,p2x=992,p2y=224,state_fnv32=84579448
+instruction,tick=15019,pc=033ada,d5=00020008,d2=ffffffff,a0=00187296,a1=00184e16,obj_type=00b2,obj_variant=0001,obj_x=1408,obj_y=112,exit_timer=140
+instruction,tick=15019,pc=033aec,d5=00020008,d2=ffffffff,a0=00187296,a1=00184e16,obj_type=00b2,obj_variant=0001,obj_x=1408,obj_y=112,exit_timer=140
+instruction,tick=15019,pc=033af4,d5=00080002,d2=ffffffff,a0=00187296,a1=00184e16,obj_type=00b2,obj_variant=0001,obj_x=1408,obj_y=112,exit_timer=140
+instruction,tick=15019,pc=0017cc,d5=04510000,d2=00000000,a0=00186f16,a1=001a4800,obj_type=00ae,obj_variant=0000,obj_x=1235,obj_y=168,exit_timer=0
+state,tick=15020,selector=08,round=2,attract=0,demo=0,p1x=1392,p1y=107,p2x=1392,p2y=107,state_fnv32=f33d7d88
+instruction,tick=15050,pc=001812,d5=00000000,d2=04000000,a0=00157000,a1=001a4800,obj_type=007b,obj_variant=9fdd,obj_x=31696,obj_y=273,exit_timer=56632
+instruction,tick=15050,pc=00184c,d5=00000000,d2=04000000,a0=00157000,a1=001a4800,obj_type=007b,obj_variant=9fdd,obj_x=31696,obj_y=273,exit_timer=56632
+state,tick=15800,selector=08,round=2,attract=0,demo=0,p1x=240,p1y=806,p2x=240,p2y=886,state_fnv32=62840b3d
+state,tick=23000,selector=08,round=2,attract=0,demo=0,p1x=240,p1y=141,p2x=240,p2y=182,state_fnv32=03701970
+completed,ticks=23000,record_bytes=54244

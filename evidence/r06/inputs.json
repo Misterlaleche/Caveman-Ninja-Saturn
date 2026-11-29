@@ -1,0 +1,21 @@
+[
+  {
+    "name": "01-cninja-1-.zip",
+    "bytes": 2318709,
+    "sha256": "cf1a2fcab1351351f0d1813800f6759f0282d6514905c607b2c4fc7340e6c5e5",
+    "members": 25,
+    "unpacked_bytes": 5311114
+  },
+  {
+    "name": "02-mpr-17933-1-.bin",
+    "bytes": 524288,
+    "sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f"
+  },
+  {
+    "name": "03-joengine-2026.7.zip",
+    "bytes": 166457630,
+    "sha256": "f3e6de2bb77660daa87d77068de1f6335a96b367373b8c76a302d1b371b46532",
+    "members": 3338,
+    "unpacked_bytes": 355348922
+  }
+]

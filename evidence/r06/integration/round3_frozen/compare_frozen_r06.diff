@@ -1,0 +1,11 @@
+--- r05/compare_frozen_r05.py
++++ r06/compare_frozen_r06.py
+@@ -81,7 +81,7 @@
+         "frozen_cadence_counters_are_not_game_performance": True,
+         "inputs_sha256": {str(snapshot_path): sha(snapshot_path), str(board_path): sha(board_path),
+                           str(final_path): sha(final_path), "tools/reference_video.py": sha(ROOT / "tools/reference_video.py"),
+-                          str(args.native_build / "build/CNINJA_R05.elf"): sha(args.native_build / "build/CNINJA_R05.elf")},
++                          str(args.native_build / "build/CNINJA_R06.elf"): sha(args.native_build / "build/CNINJA_R06.elf")},
+     }
+     result["passed"] = (all(field_equality.values()) and not nonzero(data) and
+                         hardware["active_width"] == 320 and hardware["active_height"] == 240 and

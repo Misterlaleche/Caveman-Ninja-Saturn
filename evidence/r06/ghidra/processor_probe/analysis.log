@@ -1,0 +1,60 @@
+2026-11-29 05:18:25 INFO  (LoggingInitialization) Using log config file: jar:file:/workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-29 05:18:25 INFO  (LoggingInitialization) Using log file: /tmp/cninja_r06_ghidra_final/processor_probe/analysis.log  
+2026-11-29 05:18:25 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-29 05:18:25 INFO  (Preferences) Loading user preferences: /tmp/cninja_r06_ghidra_final/runtime_state/settings/agent-ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-11-29 05:18:25 INFO  (ClassSearcher) Searching for classes...  
+2026-11-29 05:18:26 INFO  (ClassSearcher) Class search complete (1108 ms)  
+2026-11-29 05:18:26 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-29 05:18:26 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-29 05:18:26 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-29 05:18:26 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 151 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-11-29 05:18:26 INFO  (DefaultTrustManagerFactory) Loaded 151 trusted CA certificates from the OS trust store.  
+2026-11-29 05:18:27 INFO  (DefaultTrustManagerFactory) Loaded 117 trusted CA certificates from the Java default trust store.  
+2026-11-29 05:18:27 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /tmp/cninja_r06_ghidra_final/runtime_state/cache/agent-ghidra/fscache2  
+2026-11-29 05:18:27 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-11-29 05:18:27 DEBUG (SleighLanguage) Took 97ms (27ms inside lock) to initialize language /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/68000/data/languages/68040.slaspec -> /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/68000/data/languages/68040.sla  
+2026-11-29 05:18:28 INFO  (AnalyzeHeadless) Headless startup complete (3566 ms)  
+2026-11-29 05:18:28 INFO  (ClassSearcher) Class searcher loaded 96 extension points (47 false positives)  
+2026-11-29 05:18:28 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /tmp/cninja_r06_ghidra_final/processor_probe
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /workspace/scratch/d265bae3c191/runtime_ghidra/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts  
+2026-11-29 05:18:28 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-29 05:18:28 INFO  (HeadlessAnalyzer) Creating temporary project: /tmp/cninja_r06_ghidra_final/projects/processor_probe  
+2026-11-29 05:18:28 DEBUG (DefaultProjectManager) No tools found; Installing default tools  
+2026-11-29 05:18:28 DEBUG (DefaultProjectManager) 	no recent project directories found  
+2026-11-29 05:18:28 INFO  (DefaultProject) Creating project: /tmp/cninja_r06_ghidra_final/projects/processor_probe  
+2026-11-29 05:18:28 INFO  (HeadlessAnalyzer) REPORT: Processing input files:   
+2026-11-29 05:18:28 INFO  (HeadlessAnalyzer)      project: /tmp/cninja_r06_ghidra_final/projects/processor_probe  
+2026-11-29 05:18:28 INFO  (HeadlessAnalyzer) IMPORTING: file:///tmp/cninja_r06_ghidra_final/processor_probe/branch_ff.bin  
+2026-11-29 05:18:28 INFO  (ProgramLoader) Successfully applied "-loader-baseAddr" to "Base Address" (old: "null", new: "0x100")  
+2026-11-29 05:18:28 INFO  (ProgramLoader) Using Loader: Raw Binary  
+2026-11-29 05:18:28 INFO  (ProgramLoader) Using Language/Compiler: 68000:BE:32:default:default  
+2026-11-29 05:18:28 INFO  (ProgramLoader) Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib64]  
+2026-11-29 05:18:28 INFO  (HeadlessAnalyzer) IMPORTING: Loaded 0 additional files  
+2026-11-29 05:18:29 INFO  (HeadlessAnalyzer) REPORT: Execute script: ProbeSupersetProfile.java '/tmp/cninja_r06_ghidra_final/processor_probe/ghidra_instruction.tsv'   
+2026-11-29 05:18:30 INFO  (HeadlessAnalyzer) SCRIPT: /tmp/cninja_r06_ghidra_final/processor_probe/ProbeSupersetProfile.java  
+2026-11-29 05:18:30 INFO  (GhidraScript) ProbeSupersetProfile.java> SUPERSET_PROFILE_PROBE_COMPLETE length=6  
+2026-11-29 05:18:30 INFO  (LocalFileSystem) /branch_ff.bin: file created (agent)  
+2026-11-29 05:18:30 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for: /branch_ff.bin (processor_probe:/branch_ff.bin)  
+2026-11-29 05:18:30 INFO  (HeadlessAnalyzer) REPORT: Import succeeded  

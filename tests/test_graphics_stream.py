@@ -1,0 +1,263 @@
+"""Full-ID stream format, bounded cache and display-lifetime contracts."""
+import ctypes
+import importlib.util
+from pathlib import Path
+import struct
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+REGIONS = ((4096, 32), (4096, 128), (8192, 128), (16384, 128))
+READ = ctypes.CFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_uint,
+                       ctypes.c_void_p, ctypes.c_uint)
+UPLOAD = ctypes.CFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_uint,
+                         ctypes.c_uint, ctypes.c_void_p, ctypes.c_uint)
+
+
+class Stats(ctypes.Structure):
+    _fields_ = [(name, ctypes.c_uint) for name in
+               ("bank_bytes", "requests", "misses", "last_kind", "last_code", "error", "ready")]
+
+
+class StreamStats(ctypes.Structure):
+    _fields_ = [(name, ctypes.c_uint) for name in
+               ("streaming", "source_bytes", "page_reads", "tiles_uploaded", "evictions",
+                "capacity_failures", "read_failures", "lifetime_errors", "active_views",
+                "peak_active_views", "background_epoch", "resident_sprites",
+                "resident_backgrounds", "peak_sprite_pins", "peak_background_pins")]
+
+
+def fixture():
+    result = bytearray(2048)
+    offset = 2048
+    for kind, (count, size) in enumerate(REGIONS):
+        struct.pack_into(">6I", result, 32 + kind * 24, count, size, count, 0, offset, count * size)
+        for code in range(count):
+            # Includes both ID bytes so aliases at 0xff/0x100 are detectable.
+            result.extend(bytes((kind + 1, code >> 8, code & 255, 0x5a)) * (size // 4))
+        offset += count * size
+    struct.pack_into(">8s6I", result, 0, b"CNJGS01\0", 1, len(result), 2048, 4, 1, 2048)
+    return bytes(result)
+
+
+class GraphicsStreamTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.directory = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.directory.cleanup)
+        path = Path(cls.directory.name) / "graphics.so"
+        built = subprocess.run(["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
+                                "-shared", "-fPIC", "-I", str(ROOT / "src"),
+                                str(ROOT / "src/assets.c"), "-o", str(path)],
+                               capture_output=True, text=True)
+        if built.returncode:
+            raise AssertionError(built.stderr)
+        cls.native = ctypes.CDLL(str(path))
+        cls.source = fixture()
+        cls.native.assets_stream_init.argtypes = (ctypes.c_uint, READ, ctypes.c_void_p)
+        cls.native.assets_stream_init.restype = ctypes.c_bool
+        cls.native.assets_stream_upload.argtypes = (UPLOAD, ctypes.c_void_p)
+        cls.native.assets_stream_upload.restype = ctypes.c_bool
+        for name in ("assets_view_begin", "assets_view_presented"):
+            getattr(cls.native, name).argtypes = (ctypes.c_uint,)
+            getattr(cls.native, name).restype = ctypes.c_bool
+        cls.native.assets_require.argtypes = (ctypes.c_uint, ctypes.c_uint)
+        cls.native.assets_require.restype = ctypes.c_bool
+        cls.native.assets_view_resolve.restype = ctypes.c_bool
+        cls.native.assets_slot.argtypes = (ctypes.c_uint, ctypes.c_uint)
+        cls.native.assets_slot.restype = ctypes.c_int
+        cls.native.assets_tile.argtypes = (ctypes.c_uint, ctypes.c_uint)
+        cls.native.assets_tile.restype = ctypes.c_void_p
+        cls.native.assets_stats.restype = ctypes.POINTER(Stats)
+        cls.native.assets_stream_stats.restype = ctypes.POINTER(StreamStats)
+
+    def setUp(self):
+        self.reads, self.uploads = [], {}
+        self.fail_read = None
+        self.fail_upload = None
+        self.image = self.source
+
+        def read(_context, offset, destination, size):
+            self.assertEqual((offset % 2048, size), (0, 2048))
+            self.assertLessEqual(offset + size, len(self.image))
+            self.reads.append(offset)
+            if self.fail_read == offset:
+                return False
+            ctypes.memmove(destination, self.image[offset:offset + size], size)
+            return True
+
+        def upload(_context, kind, slot, pixels, size):
+            self.assertEqual(size, REGIONS[kind][1])
+            self.assertLess(slot, (4096, 2047, 2047, 1472)[kind])
+            # BG kinds share physical storage, just as the Saturn adapter does.
+            key = (1 if kind in (1, 2) else kind, slot)
+            self.uploads[key] = ctypes.string_at(pixels, size)
+            return self.fail_upload != (kind, slot)
+
+        self.reader, self.uploader = READ(read), UPLOAD(upload)
+        self.assertTrue(self.native.assets_stream_init(len(self.image), self.reader, None))
+        self.assertTrue(self.native.assets_stream_upload(self.uploader, None))
+
+    def begin(self, tag, demands):
+        self.assertTrue(self.native.assets_view_begin(tag))
+        for kind, code in demands:
+            self.assertTrue(self.native.assets_require(kind, code), (kind, code))
+        return self.native.assets_view_resolve()
+
+    def assert_pixels(self, kind, code):
+        slot = self.native.assets_slot(kind, code)
+        self.assertGreaterEqual(slot, 0)
+        key = (1 if kind in (1, 2) else kind, slot)
+        expected = bytes((kind + 1, code >> 8, code & 255, 0x5a)) * (REGIONS[kind][1] // 4)
+        self.assertEqual(self.uploads[key], expected)
+        return slot
+
+    def test_original_ids_include_every_region_boundary_and_sector_reads_are_coalesced(self):
+        self.assertEqual(self.reads, list(range(0, 2048 + 131072, 2048)))
+        for code in (0, 255, 256, 4095):
+            self.assert_pixels(0, code)
+        self.reads.clear()
+        demands = [(1, 4095), (2, 0), (2, 8191), (3, 0), (3, 16383)]
+        demands += [(3, code) for code in range(16)]
+        self.assertTrue(self.begin(7, demands))
+        for kind, code in demands:
+            self.assert_pixels(kind, code)
+        self.assertEqual(len(self.reads), 5)
+        self.assertEqual(self.reads, sorted(set(self.reads)))
+        self.assertEqual(self.native.assets_stats().contents.misses, 0)
+        # No pointer is exposed to transient sector data.
+        self.assertIsNone(self.native.assets_tile(3, 0))
+
+    def test_invalid_ids_are_observable_and_never_alias_an_original(self):
+        self.assertTrue(self.native.assets_view_begin(0))
+        for kind, code in ((0, 4096), (1, 4096), (2, 8192), (3, 16384), (4, 0)):
+            self.assertFalse(self.native.assets_require(kind, code))
+            self.assertEqual(self.native.assets_slot(kind, code), -1)
+        self.assertEqual(self.native.assets_stats().contents.misses, 10)
+        self.assertTrue(self.native.assets_require(3, 16383))
+        self.assertTrue(self.native.assets_view_resolve())
+        self.assert_pixels(3, 16383)
+
+    def test_pinned_old_view_is_preserved_and_rebinding_invalidates_map_epoch(self):
+        self.assertTrue(self.begin(0, [(1, code) for code in range(2047)]))
+        old_slot = self.assert_pixels(1, 0)
+        old_pixels = self.uploads[(1, old_slot)]
+        self.assertTrue(self.begin(1, [(1, 0)]))
+        self.assertTrue(self.native.assets_view_presented(1))
+        epoch = self.native.assets_stream_stats().contents.background_epoch
+        self.assertTrue(self.begin(2, [(2, 8191)]))
+        self.assertEqual(self.uploads[(1, old_slot)], old_pixels)
+        self.assertEqual(self.assert_pixels(1, 0), old_slot)
+        self.assertNotEqual(self.assert_pixels(2, 8191), old_slot)
+        self.assertGreater(self.native.assets_stream_stats().contents.background_epoch, epoch)
+        self.assertEqual(self.native.assets_slot(1, 1), -1)
+
+    def test_full_live_pool_fails_without_overwriting_existing_views(self):
+        self.assertTrue(self.begin(0, [(1, code) for code in range(2047)]))
+        old = dict(self.uploads)
+        self.assertFalse(self.begin(1, [(2, 1)]))
+        self.assertEqual(self.uploads, old)
+        stats = self.native.assets_stream_stats().contents
+        self.assertEqual((stats.capacity_failures, stats.resident_backgrounds), (1, 2047))
+        self.assertEqual(self.native.assets_slot(2, 1), -1)
+        missing = (ctypes.c_ubyte * 4096).in_dll(self.native, "cn_asset_missing_ids")
+        self.assertTrue(missing[1024] & 2)
+
+    def test_sprite_pool_is_bounded_independently_of_background_pool(self):
+        self.assertTrue(self.begin(0, [(3, code) for code in range(1472)]))
+        old = dict(self.uploads)
+        self.assertFalse(self.begin(1, [(3, 1472)]))
+        self.assertEqual(self.uploads, old)
+        self.assertTrue(self.native.assets_require(1, 4095))
+        self.assertFalse(self.native.assets_view_resolve())
+        self.assert_pixels(1, 4095)
+        stats = self.native.assets_stream_stats().contents
+        self.assertEqual((stats.resident_sprites, stats.resident_backgrounds), (1472, 1))
+
+    def test_four_view_tags_reject_unsafe_reuse_and_retire_only_older_views(self):
+        for tag in range(4):
+            self.assertTrue(self.begin(tag, [(3, tag)]))
+        self.assertFalse(self.native.assets_view_begin(4))
+        self.assertFalse(self.native.assets_view_begin(1))
+        self.assertTrue(self.native.assets_view_presented(1))
+        self.assertTrue(self.begin(4, [(3, 16383)]))
+        self.assertFalse(self.native.assets_view_begin(5))  # Displayed tag 1 is still live.
+        self.assertFalse(self.native.assets_view_presented(0))
+        self.assertEqual(self.native.assets_stream_stats().contents.active_views, 4)
+        for code in (1, 2, 3, 16383):
+            self.assert_pixels(3, code)
+
+    def test_tag_wrap_uses_relative_order(self):
+        for tag in (0xfffffffe, 0xffffffff, 0, 1):
+            self.assertTrue(self.begin(tag, [(3, tag & 31)]))
+        self.assertTrue(self.native.assets_view_presented(0))
+        self.assertEqual(self.native.assets_stream_stats().contents.active_views, 2)
+        self.assertTrue(self.begin(2, [(3, 32)]))
+        self.assertFalse(self.native.assets_view_presented(0xffffffff))
+
+    def test_failed_sector_read_cannot_publish_or_corrupt_a_slot_and_can_retry(self):
+        self.fail_read = 2048 + 131072 + 524288 + 1048576
+        self.assertFalse(self.begin(0, [(3, 0)]))
+        self.assertEqual(self.native.assets_slot(3, 0), -1)
+        self.assertEqual(self.native.assets_stream_stats().contents.read_failures, 1)
+        self.fail_read = None
+        self.assertTrue(self.native.assets_view_resolve())
+        self.assert_pixels(3, 0)
+
+    def test_damaged_header_revokes_all_previous_lookups(self):
+        self.assertTrue(self.begin(0, [(3, 0)]))
+        damaged = bytearray(self.image)
+        struct.pack_into(">I", damaged, 32 + 3 * 24 + 16, 0xfffff800)
+        self.image = bytes(damaged)
+        self.assertFalse(self.native.assets_stream_init(len(self.image), self.reader, None))
+        self.assertEqual(self.native.assets_stats().contents.ready, 0)
+        self.assertEqual(self.native.assets_slot(0, 0), -1)
+        self.assertEqual(self.native.assets_slot(3, 0), -1)
+
+    def test_all_original_ids_survive_bounded_eviction_across_view_generations(self):
+        tag = 0
+        for kind in (1, 2, 3):
+            for first in range(0, REGIONS[kind][0], 128):
+                if tag:
+                    self.assertTrue(self.native.assets_view_presented(tag - 1))
+                ids = range(first, min(first + 128, REGIONS[kind][0]))
+                self.assertTrue(self.begin(tag, [(kind, code) for code in ids]))
+                for code in ids:
+                    self.assert_pixels(kind, code)
+                tag += 1
+        self.assertGreater(self.native.assets_stream_stats().contents.evictions, 24000)
+        self.assertEqual(self.native.assets_stats().contents.misses, 0)
+        self.assertEqual(self.native.assets_stream_stats().contents.capacity_failures, 0)
+
+    def test_failed_upload_revokes_its_former_mapping_after_physical_write(self):
+        self.assertTrue(self.begin(0, [(1, code) for code in range(2047)]))
+        self.assertTrue(self.begin(1, [(1, 0)]))
+        self.assertTrue(self.native.assets_view_presented(1))
+        self.fail_upload = (2, 1)
+        self.assertFalse(self.begin(2, [(2, 8191)]))
+        self.assertEqual(self.native.assets_slot(1, 1), -1)
+        self.assertEqual(self.native.assets_slot(2, 8191), -1)
+        self.assert_pixels(1, 0)
+
+    def test_stream_packer_preserves_every_input_byte_and_full_id_directory(self):
+        spec = importlib.util.spec_from_file_location("cn_pack_stream", ROOT / "tools/graphics/pack_stream.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as directory:
+            decoded = Path(directory)
+            offset = 2048
+            for name, count, size in module.REGIONS:
+                (decoded / (name + ".4bpp")).write_bytes(self.source[offset:offset + count * size])
+                offset += count * size
+            packed, report = module.build_stream(decoded)
+            self.assertEqual(packed, self.source)
+            self.assertEqual(report["file_bytes"], 3803136)
+            self.assertEqual(sum(region["count"] for region in report["regions"].values()), 32768)
+            (decoded / "tiles2.4bpp").write_bytes(b"damaged")
+            with self.assertRaisesRegex(ValueError, "tiles2"):
+                module.build_stream(decoded)
+
+
+if __name__ == "__main__":
+    unittest.main()

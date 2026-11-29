@@ -1,0 +1,9 @@
+{
+  "scope": "Unchanged previously verified read-only analyzer and pinned SDK layout profile copied for compact R06 reproducibility",
+  "files_sha256": {
+    "check_ram_identity.py": "abea090d8deebb05406cb313b7fe6a1df1bf2263e58df3d9747f3933cf67ea3d",
+    "memory_layout_profile.json": "fc691b5276a220831104b847e9301b1dac13920a866418768a3e73a5482dfcec"
+  },
+  "prior_analyzer_validation": "evidence/r04/identity/analyzer_validation.json",
+  "new_native_execution_yet": false
+}

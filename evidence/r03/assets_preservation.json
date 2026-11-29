@@ -1,0 +1,46 @@
+{
+  "previous_bank_sha256": "03a16840bc8251fcb48e6166e48e0d89b866875d5644ca0a4dfe318a07a8b357",
+  "bank_sha256": "21d6d90c201effb1c172bd1c871c6dbbc3619b399d0da5c275684fcdc8cf411c",
+  "previous_assets_retained_exactly": 7398,
+  "added_ids": {
+    "chars": [],
+    "tiles1": [
+      23,
+      31,
+      39
+    ],
+    "tiles2": [],
+    "sprites1": [
+      3040,
+      3041,
+      3042,
+      3043,
+      3044,
+      3045,
+      3046,
+      3047,
+      3048,
+      3049,
+      3050,
+      3051,
+      6720,
+      6721,
+      6722,
+      6723,
+      6724,
+      6725,
+      6726,
+      6727,
+      6728,
+      8662,
+      8663,
+      8664,
+      8665,
+      8666,
+      8667,
+      8668,
+      8669
+    ]
+  },
+  "basis": "All prior R01 assets plus observed host play-v1 resource usage through tick1230. No complete-game coverage claim."
+}

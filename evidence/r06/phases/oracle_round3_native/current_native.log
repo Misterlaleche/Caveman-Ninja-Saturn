@@ -1,0 +1,10 @@
+state,tick=1,selector=00,round=0,attract=0,demo=0,p1x=0,p1y=0,p2x=0,p2y=0,state_fnv32=867fb8fc
+state,tick=362,selector=00,round=1,attract=0,demo=0,p1x=0,p1y=0,p2x=0,p2y=0,state_fnv32=924199b4
+state,tick=9149,selector=04,round=2,attract=0,demo=0,p1x=928,p1y=224,p2x=992,p2y=224,state_fnv32=84579448
+state,tick=15024,selector=0c,round=2,attract=0,demo=0,p1x=1388,p1y=201,p2x=1392,p2y=201,state_fnv32=8718cb94
+state,tick=15800,selector=0c,round=2,attract=0,demo=0,p1x=240,p1y=906,p2x=240,p2y=906,state_fnv32=52cd73a8
+state,tick=23000,selector=0c,round=2,attract=0,demo=0,p1x=240,p1y=208,p2x=240,p2y=208,state_fnv32=2e22c7ae
+state,tick=39454,selector=10,round=3,attract=0,demo=0,p1x=160,p1y=208,p2x=96,p2y=208,state_fnv32=69aa540d
+state,tick=40000,selector=10,round=3,attract=0,demo=0,p1x=304,p1y=140,p2x=304,p2y=192,state_fnv32=b4bc82cc
+state,tick=42000,selector=10,round=3,attract=0,demo=0,p1x=473,p1y=192,p2x=475,p2y=192,state_fnv32=72118727
+completed,ticks=42000,record_bytes=54244

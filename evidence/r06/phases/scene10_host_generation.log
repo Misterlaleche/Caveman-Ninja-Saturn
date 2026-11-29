@@ -1,0 +1,25 @@
+frame,pad,system,pc,cycles_remaining,state_fnv32
+600,fff7,fff7,00116c,-16,79e7c95a
+1200,fff7,fff7,001164,-10,9c522427
+{
+  "r05_generic": {
+    "bytes": 65092800,
+    "sha256": "181ee5cb6b0aa437ee45af7e2b4b09e460431b10bc27ca0eddee3f254152f695",
+    "probe": [
+      5808,
+      505,
+      3,
+      2
+    ]
+  },
+  "r06_native": {
+    "bytes": 65092800,
+    "sha256": "181ee5cb6b0aa437ee45af7e2b4b09e460431b10bc27ca0eddee3f254152f695",
+    "probe": [
+      5808,
+      505,
+      3,
+      2
+    ]
+  }
+}

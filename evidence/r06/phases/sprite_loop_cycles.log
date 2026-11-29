@@ -1,0 +1,4 @@
+entry=003294,attribute_override=0,rom_record=004002,instructions=19,cycles=272,d0=abcd0000,d1=87653312,sr=2700,sprite=0000/0004/12fe/0000
+entry=003294,attribute_override=1,rom_record=004000,instructions=20,cycles=286,d0=abcd0000,d1=87650016,sr=2700,sprite=01fd/0000/1736/0000
+entry=0032f0,attribute_override=0,rom_record=004002,instructions=22,cycles=300,d0=abcd0000,d1=8765cb12,sr=2700,sprite=2000/0004/12f6/0000
+entry=0032f0,attribute_override=1,rom_record=004000,instructions=23,cycles=314,d0=abcd0000,d1=8765ff16,sr=2710,sprite=21fd/0000/16fe/0000

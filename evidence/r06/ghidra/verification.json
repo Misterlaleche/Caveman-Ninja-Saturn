@@ -1,0 +1,35 @@
+{
+  "checks": {
+    "fresh_exit_zero": true,
+    "superset_acknowledged": true,
+    "exact_mc68000_false": true,
+    "real_branch_mismatch_recorded": true,
+    "phase_export_complete": true,
+    "directed_export_complete": true,
+    "rom_unchanged": true,
+    "runner_matches_run": true,
+    "phase_script_hashes": true,
+    "phase_output_hashes": true,
+    "directed_output_hashes": true,
+    "descriptor_still_matches": true,
+    "sdk_same_source_compiler": true,
+    "sdk_new_inputs_match": true
+  },
+  "all_passed": true,
+  "new_production_files": [
+    "tools/ghidra/run_analysis.py",
+    "tests/test_ghidra_analysis.py"
+  ],
+  "production_sha256": {
+    "tools/ghidra/run_analysis.py": "25c7de360d4fad1dfa431c6a872d4d6f853a33f8699b1eb916b5ad97006c480e",
+    "tests/test_ghidra_analysis.py": "5c4f2f34d073f6d8ee95ffb9ef260f116cd9aae51a146316c55e1f61f3a9f1df"
+  },
+  "general_suite": "98 Python tests, one optional integration skipped in that invocation; cadence passed; board 107 checks 0 failures",
+  "real_ghidra_integration": "4 focal tests passed including real Ghidra and independent MC68000 interpreter",
+  "accepted_analysis_project": "/tmp/cninja_r06_ghidra_final",
+  "limitations": [
+    "68040 superset is explicitly acknowledged; no exact MC68000 claim.",
+    "Probe covers one branch behavior, not the complete ISA.",
+    "SDK 2026.7 compiled only; not executed."
+  ]
+}

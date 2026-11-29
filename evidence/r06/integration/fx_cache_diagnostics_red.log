@@ -1,0 +1,217 @@
+test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) ... 
+  test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='capacity_bytes') ... ERROR
+  test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='current_bytes') ... ERROR
+  test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='peak_bytes') ... ERROR
+  test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='payload_bytes') ... ERROR
+  test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='allocator_bytes') ... ERROR
+  test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='peak_cached_assets') ... ERROR
+  test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='cached_assets') ... ERROR
+  test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='loads') ... ERROR
+  test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='failures') ... ERROR
+  test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='music_ring_primed') ... ERROR
+  test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='prime_failures') ... ERROR
+  test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='version') ... ERROR
+  test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='magic') ... ERROR
+  test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='max_asset_bytes') ... ERROR
+test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) ... ERROR
+test_exact_elf_extent_and_field_values (test_fx_cache_diagnostics.FxCacheDiagnostics.test_exact_elf_extent_and_field_values) ... ERROR
+test_legacy_run_and_valid_copied_cache_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_legacy_run_and_valid_copied_cache_pass) ... ERROR
+test_wrong_extent_magic_or_version_is_rejected (test_fx_cache_diagnostics.FxCacheDiagnostics.test_wrong_extent_magic_or_version_is_rejected) ... 
+  test_wrong_extent_magic_or_version_is_rejected (test_fx_cache_diagnostics.FxCacheDiagnostics.test_wrong_extent_magic_or_version_is_rejected) (case={'size': 76}) ... FAIL
+  test_wrong_extent_magic_or_version_is_rejected (test_fx_cache_diagnostics.FxCacheDiagnostics.test_wrong_extent_magic_or_version_is_rejected) (case={'size': 84}) ... FAIL
+  test_wrong_extent_magic_or_version_is_rejected (test_fx_cache_diagnostics.FxCacheDiagnostics.test_wrong_extent_magic_or_version_is_rejected) (case={'magic': 0}) ... FAIL
+  test_wrong_extent_magic_or_version_is_rejected (test_fx_cache_diagnostics.FxCacheDiagnostics.test_wrong_extent_magic_or_version_is_rejected) (case={'version': 2}) ... FAIL
+
+======================================================================
+ERROR: test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='capacity_bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 77, in test_bad_cache_accounting_or_transport_cannot_pass
+    self.assertFalse(acceptance([s], 0, 1200, False, True, True)['passed'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: acceptance() takes from 2 to 5 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='current_bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 77, in test_bad_cache_accounting_or_transport_cannot_pass
+    self.assertFalse(acceptance([s], 0, 1200, False, True, True)['passed'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: acceptance() takes from 2 to 5 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='peak_bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 77, in test_bad_cache_accounting_or_transport_cannot_pass
+    self.assertFalse(acceptance([s], 0, 1200, False, True, True)['passed'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: acceptance() takes from 2 to 5 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='payload_bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 77, in test_bad_cache_accounting_or_transport_cannot_pass
+    self.assertFalse(acceptance([s], 0, 1200, False, True, True)['passed'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: acceptance() takes from 2 to 5 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='allocator_bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 77, in test_bad_cache_accounting_or_transport_cannot_pass
+    self.assertFalse(acceptance([s], 0, 1200, False, True, True)['passed'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: acceptance() takes from 2 to 5 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='peak_cached_assets')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 77, in test_bad_cache_accounting_or_transport_cannot_pass
+    self.assertFalse(acceptance([s], 0, 1200, False, True, True)['passed'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: acceptance() takes from 2 to 5 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='cached_assets')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 77, in test_bad_cache_accounting_or_transport_cannot_pass
+    self.assertFalse(acceptance([s], 0, 1200, False, True, True)['passed'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: acceptance() takes from 2 to 5 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='loads')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 77, in test_bad_cache_accounting_or_transport_cannot_pass
+    self.assertFalse(acceptance([s], 0, 1200, False, True, True)['passed'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: acceptance() takes from 2 to 5 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='failures')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 77, in test_bad_cache_accounting_or_transport_cannot_pass
+    self.assertFalse(acceptance([s], 0, 1200, False, True, True)['passed'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: acceptance() takes from 2 to 5 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='music_ring_primed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 77, in test_bad_cache_accounting_or_transport_cannot_pass
+    self.assertFalse(acceptance([s], 0, 1200, False, True, True)['passed'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: acceptance() takes from 2 to 5 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='prime_failures')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 77, in test_bad_cache_accounting_or_transport_cannot_pass
+    self.assertFalse(acceptance([s], 0, 1200, False, True, True)['passed'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: acceptance() takes from 2 to 5 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='version')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 77, in test_bad_cache_accounting_or_transport_cannot_pass
+    self.assertFalse(acceptance([s], 0, 1200, False, True, True)['passed'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: acceptance() takes from 2 to 5 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='magic')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 77, in test_bad_cache_accounting_or_transport_cannot_pass
+    self.assertFalse(acceptance([s], 0, 1200, False, True, True)['passed'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: acceptance() takes from 2 to 5 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass) (field='max_asset_bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 77, in test_bad_cache_accounting_or_transport_cannot_pass
+    self.assertFalse(acceptance([s], 0, 1200, False, True, True)['passed'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: acceptance() takes from 2 to 5 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_bad_cache_accounting_or_transport_cannot_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_bad_cache_accounting_or_transport_cannot_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 79, in test_bad_cache_accounting_or_transport_cannot_pass
+    self.assertFalse(acceptance([s], 0, 1200, False, True, True)['passed'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: acceptance() takes from 2 to 5 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_exact_elf_extent_and_field_values (test_fx_cache_diagnostics.FxCacheDiagnostics.test_exact_elf_extent_and_field_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 53, in test_exact_elf_extent_and_field_values
+    self.assertEqual(self.read_cache()['fx_cache'], CACHE)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'fx_cache'
+
+======================================================================
+ERROR: test_legacy_run_and_valid_copied_cache_pass (test_fx_cache_diagnostics.FxCacheDiagnostics.test_legacy_run_and_valid_copied_cache_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 62, in test_legacy_run_and_valid_copied_cache_pass
+    self.assertTrue(acceptance([s], 0, 1200, False, True, True)['passed'])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: acceptance() takes from 2 to 5 positional arguments but 6 were given
+
+======================================================================
+FAIL: test_wrong_extent_magic_or_version_is_rejected (test_fx_cache_diagnostics.FxCacheDiagnostics.test_wrong_extent_magic_or_version_is_rejected) (case={'size': 76})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 57, in test_wrong_extent_magic_or_version_is_rejected
+    with self.subTest(case=case), self.assertRaisesRegex(ValueError, 'FX cache'):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_wrong_extent_magic_or_version_is_rejected (test_fx_cache_diagnostics.FxCacheDiagnostics.test_wrong_extent_magic_or_version_is_rejected) (case={'size': 84})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 57, in test_wrong_extent_magic_or_version_is_rejected
+    with self.subTest(case=case), self.assertRaisesRegex(ValueError, 'FX cache'):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_wrong_extent_magic_or_version_is_rejected (test_fx_cache_diagnostics.FxCacheDiagnostics.test_wrong_extent_magic_or_version_is_rejected) (case={'magic': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 57, in test_wrong_extent_magic_or_version_is_rejected
+    with self.subTest(case=case), self.assertRaisesRegex(ValueError, 'FX cache'):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_wrong_extent_magic_or_version_is_rejected (test_fx_cache_diagnostics.FxCacheDiagnostics.test_wrong_extent_magic_or_version_is_rejected) (case={'version': 2})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_r05/tests/test_fx_cache_diagnostics.py", line 57, in test_wrong_extent_magic_or_version_is_rejected
+    with self.subTest(case=case), self.assertRaisesRegex(ValueError, 'FX cache'):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.031s
+
+FAILED (failures=4, errors=17)

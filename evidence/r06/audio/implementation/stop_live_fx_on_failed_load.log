@@ -1,0 +1,1 @@
+stop_live_fx_on_failed_load: tests/test_sound_native.c:219: main: Assertion `cn_sound_stats.load_failures==failures+1 && cn_sound_stats.active_fx==1 && playing' failed.

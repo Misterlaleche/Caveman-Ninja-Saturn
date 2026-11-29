@@ -1,0 +1,32 @@
+DIAGNOSTIC build complete: /workspace/scratch/14c9b4f74bac/cninja_saturn/evidence/r03/review_revision_red/build
+nm: '/workspace/scratch/14c9b4f74bac/cninja_saturn/evidence/r03/review_revision_red/build/CNINJA_R01.elf': No such file
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_saturn/tools/run_mednafen.py", line 190, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/14c9b4f74bac/cninja_saturn/tools/run_mednafen.py", line 61, in main
+    sym = symbols(elf)
+          ^^^^^^^^^^^^
+  File "/workspace/scratch/14c9b4f74bac/cninja_saturn/tools/native_state.py", line 15, in symbols
+    lines = subprocess.check_output(["nm", "-S", "-n", str(elf)], text=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['nm', '-S', '-n', '/workspace/scratch/14c9b4f74bac/cninja_saturn/evidence/r03/review_revision_red/build/CNINJA_R01.elf']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/workspace/scratch/14c9b4f74bac/cninja_saturn/tools/benchmark/fixed_input.py", line 226, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/14c9b4f74bac/cninja_saturn/tools/benchmark/fixed_input.py", line 179, in main
+    native_report = json.loads((out / "native_run/report.json").read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/14c9b4f74bac/cninja_saturn/evidence/r03/review_revision_red/native_run/report.json'

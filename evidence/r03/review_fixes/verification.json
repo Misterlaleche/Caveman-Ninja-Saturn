@@ -1,0 +1,20 @@
+{
+  "benchmark_revision": {
+    "red": "review_revision_red builds R03 but tries missing R01 ELF, exit1",
+    "green": {
+      "passed": true,
+      "artifact_stem": "CNINJA_R03",
+      "checks": {
+        "exact_checkpoints_published": true,
+        "matches_host_play_v1_digests": true,
+        "native_acceptance": true,
+        "source_unchanged": true
+      }
+    }
+  },
+  "ghidra_stale_exports": {
+    "severity_ruling": "Treated as material evidence-integrity issue; fixed instead of deferring",
+    "red": "ghidra_stale_red.json records unrelated stale_probe.c in successful manifest",
+    "green": "ghidra_stale_green.json plus fresh real-ROM analysis and workflow regression test"
+  }
+}

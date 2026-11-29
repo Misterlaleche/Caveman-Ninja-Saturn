@@ -1,0 +1,135 @@
+--- 2026.3/jo_engine/jo/core.h
+
++++ 2026.7/jo_engine/jo/core.h
+
+@@ -46,6 +46,16 @@
+
+ void    __jo_core_errorf(const char *function, const char *format, ...) __attribute__((cold, noinline));
+ # define jo_core_error(...)		__jo_core_errorf(__FUNCTION__, __VA_ARGS__)
+ 
++/** @brief Check an index given to a function of the engine (Internal usage, JO_DEBUG)
++ *  @param INDEX Index (int)
++ *  @param COUNT Size of the table: the index must be in [0, COUNT)
++ *  @param WHAT What the index is (a string, in the error)
++ *  @return true with the error (in the function that uses it) if it is not
++ */
++# define __JO_INDEX_IS_WRONG(INDEX, COUNT, WHAT) \
++    ((unsigned int)(INDEX) >= (unsigned int)(COUNT) && \
++     (jo_core_error("Wrong %s: %d (max=%d)", (WHAT), (int)(INDEX), (int)(COUNT) - 1), true))
++
+ #endif
+ 
+ /** @brief Jo Engine Version */
+@@ -73,6 +83,12 @@
+
+  *  @remarks With JO_DEBUG, a NULL pointer trap of the master CPU (its user break controller) stops each data access to
+  *  the first 4 KB of the memory after this call: the error screen shows the PC (the instruction after the access) and the
+  *  PR (return address of its function), to find in the map file. The emulators (Mednafen, Yabause) do not emulate it
++ *  @remarks With JO_DEBUG and the printf module, a CPU exception of the master or the slave CPU (an illegal instruction, an illegal instruction
++ *  after a delayed branch, an address error of the CPU: a 16 or 32 bits access to an unaligned address, or of its DMA
++ *  controller) shows an error screen with the registers of the CPU (PC, PR, SR, R0 to R15...) and the code at the PC, to
++ *  find in the map file. The PC is the illegal instruction, the destination of the branch (illegal slot instruction), or
++ *  an instruction after the access (address error). The program stops there: the console must be reset (the handler of
++ *  jo_core_set_error_handler() is not called)
+  */
+ void	jo_core_init(const jo_color back_color);
+ 
+@@ -83,7 +99,7 @@
+
+ 
+ /** @brief Add a callback during VBLANK interruption
+  *  @param callback Function name with no parameters and no return value
+- *  @return VBLANK Event Id (usefull for jo_core_remove_vblank_callback())
++ *  @return VBLANK Event Id (useful for jo_core_remove_vblank_callback())
+  */
+ int     jo_core_add_vblank_callback(const jo_event_callback callback);
+ 
+@@ -95,7 +111,7 @@
+
+ /** @brief Add a callback in the game loop on main CPU
+  *  @param callback Function name with no parameters and no return value
+  *  @warning Must be called before jo_core_run()
+- *  @return Event Id (usefull for jo_core_remove_callback())
++ *  @return Event Id (useful for jo_core_remove_callback())
+  */
+ int     jo_core_add_callback(const jo_event_callback callback);
+ 
+@@ -109,7 +125,7 @@
+
+ /** @brief Add a callback in the game loop on slave CPU
+  *  @param callback Function name with no parameters and no return value
+  *  @warning Must be called before jo_core_run()
+- *  @return Event Id (usefull for jo_core_remove_slave_callback())
++ *  @return Event Id (useful for jo_core_remove_slave_callback())
+  */
+ int     jo_core_add_slave_callback(const jo_event_callback callback);
+ 
+@@ -317,11 +333,13 @@
+
+ 
+ /** @brief Call a function instead of the error screen (JO_DEBUG): automated tests count the errors and go on
+  *  @param handler Function, JO_NULL: the error screen (the default)
++ *  @remarks An error of the slave CPU, of an interrupt (a VBLANK callback) or of code with the interrupts masked is shown
++ *  (or given to the handler) by the master CPU at its next frame: the first one, with the count of the next ones
+  */
+ void    jo_core_set_error_handler(const jo_core_error_handler handler);
+ 
+ /** @brief Get last error
+- *  @return Formated error
++ *  @return Formatted error
+  */
+ static  __jo_force_inline char * jo_get_last_error(void)
+ {
+@@ -375,8 +393,36 @@
+
+ /** @brief Count of late frames (Internal usage, see jo_core_get_late_frame_count()) */
+ extern unsigned int                 __jo_core_late_frames;
+ 
++/** @brief The highest frame rate value of jo_core_set_framerate() (VBLANKs per frame: 10 images per second in NTSC) */
++# define JO_CORE_MAX_FRAMERATE              (6)
++
++/** @brief Change the frame rate while the program runs (60 images per second in some scenes, 30 in others)
++ *  @param framerate VBLANKs per frame (1: 60 images per second in NTSC, 50 in PAL; 2: 30, 25; up to JO_CORE_MAX_FRAMERATE)
++ *  @return false if it can't change: JO_FRAMERATE_DYNAMIC in the makefile, 1 with the transparency layer running (see
++ *  jo/transparency.h)
++ *  @remarks JO_FRAMERATE of the makefile is the frame rate at the start. As JO_FRAMERATE: at 1 the VDP1 changes and erases
++ *  its frame buffers by itself at each VBLANK (a whole field to draw an image); from 2 the frame buffers change when the
++ *  VDP1 finished an image (it has the whole frame to draw it, the transparency layer works), each image shown 2 fields
++ *  @remarks At once, in a frame too: it waits until the VDP1 drew the frames already sent (up to 2 fields). The first
++ *  change to 2 or more after a change of the resolution (or since the start at 1) measures the VBLANK erase of the VDP1:
++ *  a field of the screen shows a black image. Change it in a scene change (a fade, a loading)
++ *  @remarks The times of the game counted in frames go twice as fast at 1 as at 2: count them in VBLANKs
++ *  (jo_core_get_vblank_count()), or multiply them by jo_core_get_framerate()
++ */
++bool                                jo_core_set_framerate(const int framerate);
++
++/** @brief The frame rate (see jo_core_set_framerate())
++ *  @return VBLANKs per frame (1: 60 images per second in NTSC), JO_FRAMERATE at the start
++ */
++static  __jo_force_inline int       jo_core_get_framerate(void)
++{
++    extern unsigned int             __jo_core_framerate;
++
++    return ((int)__jo_core_framerate);
++}
++
+ /** @brief Get the frames per second really shown, measured over the last 2 seconds
+- *  @return Frames per second (60 / JO_FRAMERATE in NTSC when no frame is late), 0 during the first 2 seconds
++ *  @return Frames per second (60 / jo_core_get_framerate() in NTSC when no frame is late), 0 during the first 2 seconds
+  *  @remarks jo_printf(0, 27, "%d FPS  ", jo_core_get_fps());
+  */
+ static  __jo_force_inline int       jo_core_get_fps(void)
+@@ -385,8 +431,11 @@
+
+ }
+ 
+ /** @brief Get the count of the late frames since startup
+- *  @return Frames that took more VBLANK than JO_FRAMERATE (the game missed the end of a frame: it slows down)
++ *  @return Frames that took more VBLANK than jo_core_get_framerate() (the game missed the end of a frame: it slows down)
+  *  @remarks The first frame is not counted (the loading before it)
++ *  @remarks As the images of the VDP1: a frame of 1.2 field followed by a frame of 0.5 field is not late (the table of
++ *  the second frame waits for its VBLANK: each image stays one field, 60 images per second). Measured: the count is the
++ *  fields that showed the image before again
+  */
+ static  __jo_force_inline unsigned int  jo_core_get_late_frame_count(void)
+ {

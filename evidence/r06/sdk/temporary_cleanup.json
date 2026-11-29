@@ -1,0 +1,12 @@
+{
+  "removed_temporary_directory": "/tmp/cninja_r06_sdk_probe",
+  "bytes_removed": 8756321,
+  "retained_evidence": [
+    "comparison.json",
+    "selective_extraction.json",
+    "abi_probe.json",
+    "compile_comparison.json",
+    "compile_2026_7.json"
+  ],
+  "original_sdk_or_zip_modified": false
+}
