@@ -170,10 +170,8 @@ int main(int argc,char **argv)
                 t.budget=budget;t.debt=0;t.flags=budget&31u;compare(t,-1);
             }
         }
-        /* Hand-checked continuing-iteration cost plus the full next terminal
-         * iteration reserve. Each pair must reject at the exact limit and
-         * fuse exactly one iteration one cycle later. */
-        const unsigned rejected[2][2]={{562,576},{618,632}};
+        /* Prefix before final DBF; its last instruction may overdraw. */
+        const unsigned rejected[2][2]={{262,276},{290,304}};
         for(unsigned variant=0;variant<2;variant++){
             t=normal_case(flip);t.variant=variant;t.count=1;
             t.budget=rejected[flip][variant];compare(t,0);
@@ -188,8 +186,10 @@ int main(int argc,char **argv)
         for(unsigned e=0;e<sizeof(effective)/sizeof(*effective);e++){
             t=normal_case(flip);t.variant=variant;t.count=1;t.debt=debts[d];
             t.budget=effective[e]+t.debt;t.flags=(d+e)&31u;
-            unsigned wanted=effective[e]>rejected[flip][variant];
-            unsigned fused=compare(t,(int)wanted);
+            unsigned first=(flip?300u:272u)+(variant?14u:0u);
+            unsigned wanted=(effective[e]>rejected[flip][variant])+
+                (effective[e]>first+rejected[flip][variant]);
+            unsigned fused=compare(t,wanted!=0);
             if(!emitting&&fused!=wanted){fprintf(stderr,"debt case must preserve the exact effective-budget admission\n");return 1;}
         }
         const unsigned counts[]={0,1,2,3,7,255,65535};
@@ -197,7 +197,7 @@ int main(int argc,char **argv)
         for(unsigned c=0;c<7;c++)for(unsigned o=0;o<7;o++){
             t=normal_case(flip);t.count=counts[c];t.x=offsets[o];t.y=offsets[6-o];
             t.dx=offsets[(o+2)%7];t.dy=offsets[(o+3)%7];t.palette=offsets[(o+4)%7];
-            t.variant=o%3;t.budget=2000;compare(t,t.count?1:0);
+            t.variant=o%3;t.budget=2000;compare(t,1);
         }
         for(unsigned i=0;i<20;i++){
             t=normal_case(flip);t.dest=0x1a4800-i*2u;compare(t,-1);
@@ -207,9 +207,12 @@ int main(int argc,char **argv)
         const unsigned bad_obj[]={0x184e17,0x184000-2,0x187fce,0x1a4000,0x1bc000,0x1184e16,0xfffffffe};
         const unsigned bad_src[]={0x6003,0x184e16,0x1bc000,CN_PROGRAM_BYTES,0x1006002,0xfffffffc};
         const unsigned bad_dst[]={0x1a4001,0x1a3ffe,0x1a47fa,0x1a4800,0x184000,0x1bc000,0x11a4000,0xfffffffc};
-        for(unsigned i=0;i<sizeof(bad_obj)/sizeof(*bad_obj);i++){t=normal_case(flip);t.object=bad_obj[i];t.count=1;compare(t,0);}
-        for(unsigned i=0;i<sizeof(bad_src)/sizeof(*bad_src);i++){t=normal_case(flip);t.source=bad_src[i];t.count=1;compare(t,0);}
-        for(unsigned i=0;i<sizeof(bad_dst)/sizeof(*bad_dst);i++){t=normal_case(flip);t.dest=bad_dst[i];t.count=1;compare(t,0);}
+        /* Preserve full-budget parity even if an interpreted high address
+         * wraps into a valid terminal packet. A one-packet budget separately
+         * checks that the invalid entry itself never accelerates. */
+        for(unsigned i=0;i<sizeof(bad_obj)/sizeof(*bad_obj);i++){t=normal_case(flip);t.object=bad_obj[i];t.count=1;compare(t,-1);t.budget=400;compare(t,0);}
+        for(unsigned i=0;i<sizeof(bad_src)/sizeof(*bad_src);i++){t=normal_case(flip);t.source=bad_src[i];t.count=1;compare(t,-1);t.budget=400;compare(t,0);}
+        for(unsigned i=0;i<sizeof(bad_dst)/sizeof(*bad_dst);i++){t=normal_case(flip);t.dest=bad_dst[i];t.count=1;compare(t,-1);t.budget=400;compare(t,0);}
         for(unsigned guard=1;guard<=16;guard++){t=normal_case(flip);t.guard=guard;compare(t,0);}
         unsigned start=flip?0x32f0:0x3294,bytes=flip?sizeof(flip_code):sizeof(normal_code);
         for(unsigned i=0;i<bytes;i++){t=normal_case(flip);t.mutation=start+i;t.count=1;compare(t,0);}

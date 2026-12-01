@@ -11,6 +11,8 @@
 #include "board.h"
 #include "video.h"
 
+volatile unsigned int cn_video_init_failure;
+
 #define VIEW_COUNT CN_ASSETS_VIEW_COUNT
 #define MAP_BYTES 0x6000u
 #define LINE_BYTES 0x800u
@@ -850,8 +852,15 @@ static bool upload_stream_tile(void *context, unsigned int kind, unsigned int sl
 
 bool video_init(void)
 {
-    if (!assets_stats()->ready || cn_video_stats.ready)
+    cn_video_init_failure = CN_VIDEO_INIT_NONE;
+    if (!assets_stats()->ready) {
+        cn_video_init_failure = CN_VIDEO_INIT_ASSETS;
         return false;
+    }
+    if (cn_video_stats.ready) {
+        cn_video_init_failure = CN_VIDEO_INIT_ALREADY_READY;
+        return false;
+    }
     jo_memset(&cn_video_stats, 0, sizeof(cn_video_stats));
     cn_video_work_stats = (CnVideoWorkStats){0};
     cn_video_phase_stats = (CnVideoPhaseStats){0};
@@ -871,8 +880,10 @@ bool video_init(void)
     /* Jo returns zero on allocation failure. Reserve the callback before
        taking over VDP2, while the ordinary loading/error screen still works. */
     int vblank_id = jo_core_add_vblank_callback(video_blank);
-    if (!vblank_id)
+    if (!vblank_id) {
+        cn_video_init_failure = CN_VIDEO_INIT_CALLBACK;
         return false;
+    }
     if (assets_streaming()) {
         vdp1_base[CN_ASSET_CHARS] = VDP1_TEXTURE_OFFSET;
         vdp1_base[CN_ASSET_SPRITES] = VDP1_TEXTURE_OFFSET + CN_ASSETS_CHAR_VRAM_BYTES;
@@ -881,6 +892,7 @@ bool video_init(void)
         jo_dma_copy(clear, (void *)(JO_VDP2_VRAM + BG_TEXTURE_OFFSET), sizeof(clear));
         if (!assets_stream_upload(upload_stream_tile, 0)) {
             jo_core_remove_vblank_callback(vblank_id);
+            cn_video_init_failure = CN_VIDEO_INIT_STREAM;
             return false;
         }
         cn_video_stats.vdp1_bytes = CN_ASSETS_VDP1_BYTES;
@@ -919,6 +931,7 @@ bool video_init(void)
         for (unsigned int slot = 0; slot < assets_count(kind); ++slot) {
             if (!assets_copy_cells(kind, slot, cells)) {
                 jo_core_remove_vblank_callback(vblank_id);
+                cn_video_init_failure = CN_VIDEO_INIT_CELLS;
                 return false;
             }
             jo_dma_copy(cells, (void *)(JO_VDP2_VRAM + address), sizeof(cells));

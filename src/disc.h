@@ -24,6 +24,24 @@ typedef struct {
 } CnDiscMemoryStats;
 extern volatile CnDiscMemoryStats cn_disc_memory_stats;
 
+enum CnDiscFailure {
+    CN_DISC_FAILURE_NONE = 0,
+    CN_DISC_FAILURE_OPEN = 1,
+    CN_DISC_FAILURE_SIZE = 2,
+    CN_DISC_FAILURE_GUARD = 3,
+    CN_DISC_FAILURE_HANDLE = 4,
+    CN_DISC_FAILURE_SEEK = 5,
+    CN_DISC_FAILURE_READ = 6
+};
+/* Kept separate so existing native-state readers retain their original ABI.
+   io_errors still counts terminal failures; failed_reads includes recoveries. */
+typedef struct {
+    uint32_t attempts, retries, recovered_reads, failed_reads, terminal_error;
+    int32_t last_read_result;
+    uint32_t last_expected_bytes;
+} CnDiscRecoveryStats;
+extern volatile CnDiscRecoveryStats cn_disc_recovery_stats;
+
 bool cn_disc_graphics_open(unsigned *size);
 void cn_disc_graphics_close(void);
 /* Exact 2048-byte aligned pages, matching CnAssetRead. Context is unused. */

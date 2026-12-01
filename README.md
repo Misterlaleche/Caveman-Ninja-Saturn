@@ -1,6 +1,20 @@
-# Caveman Ninja para Sega Saturn
+# Caveman Ninja para Sega Saturn — R13A
 
-Port en desarrollo de **Caveman Ninja / Joe & Mac, World ver. 4**, a **320 × 240 NTSC**, con Jo Engine **2026.3**. Esta rama añade el avance de fases **R08** sobre las optimizaciones de R07.
+Port en desarrollo de **Caveman Ninja / Joe & Mac, World ver. 4**, a **320 × 240 NTSC**, con Jo Engine **2026.3**. Esta rama conserva las fuentes de producción de R13 y añade una corrección de recuperación de lecturas y un diagnóstico preciso del arranque.
+
+## R13A: error 7 al inicializar vídeo
+
+El usuario comunica `LOAD ERROR 7 / VIDEO INITIALIZATION` en Saturn física. El adaptador gráfico cerraba el archivo al primer fallo de lectura; ahora permite un intento inicial y diez reintentos, volviendo al inicio del mismo bloque. Una lectura incompleta no publica gráficos en la caché. Los fallos de protección de memoria siguen siendo terminales.
+
+La pantalla de error distingue la etapa y muestra el error de recursos, el resultado de lectura, el desplazamiento del archivo, los reintentos y las guardas de memoria. **El síntoma concreto de la consola no se ha reproducido en Mednafen; su causa exacta y la aceptación física de R13A siguen pendientes.**
+
+La reconstrucción de R13 previa a la corrección coincidió byte por byte con el ejecutable del disco entregado. Sus 101 entradas de producción se recuperaron del paquete de pruebas porque el commit original no estaba disponible en el remoto. La rama `recovery/r13-production` conserva esa recuperación, con una nueva identidad Git. [Manifiesto de recuperación](docs/recovery/R13_PRODUCTION_RECOVERY.json).
+
+**[Guía vigente de R13A: construcción, diagnóstico y validación](docs/R13A_ARRANQUE.md)**. La prueba reproducible del área modificada es `make test-r13a`; los resultados y hashes están en [evidence/r13a/verification.json](evidence/r13a/verification.json). Los tests y el Makefile posteriores a R09 se recuperaron del paquete R12; R13A añade su propia puerta de validación.
+
+La lógica y los recursos de audio de R13 se conservan. El rendimiento global sigue siendo insuficiente para igualar al arcade. No requiere cartucho de expansión.
+
+## Historial R08 y R07
 
 **R08:** un recorrido reproducible de 130.000 actualizaciones llega al desenlace original en el ejecutor de placa del ordenador. Se añaden los **18 efectos ausentes** que solicita esa ruta; el catálogo contiene **60 efectos y 12 músicas**, conservando los 54 recursos anteriores. [Estado, pruebas y límites de R08](docs/STATUS_R08.md).
 
@@ -22,9 +36,9 @@ La ronda 3 es el valor de la tabla de escenas del programa original; no signific
 
 La salida tiene **320 × 240 píxeles**. La ventana arcade ocupa los 256 × 240 centrales; los 32 píxeles adicionales de cada lado muestran el mapa preparado cuando hay datos disponibles. La cámara y las colisiones conservan las coordenadas originales.
 
-## Compilar
+## Construcción histórica R06–R08
 
-El repositorio contiene fuentes, catálogos, manifiestos y herramientas. Los archivos del juego, las capturas de audio, la BIOS, el SDK y las imágenes de disco se aportan por separado. Las instrucciones distinguen la importación de ROM, la preparación de audio y la compilación: **[guía de construcción](docs/BUILD.md)**.
+El repositorio contiene fuentes, catálogos, manifiestos y herramientas. Los archivos del juego, las capturas de audio, la BIOS, el SDK y las imágenes de disco se aportan por separado. Para la revisión actual usa la [guía R13A](docs/R13A_ARRANQUE.md). La [guía anterior](docs/BUILD.md) se conserva como referencia histórica.
 
 El programa combina la ejecución del código arcade mediante un intérprete MC68000 con rutinas verificadas que se ejecutan en SH-2. Los gráficos se cargan bajo demanda; VDP1/VDP2 dibujan la escena y el SCSP reproduce PCM y música preparada. Todavía hay trabajo de optimización antes de alcanzar una cadencia adecuada.
 

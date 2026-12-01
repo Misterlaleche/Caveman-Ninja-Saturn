@@ -8,4 +8,5 @@ bool jo_fs_open(jo_file *, const char *);
 void jo_fs_close(jo_file *);
 bool jo_fs_seek_forward(jo_file *, unsigned);
 int jo_fs_read_next_bytes(jo_file *, char *, unsigned);
+void jo_spin_wait(int);
 #endif

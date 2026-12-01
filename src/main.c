@@ -57,9 +57,37 @@ static void error_screen(uint32_t code, const char *message)
 {
     cn_stats.error = code;
     cn_stats.status = 0xffu;
+    jo_clear_screen();
     jo_printf(2, 6, "CAVEMAN NINJA " CN_BUILD_REVISION);
     jo_printf(2, 8, "LOAD ERROR %u", code);
     jo_printf(2, 10, "%s", message);
+    if (code == 7) {
+        const char *detail = "VIDEO STARTUP STATE";
+        if (cn_video_init_failure == CN_VIDEO_INIT_CALLBACK)
+            detail = "VBLANK CALLBACK ALLOCATION";
+        else if (cn_video_init_failure == CN_VIDEO_INIT_STREAM) {
+            if (cn_disc_memory_stats.guard_failures)
+                detail = "GRAPH LOW RAM GUARD";
+            else if (assets_stats()->error == CN_ASSET_READ_ERROR)
+                detail = "GRAPH.BIN READ";
+            else
+                detail = "GRAPH STARTUP UPLOAD";
+        } else if (cn_video_init_failure == CN_VIDEO_INIT_CELLS)
+            detail = "RESIDENT TILE COPY";
+        jo_printf(2, 12, "%s", detail);
+        jo_printf(2, 14, "V%u A%u D%u G%u", cn_video_init_failure,
+                  assets_stats()->error, cn_disc_recovery_stats.terminal_error,
+                  cn_disc_memory_stats.guard_failures);
+        jo_printf(2, 16, "OFF %08X TILE %u", cn_disc_stats.last_offset,
+                  assets_stream_stats()->tiles_uploaded);
+        jo_printf(2, 18, "CD %u RETRY %u FAIL %u", cn_disc_stats.reads,
+                  cn_disc_recovery_stats.retries, cn_disc_recovery_stats.failed_reads);
+        jo_printf(2, 20, "READ %d/%u PAGE %u", cn_disc_recovery_stats.last_read_result,
+                  cn_disc_recovery_stats.last_expected_bytes, assets_stream_stats()->page_reads);
+        jo_printf(2, 22, "IO %u BAD %u HEAP %u%%", cn_disc_stats.io_errors,
+                  cn_disc_stats.bad_requests, (unsigned)jo_memory_usage_percent());
+        jo_printf(2, 25, "PHOTOGRAPH THIS SCREEN");
+    }
     jo_core_run();
 }
 

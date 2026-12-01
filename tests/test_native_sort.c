@@ -148,7 +148,7 @@ static void hand_checked(void)
  setup(&t,1);
  wb(0x184e35,2);wb(0x184eb5,1);wb(0x184f35,3);
  cpu.d_regs[1].l=0xaabbccdd;board_execute_cycles(752);
- CHECK("sort fusion is exercised",board_native_iterations[CN_NATIVE_OBJECT_SORT]==1);
+ CHECK("both comparisons including terminal are counted",board_native_iterations[CN_NATIVE_OBJECT_SORT]==2);
  CHECK("one pass preserves the expected adjacent order",rb(0x18749a)==1 && rb(0x18749b)==0 && rb(0x18749c)==2);
  CHECK("D0 preserves its upper bytes",cpu.d_regs[0].l==0x0340ff00u);
  CHECK("D1 preserves live byte lanes through swaps",cpu.d_regs[1].l==0xcc00aa02u);
@@ -186,12 +186,13 @@ static void guards_and_later_fallback(void)
  }
  for(unsigned m=1;m<=13;m++){
   SortCase t={.mode=PRIMARY_ASC,.count=76,.flags=0x1f,.budget=752,.mutation=m};
-  /* A bad first pair can be followed by valid pairs. A two-pair tail makes
-   * the second pair terminal, so this assertion isolates the unsafe entry. */
+  /* A bad first pair can leave a valid terminal pair, accelerated in R12.
+   * Isolate the invalid entry with a budget too short for the next pair. */
   if(m>=9)t.count=2;
   /* First pair stays valid for 3..8. Next lookup must re-check the changed
    * table or invalid ID after at least one real accelerated iteration. */
-  if(!compare(&t,m>=3 && m<=8,m==1 || m==2 || m>=9))return;
+  if(!compare(&t,(m>=3 && m<=9)||m==12,m==1 || m==2 || m==10 || m==11 || m==13))return;
+  if(m==9 || m==12){SortCase first=t;first.budget=260;if(!compare(&first,0,1))return;}
   if(m==3)CHECK("later bad pointer reaches address error after fusion",cpu.pc==0x200 && cpu.a_regs[7].l==0x187fe2);
   if(m==4){BoardDevices state;board_get_devices(&state);CHECK("later MMIO read consumes original latch",!state.latch_valid);}
  }

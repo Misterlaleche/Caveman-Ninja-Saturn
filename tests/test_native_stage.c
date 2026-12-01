@@ -74,6 +74,30 @@ static void compare(Case t,int require_fast)
     }
 }
 
+/* The only change is in the first fused iteration. The interpreted suffix
+   writes already-identical words and cannot accidentally notify on its behalf. */
+static void test_fused_map_notification(unsigned copy,unsigned delta)
+{
+    board_reset(rom,CN_DEFAULT_DIP);
+    unsigned plane=copy?2:1;
+    for(unsigned i=0;i<2048;++i)
+        board.map[plane][i]=0x6565;
+    board.map[plane][1]^=(u16)delta;
+    memset(rom+0x802,0x65,256);
+    cpu.pc=copy?0x44e:0x446;cpu.sr=0x2700;
+    cpu.a_regs[0].l=copy?0x802:maps[plane];cpu.a_regs[1].l=maps[plane];
+    cpu.d_regs[0].l=0x65656565;cpu.d_regs[1].l=127;
+    BoardMapGenerations before=board_map_generations;
+    board_execute_cycles(600);
+    unsigned id=copy?CN_NATIVE_STAGE_COPY:CN_NATIVE_STAGE_FILL;
+    ++checks;
+    if(!board_native_iterations[id] || board.map[plane][1]!=0x6565 ||
+       (board_map_generations.id[plane]!=before.id[plane])!=((delta&4095u)!=0) ||
+       (board_map_generations.word[plane]!=before.word[plane])!=(delta!=0)){
+        fprintf(stderr,"missing stage notification copy=%u delta=%x\n",copy,delta);exit(1);
+    }
+}
+
 int main(void)
 {
     for(unsigned i=0;i<sizeof(rom);++i)rom[i]=(unsigned char)(i*13u+(i>>8));
@@ -124,6 +148,11 @@ int main(void)
             middle.entry=copy?copy_entries[i]:fill_entries[i];
             for(unsigned b=1;b<753;b+=19){middle.budget=b;compare(middle,-1);}
         }
+    }
+    for(unsigned copy=0;copy<2;++copy){
+        test_fused_map_notification(copy,0);
+        test_fused_map_notification(copy,0xb000);
+        test_fused_map_notification(copy,0x1234);
     }
     printf("%u stage loop differential/guard cases passed\n",checks);
     return 0;

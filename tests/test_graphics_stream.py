@@ -49,7 +49,7 @@ class GraphicsStreamTests(unittest.TestCase):
         path = Path(cls.directory.name) / "graphics.so"
         built = subprocess.run(["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
                                 "-shared", "-fPIC", "-I", str(ROOT / "src"),
-                                str(ROOT / "src/assets.c"), "-o", str(path)],
+                                str(ROOT / "tests/assets_pin_harness.c"), "-o", str(path)],
                                capture_output=True, text=True)
         if built.returncode:
             raise AssertionError(built.stderr)
@@ -73,6 +73,7 @@ class GraphicsStreamTests(unittest.TestCase):
         cls.native.assets_stream_stats.restype = ctypes.POINTER(StreamStats)
 
     def setUp(self):
+        self.native.cn_asset_test_reset_checks()
         self.reads, self.uploads = [], {}
         self.fail_read = None
         self.fail_upload = None
@@ -98,6 +99,10 @@ class GraphicsStreamTests(unittest.TestCase):
         self.reader, self.uploader = READ(read), UPLOAD(upload)
         self.assertTrue(self.native.assets_stream_init(len(self.image), self.reader, None))
         self.assertTrue(self.native.assets_stream_upload(self.uploader, None))
+
+    def tearDown(self):
+        self.assertEqual(self.native.cn_asset_test_pin_failures(), 0,
+                         "live bitmap must equal nonzero pins after every operation")
 
     def begin(self, tag, demands):
         self.assertTrue(self.native.assets_view_begin(tag))
@@ -195,6 +200,69 @@ class GraphicsStreamTests(unittest.TestCase):
         self.assertEqual(self.native.assets_stream_stats().contents.active_views, 2)
         self.assertTrue(self.begin(2, [(3, 32)]))
         self.assertFalse(self.native.assets_view_presented(0xffffffff))
+
+    def test_bitmap_last_entries_retire_correctly_across_tag_wrap(self):
+        demands = [(1, code) for code in range(2047)]
+        demands += [(3, code) for code in range(1472)]
+        self.assertTrue(self.begin(0xfffffffe, demands))
+        self.assertEqual(self.native.cn_asset_test_bitmap_bytes(), 440)
+        self.assertEqual(self.native.cn_asset_test_pin_count(), 3519)
+        self.assertTrue(self.begin(0xffffffff, [(1, 2046), (3, 1471)]))
+        self.assertTrue(self.native.assets_view_presented(0xffffffff))
+        self.assertEqual(self.native.cn_asset_test_pin_count(), 2)
+        self.assertEqual(self.native.cn_asset_test_pin_at(2046), 8)
+        self.assertEqual(self.native.cn_asset_test_pin_at(3518), 8)
+        self.assertTrue(self.begin(0, [(2, 8191), (3, 16383)]))
+        self.assertTrue(self.native.assets_view_presented(0))
+        self.assertEqual(self.native.cn_asset_test_pin_count(), 2)
+        self.assertEqual(self.native.cn_asset_test_pin_at(2046), 0)
+        self.assertEqual(self.native.cn_asset_test_pin_at(3518), 0)
+
+    def test_failed_upload_to_last_sprite_slot_does_not_pin_it_until_retry(self):
+        self.assertTrue(self.begin(0, [(3, code) for code in range(1472)]))
+        self.assertTrue(self.begin(1, [(3, code) for code in range(1471)]))
+        self.assertTrue(self.native.assets_view_presented(1))
+        self.fail_upload = (3, 1471)
+        self.assertFalse(self.begin(2, [(3, 1472)]))
+        self.assertEqual(self.native.assets_slot(3, 1471), -1)
+        self.assertEqual(self.native.assets_slot(3, 1472), -1)
+        self.assertEqual(self.native.cn_asset_test_pin_at(3518), 0)
+        self.assertEqual(self.native.cn_asset_test_pin_count(), 1471)
+        self.fail_upload = None
+        self.assertTrue(self.native.assets_view_resolve())
+        self.assertEqual(self.native.cn_asset_test_pin_at(3518), 4)
+        self.assertEqual(self.native.cn_asset_test_pin_count(), 1472)
+        self.assertEqual(self.assert_pixels(3, 1472), 1471)
+
+    def test_out_of_order_view_creation_keeps_shared_live_entry_pinned(self):
+        for tag, codes in ((3, [9]), (0, [0, 9]), (2, [2]), (1, [1, 9])):
+            self.assertTrue(self.begin(tag, [(3, code) for code in codes]))
+        self.assertTrue(self.native.assets_view_presented(2))
+        self.assertEqual(self.native.cn_asset_test_pin_count(), 2)
+        self.assertFalse(self.native.assets_view_presented(1))
+        self.assertTrue(self.begin(4, [(3, 9)]))
+        self.assertTrue(self.native.assets_view_presented(3))
+        self.assertEqual(self.native.cn_asset_test_pin_count(), 1)
+        self.assertTrue(self.native.assets_view_presented(4))
+        self.assertEqual(self.native.cn_asset_test_pin_count(), 1)
+        self.assert_pixels(3, 9)
+
+    def test_requiring_an_unpinned_resident_restores_live_membership_without_upload(self):
+        self.assertTrue(self.begin(0, [(3, 42)]))
+        slot = self.assert_pixels(3, 42)
+        self.assertTrue(self.begin(1, []))
+        self.assertTrue(self.native.assets_view_presented(1))
+        self.assertEqual(self.native.cn_asset_test_pin_count(), 0)
+        before = self.native.assets_stream_stats().contents.tiles_uploaded
+        self.assertTrue(self.begin(2, [(3, 42)]))
+        self.assertEqual(self.native.assets_stream_stats().contents.tiles_uploaded, before)
+        self.assertEqual(self.assert_pixels(3, 42), slot)
+        self.assertEqual(self.native.cn_asset_test_pin_count(), 1)
+        self.assertTrue(self.native.assets_view_presented(2))
+        self.assertTrue(self.begin(3, [(3, 43)]))
+        self.assertTrue(self.native.assets_view_presented(3))
+        self.assertEqual(self.native.cn_asset_test_pin_count(), 1)
+        self.assertEqual(self.native.cn_asset_test_pin_at(2047 + slot), 0)
 
     def test_failed_sector_read_cannot_publish_or_corrupt_a_slot_and_can_retry(self):
         self.fail_read = 2048 + 131072 + 524288 + 1048576

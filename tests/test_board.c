@@ -57,6 +57,43 @@ static void test_bus(void)
  w16(0x1a4000,0x1234);EQ("DMA is latched copy",board.display[0],0xaabb);
  w8(0x1b4001,0);EQ("byte write triggers DMA",board.display[0],0x1234);EQ("DMA count",board.dmas,2);
 }
+static void test_map_generations(void)
+{
+ static const unsigned bases[4]={0x144000,0x146000,0x154000,0x156000};
+ reset();
+ for(unsigned plane=0;plane<4;++plane){
+  unsigned last=bases[plane]+0xffe;
+  BoardMapGenerations before=board_map_generations;
+  w8(last,0xa0);
+  EQ("high byte palette edit",board_map_generations.word[plane]!=before.word[plane],1);
+  EQ("palette preserves ID generation",board_map_generations.id[plane],before.id[plane]);
+  before=board_map_generations;
+  w8(last+1,7);
+  EQ("low byte changes ID",board_map_generations.id[plane]!=before.id[plane],1);
+  EQ("low byte changes word",board_map_generations.word[plane]!=before.word[plane],1);
+  before=board_map_generations;
+  w16(last,0xa007);
+  cpu.write32_cb(&cpu,last-2,0x0000a007);
+  w8(last,0xa0);
+  w16(last+2,0xffff); /* Unmapped. */
+  w16(bases[plane]+0x8000,0xaaaa); /* Rowscroll. */
+  EQ("unchanged and non-map writes preserve generations",memcmp(&before,&board_map_generations,sizeof(before)),0);
+  cpu.write32_cb(&cpu,0x1000000+last-2,0x1000a107);
+  EQ("aliased long high word",board.map[plane][2046],0x1000);
+  EQ("aliased long low word",board.map[plane][2047],0xa107);
+  EQ("long changes ID",board_map_generations.id[plane]!=before.id[plane],1);
+  for(unsigned other=0;other<4;++other)if(other!=plane){
+   EQ("isolated ID version",board_map_generations.id[other],before.id[other]);
+   EQ("isolated word version",board_map_generations.word[other],before.word[other]);
+  }
+ }
+ unsigned epoch=board_map_generations.epoch;
+ reset();EQ("reset invalidates consumed generations",board_map_generations.epoch!=epoch,1);
+ epoch=board_map_generations.epoch;
+ board_map_generations.word[2]=~0u;
+ w16(bases[2],0xa000);
+ EQ("wrapped generation invalidates views",board_map_generations.epoch!=epoch,1);
+}
 static void test_protection(void)
 {
  reset();board.pad=0xa55a;board.system=0xfff6;board.dip=0x7bdf;
@@ -299,7 +336,7 @@ static void test_poll_guards(void)
 #endif
 int main(void)
 {
- test_bus();test_protection();test_irq();test_hblank_with_instruction_debt();test_raster_irq_target_latches();test_no_foreign_pc_shortcuts();
+ test_bus();test_map_generations();test_protection();test_irq();test_hblank_with_instruction_debt();test_raster_irq_target_latches();test_no_foreign_pc_shortcuts();
 #if defined(CN_FAST_POLLS) && CN_FAST_POLLS
  test_poll_differential();
  test_poll2_differential();

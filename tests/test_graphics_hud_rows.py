@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 from test_graphics_stream import fixture
-from test_graphics_video import write_headers
+from test_graphics_video import write_headers, video_harness_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -26,7 +26,7 @@ class HudRowScrollTests(unittest.TestCase):
         library = work / "hud.so"
         result = subprocess.run(["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-shared", "-fPIC",
                                  "-I", str(work), "-I", str(ROOT / "src"),
-                                 str(ROOT / "tests/graphics_video_harness.c"), str(ROOT / "src/assets.c"),
+                                 *video_harness_sources(),
                                  "-o", str(library)], capture_output=True, text=True)
         if result.returncode:
             raise AssertionError(result.stderr)

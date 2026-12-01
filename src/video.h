@@ -64,6 +64,17 @@ typedef struct {
 } CnVideoSpriteStats;
 extern volatile CnVideoSpriteStats cn_video_sprite_stats;
 
+enum CnVideoInitFailure {
+    CN_VIDEO_INIT_NONE = 0,
+    CN_VIDEO_INIT_ASSETS = 1,
+    CN_VIDEO_INIT_ALREADY_READY = 2,
+    CN_VIDEO_INIT_CALLBACK = 3,
+    CN_VIDEO_INIT_STREAM = 4,
+    CN_VIDEO_INIT_CELLS = 5
+};
+/* A startup failure is retained while the original text layer is still live. */
+extern volatile unsigned int cn_video_init_failure;
+
 /* Call after jo_core_init() and assets_init(), before jo_core_run().
    Takes exclusive ownership of VDP2; registers its own VBlank callback. */
 bool video_init(void);

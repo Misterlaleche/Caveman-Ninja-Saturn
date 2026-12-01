@@ -1,0 +1,44 @@
+{
+  "command": [
+    "make",
+    "test-r13a"
+  ],
+  "exit_code": 0,
+  "seconds": 37.356,
+  "inputs_sha256": {
+    "src/disc.c": "e3461b8e32aa531b191bcf115e82f0131bc8bf06897d5458998022785ee1fc3d",
+    "src/disc.h": "84ec13d655c248638c037e378632f3203c9236e68e3d9d7b3f8b9349b4f8af3b",
+    "src/video.c": "9ab9959da8e867307e09b64ea9a8d21bf8e2796d0aa3660cff7c170c5829e8e3",
+    "src/video.h": "8d21a6b58f641609f12c024513cc953244f01814874d8e841d4ef1ee1a93307d",
+    "src/assets.c": "cba56b2f98e7f629f4ebef7b5874b877802d66019f742704380a7e2d6e589063",
+    "tests/test_disc.c": "fd5d85dd848f281fe67a7077e74609f492d748e19a95ac59f10428b4c62d7de0",
+    "tests/test_disc_recovery.c": "faa93d0b6b05c06a1654236f2e61ccfbba295628d09c0f828cb48d380ac6d1e5",
+    "tests/disc_stub/jo/jo.h": "ddb0cf2425cd2dcc285f1e90b6f085c90495c506753fc6c7a6ca2ea229cd5c92",
+    "tests/graphics_video_harness.c": "3436d3fb4b5dd66f4cc6e2c9d5dccfa1b70d15f03a5095254b279853264a1c8f",
+    "tests/test_graphics_video.py": "4a5049e2e79f739b2de6087a1ad89d860a15dec46feeae6b66264738a2b7d4f4",
+    "tests/test_graphics_stream.py": "57b35985d461e45c4dada9e0be3441e130b06e4d5db236adb84be3db12cf95b6",
+    "tests/test_graphics_r12.py": "7f7ee08e6296033d7304b3eedf2efc60833cad46195728d7d82299e9a169b6d8",
+    "Makefile": "76ae1c55a9bca7a45bd773f34abe0ebfefdb928b7ea545db2758b7766631be8c"
+  },
+  "inputs_unchanged": true,
+  "source_changed_since_red": true,
+  "red_receipt": "red.json",
+  "c_summaries": [
+    "disc: 6024 checks, 0 failures",
+    "disc recovery: 1310 checks, 0 failures"
+  ],
+  "python_suites": [
+    {
+      "tests": 16,
+      "seconds": 0.593
+    },
+    {
+      "tests": 12,
+      "seconds": 15.708
+    },
+    {
+      "tests": 8,
+      "seconds": 20.415
+    }
+  ]
+}

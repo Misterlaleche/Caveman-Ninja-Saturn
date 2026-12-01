@@ -2,7 +2,7 @@ PYTHON ?= python3
 CC ?= cc
 BUILD ?= build
 
-.PHONY: test test-fast test-native test-r04 test-r05 test-r06 test-r07 host import saturn clean
+.PHONY: test test-fast test-native test-r04 test-r05 test-r06 test-r07 test-r09 test-r10 test-r11 test-r12 host import saturn clean
 
 test:
 	$(PYTHON) -m unittest discover -s tests -p 'test_*.py' -v
@@ -56,6 +56,52 @@ test-r07:
 	$(CC) -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -I src tests/test_irq_execution.c src/core/src/m68k/*.c -o $(BUILD)/tests/irq_execution
 	$(BUILD)/tests/irq_execution
 	$(PYTHON) -m unittest discover -s tests -p 'test_native_counters.py' -v
+
+test-r09:
+	$(PYTHON) tools/native/translate.py --check
+	mkdir -p $(BUILD)/tests
+	$(CC) -std=c11 -O2 -Wall -Wextra -Werror -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_routines_smoke.c src/board.c src/core/src/m68k/*.c -o $(BUILD)/tests/native_smoke
+	$(BUILD)/tests/native_smoke
+	$(CC) -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_routines.c src/board.c src/core/src/m68k/*.c -o $(BUILD)/tests/native_routines
+	$(BUILD)/tests/native_routines
+
+test-r10:
+	mkdir -p $(BUILD)/tests
+	$(CC) -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_polls.c src/board.c src/core/src/m68k/*.c -o $(BUILD)/tests/native_polls
+	$(BUILD)/tests/native_polls
+	$(CC) -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_kernels.c src/board.c src/core/src/m68k/*.c -o $(BUILD)/tests/native_kernels
+	$(BUILD)/tests/native_kernels
+
+test-r11:
+	$(PYTHON) tools/native/translate_movement.py --check
+	mkdir -p $(BUILD)/tests
+	$(CC) -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_movement.c src/core/src/m68k/*.c -o $(BUILD)/tests/native_movement
+	$(BUILD)/tests/native_movement
+	$(CC) -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_collision.c src/core/src/m68k/*.c -o $(BUILD)/tests/native_collision
+	$(BUILD)/tests/native_collision
+
+test-r12:
+	mkdir -p $(BUILD)/tests
+	$(CC) -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_SLICE_EXEC=1 -I src tests/test_rom_bus.c src/board.c src/core/src/m68k/*.c -o $(BUILD)/tests/rom_bus
+	$(BUILD)/tests/rom_bus
+	$(CC) -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_sort_tail.c src/board.c src/core/src/m68k/*.c -o $(BUILD)/tests/native_sort_tail
+	$(BUILD)/tests/native_sort_tail
+	$(CC) -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_sprite_tail.c src/board.c src/core/src/m68k/*.c -o $(BUILD)/tests/native_sprite_tail
+	$(BUILD)/tests/native_sprite_tail
+	$(PYTHON) -m unittest discover -s tests -p 'test_graphics_r12.py' -v
+	$(PYTHON) -m unittest discover -s tests -p 'test_*counters.py' -v
+	$(PYTHON) -m unittest discover -s tests -p 'test_renderer_comparison.py' -v
+
+.PHONY: test-r13a
+test-r13a:
+	mkdir -p $(BUILD)/r13a-tests
+	$(CC) -std=c11 -O2 -Wall -Wextra -Werror -I tests/disc_stub -I src tests/test_disc.c src/disc.c -o $(BUILD)/r13a-tests/test_disc
+	$(BUILD)/r13a-tests/test_disc
+	$(CC) -std=c11 -O2 -Wall -Wextra -Werror -I tests/disc_stub -I src tests/test_disc_recovery.c -o $(BUILD)/r13a-tests/test_disc_recovery
+	$(BUILD)/r13a-tests/test_disc_recovery
+	$(PYTHON) -m unittest discover -s tests -p 'test_graphics_stream.py' -v
+	$(PYTHON) -m unittest discover -s tests -p 'test_graphics_video.py' -v
+	$(PYTHON) -m unittest discover -s tests -p 'test_graphics_r12.py' -v
 
 host:
 	mkdir -p $(BUILD)/host

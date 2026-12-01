@@ -1,0 +1,37 @@
+{
+  "purpose": "EXPECTED INJECTED FAILURE ONLY. Never deliver this fixture disc.",
+  "passed": true,
+  "checks": {
+    "fixture_only_requested_source_change": true,
+    "production_has_no_fault_injection": true,
+    "same_original_user_disc_inputs": true,
+    "runtime_expected_error": true,
+    "video_stream_failure": true,
+    "assets_read_error": true,
+    "disc_read_terminal": true,
+    "eleven_attempts_for_failed_block": true,
+    "first_cache_block_succeeded": true,
+    "failure_at_second_cache_block": true,
+    "partial_startup_count": true,
+    "negative_read_exact_size": true,
+    "no_guard_damage": true,
+    "single_terminal_io_error": true,
+    "normal_emulator_exit": true,
+    "launched_inputs_unchanged": true
+  },
+  "diagnostics": {
+    "state": "host_tools/r13a_fault_native/checkpoints/008.mc0",
+    "disc_recovery": {
+      "attempts": 12,
+      "retries": 10,
+      "recovered_reads": 0,
+      "failed_reads": 11,
+      "terminal_error": 6,
+      "last_read_result": -1,
+      "last_expected_bytes": 8192
+    },
+    "video_init_failure": 4
+  },
+  "screenshot": "/workspace/scratch/2e50c771c446/host_tools/r13a_fault_native/native/snaps/CNINJA_R13A-0008.png",
+  "standard_runner_acceptance_expected_to_fail": true
+}

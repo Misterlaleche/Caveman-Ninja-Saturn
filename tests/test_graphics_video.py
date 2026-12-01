@@ -35,6 +35,7 @@ extern unsigned short test_cram[2048], test_registers[128];
 #define JO_VDP1_COLOR_MODE_16_BANK 0u
 #define JO_VDP1_END_CODE_DISABLE 0x80u
 #define JO_VDP1_TRANSPARENT_PIXEL_DISABLE 0x40u
+unsigned int jo_get_ticks(void);
 void jo_dma_copy(const void *, void *, unsigned int);
 void jo_memset(void *, int, unsigned int);
 int jo_core_add_vblank_callback(void (*)(void));
@@ -57,6 +58,11 @@ def write_headers(work):
     (work / "internal/vdp1_command_pipeline.h").write_text("#include <jo/jo.h>\n")
 
 
+def video_harness_sources():
+    return [str(ROOT / "tests/graphics_video_harness.c"), str(ROOT / "src/assets.c"),
+            str(ROOT / "src/board.c"), *map(str, sorted((ROOT / "src/core/src/m68k").glob("*.c")))]
+
+
 class GraphicsVideoTests(unittest.TestCase):
     def check_harness(self, function):
         with tempfile.TemporaryDirectory() as directory:
@@ -65,7 +71,7 @@ class GraphicsVideoTests(unittest.TestCase):
             library = work / "video.so"
             result = subprocess.run(["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
                                      "-shared", "-fPIC", "-I", str(work), "-I", str(ROOT / "src"),
-                                     str(ROOT / "tests/graphics_video_harness.c"), str(ROOT / "src/assets.c"),
+                                     *video_harness_sources(),
                                      "-o", str(library)], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             native = ctypes.CDLL(str(library))
@@ -83,8 +89,17 @@ class GraphicsVideoTests(unittest.TestCase):
     def test_cached_unique_demand_pins_every_view_and_tracks_bank_and_late_cell_changes(self):
         self.check_harness("graphics_video_demand_test")
 
+    def test_four_stable_views_skip_validation_scans(self):
+        self.check_harness("graphics_video_steady_test")
+
+    def test_failed_background_page_recovers_on_unchanged_view(self):
+        self.check_harness("graphics_video_failed_page_test")
+
     def test_failed_startup_upload_preserves_loading_and_error_screen_registers(self):
         self.check_harness("graphics_video_startup_failure_test")
+
+    def test_callback_failure_is_distinct_from_stream_read_and_preserves_error_screen(self):
+        self.check_harness("graphics_video_callback_failure_test")
 
 
 class ColumnScrollTests(unittest.TestCase):
@@ -97,7 +112,7 @@ class ColumnScrollTests(unittest.TestCase):
         library = work / "columns.so"
         result = subprocess.run(["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-shared", "-fPIC",
                                  "-I", str(work), "-I", str(ROOT / "src"),
-                                 str(ROOT / "tests/graphics_video_harness.c"), str(ROOT / "src/assets.c"),
+                                 *video_harness_sources(),
                                  "-o", str(library)], capture_output=True, text=True)
         if result.returncode:
             raise AssertionError(result.stderr)

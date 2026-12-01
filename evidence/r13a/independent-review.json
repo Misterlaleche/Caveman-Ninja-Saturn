@@ -1,0 +1,51 @@
+{
+  "reviewed_base_commit": "1422cddca35cce344408fb2ebb9be3589d5dffaf",
+  "review_scope": [
+    "src/disc.c",
+    "src/disc.h",
+    "src/main.c",
+    "src/video.c",
+    "src/video.h",
+    "tools/build_saturn.py"
+  ],
+  "blocking_issues": [],
+  "conclusions": [
+    "Read loop allows one initial request plus ten retries and re-seeks the same cache block before each read.",
+    "Cache tag is invalidated before the first transfer; the tag and caller page are published only after an exact complete read.",
+    "Guard and seek failures abort immediately; handle validity is checked before starting a block read.",
+    "Existing telemetry layouts remain unchanged; recovery and video failure diagnostics are separate symbols.",
+    "Video startup preserves Jo text registers until after uploads succeed; injected partial-upload error screen remained readable."
+  ],
+  "production_bin_sha256": "cd3d8c7e86276828383774c9c5babea7b0b6f905edc77ab04208d4b88cbc601c",
+  "production_cue_sha256": "d79cc856424e52a50ff46a9d9c08f17d1551d22b70f27b5bb8fc40ea641208c2",
+  "production_elf_sha256": "def09fd8df2ae1ce9f38f6474b82f3713a72f597e233358d02d2ef5009abf6cf",
+  "production_native": {
+    "report": "host_tools/r13a_native/report.json",
+    "passed": true,
+    "last_tick": 653,
+    "status": 4,
+    "error": 0,
+    "coverage": "boot, title, coin/start, nighttime opening scene"
+  },
+  "expected_fault": {
+    "report": "host_tools/r13a_fault_native/expected_fault_validation.json",
+    "passed": true,
+    "coverage": "permanent read failure after first graphics block; bounded retry exhaustion and legible diagnostics"
+  },
+  "qualification": "Neither run reproduces or proves resolution of the original physical-Saturn failure; no hardware tested.",
+  "first_phase_native": {
+    "report": "host_tools/r13a_native_phase/report.json",
+    "passed": true,
+    "last_tick": 1212,
+    "status": 4,
+    "error": 0,
+    "coverage": "visible first-stage daylight gameplay with player movement and enemies; later READY after scripted movement",
+    "gameplay_screenshots": [
+      "host_tools/r13a_native_phase/native/snaps/CNINJA_R13A-0026.png",
+      "host_tools/r13a_native_phase/native/snaps/CNINJA_R13A-0029.png"
+    ],
+    "last_screen": "READY",
+    "scope": "startup and first-stage entry only; not campaign or performance acceptance"
+  },
+  "final_production_bin_sha256": "cd3d8c7e86276828383774c9c5babea7b0b6f905edc77ab04208d4b88cbc601c"
+}

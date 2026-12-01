@@ -13,12 +13,14 @@ volatile CnDiscStats cn_disc_stats;
 volatile CnDiscCacheStats cn_disc_cache_stats;
 volatile CnDiscIoStats cn_disc_io_stats;
 volatile CnDiscMemoryStats cn_disc_memory_stats;
+volatile CnDiscRecoveryStats cn_disc_recovery_stats;
 static void *graphics_handle;
 static unsigned next_sector;
 enum { PAGE_BYTES=2048, BLOCK_PAGES=4, CACHE_BLOCKS=31,
        BLOCK_BYTES=PAGE_BYTES*BLOCK_PAGES, GUARD_WORDS=4,
        CACHE_MEMORY_BASE=0x002c0000, LOW_RAM_END=0x00300000,
-       GUARD_HEAD=0x434e4c30, GUARD_TAIL=0x434e4c31 };
+       GUARD_HEAD=0x434e4c30, GUARD_TAIL=0x434e4c31,
+       READ_RETRIES=10, READ_SPIN_WAIT=16 };
 typedef struct {
     volatile uint32_t head[GUARD_WORDS];
     unsigned char data[CACHE_BLOCKS][BLOCK_BYTES];
@@ -94,8 +96,9 @@ void cn_disc_graphics_close(void)
     cn_disc_stats.ready=0;
 }
 
-static bool io_failed(void)
+static bool io_failed(enum CnDiscFailure reason)
 {
+    cn_disc_recovery_stats.terminal_error=(uint32_t)reason;
     ++cn_disc_stats.io_errors;
     cn_disc_graphics_close();
     return false;
@@ -109,15 +112,18 @@ bool cn_disc_graphics_open(unsigned *size)
     cn_disc_stats=(CnDiscStats){0};
     cn_disc_cache_stats=(CnDiscCacheStats){0,sizeof(block_cache)};
     cn_disc_io_stats=(CnDiscIoStats){0};
+    cn_disc_recovery_stats=(CnDiscRecoveryStats){0};
     memory_reset();
     next_sector=0;
     for(unsigned i=0;i<CACHE_BLOCKS;++i) {
         block_tags[i]=0;block_rank[i]=(unsigned char)i;
     }
     int id=__jo_fs_get_file_id("GRAPH.BIN");
-    if(id<0 || !(graphics_handle=__jo_fs_open(id))) return io_failed();
+    if(id<0 || !(graphics_handle=__jo_fs_open(id)))
+        return io_failed(CN_DISC_FAILURE_OPEN);
     int length=__jo_fs_get_file_size(graphics_handle);
-    if(length<PAGE_BYTES || (length&(PAGE_BYTES-1))) return io_failed();
+    if(length<PAGE_BYTES || (length&(PAGE_BYTES-1)))
+        return io_failed(CN_DISC_FAILURE_SIZE);
     cn_disc_stats.file_bytes=(unsigned)length;
     cn_disc_stats.ready=1;
     *size=(unsigned)length;
@@ -142,9 +148,9 @@ bool cn_disc_graphics_read(void *context,unsigned offset,void *destination,unsig
         return false;
     }
     if(!cn_disc_stats.ready) return false;
-    if(!memory_valid()) return io_failed();
+    if(!memory_valid()) return io_failed(CN_DISC_FAILURE_GUARD);
     if(!graphics_handle || __jo_fs_get_file_size(graphics_handle)!=(int)size)
-        return io_failed();
+        return io_failed(CN_DISC_FAILURE_HANDLE);
     cn_disc_stats.last_offset=offset;
     unsigned sector=offset/PAGE_BYTES;
     unsigned first=sector&~(BLOCK_PAGES-1u);
@@ -162,19 +168,35 @@ bool cn_disc_graphics_read(void *context,unsigned offset,void *destination,unsig
         if(block_rank[i]>block_rank[slot]) slot=i;
     }
     block_tags[slot]=0; /* A partial DMA must not preserve the old valid tag. */
-    if(!__jo_fs_seek_sector(graphics_handle,(int)first)) return io_failed();
-    ++cn_disc_io_stats.seeks;
-    cn_disc_stats.seek_bytes+=(first>next_sector ? first-next_sector : next_sector-first)*PAGE_BYTES;
     unsigned sectors=size/PAGE_BYTES-first;
     if(sectors>BLOCK_PAGES) sectors=BLOCK_PAGES;
     unsigned fill_bytes=sectors*PAGE_BYTES;
     /* Equal count/capacity is essential: Jo advances the opaque cursor by the
-       sector count even when a caller supplies a smaller destination. Clip the
-       last block to EOF and fail fast on any short/negative result. */
-    int received=__jo_fs_read_sectors(graphics_handle,(int)sectors,block_cache[slot],(int)fill_bytes);
-    if(!memory_valid()) return io_failed();
-    if(received!=(int)fill_bytes)
-        return io_failed();
+       sector count even when a caller supplies a smaller destination. Keep the
+       EOF clip and re-seek for every attempt, including after a short read.
+       The public Jo file reader allows ten retries; our raw GRAPH path needs
+       the same bounded recovery. Never retry guard/handle/seek failures or
+       publish a partial block to either the cache or the caller. */
+    cn_disc_recovery_stats.last_expected_bytes=fill_bytes;
+    unsigned retry=0;
+    for(;;++retry) {
+        if(retry) {
+            jo_spin_wait(READ_SPIN_WAIT);
+            ++cn_disc_recovery_stats.retries;
+        }
+        if(!__jo_fs_seek_sector(graphics_handle,(int)first))
+            return io_failed(CN_DISC_FAILURE_SEEK);
+        ++cn_disc_io_stats.seeks;
+        cn_disc_stats.seek_bytes+=(first>next_sector ? first-next_sector : next_sector-first)*PAGE_BYTES;
+        ++cn_disc_recovery_stats.attempts;
+        int received=__jo_fs_read_sectors(graphics_handle,(int)sectors,block_cache[slot],(int)fill_bytes);
+        cn_disc_recovery_stats.last_read_result=received;
+        if(!memory_valid()) return io_failed(CN_DISC_FAILURE_GUARD);
+        if(received==(int)fill_bytes) break;
+        ++cn_disc_recovery_stats.failed_reads;
+        if(retry==READ_RETRIES) return io_failed(CN_DISC_FAILURE_READ);
+    }
+    if(retry) ++cn_disc_recovery_stats.recovered_reads;
     next_sector=first+sectors;
     block_tags[slot]=first+1;
     touch(slot);

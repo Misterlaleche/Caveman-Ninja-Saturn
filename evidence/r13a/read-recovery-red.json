@@ -1,0 +1,19 @@
+{
+  "compile_command": [
+    "cc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Itests/disc_stub",
+    "-Isrc",
+    "tests/test_disc_recovery.c",
+    "-o",
+    "build/r13a-tests/test_disc_recovery"
+  ],
+  "compile_exit": 0,
+  "test_exit": 1,
+  "source_sha256": "4a256aa7fdcbc41f0e70a3f2e10d22f16562a0e3da94e959e75316341901efe9",
+  "test_sha256": "faa93d0b6b05c06a1654236f2e61ccfbba295628d09c0f828cb48d380ac6d1e5"
+}

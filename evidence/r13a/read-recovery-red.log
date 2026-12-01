@@ -1,0 +1,16 @@
+disc recovery: 372 checks, 15 failures
+FAIL startup transient read:158: ok
+FAIL startup transient read:159: memcmp(page_data,original+4u*TEST_PAGE_BYTES,TEST_PAGE_BYTES)==0
+FAIL startup transient read:160: fault_hits==1 && reads==3 && waits==1
+FAIL startup transient read:161: read_start[1]==4 && read_start[2]==4
+FAIL startup transient read:162: cn_disc_stats.ready && cn_disc_stats.io_errors==0 && closes==0
+FAIL short read cursor recovery:180: ok
+FAIL short read cursor recovery:181: memcmp(page_data,original+4u*TEST_PAGE_BYTES,TEST_PAGE_BYTES)==0
+FAIL short read cursor recovery:182: fault_hits==1 && reads==2 && waits==1
+FAIL short read cursor recovery:183: read_start[0]==4 && read_start[1]==4
+FAIL short read cursor recovery:184: raw.sector==8 && seeks>=2 && cn_disc_stats.ready
+FAIL bounded persistent failure:203: fault_hits==11 && reads==12 && waits==10
+FAIL EOF recovery clipped:226: ok
+FAIL EOF recovery clipped:227: memcmp(page_data,original+512u*TEST_PAGE_BYTES,TEST_PAGE_BYTES)==0
+FAIL EOF recovery clipped:228: reads==2 && read_count[0]==1 && read_count[1]==1 && waits==1
+FAIL EOF recovery clipped:229: raw.sector==513 && cn_disc_stats.ready

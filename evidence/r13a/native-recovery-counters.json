@@ -1,0 +1,13 @@
+{
+  "state": "/workspace/scratch/2e50c771c446/host_tools/r13a_native_phase/checkpoints/032.mc0",
+  "disc_recovery": {
+    "attempts": 78,
+    "retries": 0,
+    "recovered_reads": 0,
+    "failed_reads": 0,
+    "terminal_error": 0,
+    "last_read_result": 8192,
+    "last_expected_bytes": 8192
+  },
+  "video_init_failure": 0
+}
