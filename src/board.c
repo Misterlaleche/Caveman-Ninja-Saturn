@@ -1,5 +1,6 @@
 /* Caveman Ninja World ver.4 board, based on MAME 0.276 cninja_map,
- * deco104 and deco_irq. The CPU always executes original ROM instructions.
+ * deco104 and deco_irq. Original-ROM semantics use the CPU interpreter and
+ * optional guarded translations; the program and game state are not patched.
  */
 #include "board.h"
 #include <string.h>
@@ -14,7 +15,12 @@ Board board;
 M68kCpu cpu;
 unsigned board_poll_skipped_iterations;
 unsigned board_native_iterations[CN_NATIVE_BLOCK_COUNT];
+unsigned board_native_routine_instructions;
+unsigned board_native_kernel_instructions[CN_KERNEL_COUNT];
+unsigned board_native_function_instructions[CN_FUNCTION_COUNT];
+unsigned board_native_function_entries[CN_FUNCTION_COUNT];
 unsigned board_slice_executions,board_slice_fallbacks;
+unsigned board_rom_bus_fetches;
 static const unsigned char *program;
 static unsigned short protection_ram[2][128],xor_value,nand_value;
 static unsigned short latch_address,latch_data;
@@ -31,6 +37,16 @@ static int line_start_cycles;
 #ifndef CN_SLICE_EXEC
 #define CN_SLICE_EXEC 0
 #endif
+#ifndef CN_NATIVE_ROUTINES
+#define CN_NATIVE_ROUTINES 0
+#endif
+#if !CN_NATIVE_ROUTINES
+/* The diagnostic API remains linkable in a plain interpreter build. */
+unsigned board_native_objects_instructions,board_native_objects_entries,board_native_objects_dispatches;
+unsigned board_native_maps_instructions,board_native_maps_entries,board_native_maps_dispatches;
+unsigned board_native_velocity_instructions,board_native_velocity_entries,board_native_velocity_dispatches;
+unsigned board_native_body_chains,board_native_body_links;
+#endif
 #if CN_SLICE_EXEC && defined(__GNUC__)
 /* The per-instruction selector must stay a leaf for ordinary PCs. Inlining
  * the rare loop bodies into it makes SH-2 save seven registers plus PR and
@@ -41,6 +57,7 @@ static int line_start_cycles;
 #endif
 #if CN_SLICE_EXEC
 static unsigned char slice_exec_enabled;
+static unsigned char rom_bus_enabled;
 #endif
 #if CN_NATIVE_BLOCKS
 static unsigned char native_blocks_enabled,native_signature_valid[CN_NATIVE_BLOCK_COUNT];
@@ -51,7 +68,10 @@ static const unsigned char native_stride_signature[]={
     0x2c,0x86,0x4d,0xee,0x00,0x80,0x51,0xcf,0xff,0xf8,0x4e,0x75};
 #endif
 #if CN_FAST_POLLS
-static unsigned char fast_polls_enabled,poll_signature_valid[2];
+static unsigned char fast_polls_enabled;
+#endif
+#if CN_FAST_POLLS || CN_NATIVE_ROUTINES
+static unsigned char poll_signature_valid[2];
 static const unsigned char poll_signature[2][20]={{
     0x06,0x79,0x00,0x01,0x00,0x18,0x4d,0x20,
     0x08,0xb9,0x00,0x02,0x00,0x18,0x4d,0x1c,
@@ -61,6 +81,18 @@ static const unsigned char poll_signature[2][20]={{
     0x08,0x39,0x00,0x03,0x00,0x1b,0xc1,0xc9,
     0x66,0xee,0x4e,0x75
 }};
+/* Both the conservative R01 fusion and R10 tail completion depend on the
+ * same ROM/device contract. Validate it once, even when either is disabled
+ * independently at runtime. */
+static void prepare_native_polls(void)
+{
+    poll_signature_valid[0]=memcmp(program+0x1148u,poll_signature[0],20)==0;
+    const Deco104Port *port=&deco104_ports[(0x1c8u^0x2a4u)>>1];
+    poll_signature_valid[1]=memcmp(program+0x115cu,poll_signature[1],20)==0 &&
+        port->source==-2 && !port->use_xor && !port->use_nand &&
+        port->mapping[0]==0 && port->mapping[1]==16 &&
+        port->mapping[2]==16 && port->mapping[3]==16;
+}
 #endif
 
 static void update_irq(void)
@@ -129,7 +161,7 @@ static unsigned short *video_word(unsigned address,int writing)
 static u16 read_word(M68kCpu *unused,u32 address)
 {
     (void)unused;address&=0xffffffu;
-    if(address<CN_PROGRAM_BYTES-1u)return (u16)(((unsigned)program[address]<<8)|program[address+1]);
+    if(address<CN_PROGRAM_BYTES-1u)return m68k_rom_word(program+address);
     unsigned short *word=video_word(address,0);
     if(word)return *word;
     if(address>=0x184000u && address<0x188000u)return board.ram[(address&0x3fffu)>>1];
@@ -150,11 +182,36 @@ static u16 read_word(M68kCpu *unused,u32 address)
     }
     return 0xffff;
 }
+BoardMapGenerations board_map_generations={.epoch=1};
+
+static void advance_map_epoch(void)
+{
+    /* Zero sticks after the epoch itself wraps. Renderers then always
+     * refresh, including a view left disabled for arbitrarily many writes. */
+    if(board_map_generations.epoch)++board_map_generations.epoch;
+}
+
+void board_map_notify(unsigned plane,unsigned changed_bits)
+{
+    if(!changed_bits)return;
+    unsigned wrapped=++board_map_generations.word[plane]==0;
+    if(changed_bits&0xfffu)wrapped|=++board_map_generations.id[plane]==0;
+    if(wrapped)advance_map_epoch();
+}
+
 static void write_word(u32 address,u16 value,u16 mask)
 {
     address&=0xffffffu;
     unsigned short *word=video_word(address,1);
-    if(!word && address>=0x184000u && address<0x188000u)word=&board.ram[(address&0x3fffu)>>1];
+    if(word){
+        u16 previous=*word;
+        *word=combine(previous,value,mask);
+        /* Exactly the two 4 KiB map windows on each DECO16. */
+        if((address&0xfed000u)==0x144000u)
+            board_map_notify(((address>>15)&2u)|((address>>13)&1u),previous^*word);
+        return;
+    }
+    if(address>=0x184000u && address<0x188000u)word=&board.ram[(address&0x3fffu)>>1];
     if(!word && address>=0x19c000u && address<0x19e000u)word=&board.pal[(address&0x1fffu)>>1];
     if(!word && address>=0x1a4000u && address<0x1a4800u)word=&board.sprites[(address&0x7ffu)>>1];
     if(word){*word=combine(*word,value,mask);return;}
@@ -221,7 +278,15 @@ void board_set_slice_exec(int enabled)
     (void)enabled;
 #endif
 }
-#if CN_FAST_POLLS || CN_NATIVE_BLOCKS
+void board_set_rom_bus(int enabled)
+{
+#if CN_SLICE_EXEC
+    rom_bus_enabled=enabled!=0;
+#else
+    (void)enabled;
+#endif
+}
+#if CN_FAST_POLLS || CN_NATIVE_BLOCKS || CN_NATIVE_ROUTINES
 static int execution_is_unobserved(void)
 {
     return cpu.model==M68K_MODEL_68000 && !cpu.stopped && !cpu.trace_pending &&
@@ -240,10 +305,10 @@ static int execution_is_unobserved(void)
 static CN_FUSION_NOINLINE int fuse_native_iterations(void)
 {
     /* Original World ver4 loops, independently decoded with Ghidra and
-     * instruction-profiled with Rocket68. Only complete interior iterations
-     * are replaced. Reserve a complete final interpreted iteration, so its
-     * flags, last instruction and access/fault metadata are reconstructed by
-     * the unchanged CPU. No scanline edge can occur within this slice.
+     * instruction-profiled with Rocket68. Sort and sprite-packet kernels
+     * publish the exact flags, last instruction and access/fault metadata,
+     * including the final branch. Other loops retain an interpreted tail.
+     * No scanline edge can occur within this slice.
      * Sprite data is ordinary RAM, not DMA; record fields may be only word
      * aligned, so each emulated longword is two native 16-bit writes. */
     if(!native_blocks_enabled || !execution_is_unobserved())return 0;
@@ -328,22 +393,59 @@ static CN_FUSION_NOINLINE int fuse_poll_iterations(void)
     return 1;
 }
 #endif
-#if CN_FAST_POLLS || CN_NATIVE_BLOCKS
+#if CN_NATIVE_ROUTINES
+#include "native_routines.inc"
+#include "native_kernels.inc"
+#include "native_functions.inc"
+#endif
+void board_set_native_routines(int enabled)
+{
+#if CN_NATIVE_ROUTINES
+    native_routines_enabled=enabled!=0;
+#else
+    (void)enabled;
+#endif
+}
+void board_set_native_kernels(int enabled)
+{
+#if CN_NATIVE_ROUTINES
+    native_kernels_enabled=enabled!=0;
+#else
+    (void)enabled;
+#endif
+}
+void board_set_native_functions(int enabled)
+{
+#if CN_NATIVE_ROUTINES
+    native_functions_enabled=enabled!=0;
+#else
+    (void)enabled;
+#endif
+}
+void board_set_native_bodies(int enabled)
+{
+#if CN_NATIVE_ROUTINES
+    native_bodies_enabled=enabled!=0;
+#else
+    (void)enabled;
+#endif
+}
+#if CN_FAST_POLLS || CN_NATIVE_BLOCKS || CN_NATIVE_ROUTINES
 static int board_fuse_step(M68kCpu *unused)
 {
     (void)unused;
-    /* Most original PCs cannot enter a fused block. Reject those with one
-     * byte lookup; collisions still pass all exact-PC and safety checks. */
+    /* One small selector rejects ordinary PCs before any kernel guards.
+     * R10 completes polls; the existing bulk fusions keep priority over
+     * the broader R09 translations and R11 active function bodies. */
     static const unsigned char entry_low_byte[256]={
-#if CN_FAST_POLLS
-        [0x48]=1,[0x5c]=1,
-#endif
-#if CN_NATIVE_BLOCKS
-        [0x84]=1,[0x14]=1,[0x24]=1,[0x46]=1,[0x4e]=1,
-        [0x94]=1,[0xf0]=1,[0x5a]=1,
-#endif
+        [0x48]=1,[0x50]=1,[0x58]=1,[0x5c]=1,[0x64]=1,[0x6c]=1,
+        [0x4a]=1,[0x9a]=1,[0xe2]=1,[0x24]=1,[0x44]=1,[0x5a]=1,
+        [0x84]=1,[0x14]=1,[0x46]=1,[0x4e]=1,[0x94]=1,[0xf0]=1,
     };
-    if(!entry_low_byte[cpu.pc&255u])return 0;
+    if(entry_low_byte[cpu.pc&255u]){
+#if CN_NATIVE_ROUTINES
+    if(fuse_native_kernels())return 1;
+#endif
 #if CN_FAST_POLLS
     if(cpu.pc==0x1148u || cpu.pc==0x115cu)return fuse_poll_iterations();
 #endif
@@ -351,7 +453,13 @@ static int board_fuse_step(M68kCpu *unused)
     if(cpu.pc==0x484u || cpu.pc==0x11e14u || cpu.pc==0x25d24u ||
        (cpu.pc&~8u)==0x446u || cpu.pc==0x3294u || cpu.pc==0x32f0u ||
        cpu.pc==0x315au)
-       return fuse_native_iterations();
+       if(fuse_native_iterations())return 1;
+#endif
+    }
+#if CN_NATIVE_ROUTINES
+    if(cpu.pc-0x3118u<0x2e8u || cpu.pc-0x25d0cu<0x6cu)
+        return fuse_native_routines();
+    return fuse_native_functions();
 #endif
     return 0;
 }
@@ -375,25 +483,30 @@ void board_execute_cycles(int cycles)
     if(slice_exec_enabled){
         if(slice_callbacks_are_trusted()){
             ++board_slice_executions;
-            m68k_execute_sliced_rom(&cpu,cycles,
-#if CN_FAST_POLLS || CN_NATIVE_BLOCKS
-                board_fuse_step,
+#if CN_FAST_POLLS || CN_NATIVE_BLOCKS || CN_NATIVE_ROUTINES
+            M68kSliceCallback fuse=board_fuse_step;
 #else
-                0,
+            M68kSliceCallback fuse=0;
 #endif
-                program,CN_PROGRAM_BYTES);
+            if(rom_bus_enabled)
+                m68k_execute_sliced_rom_bus(&cpu,cycles,fuse,program,CN_PROGRAM_BYTES,
+                                            &board_rom_bus_fetches);
+            else m68k_execute_sliced_rom(&cpu,cycles,fuse,program,CN_PROGRAM_BYTES);
             return;
         }
         ++board_slice_fallbacks;
     }
 #endif
-#if CN_FAST_POLLS || CN_NATIVE_BLOCKS
+#if CN_FAST_POLLS || CN_NATIVE_BLOCKS || CN_NATIVE_ROUTINES
     if(0
 #if CN_FAST_POLLS
        || fast_polls_enabled
 #endif
 #if CN_NATIVE_BLOCKS
        || native_blocks_enabled
+#endif
+#if CN_NATIVE_ROUTINES
+       || native_routines_enabled
 #endif
     ){
         m68k_modify_timeslice(&cpu,cycles);
@@ -410,7 +523,19 @@ void board_execute_cycles(int cycles)
 void board_reset(unsigned char *rom,unsigned short dip)
 {
     program=rom;memset(&board,0,sizeof(board));board_poll_skipped_iterations=0;
+    advance_map_epoch();
     board_slice_executions=board_slice_fallbacks=0;
+    board_rom_bus_fetches=0;
+    board_native_routine_instructions=0;
+    memset(board_native_kernel_instructions,0,sizeof(board_native_kernel_instructions));
+    memset(board_native_function_instructions,0,sizeof(board_native_function_instructions));
+    memset(board_native_function_entries,0,sizeof(board_native_function_entries));
+#if !CN_NATIVE_ROUTINES
+    board_native_objects_instructions=board_native_objects_entries=board_native_objects_dispatches=0;
+    board_native_maps_instructions=board_native_maps_entries=board_native_maps_dispatches=0;
+    board_native_velocity_instructions=board_native_velocity_entries=board_native_velocity_dispatches=0;
+    board_native_body_chains=board_native_body_links=0;
+#endif
     memset(board_native_iterations,0,sizeof(board_native_iterations));
     memset(protection_ram,255,sizeof(protection_ram));
     xor_value=nand_value=latch_data=0;latch_address=0xffff;latch_valid=protection_bank=0;
@@ -423,6 +548,14 @@ void board_reset(unsigned char *rom,unsigned short dip)
     m68k_reset(&cpu);
 #if CN_SLICE_EXEC
     slice_exec_enabled=1;
+    rom_bus_enabled=1;
+#endif
+#if CN_FAST_POLLS || CN_NATIVE_ROUTINES
+    prepare_native_polls();
+#endif
+#if CN_NATIVE_ROUTINES
+    prepare_native_routines();native_routines_enabled=1;prepare_native_kernels();
+    prepare_native_functions();
 #endif
 #if CN_NATIVE_BLOCKS
     native_signature_valid[CN_NATIVE_SPRITE_CLEAR]=memcmp(program+0x484u,
@@ -436,12 +569,6 @@ void board_reset(unsigned char *rom,unsigned short dip)
     native_blocks_enabled=1;
 #endif
 #if CN_FAST_POLLS
-    poll_signature_valid[0]=memcmp(program+0x1148,poll_signature[0],20)==0;
-    const Deco104Port *poll_port=&deco104_ports[(0x1c8u^0x2a4u)>>1];
-    poll_signature_valid[1]=memcmp(program+0x115c,poll_signature[1],20)==0
-        && poll_port->source==-2 && !poll_port->use_xor && !poll_port->use_nand
-        && poll_port->mapping[0]==0 && poll_port->mapping[1]==16
-        && poll_port->mapping[2]==16 && poll_port->mapping[3]==16;
     fast_polls_enabled=1;
 #endif
 }

@@ -15,6 +15,14 @@ typedef struct {
     unsigned char sounds[32],sound_count;
 } Board;
 extern Board board;
+/* Renderer metadata, outside the guest-state/replay ABI. Only board and
+ * direct map writers mutate these counters. Notify once per word or batch,
+ * with the OR of (old word XOR new word) for that plane. */
+typedef struct {
+    unsigned epoch, id[4], word[4];
+} BoardMapGenerations;
+extern BoardMapGenerations board_map_generations;
+void board_map_notify(unsigned plane,unsigned changed_bits);
 extern M68kCpu cpu;
 /* Read-only device state for deterministic replay and protection audits.
  * This is separate from the renderer-facing Board ABI. */
@@ -43,8 +51,43 @@ enum { CN_NATIVE_SPRITE_CLEAR, CN_NATIVE_STRIDED_CLEAR,
        CN_NATIVE_BLOCK_COUNT };
 void board_set_native_blocks(int enabled);
 extern unsigned board_native_iterations[CN_NATIVE_BLOCK_COUNT];
+/* Profiled display/object routines translated offline to direct C. The
+ * counter is diagnostic only and is not part of guest or Board state. */
+#define CN_NATIVE_ROUTINES_API 1
+void board_set_native_routines(int enabled);
+extern unsigned board_native_routine_instructions;
+/* Compact R10 operations share the native-routines build gate but retain an
+ * independent runtime control for exact R09 comparisons. */
+#define CN_NATIVE_KERNELS_API 1
+enum { CN_KERNEL_POLL, CN_KERNEL_OBJECT_WALK, CN_KERNEL_TILE_QUERY,
+       CN_KERNEL_COUNT };
+void board_set_native_kernels(int enabled);
+extern unsigned board_native_kernel_instructions[CN_KERNEL_COUNT];
+/* R11 complete active-object function bodies. These counters are outside the
+ * guest-state ABI. Entries count named guest entry instructions retired by
+ * the native path, including nested calls; instructions count guest opcodes. */
+#define CN_NATIVE_FUNCTIONS_API 1
+enum { CN_FUNCTION_MOVEMENT, CN_FUNCTION_COLLISION, CN_FUNCTION_COUNT };
+void board_set_native_functions(int enabled);
+extern unsigned board_native_function_instructions[CN_FUNCTION_COUNT];
+extern unsigned board_native_function_entries[CN_FUNCTION_COUNT];
+/* R13 full behavior and map traversals. Counters remain outside the guest
+ * state ABI and existing R11 arrays keep their exact extent. */
+#define CN_NATIVE_BODIES_API 1
+#define CN_NATIVE_MAPS_API 1
+#define CN_NATIVE_VELOCITY_API 1
+void board_set_native_bodies(int enabled);
+extern unsigned board_native_objects_instructions,board_native_objects_entries,board_native_objects_dispatches;
+extern unsigned board_native_maps_instructions,board_native_maps_entries,board_native_maps_dispatches;
+extern unsigned board_native_velocity_instructions,board_native_velocity_entries,board_native_velocity_dispatches;
+extern unsigned board_native_body_chains,board_native_body_links;
 /* Opt-in interpreter scheduling optimization; does not alter guest timing or
  * the instruction body. External observers retain the original step entry. */
 void board_set_slice_exec(int enabled);
 extern unsigned board_slice_executions,board_slice_fallbacks;
+/* R12 instruction-stream ROM bus, independent of native function selection.
+ * Only trusted, unobserved board slices may enable extension-word bypass. */
+#define CN_ROM_BUS_API 1
+void board_set_rom_bus(int enabled);
+extern unsigned board_rom_bus_fetches;
 #endif

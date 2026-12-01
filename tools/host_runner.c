@@ -196,6 +196,7 @@ static void report(const char *dir,const char *scenario,double seconds,unsigned 
     /* Separate counters keep the board/snapshot digest ABI unchanged. */
     for(unsigned i=0;i<CN_NATIVE_BLOCK_COUNT;i++)fprintf(f,"%s%u",i?",":"",board_native_iterations[i]);
     fputc(']',f);
+    fprintf(f,",\n\"native_routine_instructions\":%u",board_native_routine_instructions);
     fprintf(f,",\n\"slice_execution\":{\"executions\":%u,\"fallbacks\":%u}",
             board_slice_executions,board_slice_fallbacks);
     fputs(",\n\"exception_counts\":{",f);unsigned comma=0;

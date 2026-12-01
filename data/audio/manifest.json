@@ -1,5 +1,5 @@
 {
-  "format_version": 4,
+  "format_version": 5,
   "source_game": "cninja World ver 4",
   "audio_rom_sha256": "ed6e991f508c4c5d87e96b69489b4392752643cc2c599dd866ee8f65937fe125",
   "descriptors": [
@@ -828,20 +828,182 @@
       "rate": 22050,
       "bits": 4,
       "codec": "ima_adpcm_wav",
-      "block_align": 248,
+      "block_align": 496,
       "padding_frames": 0,
       "decoded_frames": 1858689,
-      "decoded_pcm16le_sha256": "937d76e08f60d0b9f2254f86f1481c995f0d6387337b0a1abf3df8166a78e2c9",
-      "source_pcm16le_sha256": "ffec71166f39efefaee355b826737b8f72bcf57bd8d19166046cc5fb89d72a79",
-      "snr_db": 33.44861733833274,
-      "peak_error": 4426,
+      "decoded_pcm16le_sha256": "d79ad1ae75a7f76867f9ac150a74693b5c37104059101d1eb8935881b034fa58",
+      "source_pcm16le_sha256": "3731625bb614dbab277670b5820568fc1df5d500dfe9582397bc19849e51ad8c",
+      "snr_db": 33.80662210327785,
+      "peak_error": 4535,
       "frames": 1858689,
-      "bytes": 942708,
+      "bytes": 1885356,
       "duration": 84.29428571428572,
       "loop": true,
       "loop_policy": "whole_capture_excerpt_repeat",
       "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
-      "sha256": "d63088763f64d792baa5b85446b52cc7582371df95b3c57248e4d2d3025ec4ed"
+      "sha256": "ee88ff9f7a80a1df4ec39f4d63af64df371fe61d97e2c421ba04410d7fac4ddb",
+      "channels": 2,
+      "mono_predecessor": {
+        "command": 4,
+        "hex": "04",
+        "pointer": 16591,
+        "voice_mask": 1023,
+        "label": "open.bgm",
+        "priority_pointer": 47397,
+        "source": "evidence/r04/audio/cmd04/out.wav",
+        "source_sha256": "bc93802cf4a120f350b35209aa4496dee0d781324636109fd5a3030a0296b559",
+        "receipt": "evidence/r04/audio/cmd04/receipt.json",
+        "command_event": {
+          "frame": 90,
+          "time": 1.545716698,
+          "original": 30,
+          "delivered": 4
+        },
+        "capture_start_sample": 68166,
+        "post_target_commands": 0,
+        "kind": "music",
+        "filename": "M04.WAV",
+        "rate": 22050,
+        "bits": 4,
+        "codec": "ima_adpcm_wav",
+        "block_align": 248,
+        "padding_frames": 0,
+        "decoded_frames": 1858689,
+        "decoded_pcm16le_sha256": "937d76e08f60d0b9f2254f86f1481c995f0d6387337b0a1abf3df8166a78e2c9",
+        "source_pcm16le_sha256": "ffec71166f39efefaee355b826737b8f72bcf57bd8d19166046cc5fb89d72a79",
+        "snr_db": 33.44861733833274,
+        "peak_error": 4426,
+        "frames": 1858689,
+        "bytes": 942708,
+        "duration": 84.29428571428572,
+        "loop": true,
+        "loop_policy": "whole_capture_excerpt_repeat",
+        "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
+        "sha256": "d63088763f64d792baa5b85446b52cc7582371df95b3c57248e4d2d3025ec4ed"
+      },
+      "channel_roles": [
+        "YM2151_FM",
+        "non_YM2151_including_OKI"
+      ],
+      "layer_sources": [
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/04/fm/out.wav",
+          "source_sha256": "1abab668b3720067bb4fb7a8a8363b4c07b4f626bef5033f9fe7357510cb1a00",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/04/fm/receipt.json",
+          "receipt_sha256": "bc6d9d7ea6b3d71ac775cfdb834f0f6be01b1e0515b6364bdbea9a863c372491",
+          "commands_sha256": "f9a5835fae573cbcfc9ded0e32e0f113eba87a7dedbcfbbcf74c684acef7fe55",
+          "chips_sha256": "89adbf3a1e96f011e051a2b053a19eb29a2f76699314f2f670b36609f600ceba",
+          "input_config_sha256": "d3251d579cbf66563b56ce9d128cc420be12e0b7d9574344315c22be2eb9df12",
+          "muted_mixer_input_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        },
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/04/rest/out.wav",
+          "source_sha256": "bda32b8fe26cc5cd87cb1ba44939cef80c2e2d10546f6a57b5b446e88654426a",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/04/rest/receipt.json",
+          "receipt_sha256": "a9e973c79cf0a770b9be181f69f814114e89a2171f898f278a6cd2ee58371174",
+          "commands_sha256": "f9a5835fae573cbcfc9ded0e32e0f113eba87a7dedbcfbbcf74c684acef7fe55",
+          "chips_sha256": "89adbf3a1e96f011e051a2b053a19eb29a2f76699314f2f670b36609f600ceba",
+          "input_config_sha256": "98a861bae944d1cba69590e2b4def427269e0ba1c8c7fc4292f2ec612f9eef6f",
+          "muted_mixer_input_indices": [
+            8,
+            9
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        }
+      ],
+      "layers_base_control_28": 0,
+      "layer_quality": [
+        {
+          "channel": 0,
+          "snr_db": 41.59262196519329,
+          "fitted_gain": 1.000049863395863,
+          "correlation": 0.9999653561342187,
+          "peak_error": 1246,
+          "source_peak": 8601,
+          "decoded_peak": 8640,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        },
+        {
+          "channel": 1,
+          "snr_db": 30.958237486440076,
+          "fitted_gain": 0.9997015470252681,
+          "correlation": 0.9995990446342415,
+          "peak_error": 4538,
+          "source_peak": 9102,
+          "decoded_peak": 9157,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        }
+      ],
+      "original_mix_reconstruction": {
+        "frames": 3785544,
+        "max_absolute_error": 1,
+        "rms_error": 0.7142722154377659,
+        "mismatching_samples": 1931327,
+        "tolerance_lsb": 2,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 14197,
+        "fm_peak": 8623,
+        "rest_peak": 9100
+      },
+      "resampled_mix_reconstruction": {
+        "frames": 1858689,
+        "max_absolute_error": 2,
+        "rms_error": 0.8035012094951414,
+        "mismatching_samples": 1000226,
+        "tolerance_lsb": 4,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 14012,
+        "fm_peak": 8601,
+        "rest_peak": 9102
+      },
+      "independent_mono_codec": [
+        {
+          "channel": 0,
+          "mono_block_align": 248,
+          "encoded_mono_sha256": "bfcfc8815edbd995944161510f308e2f2782432503acc3157235e6d885a7b971",
+          "decoded_pcm16le_sha256": "4301b17db069ca035bbcc9df0ad3daf379400f6678c132daa2451255bd19a91b",
+          "stereo_matches_independent_mono": true
+        },
+        {
+          "channel": 1,
+          "mono_block_align": 248,
+          "encoded_mono_sha256": "f4255761c4d9d27520bd0f27536f9cbb9110578465b20f94d10606b6b05d7760",
+          "decoded_pcm16le_sha256": "2ab2991d87edd219be88fd3805849bbdaea99389a7e14cd6dd65ef2b3fe0bdb0",
+          "stereo_matches_independent_mono": true
+        }
+      ],
+      "sdk_decoder_bit_exact": true,
+      "sdk_decoded_pcm16le_sha256": "d79ad1ae75a7f76867f9ac150a74693b5c37104059101d1eb8935881b034fa58"
     },
     {
       "command": 5,
@@ -866,20 +1028,182 @@
       "rate": 22050,
       "bits": 4,
       "codec": "ima_adpcm_wav",
-      "block_align": 780,
+      "block_align": 1560,
       "padding_frames": 0,
       "decoded_frames": 3127742,
-      "decoded_pcm16le_sha256": "5c7b7270ccdc4fa6ad5fdb31907d77f8990bc50fa2623c8bed41132d6dacb71f",
-      "source_pcm16le_sha256": "b29e03e29a0f099008d972a188de710bba60985c2404b43c505cc043a3681cfe",
-      "snr_db": 35.77386265077615,
-      "peak_error": 3938,
+      "decoded_pcm16le_sha256": "c38fdcfce97500d5173b9f87e8733d686d477cc25e71a030e4a79ac1df383595",
+      "source_pcm16le_sha256": "4bb2b0c7924194ec02b2295dd617d0909750d1ad4e2a7473747df736f13eab71",
+      "snr_db": 35.81060683899424,
+      "peak_error": 4387,
       "frames": 3127742,
-      "bytes": 1570980,
+      "bytes": 3141900,
       "duration": 141.8477097505669,
       "loop": true,
       "loop_policy": "whole_capture_excerpt_repeat",
       "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
-      "sha256": "9092b1af2df81d0caf8c0b0679b096e89c6085c7b48ac933fc5ab13d5cb25f5b"
+      "sha256": "61681c79fe6e8d731c77df9db990a6aecf341e0a0ceb69890871f020207b6030",
+      "channels": 2,
+      "mono_predecessor": {
+        "command": 5,
+        "hex": "05",
+        "pointer": 17354,
+        "voice_mask": 1023,
+        "label": "bgm1.bgm",
+        "priority_pointer": 47397,
+        "source": "evidence/r04/audio/music05/out.wav",
+        "source_sha256": "25353f0a667c55fcff1d103b87d27e515100f7177fb1d6bd3e5c1768bb315892",
+        "receipt": "evidence/r04/audio/music05/receipt.json",
+        "command_event": {
+          "frame": 238,
+          "time": 4.092299193,
+          "original": 5,
+          "delivered": 5
+        },
+        "capture_start_sample": 180470,
+        "post_target_commands": 0,
+        "kind": "music",
+        "filename": "M05.WAV",
+        "rate": 22050,
+        "bits": 4,
+        "codec": "ima_adpcm_wav",
+        "block_align": 780,
+        "padding_frames": 0,
+        "decoded_frames": 3127742,
+        "decoded_pcm16le_sha256": "5c7b7270ccdc4fa6ad5fdb31907d77f8990bc50fa2623c8bed41132d6dacb71f",
+        "source_pcm16le_sha256": "b29e03e29a0f099008d972a188de710bba60985c2404b43c505cc043a3681cfe",
+        "snr_db": 35.77386265077615,
+        "peak_error": 3938,
+        "frames": 3127742,
+        "bytes": 1570980,
+        "duration": 141.8477097505669,
+        "loop": true,
+        "loop_policy": "whole_capture_excerpt_repeat",
+        "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
+        "sha256": "9092b1af2df81d0caf8c0b0679b096e89c6085c7b48ac933fc5ab13d5cb25f5b"
+      },
+      "channel_roles": [
+        "YM2151_FM",
+        "non_YM2151_including_OKI"
+      ],
+      "layer_sources": [
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/05/fm/out.wav",
+          "source_sha256": "c402d1b7223e71f06f2bfb5d07b23164fa62d718590eedb11ce809b636e64ab6",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/05/fm/receipt.json",
+          "receipt_sha256": "e1a6304f4e016dcfb211f7b43c86177d85ad4be35f172671334543c4e637f27e",
+          "commands_sha256": "964a62e4e2901a9fd6da1a7db397e5d0c6548765bb54c592b3f924ac5ab5ebb1",
+          "chips_sha256": "3a965237b7faa8aed7b0060f9cbab73be22a5e236441f622a68069f8dfeaf54a",
+          "input_config_sha256": "d3251d579cbf66563b56ce9d128cc420be12e0b7d9574344315c22be2eb9df12",
+          "muted_mixer_input_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        },
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/05/rest/out.wav",
+          "source_sha256": "ab411fdcd34fd868dd8465f0ee074f5d4442ae8924bddc89d4b94aff0e69eb32",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/05/rest/receipt.json",
+          "receipt_sha256": "53317c3245e73843ed8bdcadccefe4b2d28868d035c4cad63a11ca1260c9c161",
+          "commands_sha256": "964a62e4e2901a9fd6da1a7db397e5d0c6548765bb54c592b3f924ac5ab5ebb1",
+          "chips_sha256": "3a965237b7faa8aed7b0060f9cbab73be22a5e236441f622a68069f8dfeaf54a",
+          "input_config_sha256": "98a861bae944d1cba69590e2b4def427269e0ba1c8c7fc4292f2ec612f9eef6f",
+          "muted_mixer_input_indices": [
+            8,
+            9
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        }
+      ],
+      "layers_base_control_28": 0,
+      "layer_quality": [
+        {
+          "channel": 0,
+          "snr_db": 33.902463363603566,
+          "fitted_gain": 0.9999440564658884,
+          "correlation": 0.999796466305058,
+          "peak_error": 1671,
+          "source_peak": 4927,
+          "decoded_peak": 4894,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        },
+        {
+          "channel": 1,
+          "snr_db": 35.974003744747314,
+          "fitted_gain": 0.9999937309180803,
+          "correlation": 0.9998736740108517,
+          "peak_error": 4405,
+          "source_peak": 17284,
+          "decoded_peak": 17376,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        }
+      ],
+      "original_mix_reconstruction": {
+        "frames": 6435954,
+        "max_absolute_error": 1,
+        "rms_error": 0.6393094424706377,
+        "mismatching_samples": 2630481,
+        "tolerance_lsb": 2,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 16845,
+        "fm_peak": 8308,
+        "rest_peak": 17346
+      },
+      "resampled_mix_reconstruction": {
+        "frames": 3127742,
+        "max_absolute_error": 2,
+        "rms_error": 0.7175837393360014,
+        "mismatching_samples": 1358740,
+        "tolerance_lsb": 4,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 16786,
+        "fm_peak": 4927,
+        "rest_peak": 17284
+      },
+      "independent_mono_codec": [
+        {
+          "channel": 0,
+          "mono_block_align": 780,
+          "encoded_mono_sha256": "83903bf37cc463813c612a56404e7b84b91899830393051b29fc2892941a716d",
+          "decoded_pcm16le_sha256": "4c14997376ae8de0d09819c7f4d2e14bf6de2879606bdb34186f2f69075f31eb",
+          "stereo_matches_independent_mono": true
+        },
+        {
+          "channel": 1,
+          "mono_block_align": 780,
+          "encoded_mono_sha256": "fcca4bbba73faf45cc4ca7665d7d0ae498a2062709273a2cebc46791dd41d034",
+          "decoded_pcm16le_sha256": "b4b5910cd321d4057d3544bb239168aceccfd06584c4ea43d1a4ed6eaa625cef",
+          "stereo_matches_independent_mono": true
+        }
+      ],
+      "sdk_decoder_bit_exact": true,
+      "sdk_decoded_pcm16le_sha256": "c38fdcfce97500d5173b9f87e8733d686d477cc25e71a030e4a79ac1df383595"
     },
     {
       "command": 6,
@@ -904,20 +1228,182 @@
       "rate": 22050,
       "bits": 4,
       "codec": "ima_adpcm_wav",
-      "block_align": 400,
+      "block_align": 800,
       "padding_frames": 1,
       "decoded_frames": 3183895,
-      "decoded_pcm16le_sha256": "428702de7dce49049ff09f8ea53f1fbae3f977cd2262ed5665ce4b5cca86fc3d",
-      "source_pcm16le_sha256": "b0a7d022b9e4270c931fb38b41ffcfc254293d0b007b7cc252ea5f01e7c324c0",
-      "snr_db": 42.709858861915286,
-      "peak_error": 8127,
+      "decoded_pcm16le_sha256": "7fc9c8170e49a1d63b831560443ed64380654f8d374c4070e5663d58720b72cb",
+      "source_pcm16le_sha256": "6d66edbfe45ed91a46ca418bd35c56d703bb1bf641ebd1a53d586601f18ca17a",
+      "snr_db": 41.05241230559106,
+      "peak_error": 11277,
       "frames": 3183894,
-      "bytes": 1606060,
+      "bytes": 3212060,
       "duration": 144.3942857142857,
       "loop": true,
       "loop_policy": "whole_capture_excerpt_repeat",
       "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
-      "sha256": "b0322e8b2bcf21f165973b43ee89e2139122bf7ffb0ca48423c68fde008f10fb"
+      "sha256": "328f59fe92038005212fc2bf23d08e9e6af562f3db23b03e75effe9b10fd929f",
+      "channels": 2,
+      "mono_predecessor": {
+        "command": 6,
+        "hex": "06",
+        "pointer": 21759,
+        "voice_mask": 1023,
+        "label": "bgm2.bgm",
+        "priority_pointer": 47397,
+        "source": "evidence/r04/audio/cmd06/out.wav",
+        "source_sha256": "358c20fe001842a5f695f82c7215cf5f6b634db96532fba4c9cbf1e7ee76e203",
+        "receipt": "evidence/r04/audio/cmd06/receipt.json",
+        "command_event": {
+          "frame": 90,
+          "time": 1.545716698,
+          "original": 30,
+          "delivered": 6
+        },
+        "capture_start_sample": 68166,
+        "post_target_commands": 0,
+        "kind": "music",
+        "filename": "M06.WAV",
+        "rate": 22050,
+        "bits": 4,
+        "codec": "ima_adpcm_wav",
+        "block_align": 400,
+        "padding_frames": 1,
+        "decoded_frames": 3183895,
+        "decoded_pcm16le_sha256": "428702de7dce49049ff09f8ea53f1fbae3f977cd2262ed5665ce4b5cca86fc3d",
+        "source_pcm16le_sha256": "b0a7d022b9e4270c931fb38b41ffcfc254293d0b007b7cc252ea5f01e7c324c0",
+        "snr_db": 42.709858861915286,
+        "peak_error": 8127,
+        "frames": 3183894,
+        "bytes": 1606060,
+        "duration": 144.3942857142857,
+        "loop": true,
+        "loop_policy": "whole_capture_excerpt_repeat",
+        "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
+        "sha256": "b0322e8b2bcf21f165973b43ee89e2139122bf7ffb0ca48423c68fde008f10fb"
+      },
+      "channel_roles": [
+        "YM2151_FM",
+        "non_YM2151_including_OKI"
+      ],
+      "layer_sources": [
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/06/fm/out.wav",
+          "source_sha256": "425e3899997200fa1853a90b68b43d8a64b315864af98310d3e4d2f99426db14",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/06/fm/receipt.json",
+          "receipt_sha256": "dbcc023987f2f1a682b9910309581f5437a4e0f995a685f603f2df8f72e4cb54",
+          "commands_sha256": "cd68a772fd149ffd01f8a152e7901c3873e72cc3a117574fa4285c4a532b93b5",
+          "chips_sha256": "dc1bdbdc1c9fdd42839b11e480443f1794e09abb8181dc84aa93f80cf171775c",
+          "input_config_sha256": "d3251d579cbf66563b56ce9d128cc420be12e0b7d9574344315c22be2eb9df12",
+          "muted_mixer_input_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        },
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/06/rest/out.wav",
+          "source_sha256": "f4202e10df57495b7c791625de4ebe1fc424c7ae7632c55c4227fe1741bb0a57",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/06/rest/receipt.json",
+          "receipt_sha256": "e142d3bd8dfc5a5d8910528c8cf2b9c2e367c920cc854e6e704b43d3cea7b5d7",
+          "commands_sha256": "cd68a772fd149ffd01f8a152e7901c3873e72cc3a117574fa4285c4a532b93b5",
+          "chips_sha256": "dc1bdbdc1c9fdd42839b11e480443f1794e09abb8181dc84aa93f80cf171775c",
+          "input_config_sha256": "98a861bae944d1cba69590e2b4def427269e0ba1c8c7fc4292f2ec612f9eef6f",
+          "muted_mixer_input_indices": [
+            8,
+            9
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        }
+      ],
+      "layers_base_control_28": 0,
+      "layer_quality": [
+        {
+          "channel": 0,
+          "snr_db": 30.375683420679984,
+          "fitted_gain": 0.9988241836659753,
+          "correlation": 0.999541362532267,
+          "peak_error": 2645,
+          "source_peak": 5766,
+          "decoded_peak": 5858,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        },
+        {
+          "channel": 1,
+          "snr_db": 41.692986998467,
+          "fitted_gain": 1.0003216997175994,
+          "correlation": 0.9999662164184449,
+          "peak_error": 11272,
+          "source_peak": 20052,
+          "decoded_peak": 20352,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        }
+      ],
+      "original_mix_reconstruction": {
+        "frames": 6435954,
+        "max_absolute_error": 1,
+        "rms_error": 0.6905915644225281,
+        "mismatching_samples": 3069414,
+        "tolerance_lsb": 2,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 23626,
+        "fm_peak": 5766,
+        "rest_peak": 19660
+      },
+      "resampled_mix_reconstruction": {
+        "frames": 3183894,
+        "max_absolute_error": 2,
+        "rms_error": 0.7791246912183752,
+        "mismatching_samples": 1622701,
+        "tolerance_lsb": 4,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 23566,
+        "fm_peak": 5766,
+        "rest_peak": 20052
+      },
+      "independent_mono_codec": [
+        {
+          "channel": 0,
+          "mono_block_align": 400,
+          "encoded_mono_sha256": "6d57d9f6f3a44d0c22128acdc0a2ca09d7f158ed82036ef71baeb6e94b2cbfbe",
+          "decoded_pcm16le_sha256": "976408c86849c1cbb299128c8c2c1ded75cd7b7832bd56d4d7300846dd94a2f0",
+          "stereo_matches_independent_mono": true
+        },
+        {
+          "channel": 1,
+          "mono_block_align": 400,
+          "encoded_mono_sha256": "2b494f65992e6d74ad51740e3b3c6e4b64b530e6df512faa87abb47c56964c89",
+          "decoded_pcm16le_sha256": "40b5117f38b496928c1063842abf62aa5e15a7e00e1aa7110c65faa19ac94496",
+          "stereo_matches_independent_mono": true
+        }
+      ],
+      "sdk_decoder_bit_exact": true,
+      "sdk_decoded_pcm16le_sha256": "7fc9c8170e49a1d63b831560443ed64380654f8d374c4070e5663d58720b72cb"
     },
     {
       "command": 7,
@@ -942,20 +1428,182 @@
       "rate": 22050,
       "bits": 4,
       "codec": "ima_adpcm_wav",
-      "block_align": 400,
+      "block_align": 800,
       "padding_frames": 1,
       "decoded_frames": 3183895,
-      "decoded_pcm16le_sha256": "b79f9821d53464ef2f4e4bc5fc2f0079d6506dc50a5e80ab155c9f442e81c09e",
-      "source_pcm16le_sha256": "05858e55cfccda7094ce3da68ee42777dea9acc9a8e401c83cb12857bd4d38f1",
-      "snr_db": 34.64708759233973,
-      "peak_error": 5023,
+      "decoded_pcm16le_sha256": "e3fc2d189706ab9898f0aa905e5bad48ee3a42a7575b73bb5b6416e3fc29d80b",
+      "source_pcm16le_sha256": "79c4ce0cc8000e62bc1cf5106db2bf61f11861543830c307adb2a2e68d1d2762",
+      "snr_db": 34.407466054337924,
+      "peak_error": 5543,
       "frames": 3183894,
-      "bytes": 1606060,
+      "bytes": 3212060,
       "duration": 144.3942857142857,
       "loop": true,
       "loop_policy": "whole_capture_excerpt_repeat",
       "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
-      "sha256": "72475a6d369112e549f564090b9d63bed85ead767810c32d8e7f3f5b8e56a1ae"
+      "sha256": "ce19ae7b9372c33c08ecb211e1366024ab1f5189b9de25addd28e863efcf8f39",
+      "channels": 2,
+      "mono_predecessor": {
+        "command": 7,
+        "hex": "07",
+        "pointer": 23051,
+        "voice_mask": 1023,
+        "label": "bgm3.bgm",
+        "priority_pointer": 47397,
+        "source": "evidence/r04/audio/cmd07/out.wav",
+        "source_sha256": "881f0f8cdc5a31bffbebb8bb980dca9ff129c09f4bec05bf1e3fe8001d18dc11",
+        "receipt": "evidence/r04/audio/cmd07/receipt.json",
+        "command_event": {
+          "frame": 90,
+          "time": 1.545716698,
+          "original": 30,
+          "delivered": 7
+        },
+        "capture_start_sample": 68166,
+        "post_target_commands": 0,
+        "kind": "music",
+        "filename": "M07.WAV",
+        "rate": 22050,
+        "bits": 4,
+        "codec": "ima_adpcm_wav",
+        "block_align": 400,
+        "padding_frames": 1,
+        "decoded_frames": 3183895,
+        "decoded_pcm16le_sha256": "b79f9821d53464ef2f4e4bc5fc2f0079d6506dc50a5e80ab155c9f442e81c09e",
+        "source_pcm16le_sha256": "05858e55cfccda7094ce3da68ee42777dea9acc9a8e401c83cb12857bd4d38f1",
+        "snr_db": 34.64708759233973,
+        "peak_error": 5023,
+        "frames": 3183894,
+        "bytes": 1606060,
+        "duration": 144.3942857142857,
+        "loop": true,
+        "loop_policy": "whole_capture_excerpt_repeat",
+        "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
+        "sha256": "72475a6d369112e549f564090b9d63bed85ead767810c32d8e7f3f5b8e56a1ae"
+      },
+      "channel_roles": [
+        "YM2151_FM",
+        "non_YM2151_including_OKI"
+      ],
+      "layer_sources": [
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/07/fm/out.wav",
+          "source_sha256": "7ebad53a83362d82fcc21523d4615e74c120882536542e1d7f9bc9cacab4fc61",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/07/fm/receipt.json",
+          "receipt_sha256": "184ded6c0a2ead0f92f7af9fbaec313d28a52d8cd5427c805277e561d863c990",
+          "commands_sha256": "39949d8ae28ac3eedc8e8bbd0ee7322c518eedd0d49f16eaf8fbd02473b3a137",
+          "chips_sha256": "39c9bcea8cb51eba2ba3f8aa48e2d36328f0ef55aadc517b8d33ad97d24712c7",
+          "input_config_sha256": "d3251d579cbf66563b56ce9d128cc420be12e0b7d9574344315c22be2eb9df12",
+          "muted_mixer_input_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        },
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/07/rest/out.wav",
+          "source_sha256": "fc4b06b043d10a26aa174676628f2532fb9b9400a2406309da1818e335c3b02b",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/07/rest/receipt.json",
+          "receipt_sha256": "c64774bbcde59bb3305c734f956530967a7b86bc2a62f34a8f3cb718cb6b5b2f",
+          "commands_sha256": "39949d8ae28ac3eedc8e8bbd0ee7322c518eedd0d49f16eaf8fbd02473b3a137",
+          "chips_sha256": "39c9bcea8cb51eba2ba3f8aa48e2d36328f0ef55aadc517b8d33ad97d24712c7",
+          "input_config_sha256": "98a861bae944d1cba69590e2b4def427269e0ba1c8c7fc4292f2ec612f9eef6f",
+          "muted_mixer_input_indices": [
+            8,
+            9
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        }
+      ],
+      "layers_base_control_28": 0,
+      "layer_quality": [
+        {
+          "channel": 0,
+          "snr_db": 29.13268977570953,
+          "fitted_gain": 0.9996639217137012,
+          "correlation": 0.9993896835332853,
+          "peak_error": 3005,
+          "source_peak": 6567,
+          "decoded_peak": 6574,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        },
+        {
+          "channel": 1,
+          "snr_db": 35.57749306954332,
+          "fitted_gain": 0.9999470440676698,
+          "correlation": 0.9998615885169231,
+          "peak_error": 5549,
+          "source_peak": 20241,
+          "decoded_peak": 20611,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        }
+      ],
+      "original_mix_reconstruction": {
+        "frames": 6435954,
+        "max_absolute_error": 1,
+        "rms_error": 0.7102397642528357,
+        "mismatching_samples": 3246556,
+        "tolerance_lsb": 2,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 23284,
+        "fm_peak": 6551,
+        "rest_peak": 19660
+      },
+      "resampled_mix_reconstruction": {
+        "frames": 3183894,
+        "max_absolute_error": 2,
+        "rms_error": 0.7961713882490784,
+        "mismatching_samples": 1697022,
+        "tolerance_lsb": 4,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 23313,
+        "fm_peak": 6567,
+        "rest_peak": 20241
+      },
+      "independent_mono_codec": [
+        {
+          "channel": 0,
+          "mono_block_align": 400,
+          "encoded_mono_sha256": "59d6e2ad90162e45b5485868f2594008595a3c33379acd0fdea48bd502608ea4",
+          "decoded_pcm16le_sha256": "0abd3f33944f4f84cb005addc7f28b90b1b90595450cbc90c627750f2be00296",
+          "stereo_matches_independent_mono": true
+        },
+        {
+          "channel": 1,
+          "mono_block_align": 400,
+          "encoded_mono_sha256": "cd44c5b2bf0d99f65318227170b5490d8fe242035850f7e8b77fa5a4142d9ebc",
+          "decoded_pcm16le_sha256": "1c63dcc04b8736933439c90a641a4a8e7a9bfb23b95853f141d68cc2bcf3baeb",
+          "stereo_matches_independent_mono": true
+        }
+      ],
+      "sdk_decoder_bit_exact": true,
+      "sdk_decoded_pcm16le_sha256": "e3fc2d189706ab9898f0aa905e5bad48ee3a42a7575b73bb5b6416e3fc29d80b"
     },
     {
       "command": 9,
@@ -980,20 +1628,182 @@
       "rate": 22050,
       "bits": 4,
       "codec": "ima_adpcm_wav",
-      "block_align": 400,
+      "block_align": 800,
       "padding_frames": 1,
       "decoded_frames": 3183895,
-      "decoded_pcm16le_sha256": "974a995b6dad70a614df603f04d232a2b9d59581709591adde69f82c021ddae5",
-      "source_pcm16le_sha256": "837d7538e10c4647855693e0fa0f4b8205a234506f6ee3beadeb3fd1ae1255a0",
-      "snr_db": 38.56760952674344,
-      "peak_error": 4231,
+      "decoded_pcm16le_sha256": "1f6387ee29b878e360b869216dc7bcd85e6734500632632778705cb437546a55",
+      "source_pcm16le_sha256": "e10b0ad0231d2e3f625fbc19b19a8649430d04487d81504aa1dc49435c7ba3de",
+      "snr_db": 38.59528001981498,
+      "peak_error": 4637,
       "frames": 3183894,
-      "bytes": 1606060,
+      "bytes": 3212060,
       "duration": 144.3942857142857,
       "loop": true,
       "loop_policy": "whole_capture_excerpt_repeat",
       "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
-      "sha256": "c153dd609a8fff9d0e92ff04bb491c3f8c7a6697ce25cfb8bdf1b1ba5a250fc4"
+      "sha256": "a62a101e551afa8866caff52f78b95574888dbb1b4986c4468a430be01e4f54b",
+      "channels": 2,
+      "mono_predecessor": {
+        "command": 9,
+        "hex": "09",
+        "pointer": 27446,
+        "voice_mask": 1023,
+        "label": "bgm5.bgm",
+        "priority_pointer": 47397,
+        "source": "evidence/r04/audio/cmd09/out.wav",
+        "source_sha256": "f9675a8b0f26faed16961e48f9f7aa9df78a252320ddd3543bb66a7c51e8c0e7",
+        "receipt": "evidence/r04/audio/cmd09/receipt.json",
+        "command_event": {
+          "frame": 90,
+          "time": 1.545716698,
+          "original": 30,
+          "delivered": 9
+        },
+        "capture_start_sample": 68166,
+        "post_target_commands": 0,
+        "kind": "music",
+        "filename": "M09.WAV",
+        "rate": 22050,
+        "bits": 4,
+        "codec": "ima_adpcm_wav",
+        "block_align": 400,
+        "padding_frames": 1,
+        "decoded_frames": 3183895,
+        "decoded_pcm16le_sha256": "974a995b6dad70a614df603f04d232a2b9d59581709591adde69f82c021ddae5",
+        "source_pcm16le_sha256": "837d7538e10c4647855693e0fa0f4b8205a234506f6ee3beadeb3fd1ae1255a0",
+        "snr_db": 38.56760952674344,
+        "peak_error": 4231,
+        "frames": 3183894,
+        "bytes": 1606060,
+        "duration": 144.3942857142857,
+        "loop": true,
+        "loop_policy": "whole_capture_excerpt_repeat",
+        "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
+        "sha256": "c153dd609a8fff9d0e92ff04bb491c3f8c7a6697ce25cfb8bdf1b1ba5a250fc4"
+      },
+      "channel_roles": [
+        "YM2151_FM",
+        "non_YM2151_including_OKI"
+      ],
+      "layer_sources": [
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/09/fm/out.wav",
+          "source_sha256": "11b44c8f719e535b16e21043be57a082b445d09209b28aab5093ae873d72892f",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/09/fm/receipt.json",
+          "receipt_sha256": "2e294c631e56795a8f8ef92b51692a998e320a7688a36e5e054bbd17ce3fdb6b",
+          "commands_sha256": "396925eca061982f86750fb37171262dfca2590419dfa87ac6f7a1c8bc22a29d",
+          "chips_sha256": "55abb24d1f3bc2e3ef7f3b704277daf244778d87954cfd664242f68d97e9d70c",
+          "input_config_sha256": "d3251d579cbf66563b56ce9d128cc420be12e0b7d9574344315c22be2eb9df12",
+          "muted_mixer_input_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        },
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/09/rest/out.wav",
+          "source_sha256": "aaa519db14e757ec16c75c3f30b5568bf251809c0072c145ca19216250202e26",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/09/rest/receipt.json",
+          "receipt_sha256": "f6d4eb2763201edda3031a27b04ded80059bbc2261ff115bdad4b1b87835b0ea",
+          "commands_sha256": "396925eca061982f86750fb37171262dfca2590419dfa87ac6f7a1c8bc22a29d",
+          "chips_sha256": "55abb24d1f3bc2e3ef7f3b704277daf244778d87954cfd664242f68d97e9d70c",
+          "input_config_sha256": "98a861bae944d1cba69590e2b4def427269e0ba1c8c7fc4292f2ec612f9eef6f",
+          "muted_mixer_input_indices": [
+            8,
+            9
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        }
+      ],
+      "layers_base_control_28": 0,
+      "layer_quality": [
+        {
+          "channel": 0,
+          "snr_db": 30.171795805422022,
+          "fitted_gain": 0.9995083702355841,
+          "correlation": 0.9995193873960125,
+          "peak_error": 3253,
+          "source_peak": 7140,
+          "decoded_peak": 7179,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        },
+        {
+          "channel": 1,
+          "snr_db": 39.759670054014656,
+          "fitted_gain": 1.0000567071337099,
+          "correlation": 0.9999471668977358,
+          "peak_error": 4647,
+          "source_peak": 19927,
+          "decoded_peak": 20168,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        }
+      ],
+      "original_mix_reconstruction": {
+        "frames": 6435954,
+        "max_absolute_error": 1,
+        "rms_error": 0.7004833378749377,
+        "mismatching_samples": 3157974,
+        "tolerance_lsb": 2,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 24590,
+        "fm_peak": 7172,
+        "rest_peak": 19660
+      },
+      "resampled_mix_reconstruction": {
+        "frames": 3183894,
+        "max_absolute_error": 2,
+        "rms_error": 0.7883066721331121,
+        "mismatching_samples": 1658564,
+        "tolerance_lsb": 4,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 24546,
+        "fm_peak": 7140,
+        "rest_peak": 19927
+      },
+      "independent_mono_codec": [
+        {
+          "channel": 0,
+          "mono_block_align": 400,
+          "encoded_mono_sha256": "c8e71a8b64fbd1b22b5fdfc075ccf03f39dabce768f71ffdd91494d1bab0f3d5",
+          "decoded_pcm16le_sha256": "c947d54795839fc87768c918cf2b7cbd4e749182b24ea5a3fa217af1caba24aa",
+          "stereo_matches_independent_mono": true
+        },
+        {
+          "channel": 1,
+          "mono_block_align": 400,
+          "encoded_mono_sha256": "631687c416cde7658372b0fb1fd45401cae5459b05237974f64f581efbbe8d6d",
+          "decoded_pcm16le_sha256": "51d2deaed993dcceb5adbc6bf7318579d837fb962998e38ba915f9f5b1f333e8",
+          "stereo_matches_independent_mono": true
+        }
+      ],
+      "sdk_decoder_bit_exact": true,
+      "sdk_decoded_pcm16le_sha256": "1f6387ee29b878e360b869216dc7bcd85e6734500632632778705cb437546a55"
     },
     {
       "command": 10,
@@ -1018,20 +1828,182 @@
       "rate": 22050,
       "bits": 4,
       "codec": "ima_adpcm_wav",
-      "block_align": 592,
+      "block_align": 1184,
       "padding_frames": 1,
       "decoded_frames": 147125,
-      "decoded_pcm16le_sha256": "6ef07688f4f9e3c21c2b37b33b2e5a8b33f21434059f1280932235ff3f109eb8",
-      "source_pcm16le_sha256": "097399878308a9afb6f8bbf14ac42818765fdee7c54c2b48631812849a87d3e6",
-      "snr_db": 31.617071096431225,
-      "peak_error": 2416,
+      "decoded_pcm16le_sha256": "e8f8f8e6d883667d7e2b9c79e199eefcab9f69859d2b81d01e3e4f1a5d71d517",
+      "source_pcm16le_sha256": "1bdadc38c00585a4ec6700ca84d594076ecd5b554e11840303928b0df4546fb6",
+      "snr_db": 31.81225239822309,
+      "peak_error": 2555,
       "frames": 147124,
-      "bytes": 74060,
+      "bytes": 148060,
       "duration": 6.6722902494331064,
       "loop": false,
       "loop_policy": "one_shot_proven_silent_tail",
       "loop_caveat": null,
-      "sha256": "38204de79f8a0d842477195c38ac0183dfb466bdb19aebae02be02e69c64b07e"
+      "sha256": "291f7d19721e59c5e120204e09edb04ba0b5e8b2cd4a33321c190d163a1a9fa8",
+      "channels": 2,
+      "mono_predecessor": {
+        "command": 10,
+        "hex": "0A",
+        "pointer": 32534,
+        "voice_mask": 1023,
+        "label": "clr1p.bgm",
+        "priority_pointer": 47397,
+        "source": "evidence/r04/audio/cmd0A/out.wav",
+        "source_sha256": "a927bf2377b9b8c4c57055ca583d146db0ca9a2f6848102738be7476e473eeab",
+        "receipt": "evidence/r04/audio/cmd0A/receipt.json",
+        "command_event": {
+          "frame": 90,
+          "time": 1.545716698,
+          "original": 30,
+          "delivered": 10
+        },
+        "capture_start_sample": 68166,
+        "post_target_commands": 0,
+        "kind": "music",
+        "filename": "M0A.WAV",
+        "rate": 22050,
+        "bits": 4,
+        "codec": "ima_adpcm_wav",
+        "block_align": 592,
+        "padding_frames": 1,
+        "decoded_frames": 147125,
+        "decoded_pcm16le_sha256": "6ef07688f4f9e3c21c2b37b33b2e5a8b33f21434059f1280932235ff3f109eb8",
+        "source_pcm16le_sha256": "097399878308a9afb6f8bbf14ac42818765fdee7c54c2b48631812849a87d3e6",
+        "snr_db": 31.617071096431225,
+        "peak_error": 2416,
+        "frames": 147124,
+        "bytes": 74060,
+        "duration": 6.6722902494331064,
+        "loop": false,
+        "loop_policy": "one_shot_proven_silent_tail",
+        "loop_caveat": null,
+        "sha256": "38204de79f8a0d842477195c38ac0183dfb466bdb19aebae02be02e69c64b07e"
+      },
+      "channel_roles": [
+        "YM2151_FM",
+        "non_YM2151_including_OKI"
+      ],
+      "layer_sources": [
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/0A/fm/out.wav",
+          "source_sha256": "bc4a2d36ceb8954824ae72134454ab846c4edb909f8d734a8b04838d6adc1d7d",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/0A/fm/receipt.json",
+          "receipt_sha256": "916493a06522492946af2321a1b698bb59dfcdb788b6dd86de323c01deac2c50",
+          "commands_sha256": "28e29d5e3262f183a7f50d864968883671b77dd5a51b95d8c3f7b9614452245d",
+          "chips_sha256": "6d6052ccbb865b3f71c7b96c6c362120f8cf93a4a23130a6ab4865fe61f71e85",
+          "input_config_sha256": "d3251d579cbf66563b56ce9d128cc420be12e0b7d9574344315c22be2eb9df12",
+          "muted_mixer_input_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        },
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/0A/rest/out.wav",
+          "source_sha256": "af73c1a7eb605bf319a88a68aafc8906521a713853d5cc71e58b67f8a4117a4b",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/0A/rest/receipt.json",
+          "receipt_sha256": "a125432602c7cd8f130480ea005413be15ba1e525356fb91737313e05a81be9c",
+          "commands_sha256": "28e29d5e3262f183a7f50d864968883671b77dd5a51b95d8c3f7b9614452245d",
+          "chips_sha256": "6d6052ccbb865b3f71c7b96c6c362120f8cf93a4a23130a6ab4865fe61f71e85",
+          "input_config_sha256": "98a861bae944d1cba69590e2b4def427269e0ba1c8c7fc4292f2ec612f9eef6f",
+          "muted_mixer_input_indices": [
+            8,
+            9
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        }
+      ],
+      "layers_base_control_28": 0,
+      "layer_quality": [
+        {
+          "channel": 0,
+          "snr_db": 29.3164381669961,
+          "fitted_gain": 0.9997542210431353,
+          "correlation": 0.9994150266593681,
+          "peak_error": 2172,
+          "source_peak": 7625,
+          "decoded_peak": 7784,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        },
+        {
+          "channel": 1,
+          "snr_db": 32.63550076002348,
+          "fitted_gain": 0.9997398173806687,
+          "correlation": 0.9997274699204856,
+          "peak_error": 2562,
+          "source_peak": 17663,
+          "decoded_peak": 17538,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        }
+      ],
+      "original_mix_reconstruction": {
+        "frames": 1362690,
+        "max_absolute_error": 1,
+        "rms_error": 0.2954746292233698,
+        "mismatching_samples": 118970,
+        "tolerance_lsb": 2,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 17685,
+        "fm_peak": 7687,
+        "rest_peak": 17682
+      },
+      "resampled_mix_reconstruction": {
+        "frames": 147124,
+        "max_absolute_error": 2,
+        "rms_error": 0.7018775288243557,
+        "mismatching_samples": 61402,
+        "tolerance_lsb": 4,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 17666,
+        "fm_peak": 7625,
+        "rest_peak": 17663
+      },
+      "independent_mono_codec": [
+        {
+          "channel": 0,
+          "mono_block_align": 592,
+          "encoded_mono_sha256": "ef73b71b051f5242a9883146a97d4aa3312fb48c04e488b9e51d0f662ccfe0de",
+          "decoded_pcm16le_sha256": "c2ce84f058728243187b86c4bcddd4ec376b06d85c0645d26e00adf61cef5896",
+          "stereo_matches_independent_mono": true
+        },
+        {
+          "channel": 1,
+          "mono_block_align": 592,
+          "encoded_mono_sha256": "a84db9f8c77eac006f4f82e7d60adaaf844d69d74a248f3ee6ea0dea4a2a8e81",
+          "decoded_pcm16le_sha256": "0496237ba87618b403891e569ac696e94ef0196420f5a6c57609f4cbe7b437d0",
+          "stereo_matches_independent_mono": true
+        }
+      ],
+      "sdk_decoder_bit_exact": true,
+      "sdk_decoded_pcm16le_sha256": "e8f8f8e6d883667d7e2b9c79e199eefcab9f69859d2b81d01e3e4f1a5d71d517"
     },
     {
       "command": 11,
@@ -1056,20 +2028,182 @@
       "rate": 22050,
       "bits": 4,
       "codec": "ima_adpcm_wav",
-      "block_align": 360,
+      "block_align": 720,
       "padding_frames": 2,
       "decoded_frames": 134757,
-      "decoded_pcm16le_sha256": "8abda96f27141d56838030f1907d10fc53101b8f0fbd98af4b51dc28ce58511b",
-      "source_pcm16le_sha256": "3c62e7e4e6478a19e1f470a093e005cca9e90129a22b4935c56242626dfdeccf",
-      "snr_db": 30.285433171417125,
-      "peak_error": 4455,
+      "decoded_pcm16le_sha256": "450965309092bb8450431acc46c750469b8f42dbb42ecd46a73b31b3ec07f7c7",
+      "source_pcm16le_sha256": "07ebebee2eb6fe13db329e53cbae6b5b562e20dc5cba274417cb8ea8c11bdf84",
+      "snr_db": 30.81984735372739,
+      "peak_error": 2667,
       "frames": 134755,
-      "bytes": 68100,
+      "bytes": 136140,
       "duration": 6.111337868480725,
       "loop": false,
       "loop_policy": "one_shot_proven_silent_tail",
       "loop_caveat": null,
-      "sha256": "424a740504b394d254adcb9bccac91a374b6563880bd3ca48249ad246d4f5175"
+      "sha256": "0af2570dea99e780288febe6e39808d12af0c5443141f3374b2cd4afbd092c65",
+      "channels": 2,
+      "mono_predecessor": {
+        "command": 11,
+        "hex": "0B",
+        "pointer": 33394,
+        "voice_mask": 1023,
+        "label": "clr2p.bgm",
+        "priority_pointer": 47397,
+        "source": "evidence/r04/audio/cmd0B/out.wav",
+        "source_sha256": "b4d9e7043e26eb9813b10022033fff0848e351800e88cac5c75e72c992f04f26",
+        "receipt": "evidence/r04/audio/cmd0B/receipt.json",
+        "command_event": {
+          "frame": 90,
+          "time": 1.545716698,
+          "original": 30,
+          "delivered": 11
+        },
+        "capture_start_sample": 68166,
+        "post_target_commands": 0,
+        "kind": "music",
+        "filename": "M0B.WAV",
+        "rate": 22050,
+        "bits": 4,
+        "codec": "ima_adpcm_wav",
+        "block_align": 360,
+        "padding_frames": 2,
+        "decoded_frames": 134757,
+        "decoded_pcm16le_sha256": "8abda96f27141d56838030f1907d10fc53101b8f0fbd98af4b51dc28ce58511b",
+        "source_pcm16le_sha256": "3c62e7e4e6478a19e1f470a093e005cca9e90129a22b4935c56242626dfdeccf",
+        "snr_db": 30.285433171417125,
+        "peak_error": 4455,
+        "frames": 134755,
+        "bytes": 68100,
+        "duration": 6.111337868480725,
+        "loop": false,
+        "loop_policy": "one_shot_proven_silent_tail",
+        "loop_caveat": null,
+        "sha256": "424a740504b394d254adcb9bccac91a374b6563880bd3ca48249ad246d4f5175"
+      },
+      "channel_roles": [
+        "YM2151_FM",
+        "non_YM2151_including_OKI"
+      ],
+      "layer_sources": [
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/0B/fm/out.wav",
+          "source_sha256": "9c350325217b54a2167b32107355279cf755578ecaa096cc046602a755dd151d",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/0B/fm/receipt.json",
+          "receipt_sha256": "b7e4d0312dc0a416afbc8e3ccd981eb661019250fa7e42ab408e9ef828c9312b",
+          "commands_sha256": "1de0f9948324dc704e9cce084cabd56388ea721788a58d3399b08fec5cfd61c1",
+          "chips_sha256": "14fdbb127d63826c23623bf383307bbdc89be6b673c2374fd43ca197db8c157f",
+          "input_config_sha256": "d3251d579cbf66563b56ce9d128cc420be12e0b7d9574344315c22be2eb9df12",
+          "muted_mixer_input_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        },
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/0B/rest/out.wav",
+          "source_sha256": "b9465f56cf8a267ec71c59e54e463f074f0de60d37fedb8ba371d538d5852df3",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/0B/rest/receipt.json",
+          "receipt_sha256": "b1996983dd8018e89256626b131a42a10ca62fa1fea5d17d9cbf2f878880eb12",
+          "commands_sha256": "1de0f9948324dc704e9cce084cabd56388ea721788a58d3399b08fec5cfd61c1",
+          "chips_sha256": "14fdbb127d63826c23623bf383307bbdc89be6b673c2374fd43ca197db8c157f",
+          "input_config_sha256": "98a861bae944d1cba69590e2b4def427269e0ba1c8c7fc4292f2ec612f9eef6f",
+          "muted_mixer_input_indices": [
+            8,
+            9
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        }
+      ],
+      "layers_base_control_28": 0,
+      "layer_quality": [
+        {
+          "channel": 0,
+          "snr_db": 30.079280505997488,
+          "fitted_gain": 0.999638272092619,
+          "correlation": 0.9995091164791312,
+          "peak_error": 2450,
+          "source_peak": 7454,
+          "decoded_peak": 7649,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        },
+        {
+          "channel": 1,
+          "snr_db": 31.037699382683396,
+          "fitted_gain": 0.9997742920009101,
+          "correlation": 0.9996063488370215,
+          "peak_error": 2711,
+          "source_peak": 17793,
+          "decoded_peak": 18149,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        }
+      ],
+      "original_mix_reconstruction": {
+        "frames": 1362690,
+        "max_absolute_error": 1,
+        "rms_error": 0.28349293152876326,
+        "mismatching_samples": 109517,
+        "tolerance_lsb": 2,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 19601,
+        "fm_peak": 7504,
+        "rest_peak": 17865
+      },
+      "resampled_mix_reconstruction": {
+        "frames": 134755,
+        "max_absolute_error": 2,
+        "rms_error": 0.7037852779699869,
+        "mismatching_samples": 56717,
+        "tolerance_lsb": 4,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 19378,
+        "fm_peak": 7454,
+        "rest_peak": 17793
+      },
+      "independent_mono_codec": [
+        {
+          "channel": 0,
+          "mono_block_align": 360,
+          "encoded_mono_sha256": "809d63e0e160a8b33f3a065cff463a07fef71d870dd2c8d00ab926aa7a9bd209",
+          "decoded_pcm16le_sha256": "670ab18e200c1fd5c7773a677687135405762b42681eda066d45757d27f82b3e",
+          "stereo_matches_independent_mono": true
+        },
+        {
+          "channel": 1,
+          "mono_block_align": 360,
+          "encoded_mono_sha256": "7617abe3b9f4b01f81ee23dbb0870f351761ea23bdee1b00b4746d076c275167",
+          "decoded_pcm16le_sha256": "f4f0756e068f910fa466e7fa4f1aa48a57c941820e701f960318ddb62168ecfa",
+          "stereo_matches_independent_mono": true
+        }
+      ],
+      "sdk_decoder_bit_exact": true,
+      "sdk_decoded_pcm16le_sha256": "450965309092bb8450431acc46c750469b8f42dbb42ecd46a73b31b3ec07f7c7"
     },
     {
       "command": 12,
@@ -1094,20 +2228,182 @@
       "rate": 22050,
       "bits": 4,
       "codec": "ima_adpcm_wav",
-      "block_align": 400,
+      "block_align": 800,
       "padding_frames": 1,
       "decoded_frames": 3183895,
-      "decoded_pcm16le_sha256": "706efeb27158e4125ba2e33c93a58103c6ffccd69f8e2746656aaa484770a67c",
-      "source_pcm16le_sha256": "df5c20e67e41b96024df37c5cc68d917b773fe0eb8276e7648c3aa5ea23ae835",
-      "snr_db": 28.21612190405229,
-      "peak_error": 6048,
+      "decoded_pcm16le_sha256": "cb716613d1fc99edf6f076a7cbdad808793723760d1cfb1d37061d284081a7e9",
+      "source_pcm16le_sha256": "80ce3aea939f7d6bb193df078652b03f88a698c589d0d5b651d8b5842fedd8fb",
+      "snr_db": 28.1648100672375,
+      "peak_error": 6253,
       "frames": 3183894,
-      "bytes": 1606060,
+      "bytes": 3212060,
       "duration": 144.3942857142857,
       "loop": true,
       "loop_policy": "whole_capture_excerpt_repeat",
       "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
-      "sha256": "eec19295415dbcf16d98b725b2b52d45d128b7658ea3705abbe308255f9c8a78"
+      "sha256": "cdc5e23d6f3db62c9eb6f8dd6e560c5c7cca1c502d1199563040590bff1ac8b5",
+      "channels": 2,
+      "mono_predecessor": {
+        "command": 12,
+        "hex": "0C",
+        "pointer": 29648,
+        "voice_mask": 1023,
+        "label": "boss1.bgm",
+        "priority_pointer": 47397,
+        "source": "evidence/r04/audio/cmd0C/out.wav",
+        "source_sha256": "33e867ea6a7dd5483f73fbca86810233d510714b24e32287602dfcd2be20c889",
+        "receipt": "evidence/r04/audio/cmd0C/receipt.json",
+        "command_event": {
+          "frame": 90,
+          "time": 1.545716698,
+          "original": 30,
+          "delivered": 12
+        },
+        "capture_start_sample": 68166,
+        "post_target_commands": 0,
+        "kind": "music",
+        "filename": "M0C.WAV",
+        "rate": 22050,
+        "bits": 4,
+        "codec": "ima_adpcm_wav",
+        "block_align": 400,
+        "padding_frames": 1,
+        "decoded_frames": 3183895,
+        "decoded_pcm16le_sha256": "706efeb27158e4125ba2e33c93a58103c6ffccd69f8e2746656aaa484770a67c",
+        "source_pcm16le_sha256": "df5c20e67e41b96024df37c5cc68d917b773fe0eb8276e7648c3aa5ea23ae835",
+        "snr_db": 28.21612190405229,
+        "peak_error": 6048,
+        "frames": 3183894,
+        "bytes": 1606060,
+        "duration": 144.3942857142857,
+        "loop": true,
+        "loop_policy": "whole_capture_excerpt_repeat",
+        "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
+        "sha256": "eec19295415dbcf16d98b725b2b52d45d128b7658ea3705abbe308255f9c8a78"
+      },
+      "channel_roles": [
+        "YM2151_FM",
+        "non_YM2151_including_OKI"
+      ],
+      "layer_sources": [
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/0C/fm/out.wav",
+          "source_sha256": "c2c38a6ca03de80f0d897039de453c7fee5ffb6ae5ed8cf5339e5bd03d980a6b",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/0C/fm/receipt.json",
+          "receipt_sha256": "a656218fee4d470630a0f2d49967badf19b0858ba53deecd33540c154481fb65",
+          "commands_sha256": "67c5c3577fadf7bf8ce4a175ac9510a35f108c3b875866839c530dec8531db6b",
+          "chips_sha256": "9b5aca94eecb7d53cca1f8793447630d5c518942b5fbdf0e68de81ce8731cadc",
+          "input_config_sha256": "d3251d579cbf66563b56ce9d128cc420be12e0b7d9574344315c22be2eb9df12",
+          "muted_mixer_input_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        },
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/0C/rest/out.wav",
+          "source_sha256": "e9c07416d0926c9c6f37c3a3cdf109644855e4cb4020cd4d1155b18bcf055ead",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/0C/rest/receipt.json",
+          "receipt_sha256": "324cf4de7a9afa80ba48139537daac23523fe796e0be99e211643f7d29228770",
+          "commands_sha256": "67c5c3577fadf7bf8ce4a175ac9510a35f108c3b875866839c530dec8531db6b",
+          "chips_sha256": "9b5aca94eecb7d53cca1f8793447630d5c518942b5fbdf0e68de81ce8731cadc",
+          "input_config_sha256": "98a861bae944d1cba69590e2b4def427269e0ba1c8c7fc4292f2ec612f9eef6f",
+          "muted_mixer_input_indices": [
+            8,
+            9
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        }
+      ],
+      "layers_base_control_28": 0,
+      "layer_quality": [
+        {
+          "channel": 0,
+          "snr_db": 32.97194242640088,
+          "fitted_gain": 0.9998621598095884,
+          "correlation": 0.9997478175661934,
+          "peak_error": 2280,
+          "source_peak": 5667,
+          "decoded_peak": 5700,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        },
+        {
+          "channel": 1,
+          "snr_db": 27.423988162038,
+          "fitted_gain": 0.9986986377496133,
+          "correlation": 0.9990948809306693,
+          "peak_error": 6186,
+          "source_peak": 19767,
+          "decoded_peak": 20428,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        }
+      ],
+      "original_mix_reconstruction": {
+        "frames": 6435954,
+        "max_absolute_error": 1,
+        "rms_error": 0.7138788210908724,
+        "mismatching_samples": 3279910,
+        "tolerance_lsb": 2,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 19673,
+        "fm_peak": 5680,
+        "rest_peak": 19660
+      },
+      "resampled_mix_reconstruction": {
+        "frames": 3183894,
+        "max_absolute_error": 2,
+        "rms_error": 0.7973518103230071,
+        "mismatching_samples": 1695007,
+        "tolerance_lsb": 4,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 19777,
+        "fm_peak": 5667,
+        "rest_peak": 19767
+      },
+      "independent_mono_codec": [
+        {
+          "channel": 0,
+          "mono_block_align": 400,
+          "encoded_mono_sha256": "f83e578c3574b6251e7273851489f4aaed8216d8e576c3ff7d29574f9a0586d9",
+          "decoded_pcm16le_sha256": "3529260ff87ce73959a76ccc0dc29ac4a0bb9b71ee06275eacd082b14e34bb1c",
+          "stereo_matches_independent_mono": true
+        },
+        {
+          "channel": 1,
+          "mono_block_align": 400,
+          "encoded_mono_sha256": "cb1de35ed5646de8575c747c81dda729618fcdd2e713e305ae419d231a3356e5",
+          "decoded_pcm16le_sha256": "ebfabe09ce718780982c8bd48c9d594da91d2ed3eb8036fb3b73864b6f12a7c6",
+          "stereo_matches_independent_mono": true
+        }
+      ],
+      "sdk_decoder_bit_exact": true,
+      "sdk_decoded_pcm16le_sha256": "cb716613d1fc99edf6f076a7cbdad808793723760d1cfb1d37061d284081a7e9"
     },
     {
       "command": 13,
@@ -1132,20 +2428,182 @@
       "rate": 22050,
       "bits": 4,
       "codec": "ima_adpcm_wav",
-      "block_align": 400,
+      "block_align": 800,
       "padding_frames": 1,
       "decoded_frames": 3183895,
-      "decoded_pcm16le_sha256": "c154846675d28d3b2536320aeb32b67bdd760e09e21cbdce6dfc33ef914f9216",
-      "source_pcm16le_sha256": "6b3698a3caf664eb66a743cf9932d0efb1e42c8f84ad50cc6cfc41c90ede3a15",
-      "snr_db": 30.099779704315843,
-      "peak_error": 9434,
+      "decoded_pcm16le_sha256": "a281b4be44d97c95affaff24e5a64af4e0557c5d701e423c606f5c1f218b3026",
+      "source_pcm16le_sha256": "a37c20b0e2a552b0e77e25975e7acb9f56a7161c60d9c868efa536917f2f3ef1",
+      "snr_db": 30.255101764619603,
+      "peak_error": 7873,
       "frames": 3183894,
-      "bytes": 1606060,
+      "bytes": 3212060,
       "duration": 144.3942857142857,
       "loop": true,
       "loop_policy": "whole_capture_excerpt_repeat",
       "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
-      "sha256": "2e8c322199485eb833f0aa409c0a2bd557e8fe4a98fa1fde08c74098b2e447a5"
+      "sha256": "9d32690ead626b579a5ad4736955c550696a078935cd2165af516cc32f128e96",
+      "channels": 2,
+      "mono_predecessor": {
+        "command": 13,
+        "hex": "0D",
+        "pointer": 34649,
+        "voice_mask": 1023,
+        "label": "end1.bgm",
+        "priority_pointer": 47397,
+        "source": "evidence/r04/audio/cmd0D/out.wav",
+        "source_sha256": "a0fe648cdbc39dd382cb5b1555d27ed00eda500da6a4e8f1c2a498b2620b6297",
+        "receipt": "evidence/r04/audio/cmd0D/receipt.json",
+        "command_event": {
+          "frame": 90,
+          "time": 1.545716698,
+          "original": 30,
+          "delivered": 13
+        },
+        "capture_start_sample": 68166,
+        "post_target_commands": 0,
+        "kind": "music",
+        "filename": "M0D.WAV",
+        "rate": 22050,
+        "bits": 4,
+        "codec": "ima_adpcm_wav",
+        "block_align": 400,
+        "padding_frames": 1,
+        "decoded_frames": 3183895,
+        "decoded_pcm16le_sha256": "c154846675d28d3b2536320aeb32b67bdd760e09e21cbdce6dfc33ef914f9216",
+        "source_pcm16le_sha256": "6b3698a3caf664eb66a743cf9932d0efb1e42c8f84ad50cc6cfc41c90ede3a15",
+        "snr_db": 30.099779704315843,
+        "peak_error": 9434,
+        "frames": 3183894,
+        "bytes": 1606060,
+        "duration": 144.3942857142857,
+        "loop": true,
+        "loop_policy": "whole_capture_excerpt_repeat",
+        "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
+        "sha256": "2e8c322199485eb833f0aa409c0a2bd557e8fe4a98fa1fde08c74098b2e447a5"
+      },
+      "channel_roles": [
+        "YM2151_FM",
+        "non_YM2151_including_OKI"
+      ],
+      "layer_sources": [
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/0D/fm/out.wav",
+          "source_sha256": "1ff0ebf73ba4ee12b353b71eae82096781f73857a61e11c3729224c324a15164",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/0D/fm/receipt.json",
+          "receipt_sha256": "35edf5130dd6d0327c0a0388fdb0ad97cc39bb1851704e3b6bfa8f424fd472ac",
+          "commands_sha256": "78ac48df7c1e45f79dbef7e056a29c517fee4e897e0785ddf2f582215b8e2733",
+          "chips_sha256": "31829f7536e84c3a70439871e8629c8f60ab6f72c509ae27707909ec43e8a845",
+          "input_config_sha256": "d3251d579cbf66563b56ce9d128cc420be12e0b7d9574344315c22be2eb9df12",
+          "muted_mixer_input_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        },
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/0D/rest/out.wav",
+          "source_sha256": "82429a511f1a8167f821f711bf0ea616650897f234135836a764df59cdfc46bb",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/0D/rest/receipt.json",
+          "receipt_sha256": "e024428f29a30a647a234bdb5ac224a67e52782daab5a851133d7c73abbe8318",
+          "commands_sha256": "78ac48df7c1e45f79dbef7e056a29c517fee4e897e0785ddf2f582215b8e2733",
+          "chips_sha256": "31829f7536e84c3a70439871e8629c8f60ab6f72c509ae27707909ec43e8a845",
+          "input_config_sha256": "98a861bae944d1cba69590e2b4def427269e0ba1c8c7fc4292f2ec612f9eef6f",
+          "muted_mixer_input_indices": [
+            8,
+            9
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        }
+      ],
+      "layers_base_control_28": 0,
+      "layer_quality": [
+        {
+          "channel": 0,
+          "snr_db": 33.43170714381475,
+          "fitted_gain": 0.9998411675444379,
+          "correlation": 0.9997731361453773,
+          "peak_error": 4616,
+          "source_peak": 11121,
+          "decoded_peak": 11168,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        },
+        {
+          "channel": 1,
+          "snr_db": 29.228884213848257,
+          "fitted_gain": 0.9991551725242713,
+          "correlation": 0.9994027352802274,
+          "peak_error": 7832,
+          "source_peak": 20035,
+          "decoded_peak": 19889,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        }
+      ],
+      "original_mix_reconstruction": {
+        "frames": 6435954,
+        "max_absolute_error": 1,
+        "rms_error": 0.6863448450303765,
+        "mismatching_samples": 3031780,
+        "tolerance_lsb": 2,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 25080,
+        "fm_peak": 11116,
+        "rest_peak": 19660
+      },
+      "resampled_mix_reconstruction": {
+        "frames": 3183894,
+        "max_absolute_error": 2,
+        "rms_error": 0.7678971204685949,
+        "mismatching_samples": 1571215,
+        "tolerance_lsb": 4,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 24566,
+        "fm_peak": 11121,
+        "rest_peak": 20035
+      },
+      "independent_mono_codec": [
+        {
+          "channel": 0,
+          "mono_block_align": 400,
+          "encoded_mono_sha256": "661e2b6aeb404a99b35309db9db8d1fe56c8db3417949a5bb1578db6ed23b468",
+          "decoded_pcm16le_sha256": "88968de3c4110c3ec9d70faccbf837bdf6dff8e015860ce1a72fc3a248fe65e7",
+          "stereo_matches_independent_mono": true
+        },
+        {
+          "channel": 1,
+          "mono_block_align": 400,
+          "encoded_mono_sha256": "f93e57e2ce7cd204f530d59b530a9c2ca31c04e8890b04854479f577d9396f8f",
+          "decoded_pcm16le_sha256": "b34b59da1e4dcf996e4ea4e8fd750d545f5cebfc17ad368a4861134b12b542d9",
+          "stereo_matches_independent_mono": true
+        }
+      ],
+      "sdk_decoder_bit_exact": true,
+      "sdk_decoded_pcm16le_sha256": "a281b4be44d97c95affaff24e5a64af4e0557c5d701e423c606f5c1f218b3026"
     },
     {
       "command": 14,
@@ -1170,20 +2628,182 @@
       "rate": 22050,
       "bits": 4,
       "codec": "ima_adpcm_wav",
-      "block_align": 400,
+      "block_align": 800,
       "padding_frames": 1,
       "decoded_frames": 3183895,
-      "decoded_pcm16le_sha256": "b5706bfe9d395b636100b872fd76797ce142cee6cd9353c5a666080a3d8e024c",
-      "source_pcm16le_sha256": "a1b4b380ba89dd13d59478d1aaac61adf7149f1137be1d015b8ad2f476e1fe90",
-      "snr_db": 30.28694813763014,
-      "peak_error": 10437,
+      "decoded_pcm16le_sha256": "fe676145700221bdb1c81b95a34382c473d8f16cdf74c73685d3e4e50faf36cb",
+      "source_pcm16le_sha256": "c2f4c5de48b0ec827d88fab72df1f6e6168b844ed5252584d6de138dc577b8c7",
+      "snr_db": 30.44239588482443,
+      "peak_error": 8240,
       "frames": 3183894,
-      "bytes": 1606060,
+      "bytes": 3212060,
       "duration": 144.3942857142857,
       "loop": true,
       "loop_policy": "whole_capture_excerpt_repeat",
       "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
-      "sha256": "58e7a6fc98bf5bb2e3f4d836af92c3cfbc92a34a19efd9b252791b590b70848b"
+      "sha256": "9ea6ffd82e5fb1e628724f84663b9ff7e9f6263b8923dc4b05941052d3d70767",
+      "channels": 2,
+      "mono_predecessor": {
+        "command": 14,
+        "hex": "0E",
+        "pointer": 36108,
+        "voice_mask": 1023,
+        "label": "end2.bgm",
+        "priority_pointer": 47397,
+        "source": "evidence/r04/audio/cmd0E/out.wav",
+        "source_sha256": "8cec69bb0bd1b7bbdfa2222dbbede3d6fcf157d90bcd8f3beff382110651580d",
+        "receipt": "evidence/r04/audio/cmd0E/receipt.json",
+        "command_event": {
+          "frame": 90,
+          "time": 1.545716698,
+          "original": 30,
+          "delivered": 14
+        },
+        "capture_start_sample": 68166,
+        "post_target_commands": 0,
+        "kind": "music",
+        "filename": "M0E.WAV",
+        "rate": 22050,
+        "bits": 4,
+        "codec": "ima_adpcm_wav",
+        "block_align": 400,
+        "padding_frames": 1,
+        "decoded_frames": 3183895,
+        "decoded_pcm16le_sha256": "b5706bfe9d395b636100b872fd76797ce142cee6cd9353c5a666080a3d8e024c",
+        "source_pcm16le_sha256": "a1b4b380ba89dd13d59478d1aaac61adf7149f1137be1d015b8ad2f476e1fe90",
+        "snr_db": 30.28694813763014,
+        "peak_error": 10437,
+        "frames": 3183894,
+        "bytes": 1606060,
+        "duration": 144.3942857142857,
+        "loop": true,
+        "loop_policy": "whole_capture_excerpt_repeat",
+        "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
+        "sha256": "58e7a6fc98bf5bb2e3f4d836af92c3cfbc92a34a19efd9b252791b590b70848b"
+      },
+      "channel_roles": [
+        "YM2151_FM",
+        "non_YM2151_including_OKI"
+      ],
+      "layer_sources": [
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/0E/fm/out.wav",
+          "source_sha256": "7b4ef21da4e91e300b480e46f786cd661dce2a935844cbf1b380603c3611cfd5",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/0E/fm/receipt.json",
+          "receipt_sha256": "086662d178c27afde1267db8d9ab40948378e41fc38d1e7009e074da6cdb92a5",
+          "commands_sha256": "4d503f7242a291d562aee791a7abd68a5d76a236a62fda5ba31038e8fedbb343",
+          "chips_sha256": "a3725d0b1f92f9d9001a000b95f02633552e24ca2e02bccb2c3f6699b6d360a1",
+          "input_config_sha256": "d3251d579cbf66563b56ce9d128cc420be12e0b7d9574344315c22be2eb9df12",
+          "muted_mixer_input_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        },
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/0E/rest/out.wav",
+          "source_sha256": "d859df659f6dad2914f959371b6521faca049aa3307ca50e68cf9b04250f2a4e",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/0E/rest/receipt.json",
+          "receipt_sha256": "28e0d0161bfe2d444b3ea749407bdc0c88c91f17bf91572d253dc8ec2a02f77e",
+          "commands_sha256": "4d503f7242a291d562aee791a7abd68a5d76a236a62fda5ba31038e8fedbb343",
+          "chips_sha256": "a3725d0b1f92f9d9001a000b95f02633552e24ca2e02bccb2c3f6699b6d360a1",
+          "input_config_sha256": "98a861bae944d1cba69590e2b4def427269e0ba1c8c7fc4292f2ec612f9eef6f",
+          "muted_mixer_input_indices": [
+            8,
+            9
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        }
+      ],
+      "layers_base_control_28": 0,
+      "layer_quality": [
+        {
+          "channel": 0,
+          "snr_db": 32.861702419496034,
+          "fitted_gain": 0.9998195228769873,
+          "correlation": 0.9997413213078351,
+          "peak_error": 4716,
+          "source_peak": 11397,
+          "decoded_peak": 11444,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        },
+        {
+          "channel": 1,
+          "snr_db": 29.648970655433157,
+          "fitted_gain": 0.9992414561516922,
+          "correlation": 0.9994578141350221,
+          "peak_error": 8240,
+          "source_peak": 19962,
+          "decoded_peak": 19889,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        }
+      ],
+      "original_mix_reconstruction": {
+        "frames": 6435954,
+        "max_absolute_error": 1,
+        "rms_error": 0.6864254328108381,
+        "mismatching_samples": 3032492,
+        "tolerance_lsb": 2,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 25080,
+        "fm_peak": 11433,
+        "rest_peak": 19660
+      },
+      "resampled_mix_reconstruction": {
+        "frames": 3183894,
+        "max_absolute_error": 2,
+        "rms_error": 0.7676504453001718,
+        "mismatching_samples": 1569262,
+        "tolerance_lsb": 4,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 24566,
+        "fm_peak": 11397,
+        "rest_peak": 19962
+      },
+      "independent_mono_codec": [
+        {
+          "channel": 0,
+          "mono_block_align": 400,
+          "encoded_mono_sha256": "3d43afe270e3f5da120263cce3a34a7a85cb9283778000d0abd12d7888d16983",
+          "decoded_pcm16le_sha256": "07aa17ed19d936b2a81e3e0779ab76dd8880c5fe5f35bc8b97a08ec1a11efcca",
+          "stereo_matches_independent_mono": true
+        },
+        {
+          "channel": 1,
+          "mono_block_align": 400,
+          "encoded_mono_sha256": "e5f93819ae5c832983ad902f22b63789b2dea103d86b00804e50dd4299c00c5b",
+          "decoded_pcm16le_sha256": "963b3a3691c94d01fc7be375b780e226324de5f7443bc4d62d6dec6e1a9b770a",
+          "stereo_matches_independent_mono": true
+        }
+      ],
+      "sdk_decoder_bit_exact": true,
+      "sdk_decoded_pcm16le_sha256": "fe676145700221bdb1c81b95a34382c473d8f16cdf74c73685d3e4e50faf36cb"
     },
     {
       "command": 15,
@@ -1208,20 +2828,182 @@
       "rate": 22050,
       "bits": 4,
       "codec": "ima_adpcm_wav",
-      "block_align": 52,
+      "block_align": 104,
       "padding_frames": 2,
       "decoded_frames": 1328609,
-      "decoded_pcm16le_sha256": "b8e7509b4b498d602c75c11ce8276131aa2814238ae04f9c7e68a6250da036e8",
-      "source_pcm16le_sha256": "c11f5a26e0b7bce134e59a2bfc6aed38240d561833fc7e87732286b009fc5bfd",
-      "snr_db": 29.453931492623582,
-      "peak_error": 5267,
+      "decoded_pcm16le_sha256": "5bb24112d631e4e9b994ba7a4d27acb89db395377f25ae4867911e99df07e83a",
+      "source_pcm16le_sha256": "eb5738028f49661821b8b31a6d3965a537cfde037c9d791dedd460667b35b4f3",
+      "snr_db": 29.487783432248268,
+      "peak_error": 5751,
       "frames": 1328607,
-      "bytes": 712304,
+      "bytes": 1424548,
       "duration": 60.254285714285714,
       "loop": true,
       "loop_policy": "whole_capture_excerpt_repeat",
       "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
-      "sha256": "aacf72c002319a6a59158b66ef9f81a3b8f4e30ddaf6de3a12c9b90a2dc5f8a3"
+      "sha256": "8b4ab14196847d63cc6319a86e0d1122cbede95268fe9838717def96b38db689",
+      "channels": 2,
+      "mono_predecessor": {
+        "command": 15,
+        "hex": "0F",
+        "pointer": 34030,
+        "voice_mask": 1023,
+        "label": "branch.bgm",
+        "priority_pointer": 47397,
+        "source": "evidence/r04/audio/cmd0F/out.wav",
+        "source_sha256": "8c62c8083d0c1c832a1a592b55b25ee77fabe5a2e0fa25236b62c1e7a6976d7c",
+        "receipt": "evidence/r04/audio/cmd0F/receipt.json",
+        "command_event": {
+          "frame": 90,
+          "time": 1.545716698,
+          "original": 30,
+          "delivered": 15
+        },
+        "capture_start_sample": 68166,
+        "post_target_commands": 0,
+        "kind": "music",
+        "filename": "M0F.WAV",
+        "rate": 22050,
+        "bits": 4,
+        "codec": "ima_adpcm_wav",
+        "block_align": 52,
+        "padding_frames": 2,
+        "decoded_frames": 1328609,
+        "decoded_pcm16le_sha256": "b8e7509b4b498d602c75c11ce8276131aa2814238ae04f9c7e68a6250da036e8",
+        "source_pcm16le_sha256": "c11f5a26e0b7bce134e59a2bfc6aed38240d561833fc7e87732286b009fc5bfd",
+        "snr_db": 29.453931492623582,
+        "peak_error": 5267,
+        "frames": 1328607,
+        "bytes": 712304,
+        "duration": 60.254285714285714,
+        "loop": true,
+        "loop_policy": "whole_capture_excerpt_repeat",
+        "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
+        "sha256": "aacf72c002319a6a59158b66ef9f81a3b8f4e30ddaf6de3a12c9b90a2dc5f8a3"
+      },
+      "channel_roles": [
+        "YM2151_FM",
+        "non_YM2151_including_OKI"
+      ],
+      "layer_sources": [
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/0F/fm/out.wav",
+          "source_sha256": "ffd1a2286f53e89b0ad55e50bf88ea19d7f200c00f83b0593ee46c17ec03b052",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/0F/fm/receipt.json",
+          "receipt_sha256": "23c6a6d1abe43e71ab60437517a65323579ac62dac631f5e3653eb8a61cb8650",
+          "commands_sha256": "3b27e8720f3af4931a87f53dd7f38c6e4276bb2237216c92646f3943e2b55137",
+          "chips_sha256": "4d048942e4b82488d04d2b187ee0c88966a9235beef78d1ec6dadd195b93bf7b",
+          "input_config_sha256": "d3251d579cbf66563b56ce9d128cc420be12e0b7d9574344315c22be2eb9df12",
+          "muted_mixer_input_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        },
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/0F/rest/out.wav",
+          "source_sha256": "ca7e362e39e0d7270656af38c211331381918b276eb416d2eedd75115ae6722a",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/0F/rest/receipt.json",
+          "receipt_sha256": "45ec8a6a93de637d1a65b6dac7fb93611ec79a6d5e4f7ecb0a4cd2e745f8314f",
+          "commands_sha256": "3b27e8720f3af4931a87f53dd7f38c6e4276bb2237216c92646f3943e2b55137",
+          "chips_sha256": "4d048942e4b82488d04d2b187ee0c88966a9235beef78d1ec6dadd195b93bf7b",
+          "input_config_sha256": "98a861bae944d1cba69590e2b4def427269e0ba1c8c7fc4292f2ec612f9eef6f",
+          "muted_mixer_input_indices": [
+            8,
+            9
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        }
+      ],
+      "layers_base_control_28": 0,
+      "layer_quality": [
+        {
+          "channel": 0,
+          "snr_db": 29.645252833730407,
+          "fitted_gain": 0.9992869393830112,
+          "correlation": 0.9994573658210998,
+          "peak_error": 1574,
+          "source_peak": 2892,
+          "decoded_peak": 2905,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        },
+        {
+          "channel": 1,
+          "snr_db": 29.583901878944154,
+          "fitted_gain": 0.9996573555574673,
+          "correlation": 0.9994498607216032,
+          "peak_error": 5736,
+          "source_peak": 9102,
+          "decoded_peak": 9164,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        }
+      ],
+      "original_mix_reconstruction": {
+        "frames": 2725380,
+        "max_absolute_error": 1,
+        "rms_error": 0.7045340395417863,
+        "mismatching_samples": 1352792,
+        "tolerance_lsb": 2,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 10198,
+        "fm_peak": 2906,
+        "rest_peak": 9100
+      },
+      "resampled_mix_reconstruction": {
+        "frames": 1328607,
+        "max_absolute_error": 2,
+        "rms_error": 0.7952812118060459,
+        "mismatching_samples": 704284,
+        "tolerance_lsb": 4,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 10090,
+        "fm_peak": 2892,
+        "rest_peak": 9102
+      },
+      "independent_mono_codec": [
+        {
+          "channel": 0,
+          "mono_block_align": 52,
+          "encoded_mono_sha256": "88090829946a18a89fc14a78d299ab518b9e46ece7b3fb88c8084704c2625139",
+          "decoded_pcm16le_sha256": "066d0beb00b7ecb04b7c5bc372abab47299bb1e9ae4fab046b572722321a93c7",
+          "stereo_matches_independent_mono": true
+        },
+        {
+          "channel": 1,
+          "mono_block_align": 52,
+          "encoded_mono_sha256": "10cd769689bea75dfa6cc621460425656ac67e8c258e1671aaaa088a5975bc01",
+          "decoded_pcm16le_sha256": "5b0e0351011b02a94ea44d6109cc03a8502ec806020be3fbcf375a5e66a0545c",
+          "stereo_matches_independent_mono": true
+        }
+      ],
+      "sdk_decoder_bit_exact": true,
+      "sdk_decoded_pcm16le_sha256": "5bb24112d631e4e9b994ba7a4d27acb89db395377f25ae4867911e99df07e83a"
     },
     {
       "command": 16,
@@ -1246,20 +3028,182 @@
       "rate": 22050,
       "bits": 4,
       "codec": "ima_adpcm_wav",
-      "block_align": 400,
+      "block_align": 800,
       "padding_frames": 1,
       "decoded_frames": 3183895,
-      "decoded_pcm16le_sha256": "4a60bfbe96aa975c63b16fb271704f8f3fc2e58c0d70e8d5c54cb43bdc14531f",
-      "source_pcm16le_sha256": "c2befc81f81de18cebad90ea26f6ccdae49db2d5fedba0ae8d1bcebdca0d9bc8",
-      "snr_db": 30.374738437112654,
-      "peak_error": 11125,
+      "decoded_pcm16le_sha256": "39db989681c3531fb8e826ba0db232062104cabb4b679cb9a4259ce46786c787",
+      "source_pcm16le_sha256": "cc659c9bbd5a77e358bcd8fa6f720a5eeb33cb2b8c1d4c166817f5e354be9726",
+      "snr_db": 30.496224107094285,
+      "peak_error": 8825,
       "frames": 3183894,
-      "bytes": 1606060,
+      "bytes": 3212060,
       "duration": 144.3942857142857,
       "loop": true,
       "loop_policy": "whole_capture_excerpt_repeat",
       "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
-      "sha256": "5751d902983acd50ea69e04aa14977cd8dcacba7b611495d41ee5fdd1716dd53"
+      "sha256": "2135044a3016caf6332e27128654fcefb0f5edbb8380347602d060bf333fa705",
+      "channels": 2,
+      "mono_predecessor": {
+        "command": 16,
+        "hex": "10",
+        "pointer": 36980,
+        "voice_mask": 1023,
+        "label": "end3.bgm",
+        "priority_pointer": 47397,
+        "source": "evidence/r04/audio/cmd10/out.wav",
+        "source_sha256": "81153ca162c6694a2659c56e6daecad944173b1394a42a99a4b912f8c06a79d4",
+        "receipt": "evidence/r04/audio/cmd10/receipt.json",
+        "command_event": {
+          "frame": 90,
+          "time": 1.545716698,
+          "original": 30,
+          "delivered": 16
+        },
+        "capture_start_sample": 68166,
+        "post_target_commands": 0,
+        "kind": "music",
+        "filename": "M10.WAV",
+        "rate": 22050,
+        "bits": 4,
+        "codec": "ima_adpcm_wav",
+        "block_align": 400,
+        "padding_frames": 1,
+        "decoded_frames": 3183895,
+        "decoded_pcm16le_sha256": "4a60bfbe96aa975c63b16fb271704f8f3fc2e58c0d70e8d5c54cb43bdc14531f",
+        "source_pcm16le_sha256": "c2befc81f81de18cebad90ea26f6ccdae49db2d5fedba0ae8d1bcebdca0d9bc8",
+        "snr_db": 30.374738437112654,
+        "peak_error": 11125,
+        "frames": 3183894,
+        "bytes": 1606060,
+        "duration": 144.3942857142857,
+        "loop": true,
+        "loop_policy": "whole_capture_excerpt_repeat",
+        "loop_caveat": "Jo repeats the whole rendered excerpt; introduction and endpoint may recur. No seamless intro-separated loop is claimed.",
+        "sha256": "5751d902983acd50ea69e04aa14977cd8dcacba7b611495d41ee5fdd1716dd53"
+      },
+      "channel_roles": [
+        "YM2151_FM",
+        "non_YM2151_including_OKI"
+      ],
+      "layer_sources": [
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/10/fm/out.wav",
+          "source_sha256": "c5abc9c56a39c564a5716fe133d059f9f0d70de4055cca2210a73dbd88740a57",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/10/fm/receipt.json",
+          "receipt_sha256": "068e8d72d371df2e2046c098b3a1b51ee49f985fda56852a633132ab3fddee60",
+          "commands_sha256": "72996b6e0f171aba19239f685c838443094e879207a3e50ed33e62e08d8553f6",
+          "chips_sha256": "ce2c2b929fe8f46c019b62b6edb394ee1b85c95076f78229749c1d5bb0b062cd",
+          "input_config_sha256": "d3251d579cbf66563b56ce9d128cc420be12e0b7d9574344315c22be2eb9df12",
+          "muted_mixer_input_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        },
+        {
+          "source": "evidence/r13/audio_9d/music_captures_02/10/rest/out.wav",
+          "source_sha256": "260f944322d174d160f7b2e8a105d6e078103632d782bf043dcd3074c5dc5a66",
+          "receipt": "evidence/r13/audio_9d/music_captures_02/10/rest/receipt.json",
+          "receipt_sha256": "553f2be1f59157bf1df6b5d59e580a0d84132ff8eb2d28da8c59e5fcdc7cbb38",
+          "commands_sha256": "72996b6e0f171aba19239f685c838443094e879207a3e50ed33e62e08d8553f6",
+          "chips_sha256": "ce2c2b929fe8f46c019b62b6edb394ee1b85c95076f78229749c1d5bb0b062cd",
+          "input_config_sha256": "98a861bae944d1cba69590e2b4def427269e0ba1c8c7fc4292f2ec612f9eef6f",
+          "muted_mixer_input_indices": [
+            8,
+            9
+          ],
+          "source_control_28": 0,
+          "route_user_gain_only": true,
+          "audio_cpu_modified": false,
+          "chip_registers_modified": false
+        }
+      ],
+      "layers_base_control_28": 0,
+      "layer_quality": [
+        {
+          "channel": 0,
+          "snr_db": 33.37095964547838,
+          "fitted_gain": 0.999831623446988,
+          "correlation": 0.9997699386561761,
+          "peak_error": 2943,
+          "source_peak": 11213,
+          "decoded_peak": 11269,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        },
+        {
+          "channel": 1,
+          "snr_db": 29.621090815156176,
+          "fitted_gain": 0.9993199481546414,
+          "correlation": 0.9994543525474924,
+          "peak_error": 8754,
+          "source_peak": 20284,
+          "decoded_peak": 20407,
+          "minimum_snr_db": 20.0,
+          "gain_bounds": [
+            0.95,
+            1.05
+          ],
+          "minimum_correlation": 0.99
+        }
+      ],
+      "original_mix_reconstruction": {
+        "frames": 6435954,
+        "max_absolute_error": 1,
+        "rms_error": 0.6867844541140976,
+        "mismatching_samples": 3035665,
+        "tolerance_lsb": 2,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 25410,
+        "fm_peak": 11260,
+        "rest_peak": 19660
+      },
+      "resampled_mix_reconstruction": {
+        "frames": 3183894,
+        "max_absolute_error": 2,
+        "rms_error": 0.7679584701442844,
+        "mismatching_samples": 1572175,
+        "tolerance_lsb": 4,
+        "gain": 1.0,
+        "sample_shift": 0,
+        "master_peak": 26087,
+        "fm_peak": 11213,
+        "rest_peak": 20284
+      },
+      "independent_mono_codec": [
+        {
+          "channel": 0,
+          "mono_block_align": 400,
+          "encoded_mono_sha256": "9ea8fee899f998ecee9c32df66f16ca6de429a08a18d2c8c6d78da6d8d3c5e73",
+          "decoded_pcm16le_sha256": "c524d548e02df062ee175e3294884c6759109fd047efed1e367aa848cfeea9e6",
+          "stereo_matches_independent_mono": true
+        },
+        {
+          "channel": 1,
+          "mono_block_align": 400,
+          "encoded_mono_sha256": "46ccfbf2925624c04a2f16da5a2198e13911b8e214dc9a36cadb16069b332330",
+          "decoded_pcm16le_sha256": "b7d375ba44770ae8c7364eeb4a15495a71ee1fca7d5ab93a32e77f3cb35df66b",
+          "stereo_matches_independent_mono": true
+        }
+      ],
+      "sdk_decoder_bit_exact": true,
+      "sdk_decoded_pcm16le_sha256": "39db989681c3531fb8e826ba0db232062104cabb4b679cb9a4259ce46786c787"
     },
     {
       "command": 18,
@@ -1293,7 +3237,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 26976,
       "cache_allocation_bytes": 26984,
-      "cache_heap_upper_bytes": 26992
+      "cache_heap_upper_bytes": 26992,
+      "channels": 1
     },
     {
       "command": 19,
@@ -1327,7 +3272,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 9888,
       "cache_allocation_bytes": 9896,
-      "cache_heap_upper_bytes": 9904
+      "cache_heap_upper_bytes": 9904,
+      "channels": 1
     },
     {
       "command": 20,
@@ -1361,7 +3307,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 10080,
       "cache_allocation_bytes": 10088,
-      "cache_heap_upper_bytes": 10096
+      "cache_heap_upper_bytes": 10096,
+      "channels": 1
     },
     {
       "command": 23,
@@ -1405,7 +3352,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 27488,
       "cache_allocation_bytes": 27496,
-      "cache_heap_upper_bytes": 27504
+      "cache_heap_upper_bytes": 27504,
+      "channels": 1
     },
     {
       "command": 24,
@@ -1439,7 +3387,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 3744,
       "cache_allocation_bytes": 3752,
-      "cache_heap_upper_bytes": 3760
+      "cache_heap_upper_bytes": 3760,
+      "channels": 1
     },
     {
       "command": 25,
@@ -1473,7 +3422,8 @@
       "quantization_snr_db": 26.943546261810624,
       "aligned_bytes": 49248,
       "cache_allocation_bytes": 49256,
-      "cache_heap_upper_bytes": 49264
+      "cache_heap_upper_bytes": 49264,
+      "channels": 1
     },
     {
       "command": 26,
@@ -1507,7 +3457,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 37728,
       "cache_allocation_bytes": 37736,
-      "cache_heap_upper_bytes": 37744
+      "cache_heap_upper_bytes": 37744,
+      "channels": 1
     },
     {
       "command": 27,
@@ -1541,7 +3492,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 8960,
       "cache_allocation_bytes": 8968,
-      "cache_heap_upper_bytes": 8976
+      "cache_heap_upper_bytes": 8976,
+      "channels": 1
     },
     {
       "command": 28,
@@ -1575,7 +3527,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 20320,
       "cache_allocation_bytes": 20328,
-      "cache_heap_upper_bytes": 20336
+      "cache_heap_upper_bytes": 20336,
+      "channels": 1
     },
     {
       "command": 29,
@@ -1609,7 +3562,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 19936,
       "cache_allocation_bytes": 19944,
-      "cache_heap_upper_bytes": 19952
+      "cache_heap_upper_bytes": 19952,
+      "channels": 1
     },
     {
       "command": 30,
@@ -1643,7 +3597,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 16544,
       "cache_allocation_bytes": 16552,
-      "cache_heap_upper_bytes": 16560
+      "cache_heap_upper_bytes": 16560,
+      "channels": 1
     },
     {
       "command": 31,
@@ -1689,7 +3644,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 105312,
       "cache_allocation_bytes": 105320,
-      "cache_heap_upper_bytes": 105328
+      "cache_heap_upper_bytes": 105328,
+      "channels": 1
     },
     {
       "command": 32,
@@ -1723,7 +3679,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 20192,
       "cache_allocation_bytes": 20200,
-      "cache_heap_upper_bytes": 20208
+      "cache_heap_upper_bytes": 20208,
+      "channels": 1
     },
     {
       "command": 33,
@@ -1767,7 +3724,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 28640,
       "cache_allocation_bytes": 28648,
-      "cache_heap_upper_bytes": 28656
+      "cache_heap_upper_bytes": 28656,
+      "channels": 1
     },
     {
       "command": 34,
@@ -1811,7 +3769,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 93760,
       "cache_allocation_bytes": 93768,
-      "cache_heap_upper_bytes": 93776
+      "cache_heap_upper_bytes": 93776,
+      "channels": 1
     },
     {
       "command": 35,
@@ -1855,7 +3814,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 73472,
       "cache_allocation_bytes": 73480,
-      "cache_heap_upper_bytes": 73488
+      "cache_heap_upper_bytes": 73488,
+      "channels": 1
     },
     {
       "command": 36,
@@ -1889,7 +3849,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 4000,
       "cache_allocation_bytes": 4008,
-      "cache_heap_upper_bytes": 4016
+      "cache_heap_upper_bytes": 4016,
+      "channels": 1
     },
     {
       "command": 38,
@@ -1935,7 +3896,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 47104,
       "cache_allocation_bytes": 47112,
-      "cache_heap_upper_bytes": 47120
+      "cache_heap_upper_bytes": 47120,
+      "channels": 1
     },
     {
       "command": 39,
@@ -1979,7 +3941,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 40608,
       "cache_allocation_bytes": 40616,
-      "cache_heap_upper_bytes": 40624
+      "cache_heap_upper_bytes": 40624,
+      "channels": 1
     },
     {
       "command": 41,
@@ -2025,7 +3988,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 93760,
       "cache_allocation_bytes": 93768,
-      "cache_heap_upper_bytes": 93776
+      "cache_heap_upper_bytes": 93776,
+      "channels": 1
     },
     {
       "command": 42,
@@ -2069,7 +4033,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 49344,
       "cache_allocation_bytes": 49352,
-      "cache_heap_upper_bytes": 49360
+      "cache_heap_upper_bytes": 49360,
+      "channels": 1
     },
     {
       "command": 44,
@@ -2103,7 +4068,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 30304,
       "cache_allocation_bytes": 30312,
-      "cache_heap_upper_bytes": 30320
+      "cache_heap_upper_bytes": 30320,
+      "channels": 1
     },
     {
       "command": 45,
@@ -2137,7 +4103,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 18656,
       "cache_allocation_bytes": 18664,
-      "cache_heap_upper_bytes": 18672
+      "cache_heap_upper_bytes": 18672,
+      "channels": 1
     },
     {
       "command": 46,
@@ -2181,7 +4148,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 52128,
       "cache_allocation_bytes": 52136,
-      "cache_heap_upper_bytes": 52144
+      "cache_heap_upper_bytes": 52144,
+      "channels": 1
     },
     {
       "command": 48,
@@ -2227,7 +4195,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 53760,
       "cache_allocation_bytes": 53768,
-      "cache_heap_upper_bytes": 53776
+      "cache_heap_upper_bytes": 53776,
+      "channels": 1
     },
     {
       "command": 52,
@@ -2271,7 +4240,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 34560,
       "cache_allocation_bytes": 34568,
-      "cache_heap_upper_bytes": 34576
+      "cache_heap_upper_bytes": 34576,
+      "channels": 1
     },
     {
       "command": 54,
@@ -2315,7 +4285,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 102656,
       "cache_allocation_bytes": 102664,
-      "cache_heap_upper_bytes": 102672
+      "cache_heap_upper_bytes": 102672,
+      "channels": 1
     },
     {
       "command": 55,
@@ -2359,7 +4330,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 55264,
       "cache_allocation_bytes": 55272,
-      "cache_heap_upper_bytes": 55280
+      "cache_heap_upper_bytes": 55280,
+      "channels": 1
     },
     {
       "command": 56,
@@ -2403,7 +4375,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 104544,
       "cache_allocation_bytes": 104552,
-      "cache_heap_upper_bytes": 104560
+      "cache_heap_upper_bytes": 104560,
+      "channels": 1
     },
     {
       "command": 58,
@@ -2447,7 +4420,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 85440,
       "cache_allocation_bytes": 85448,
-      "cache_heap_upper_bytes": 85456
+      "cache_heap_upper_bytes": 85456,
+      "channels": 1
     },
     {
       "command": 59,
@@ -2491,7 +4465,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 74336,
       "cache_allocation_bytes": 74344,
-      "cache_heap_upper_bytes": 74352
+      "cache_heap_upper_bytes": 74352,
+      "channels": 1
     },
     {
       "command": 60,
@@ -2537,7 +4512,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 83904,
       "cache_allocation_bytes": 83912,
-      "cache_heap_upper_bytes": 83920
+      "cache_heap_upper_bytes": 83920,
+      "channels": 1
     },
     {
       "command": 61,
@@ -2583,7 +4559,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 95968,
       "cache_allocation_bytes": 95976,
-      "cache_heap_upper_bytes": 95984
+      "cache_heap_upper_bytes": 95984,
+      "channels": 1
     },
     {
       "command": 62,
@@ -2627,7 +4604,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 27040,
       "cache_allocation_bytes": 27048,
-      "cache_heap_upper_bytes": 27056
+      "cache_heap_upper_bytes": 27056,
+      "channels": 1
     },
     {
       "command": 63,
@@ -2671,7 +4649,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 70240,
       "cache_allocation_bytes": 70248,
-      "cache_heap_upper_bytes": 70256
+      "cache_heap_upper_bytes": 70256,
+      "channels": 1
     },
     {
       "command": 64,
@@ -2705,7 +4684,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 32704,
       "cache_allocation_bytes": 32712,
-      "cache_heap_upper_bytes": 32720
+      "cache_heap_upper_bytes": 32720,
+      "channels": 1
     },
     {
       "command": 67,
@@ -2751,7 +4731,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 83904,
       "cache_allocation_bytes": 83912,
-      "cache_heap_upper_bytes": 83920
+      "cache_heap_upper_bytes": 83920,
+      "channels": 1
     },
     {
       "command": 68,
@@ -2785,7 +4766,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 8288,
       "cache_allocation_bytes": 8296,
-      "cache_heap_upper_bytes": 8304
+      "cache_heap_upper_bytes": 8304,
+      "channels": 1
     },
     {
       "command": 69,
@@ -2819,7 +4801,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 10880,
       "cache_allocation_bytes": 10888,
-      "cache_heap_upper_bytes": 10896
+      "cache_heap_upper_bytes": 10896,
+      "channels": 1
     },
     {
       "command": 70,
@@ -2863,7 +4846,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 58240,
       "cache_allocation_bytes": 58248,
-      "cache_heap_upper_bytes": 58256
+      "cache_heap_upper_bytes": 58256,
+      "channels": 1
     },
     {
       "command": 72,
@@ -2897,7 +4881,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 48192,
       "cache_allocation_bytes": 48200,
-      "cache_heap_upper_bytes": 48208
+      "cache_heap_upper_bytes": 48208,
+      "channels": 1
     },
     {
       "command": 73,
@@ -2931,7 +4916,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 28768,
       "cache_allocation_bytes": 28776,
-      "cache_heap_upper_bytes": 28784
+      "cache_heap_upper_bytes": 28784,
+      "channels": 1
     },
     {
       "command": 74,
@@ -2975,7 +4961,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 78720,
       "cache_allocation_bytes": 78728,
-      "cache_heap_upper_bytes": 78736
+      "cache_heap_upper_bytes": 78736,
+      "channels": 1
     },
     {
       "command": 76,
@@ -3019,7 +5006,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 55520,
       "cache_allocation_bytes": 55528,
-      "cache_heap_upper_bytes": 55536
+      "cache_heap_upper_bytes": 55536,
+      "channels": 1
     },
     {
       "command": 78,
@@ -3063,7 +5051,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 5440,
       "cache_allocation_bytes": 5448,
-      "cache_heap_upper_bytes": 5456
+      "cache_heap_upper_bytes": 5456,
+      "channels": 1
     },
     {
       "command": 81,
@@ -3107,7 +5096,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 33344,
       "cache_allocation_bytes": 33352,
-      "cache_heap_upper_bytes": 33360
+      "cache_heap_upper_bytes": 33360,
+      "channels": 1
     },
     {
       "command": 82,
@@ -3153,7 +5143,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 71968,
       "cache_allocation_bytes": 71976,
-      "cache_heap_upper_bytes": 71984
+      "cache_heap_upper_bytes": 71984,
+      "channels": 1
     },
     {
       "command": 83,
@@ -3199,7 +5190,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 68608,
       "cache_allocation_bytes": 68616,
-      "cache_heap_upper_bytes": 68624
+      "cache_heap_upper_bytes": 68624,
+      "channels": 1
     },
     {
       "command": 84,
@@ -3245,7 +5237,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 28800,
       "cache_allocation_bytes": 28808,
-      "cache_heap_upper_bytes": 28816
+      "cache_heap_upper_bytes": 28816,
+      "channels": 1
     },
     {
       "command": 86,
@@ -3289,7 +5282,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 47520,
       "cache_allocation_bytes": 47528,
-      "cache_heap_upper_bytes": 47536
+      "cache_heap_upper_bytes": 47536,
+      "channels": 1
     },
     {
       "command": 88,
@@ -3333,7 +5327,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 54912,
       "cache_allocation_bytes": 54920,
-      "cache_heap_upper_bytes": 54928
+      "cache_heap_upper_bytes": 54928,
+      "channels": 1
     },
     {
       "command": 90,
@@ -3379,7 +5374,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 57888,
       "cache_allocation_bytes": 57896,
-      "cache_heap_upper_bytes": 57904
+      "cache_heap_upper_bytes": 57904,
+      "channels": 1
     },
     {
       "command": 91,
@@ -3425,7 +5421,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 26880,
       "cache_allocation_bytes": 26888,
-      "cache_heap_upper_bytes": 26896
+      "cache_heap_upper_bytes": 26896,
+      "channels": 1
     },
     {
       "command": 93,
@@ -3471,7 +5468,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 65536,
       "cache_allocation_bytes": 65544,
-      "cache_heap_upper_bytes": 65552
+      "cache_heap_upper_bytes": 65552,
+      "channels": 1
     },
     {
       "command": 94,
@@ -3517,7 +5515,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 83072,
       "cache_allocation_bytes": 83080,
-      "cache_heap_upper_bytes": 83088
+      "cache_heap_upper_bytes": 83088,
+      "channels": 1
     },
     {
       "command": 95,
@@ -3563,7 +5562,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 77472,
       "cache_allocation_bytes": 77480,
-      "cache_heap_upper_bytes": 77488
+      "cache_heap_upper_bytes": 77488,
+      "channels": 1
     },
     {
       "command": 96,
@@ -3609,7 +5609,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 41952,
       "cache_allocation_bytes": 41960,
-      "cache_heap_upper_bytes": 41968
+      "cache_heap_upper_bytes": 41968,
+      "channels": 1
     },
     {
       "command": 97,
@@ -3643,7 +5644,8 @@
       "quantization_snr_db": null,
       "aligned_bytes": 11360,
       "cache_allocation_bytes": 11368,
-      "cache_heap_upper_bytes": 11376
+      "cache_heap_upper_bytes": 11376,
+      "channels": 1
     },
     {
       "command": 99,
@@ -3689,7 +5691,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 66080,
       "cache_allocation_bytes": 66088,
-      "cache_heap_upper_bytes": 66096
+      "cache_heap_upper_bytes": 66096,
+      "channels": 1
     },
     {
       "command": 100,
@@ -3735,7 +5738,8 @@
       "resident_bytes": 0,
       "aligned_bytes": 61184,
       "cache_allocation_bytes": 61192,
-      "cache_heap_upper_bytes": 61200
+      "cache_heap_upper_bytes": 61200,
+      "channels": 1
     }
   ],
   "fx_count": 60,
@@ -3744,9 +5748,9 @@
   "stream_sound_ram_bytes_with_alignment": 65568,
   "sound_ram_remaining": 454624,
   "recommended_work_buffer_bytes": 262144,
-  "min_stream_buffer_seconds": 22.176842839699983,
-  "total_disc_payload_bytes": 17492711,
-  "conversion": "R07 payloads byte-identical. All18 phase FX use original-driver mono PCM16 big endian:12 at44100Hz,3 at32000Hz,2 at22050Hz and5A at16000Hz. A PCM8 candidate for5A was rejected by native original-decay checks. Complete finite tails plus20ms silence, measured polyphase FIR where required. Existing IMA music unchanged.",
+  "min_stream_buffer_seconds": 11.088421419849992,
+  "total_disc_payload_bytes": 32102563,
+  "conversion": "R13:60FX byte-identical. Twelve music cues are22050Hz stereo IMA: channel0 YM2151 FM, channel1 all other routes including OKI; both are centered by the Saturn backend. Original MAME0.276 driver/chip writes and fixed-gain master sums verified. Original cues, crops, frames, padding and loops preserved. No normalization or9d attenuation baked in.",
   "cadence_policy": "Music and effects play at original recorded tempo; command changes occur after each completed arcade tick. Arcade and Saturn elapsed time are not claimed synchronized.",
   "known_missing_effects": [
     "16",
@@ -4549,66 +6553,6 @@
       "filename": "F61.PCM",
       "bytes": 11360,
       "sha256": "8d6359f5eaeac5193d8fcf28191c91c74ada7e781b357e0aec2c11c2e60145d8"
-    },
-    {
-      "filename": "M04.WAV",
-      "bytes": 942708,
-      "sha256": "d63088763f64d792baa5b85446b52cc7582371df95b3c57248e4d2d3025ec4ed"
-    },
-    {
-      "filename": "M05.WAV",
-      "bytes": 1570980,
-      "sha256": "9092b1af2df81d0caf8c0b0679b096e89c6085c7b48ac933fc5ab13d5cb25f5b"
-    },
-    {
-      "filename": "M06.WAV",
-      "bytes": 1606060,
-      "sha256": "b0322e8b2bcf21f165973b43ee89e2139122bf7ffb0ca48423c68fde008f10fb"
-    },
-    {
-      "filename": "M07.WAV",
-      "bytes": 1606060,
-      "sha256": "72475a6d369112e549f564090b9d63bed85ead767810c32d8e7f3f5b8e56a1ae"
-    },
-    {
-      "filename": "M09.WAV",
-      "bytes": 1606060,
-      "sha256": "c153dd609a8fff9d0e92ff04bb491c3f8c7a6697ce25cfb8bdf1b1ba5a250fc4"
-    },
-    {
-      "filename": "M0A.WAV",
-      "bytes": 74060,
-      "sha256": "38204de79f8a0d842477195c38ac0183dfb466bdb19aebae02be02e69c64b07e"
-    },
-    {
-      "filename": "M0B.WAV",
-      "bytes": 68100,
-      "sha256": "424a740504b394d254adcb9bccac91a374b6563880bd3ca48249ad246d4f5175"
-    },
-    {
-      "filename": "M0C.WAV",
-      "bytes": 1606060,
-      "sha256": "eec19295415dbcf16d98b725b2b52d45d128b7658ea3705abbe308255f9c8a78"
-    },
-    {
-      "filename": "M0D.WAV",
-      "bytes": 1606060,
-      "sha256": "2e8c322199485eb833f0aa409c0a2bd557e8fe4a98fa1fde08c74098b2e447a5"
-    },
-    {
-      "filename": "M0E.WAV",
-      "bytes": 1606060,
-      "sha256": "58e7a6fc98bf5bb2e3f4d836af92c3cfbc92a34a19efd9b252791b590b70848b"
-    },
-    {
-      "filename": "M0F.WAV",
-      "bytes": 712304,
-      "sha256": "aacf72c002319a6a59158b66ef9f81a3b8f4e30ddaf6de3a12c9b90a2dc5f8a3"
-    },
-    {
-      "filename": "M10.WAV",
-      "bytes": 1606060,
-      "sha256": "5751d902983acd50ea69e04aa14977cd8dcacba7b611495d41ee5fdd1716dd53"
     }
   ],
   "new_effects": [
@@ -4633,66 +6577,6 @@
   ],
   "preserved_r07_manifest_sha256": "906052f1e264691ea437c01aca54234a48231905789add0ffa84e9f7f4ea6ed9",
   "preserved_r07_payloads": [
-    {
-      "filename": "M04.WAV",
-      "bytes": 942708,
-      "sha256": "d63088763f64d792baa5b85446b52cc7582371df95b3c57248e4d2d3025ec4ed"
-    },
-    {
-      "filename": "M05.WAV",
-      "bytes": 1570980,
-      "sha256": "9092b1af2df81d0caf8c0b0679b096e89c6085c7b48ac933fc5ab13d5cb25f5b"
-    },
-    {
-      "filename": "M06.WAV",
-      "bytes": 1606060,
-      "sha256": "b0322e8b2bcf21f165973b43ee89e2139122bf7ffb0ca48423c68fde008f10fb"
-    },
-    {
-      "filename": "M07.WAV",
-      "bytes": 1606060,
-      "sha256": "72475a6d369112e549f564090b9d63bed85ead767810c32d8e7f3f5b8e56a1ae"
-    },
-    {
-      "filename": "M09.WAV",
-      "bytes": 1606060,
-      "sha256": "c153dd609a8fff9d0e92ff04bb491c3f8c7a6697ce25cfb8bdf1b1ba5a250fc4"
-    },
-    {
-      "filename": "M0A.WAV",
-      "bytes": 74060,
-      "sha256": "38204de79f8a0d842477195c38ac0183dfb466bdb19aebae02be02e69c64b07e"
-    },
-    {
-      "filename": "M0B.WAV",
-      "bytes": 68100,
-      "sha256": "424a740504b394d254adcb9bccac91a374b6563880bd3ca48249ad246d4f5175"
-    },
-    {
-      "filename": "M0C.WAV",
-      "bytes": 1606060,
-      "sha256": "eec19295415dbcf16d98b725b2b52d45d128b7658ea3705abbe308255f9c8a78"
-    },
-    {
-      "filename": "M0D.WAV",
-      "bytes": 1606060,
-      "sha256": "2e8c322199485eb833f0aa409c0a2bd557e8fe4a98fa1fde08c74098b2e447a5"
-    },
-    {
-      "filename": "M0E.WAV",
-      "bytes": 1606060,
-      "sha256": "58e7a6fc98bf5bb2e3f4d836af92c3cfbc92a34a19efd9b252791b590b70848b"
-    },
-    {
-      "filename": "M0F.WAV",
-      "bytes": 712304,
-      "sha256": "aacf72c002319a6a59158b66ef9f81a3b8f4e30ddaf6de3a12c9b90a2dc5f8a3"
-    },
-    {
-      "filename": "M10.WAV",
-      "bytes": 1606060,
-      "sha256": "5751d902983acd50ea69e04aa14977cd8dcacba7b611495d41ee5fdd1716dd53"
-    },
     {
       "filename": "F12.PCM",
       "bytes": 26954,
@@ -4947,5 +6831,540 @@
     "60",
     "63",
     "64"
-  ]
+  ],
+  "r13_music_layers": {
+    "baseline_manifest": "evidence/r13/audio_9d/baseline_manifest.json",
+    "baseline_manifest_sha256": "81d3809984d3b2074f45e5b42fe3a1b3149d56e03368d3781555184bbdb85150",
+    "previous_music_archive": "evidence/r13/audio_9d/previous_music_payloads.zip",
+    "previous_music_archive_sha256": "55be1961e7fb4af1d676d3e3599ecc7015c7fe9633e9ebd654844b1b6093f55a",
+    "historical_payload_lists": {
+      "preserved_r05_payloads": [
+        {
+          "filename": "F12.PCM",
+          "bytes": 26954,
+          "sha256": "ca19d9ba885ed66489178d67240b9e65e67f6c2422f76539d967f2c055e6ac5e"
+        },
+        {
+          "filename": "F13.PCM",
+          "bytes": 9884,
+          "sha256": "49d6cc2055637ed6032423b7e41fbeaecc93036a67ab9c58c1db42061a42896f"
+        },
+        {
+          "filename": "F14.PCM",
+          "bytes": 10060,
+          "sha256": "7f76b200651f51ee855b09815c123deaa9f3ad4cfeb59ac4fd3cf225f9f4d5bb"
+        },
+        {
+          "filename": "F18.PCM",
+          "bytes": 3724,
+          "sha256": "a2bfb1ac92fbd364b973e2d5955f69bed952f5272d1fb9cfcf8ea53193075d03"
+        },
+        {
+          "filename": "F19.PCM",
+          "bytes": 49239,
+          "sha256": "3f33046e94134db5dbfdcc02e4b2ab64e97817139421c217025b690533569fe9"
+        },
+        {
+          "filename": "F1A.PCM",
+          "bytes": 37716,
+          "sha256": "30d7421cdf81c9633209b308b69b34687e24ae6bf4576296f8ec0505061526de"
+        },
+        {
+          "filename": "F1B.PCM",
+          "bytes": 8930,
+          "sha256": "c4d7256325d749435611727f25ca182474796047972d2a9dde733d4808bb54af"
+        },
+        {
+          "filename": "F1C.PCM",
+          "bytes": 20292,
+          "sha256": "80d8190912d5e2360199d433d48ff1fffc502c4ea46e692e2fcf3ed2c6df649b"
+        },
+        {
+          "filename": "F1D.PCM",
+          "bytes": 19914,
+          "sha256": "0b333b029697976e7482e353f227da7f801b1b84000e1ee27793600e403c1dda"
+        },
+        {
+          "filename": "F1E.PCM",
+          "bytes": 16530,
+          "sha256": "7677ed207a0a23f79c6accebe28dec95e13fca03516a6a6641047e66d967dd0a"
+        },
+        {
+          "filename": "F20.PCM",
+          "bytes": 20178,
+          "sha256": "f6333bb1cdc2376dc00ad5e391f5a28a3d6eb36d44e7cae3328f6b3137ee780e"
+        },
+        {
+          "filename": "F24.PCM",
+          "bytes": 4000,
+          "sha256": "866390bd1558d115fad500098b6a0b680eeb6107721213a6190eea883e706061"
+        },
+        {
+          "filename": "F2C.PCM",
+          "bytes": 30278,
+          "sha256": "0a49bf013c754e5e6470881b9f05020b6c266fa9cd94c408cb3ea3482ff2def0"
+        },
+        {
+          "filename": "F2D.PCM",
+          "bytes": 18626,
+          "sha256": "61de4f06743cee089357a01148c6aef15f2734fa268f7b81ce30926158be1fa8"
+        },
+        {
+          "filename": "F40.PCM",
+          "bytes": 32698,
+          "sha256": "d9c7fe8c7245e08896541bdec6c9e03da2939d8f6348456f17aa8a200bed1a02"
+        },
+        {
+          "filename": "F44.PCM",
+          "bytes": 8266,
+          "sha256": "b6f159c2f1b777510a72e0c50837bf3eada0ae136416d9c47226a6203735689e"
+        },
+        {
+          "filename": "F45.PCM",
+          "bytes": 10856,
+          "sha256": "4b94b108718cf4259e0519f07923a646c5f644f2fc4d24ec8428c15e4d8154d5"
+        },
+        {
+          "filename": "F48.PCM",
+          "bytes": 48190,
+          "sha256": "a9337ae23e20784db6f16f2f910927087703b64455d3a66b7dbc36e58da7f912"
+        },
+        {
+          "filename": "F49.PCM",
+          "bytes": 28742,
+          "sha256": "2934ff0b7e7191cf11a0acbad0ac41ded99b13e6295c9b18c8d070fd5f611667"
+        },
+        {
+          "filename": "F61.PCM",
+          "bytes": 11360,
+          "sha256": "8d6359f5eaeac5193d8fcf28191c91c74ada7e781b357e0aec2c11c2e60145d8"
+        },
+        {
+          "filename": "M04.WAV",
+          "bytes": 942708,
+          "sha256": "d63088763f64d792baa5b85446b52cc7582371df95b3c57248e4d2d3025ec4ed"
+        },
+        {
+          "filename": "M05.WAV",
+          "bytes": 1570980,
+          "sha256": "9092b1af2df81d0caf8c0b0679b096e89c6085c7b48ac933fc5ab13d5cb25f5b"
+        },
+        {
+          "filename": "M06.WAV",
+          "bytes": 1606060,
+          "sha256": "b0322e8b2bcf21f165973b43ee89e2139122bf7ffb0ca48423c68fde008f10fb"
+        },
+        {
+          "filename": "M07.WAV",
+          "bytes": 1606060,
+          "sha256": "72475a6d369112e549f564090b9d63bed85ead767810c32d8e7f3f5b8e56a1ae"
+        },
+        {
+          "filename": "M09.WAV",
+          "bytes": 1606060,
+          "sha256": "c153dd609a8fff9d0e92ff04bb491c3f8c7a6697ce25cfb8bdf1b1ba5a250fc4"
+        },
+        {
+          "filename": "M0A.WAV",
+          "bytes": 74060,
+          "sha256": "38204de79f8a0d842477195c38ac0183dfb466bdb19aebae02be02e69c64b07e"
+        },
+        {
+          "filename": "M0B.WAV",
+          "bytes": 68100,
+          "sha256": "424a740504b394d254adcb9bccac91a374b6563880bd3ca48249ad246d4f5175"
+        },
+        {
+          "filename": "M0C.WAV",
+          "bytes": 1606060,
+          "sha256": "eec19295415dbcf16d98b725b2b52d45d128b7658ea3705abbe308255f9c8a78"
+        },
+        {
+          "filename": "M0D.WAV",
+          "bytes": 1606060,
+          "sha256": "2e8c322199485eb833f0aa409c0a2bd557e8fe4a98fa1fde08c74098b2e447a5"
+        },
+        {
+          "filename": "M0E.WAV",
+          "bytes": 1606060,
+          "sha256": "58e7a6fc98bf5bb2e3f4d836af92c3cfbc92a34a19efd9b252791b590b70848b"
+        },
+        {
+          "filename": "M0F.WAV",
+          "bytes": 712304,
+          "sha256": "aacf72c002319a6a59158b66ef9f81a3b8f4e30ddaf6de3a12c9b90a2dc5f8a3"
+        },
+        {
+          "filename": "M10.WAV",
+          "bytes": 1606060,
+          "sha256": "5751d902983acd50ea69e04aa14977cd8dcacba7b611495d41ee5fdd1716dd53"
+        }
+      ],
+      "preserved_r07_payloads": [
+        {
+          "filename": "M04.WAV",
+          "bytes": 942708,
+          "sha256": "d63088763f64d792baa5b85446b52cc7582371df95b3c57248e4d2d3025ec4ed"
+        },
+        {
+          "filename": "M05.WAV",
+          "bytes": 1570980,
+          "sha256": "9092b1af2df81d0caf8c0b0679b096e89c6085c7b48ac933fc5ab13d5cb25f5b"
+        },
+        {
+          "filename": "M06.WAV",
+          "bytes": 1606060,
+          "sha256": "b0322e8b2bcf21f165973b43ee89e2139122bf7ffb0ca48423c68fde008f10fb"
+        },
+        {
+          "filename": "M07.WAV",
+          "bytes": 1606060,
+          "sha256": "72475a6d369112e549f564090b9d63bed85ead767810c32d8e7f3f5b8e56a1ae"
+        },
+        {
+          "filename": "M09.WAV",
+          "bytes": 1606060,
+          "sha256": "c153dd609a8fff9d0e92ff04bb491c3f8c7a6697ce25cfb8bdf1b1ba5a250fc4"
+        },
+        {
+          "filename": "M0A.WAV",
+          "bytes": 74060,
+          "sha256": "38204de79f8a0d842477195c38ac0183dfb466bdb19aebae02be02e69c64b07e"
+        },
+        {
+          "filename": "M0B.WAV",
+          "bytes": 68100,
+          "sha256": "424a740504b394d254adcb9bccac91a374b6563880bd3ca48249ad246d4f5175"
+        },
+        {
+          "filename": "M0C.WAV",
+          "bytes": 1606060,
+          "sha256": "eec19295415dbcf16d98b725b2b52d45d128b7658ea3705abbe308255f9c8a78"
+        },
+        {
+          "filename": "M0D.WAV",
+          "bytes": 1606060,
+          "sha256": "2e8c322199485eb833f0aa409c0a2bd557e8fe4a98fa1fde08c74098b2e447a5"
+        },
+        {
+          "filename": "M0E.WAV",
+          "bytes": 1606060,
+          "sha256": "58e7a6fc98bf5bb2e3f4d836af92c3cfbc92a34a19efd9b252791b590b70848b"
+        },
+        {
+          "filename": "M0F.WAV",
+          "bytes": 712304,
+          "sha256": "aacf72c002319a6a59158b66ef9f81a3b8f4e30ddaf6de3a12c9b90a2dc5f8a3"
+        },
+        {
+          "filename": "M10.WAV",
+          "bytes": 1606060,
+          "sha256": "5751d902983acd50ea69e04aa14977cd8dcacba7b611495d41ee5fdd1716dd53"
+        },
+        {
+          "filename": "F12.PCM",
+          "bytes": 26954,
+          "sha256": "ca19d9ba885ed66489178d67240b9e65e67f6c2422f76539d967f2c055e6ac5e"
+        },
+        {
+          "filename": "F13.PCM",
+          "bytes": 9884,
+          "sha256": "49d6cc2055637ed6032423b7e41fbeaecc93036a67ab9c58c1db42061a42896f"
+        },
+        {
+          "filename": "F14.PCM",
+          "bytes": 10060,
+          "sha256": "7f76b200651f51ee855b09815c123deaa9f3ad4cfeb59ac4fd3cf225f9f4d5bb"
+        },
+        {
+          "filename": "F17.PCM",
+          "bytes": 27466,
+          "sha256": "cd00d3fc0c4c9b9e36750f7a1789517096d86a5b27550b75423fed689a070aaa"
+        },
+        {
+          "filename": "F18.PCM",
+          "bytes": 3724,
+          "sha256": "a2bfb1ac92fbd364b973e2d5955f69bed952f5272d1fb9cfcf8ea53193075d03"
+        },
+        {
+          "filename": "F19.PCM",
+          "bytes": 49239,
+          "sha256": "3f33046e94134db5dbfdcc02e4b2ab64e97817139421c217025b690533569fe9"
+        },
+        {
+          "filename": "F1A.PCM",
+          "bytes": 37716,
+          "sha256": "30d7421cdf81c9633209b308b69b34687e24ae6bf4576296f8ec0505061526de"
+        },
+        {
+          "filename": "F1B.PCM",
+          "bytes": 8930,
+          "sha256": "c4d7256325d749435611727f25ca182474796047972d2a9dde733d4808bb54af"
+        },
+        {
+          "filename": "F1C.PCM",
+          "bytes": 20292,
+          "sha256": "80d8190912d5e2360199d433d48ff1fffc502c4ea46e692e2fcf3ed2c6df649b"
+        },
+        {
+          "filename": "F1D.PCM",
+          "bytes": 19914,
+          "sha256": "0b333b029697976e7482e353f227da7f801b1b84000e1ee27793600e403c1dda"
+        },
+        {
+          "filename": "F1E.PCM",
+          "bytes": 16530,
+          "sha256": "7677ed207a0a23f79c6accebe28dec95e13fca03516a6a6641047e66d967dd0a"
+        },
+        {
+          "filename": "F20.PCM",
+          "bytes": 20178,
+          "sha256": "f6333bb1cdc2376dc00ad5e391f5a28a3d6eb36d44e7cae3328f6b3137ee780e"
+        },
+        {
+          "filename": "F21.PCM",
+          "bytes": 28618,
+          "sha256": "34f6345b855a60fd7a806849a5819ecadbfd2eb8e2f7e98bddd2d70eb0309cac"
+        },
+        {
+          "filename": "F22.PCM",
+          "bytes": 93746,
+          "sha256": "b2477cb9e02856b710096e8ff2c086d6087cd63d9c8a3fc824e32d1bac899dd5"
+        },
+        {
+          "filename": "F23.PCM",
+          "bytes": 73452,
+          "sha256": "ec711b203c644ab590dd100f8d8d823e4801048bf8071d96e2f18db40f24db34"
+        },
+        {
+          "filename": "F24.PCM",
+          "bytes": 4000,
+          "sha256": "866390bd1558d115fad500098b6a0b680eeb6107721213a6190eea883e706061"
+        },
+        {
+          "filename": "F27.PCM",
+          "bytes": 40596,
+          "sha256": "ed0c5c37ea2b0644ba86ee9d1c32ca9e348a7935a1fd67d7ec6c9b5456348666"
+        },
+        {
+          "filename": "F2A.PCM",
+          "bytes": 49340,
+          "sha256": "30b5b791d822200cfbd5beaf0eaeff76757b621721e19b46a0fe996ee986da7b"
+        },
+        {
+          "filename": "F2C.PCM",
+          "bytes": 30278,
+          "sha256": "0a49bf013c754e5e6470881b9f05020b6c266fa9cd94c408cb3ea3482ff2def0"
+        },
+        {
+          "filename": "F2D.PCM",
+          "bytes": 18626,
+          "sha256": "61de4f06743cee089357a01148c6aef15f2734fa268f7b81ce30926158be1fa8"
+        },
+        {
+          "filename": "F2E.PCM",
+          "bytes": 52104,
+          "sha256": "d96430b79f96f62680c02f3ea1e6845c9a707a1229ccf1ab9e237e0ef3ff6550"
+        },
+        {
+          "filename": "F34.PCM",
+          "bytes": 34538,
+          "sha256": "d31eb31b0029266164ba93c1bcc017d5100aa3391e9613fcf722b22155b95b8d"
+        },
+        {
+          "filename": "F36.PCM",
+          "bytes": 102628,
+          "sha256": "c25220a88a5127681312b519b91a3dcd6d74ecf00ad9a7f3e4ee54d1da1919d6"
+        },
+        {
+          "filename": "F37.PCM",
+          "bytes": 55260,
+          "sha256": "ad2f34ab663e89cb5e33a8241f50bd62755a0aef617da36b9eef62b014d49715"
+        },
+        {
+          "filename": "F38.PCM",
+          "bytes": 104544,
+          "sha256": "17dc8d04f40904ca8472a8c4cff1c11110bf35e05e5415a4e5d49d0bb53dbbb7"
+        },
+        {
+          "filename": "F3A.PCM",
+          "bytes": 85420,
+          "sha256": "232d2f5a3cb90b960cf6c7c0ac8bc8e885b71b40edc33a2dac1e91736cdc35c5"
+        },
+        {
+          "filename": "F3B.PCM",
+          "bytes": 74318,
+          "sha256": "dc1c9aaafdcbe4aa36227ef4ea31677088085a5f77ac3138a47de003607bd5b2"
+        },
+        {
+          "filename": "F3E.PCM",
+          "bytes": 27032,
+          "sha256": "3639ff03ff8ff90cbdfdcc1da0f241caa2e19000911b8aa8bdfce8a3f9975f40"
+        },
+        {
+          "filename": "F3F.PCM",
+          "bytes": 70238,
+          "sha256": "8b031ac513228b4088fd646bd9022c404528e990fcccc3d98df79fab9feeb37d"
+        },
+        {
+          "filename": "F40.PCM",
+          "bytes": 32698,
+          "sha256": "d9c7fe8c7245e08896541bdec6c9e03da2939d8f6348456f17aa8a200bed1a02"
+        },
+        {
+          "filename": "F44.PCM",
+          "bytes": 8266,
+          "sha256": "b6f159c2f1b777510a72e0c50837bf3eada0ae136416d9c47226a6203735689e"
+        },
+        {
+          "filename": "F45.PCM",
+          "bytes": 10856,
+          "sha256": "4b94b108718cf4259e0519f07923a646c5f644f2fc4d24ec8428c15e4d8154d5"
+        },
+        {
+          "filename": "F46.PCM",
+          "bytes": 58222,
+          "sha256": "1f1986cbf6f53ab1869cc9f07af5d4566cd26843816e8cf61faf536d65bc3542"
+        },
+        {
+          "filename": "F48.PCM",
+          "bytes": 48190,
+          "sha256": "a9337ae23e20784db6f16f2f910927087703b64455d3a66b7dbc36e58da7f912"
+        },
+        {
+          "filename": "F49.PCM",
+          "bytes": 28742,
+          "sha256": "2934ff0b7e7191cf11a0acbad0ac41ded99b13e6295c9b18c8d070fd5f611667"
+        },
+        {
+          "filename": "F4A.PCM",
+          "bytes": 78690,
+          "sha256": "c33693ec9f7e3a16db3e151a33fa808062fdad55cf0752482feeadb2057252da"
+        },
+        {
+          "filename": "F4C.PCM",
+          "bytes": 55494,
+          "sha256": "de77f3469e491691f064daf9d5004e1af39418a47d1c0feecd25ebbb0ec05722"
+        },
+        {
+          "filename": "F4E.PCM",
+          "bytes": 5412,
+          "sha256": "1062924b3a8a41a659a1113cc551dcff453b55705cf727b7260bcac7c9dab789"
+        },
+        {
+          "filename": "F51.PCM",
+          "bytes": 33322,
+          "sha256": "fae57fa2cd3722cda8a51f62a3bbbd0a3e06e8eb4f584b0ed9e606130b647b64"
+        },
+        {
+          "filename": "F56.PCM",
+          "bytes": 47516,
+          "sha256": "ca01fd8ad47d973c74c1eace2e43d7909b4cf06f309aecc978a5b7629190b240"
+        },
+        {
+          "filename": "F58.PCM",
+          "bytes": 54892,
+          "sha256": "b93bbff2461941aee5e45e07e04769dc4976674c621ab3989ec40708ac691355"
+        },
+        {
+          "filename": "F61.PCM",
+          "bytes": 11360,
+          "sha256": "8d6359f5eaeac5193d8fcf28191c91c74ada7e781b357e0aec2c11c2e60145d8"
+        }
+      ]
+    },
+    "capture_index": "evidence/r13/audio_9d/music_captures_02/index.json",
+    "capture_index_sha256": "b76f6c25e979b80c681a73c0e9c6667bfc4f3e9cc9c0cd41f05d2502a6aadc1b",
+    "original_driver_proof": "evidence/r13/audio_9d/original/analysis.json",
+    "original_driver_proof_sha256": "e0f757765b2d0472a90fa75bb0481359309de8f9ad4ff8b9884820506d1d6fd7",
+    "sdk_audio_sha256": "d34d288ca996806fca2d4c0a45e222438557181da56890500877297a9718c192",
+    "sdk_decoder_generated_source_sha256": "92f4de181f713bf95f22262b8aab815d6f8e497850675c8b5e83652f8ad16359",
+    "sdk_decoder_extracted_source_sha256": [
+      "5e75d159c71a8f9d85aa1cd5c5f5e1bb9aa532689097f8c81e51fc8721ea9c23",
+      "75a8ead4f6f87637589aa59b3eca4463d7c0a9b145143fe9268acd49fe1a4df6",
+      "5d428b90b20fa89d593e799ca413049542fa5085f9c71ef5ee42f6b94682245b",
+      "115ad1464d56d12d9d4c3760d13a2626b077f5b8f5dcabf0bb58b40178517030",
+      "751b3b1fed1c8e2d567cf0039554eb4f57fe3683ab006cb9bc5ae45ee718c5b6"
+    ],
+    "source_control_28": 0,
+    "changed_music_files": [
+      "M04.WAV",
+      "M05.WAV",
+      "M06.WAV",
+      "M07.WAV",
+      "M09.WAV",
+      "M0A.WAV",
+      "M0B.WAV",
+      "M0C.WAV",
+      "M0D.WAV",
+      "M0E.WAV",
+      "M0F.WAV",
+      "M10.WAV"
+    ],
+    "preserved_fx_files": [
+      "F12.PCM",
+      "F13.PCM",
+      "F14.PCM",
+      "F17.PCM",
+      "F18.PCM",
+      "F19.PCM",
+      "F1A.PCM",
+      "F1B.PCM",
+      "F1C.PCM",
+      "F1D.PCM",
+      "F1E.PCM",
+      "F1F.PCM",
+      "F20.PCM",
+      "F21.PCM",
+      "F22.PCM",
+      "F23.PCM",
+      "F24.PCM",
+      "F26.PCM",
+      "F27.PCM",
+      "F29.PCM",
+      "F2A.PCM",
+      "F2C.PCM",
+      "F2D.PCM",
+      "F2E.PCM",
+      "F30.PCM",
+      "F34.PCM",
+      "F36.PCM",
+      "F37.PCM",
+      "F38.PCM",
+      "F3A.PCM",
+      "F3B.PCM",
+      "F3C.PCM",
+      "F3D.PCM",
+      "F3E.PCM",
+      "F3F.PCM",
+      "F40.PCM",
+      "F43.PCM",
+      "F44.PCM",
+      "F45.PCM",
+      "F46.PCM",
+      "F48.PCM",
+      "F49.PCM",
+      "F4A.PCM",
+      "F4C.PCM",
+      "F4E.PCM",
+      "F51.PCM",
+      "F52.PCM",
+      "F53.PCM",
+      "F54.PCM",
+      "F56.PCM",
+      "F58.PCM",
+      "F5A.PCM",
+      "F5B.PCM",
+      "F5D.PCM",
+      "F5E.PCM",
+      "F5F.PCM",
+      "F60.PCM",
+      "F61.PCM",
+      "F63.PCM",
+      "F64.PCM"
+    ],
+    "builder_sha256": "b3b1463d4ceb2a51542d5bbd0fd3227e1d2cc7659da9473596195eda4a77fa72",
+    "stereo_codec_sha256": "607aa06f223002711d646bedd17054f809347c8d9f26676869aa49bf6805b250",
+    "mono_codec_sha256": "d78b837c152636da429cb2c4acd31a16668ae5738b909f26e55be13923bf4ab5"
+  }
 }

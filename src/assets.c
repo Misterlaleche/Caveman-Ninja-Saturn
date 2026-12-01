@@ -1,4 +1,5 @@
 #include "assets.h"
+#include <stdint.h>
 
 typedef struct {
     const unsigned char *ids;
@@ -29,6 +30,9 @@ typedef struct {
 } CacheView;
 
 static CacheEntry cache[CN_ASSETS_BG_SLOTS + CN_ASSETS_SPRITE_SLOTS];
+/* Main-thread membership only; per-view pins remain the lifetime authority.
+   Set on the first pin and clear when the final view releases the entry. */
+static uint32_t active_pins[(CN_ASSETS_BG_SLOTS + CN_ASSETS_SPRITE_SLOTS + 31) / 32];
 static CacheView cache_views[CN_ASSETS_VIEW_COUNT];
 static unsigned char demand[CN_ASSET_MISSING_BYTES];
 static unsigned char page[CN_ASSETS_PAGE_BYTES] __attribute__((aligned(4)));
@@ -61,6 +65,8 @@ static void reset_assets(void)
     current_valid = page_valid = chars_uploaded = presented_valid = pending_demands = 0;
     cache_clock[0] = cache_clock[1] = 0;
     pinned_counts[0] = pinned_counts[1] = 0;
+    for (unsigned int i = 0; i < sizeof(active_pins) / sizeof(active_pins[0]); ++i)
+        active_pins[i] = 0;
     for (unsigned int i = 0; i < CN_ASSET_MISSING_BYTES; ++i) {
         cn_asset_missing_ids[i] = 0;
         demand[i] = 0;
@@ -325,11 +331,22 @@ bool assets_view_presented(unsigned int tag)
             --cn_asset_stream_stats.active_views;
         }
     if (clear)
-        for (unsigned int i = 0; i < sizeof(cache) / sizeof(cache[0]); ++i) {
-            unsigned int previous = cache[i].pins;
-            cache[i].pins &= (unsigned char)~clear;
-            if (previous && !cache[i].pins)
-                --pinned_counts[i >= CN_ASSETS_BG_SLOTS];
+        for (unsigned int word = 0; word < sizeof(active_pins) / sizeof(active_pins[0]); ++word) {
+            uint32_t live = active_pins[word], mask = 1;
+            unsigned int i = word * 32;
+            while (live) {
+                if (live & 1u) {
+                    unsigned int previous = cache[i].pins;
+                    cache[i].pins &= (unsigned char)~clear;
+                    if (previous && !cache[i].pins) {
+                        --pinned_counts[i >= CN_ASSETS_BG_SLOTS];
+                        active_pins[word] &= ~mask;
+                    }
+                }
+                live >>= 1;
+                mask <<= 1;
+                ++i;
+            }
         }
     presented_tag = tag;
     presented_valid = 1;
@@ -377,9 +394,12 @@ bool assets_require(unsigned int kind, unsigned int code)
     demand[bit >> 3] |= (unsigned char)flag;
     unsigned int value = slots[bit];
     if (value) {
-        CacheEntry *entry = &cache[entry_index(kind, value - 1)];
-        if (!entry->pins)
+        unsigned int index = entry_index(kind, value - 1);
+        CacheEntry *entry = &cache[index];
+        if (!entry->pins) {
             ++pinned_counts[kind == CN_ASSET_SPRITES];
+            active_pins[index >> 5] |= UINT32_C(1) << (index & 31);
+        }
         entry->pins |= (unsigned char)(1u << current_view);
     } else
         ++pending_demands;
@@ -435,7 +455,8 @@ bool assets_view_resolve(void)
                     complete = false;
                     continue;
                 }
-                CacheEntry *entry = &cache[entry_index(kind, (unsigned int)slot)];
+                unsigned int index = entry_index(kind, (unsigned int)slot);
+                CacheEntry *entry = &cache[index];
                 if (!stream_upload(stream_upload_context, kind, (unsigned int)slot,
                                    page + (offset & (CN_ASSETS_PAGE_BYTES - 1)), tile_sizes[kind])) {
                     /* A failed uploader may already have touched the free
@@ -465,6 +486,7 @@ bool assets_view_resolve(void)
                 }
                 *entry = (CacheEntry){(unsigned short)code, (unsigned char)kind,
                                      (unsigned char)(1u << current_view)};
+                active_pins[index >> 5] |= UINT32_C(1) << (index & 31);
                 ++pinned_counts[kind == CN_ASSET_SPRITES];
                 slots[slot_base[kind] + code] = (unsigned short)(slot + 1);
                 --pending_demands;

@@ -29,11 +29,25 @@ typedef int16_t s16;
 /** @brief Signed 32-bit integer type. */
 typedef int32_t s32;
 
+/* The immutable program is big-endian. SH-2 can read an aligned word in one
+ * transaction; odd buffers and other hosts retain the bytewise definition.
+ * may_alias makes the typed load valid for byte buffers populated by the CD
+ * reader as well as the byte arrays used by the host fixtures. */
+static inline u16 m68k_rom_word(const u8 *p)
+{
+#if defined(__GNUC__) && defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+    typedef u16 M68kRomWord __attribute__((__may_alias__));
+    if (!((uintptr_t)p & 1u)) return *(const M68kRomWord *)p;
+#endif
+    return (u16)(((u16)p[0] << 8) | p[1]);
+}
+
 /** @brief Operand size in bytes. */
 typedef enum { SIZE_BYTE = 1, SIZE_WORD = 2, SIZE_LONG = 4 } M68kSize;
 
 /** @brief Forward declaration of the CPU context. */
 typedef struct M68kCpu M68kCpu;
+struct M68kRomFetchScope;
 
 /**
  * @brief Bus wait callback.
@@ -201,6 +215,9 @@ typedef struct M68kCpu {
     M68kWrite8Callback write8_cb;        /**< Host memory write callback (8-bit). */
     M68kWrite16Callback write16_cb;      /**< Host memory write callback (16-bit). */
     M68kWrite32Callback write32_cb;      /**< Host memory write callback (32-bit). */
+    /* Private, temporary execution state. Only the scoped-ROM entry owns it;
+     * never a guest mapping and never retained after that entry returns. */
+    struct M68kRomFetchScope *rom_fetch_scope;
 } M68kCpu;
 
 /** @brief Carry flag bit mask in SR. */
@@ -338,6 +355,20 @@ int m68k_execute_sliced(M68kCpu* cpu, int cycles, M68kSliceCallback before_step)
  */
 int m68k_execute_sliced_rom(M68kCpu* cpu, int cycles, M68kSliceCallback before_step,
                             const u8* rom, u32 rom_bytes);
+
+#define M68K_ROM_BUS_API 1
+/** @brief Also bypass the bus for eligible immutable-ROM extension words.
+ * This explicit opt-in extends the opcode-only entry's ROM promise to every
+ * aligned instruction-stream word inside the supplied view. Data reads keep
+ * their bus semantics. FC/wait/instruction/PC observers or a changed read16
+ * callback disable extension bypass immediately. Outside the view, and for
+ * odd PCs, the original fetch path still owns device effects and faults.
+ * The view is scoped to this call and restored even after recovered faults;
+ * the same non-reentrancy contract as m68k_execute_sliced applies. An optional
+ * accumulator receives the number of extension words actually read directly.
+ */
+int m68k_execute_sliced_rom_bus(M68kCpu* cpu, int cycles, M68kSliceCallback before_step,
+                                const u8* rom, u32 rom_bytes, unsigned *direct_words);
 
 
 /**

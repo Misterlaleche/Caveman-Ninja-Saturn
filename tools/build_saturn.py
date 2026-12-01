@@ -134,8 +134,9 @@ def main():
     p.add_argument("--disc", action="store_true")
     p.add_argument("--fast-polls", action="store_true", help="Use the differentially verified original-ROM wait-loop batching")
     p.add_argument("--native-blocks", action="store_true", help="Use verified native original-ROM sprite/record loops")
+    p.add_argument("--native-routines", action="store_true", help="Use verified native display, movement and collision functions")
     p.add_argument("--slice-exec", action="store_true", help="Use differentially verified per-slice CPU fault recovery")
-    p.add_argument("--revision", choices=("R01", "R03", "R04", "R05", "R06"), default="R01",
+    p.add_argument("--revision", choices=("R01", "R03", "R04", "R05", "R06", "R10", "R11", "R12", "R13"), default="R01",
                    help="Disc metadata and artifact names; R01 preserves the baseline naming")
     p.add_argument("--jobs", type=int, default=4)
     args = p.parse_args()
@@ -177,6 +178,7 @@ def main():
                "JO_SCREEN_WIDTH=320", "JO_SCREEN_HEIGHT=240", "JO_NTSC_VERSION", "CN_SATURN", "NDEBUG"]
     defines.append("CN_FAST_POLLS=" + str(int(args.fast_polls)))
     defines.append("CN_NATIVE_BLOCKS=" + str(int(args.native_blocks)))
+    defines.append("CN_NATIVE_ROUTINES=" + str(int(args.native_routines)))
     defines.append("CN_SLICE_EXEC=" + str(int(args.slice_exec)))
     defines.append("CN_STREAM_ASSETS=" + str(int(args.stream_assets is not None)))
     defines.append("CN_AUDIO=" + str(int(args.audio_dir is not None)))
@@ -218,6 +220,7 @@ def main():
                "compiler_sha256": digest(cc), "resolution": [320, 240],
                "fast_polls": args.fast_polls,
                "native_blocks": args.native_blocks,
+               "native_routines": args.native_routines,
                "slice_exec": args.slice_exec,
                "stream_assets": args.stream_assets is not None,
                "audio": args.audio_dir is not None,
@@ -288,8 +291,8 @@ def main():
             template[offset:offset + size] = encoded.ljust(size, b" ")
         field(0x10, 16, "JO-ENGINE")
         field(0x20, 10, "CN-SAT-" + args.revision)
-        field(0x2a, 6, {"R01": "V0.010", "R03": "V0.030", "R04": "V0.040", "R05": "V0.050", "R06": "V0.060"}[args.revision])
-        field(0x30, 8, {"R01": "20261127", "R03": "20261128", "R04": "20261129", "R05": "20261129", "R06": "20261129"}[args.revision])
+        field(0x2a, 6, {"R01": "V0.010", "R03": "V0.030", "R04": "V0.040", "R05": "V0.050", "R06": "V0.060", "R10": "V0.100", "R11": "V0.110", "R12": "V0.120", "R13": "V0.130"}[args.revision])
+        field(0x30, 8, {"R01": "20261127", "R03": "20261128", "R04": "20261129", "R05": "20261129", "R06": "20261129", "R10": "20261129", "R11": "20261129", "R12": "20261130", "R13": "20261130"}[args.revision])
         field(0x50, 16, "J")
         field(0x60, 112, "CAVEMAN NINJA SATURN " + args.revision)
         boot = out / "game.ip.bin"

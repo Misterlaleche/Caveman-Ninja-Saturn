@@ -18,6 +18,15 @@
 
 enum { MEMORY_CALLBACK_IDLE, MEMORY_CALLBACK_ACTIVE, MEMORY_CALLBACK_FAILED };
 
+/* Owned by m68k_execute_sliced_rom_bus's stack frame, outside the architectural
+ * context. A separate CPU may execute recursively without sharing its view. */
+struct M68kRomFetchScope {
+    const u8 *rom;
+    u32 bytes;
+    M68kRead16Callback reader;
+    unsigned words;
+};
+
 void m68k_init(M68kCpu* cpu, u8* memory, u32 memory_size) {
     memset(cpu, 0, sizeof(M68kCpu));
     cpu->memory = memory;
@@ -423,6 +432,18 @@ void m68k_write_32(M68kCpu* cpu, u32 address, u32 value) {
 }
 
 u16 m68k_fetch(M68kCpu* cpu) {
+    struct M68kRomFetchScope *view = cpu->rom_fetch_scope;
+    if (view && cpu->read16_cb == view->reader &&
+        !cpu->wait_bus && !cpu->fc_cb && !cpu->instr_hook_cb && !cpu->pc_changed_cb) {
+        u32 address = mask_address_24(cpu->pc);
+        if (!(address & 1u) && address + 1u < view->bytes) {
+            u16 value = m68k_rom_word(view->rom + address);
+            cpu->memory_callback_state = MEMORY_CALLBACK_IDLE;
+            cpu->pc += 2;
+            ++view->words;
+            return value;
+        }
+    }
     set_fc(cpu, true);
     u32 raw_fetch_addr = cpu->pc;
     u32 fetch_addr = mask_address_24(raw_fetch_addr);
@@ -1057,7 +1078,7 @@ M68K_STEP_INLINE void m68k_step_body(M68kCpu* cpu, bool check_exceptions, bool t
     const u32 address = mask_address_24(cpu->pc);
     u16 opcode;
     if (rom && !(address & 1u) && address + 1u < rom_bytes) {
-        opcode = (u16)((rom[address] << 8) | rom[address + 1u]);
+        opcode = m68k_rom_word(rom + address);
         cpu->memory_callback_state = MEMORY_CALLBACK_IDLE;
         cpu->pc += 2;
     } else {
@@ -1821,6 +1842,20 @@ int m68k_execute_sliced_rom(M68kCpu* cpu, int cycles_requested, M68kSliceCallbac
     return m68k_cycles_run(cpu) - start_cycles_run;
 }
 
+int m68k_execute_sliced_rom_bus(M68kCpu* cpu, int cycles_requested,
+                                M68kSliceCallback before_step,
+                                const u8* rom, u32 rom_bytes, unsigned *direct_words) {
+    struct M68kRomFetchScope view = {rom, rom_bytes, cpu->read16_cb, 0};
+    struct M68kRomFetchScope *previous = cpu->rom_fetch_scope;
+    cpu->rom_fetch_scope = rom ? &view : NULL;
+    /* The recovery target lives in the inner slice. Its longjmp unwinds only
+     * the current instruction, so this owner always restores its scope. */
+    int consumed = m68k_execute_sliced_rom(cpu, cycles_requested, before_step, rom, rom_bytes);
+    cpu->rom_fetch_scope = previous;
+    if (direct_words) *direct_words += view.words;
+    return consumed;
+}
+
 int m68k_cycles_run(M68kCpu* cpu) { return cpu->target_cycles - cpu->cycles_remaining; }
 
 int m68k_cycles_remaining(M68kCpu* cpu) { return cpu->cycles_remaining; }
@@ -1864,6 +1899,7 @@ void m68k_set_context(M68kCpu* cpu, const void* src) {
         M68kWrite8Callback old_write8_cb = cpu->write8_cb;
         M68kWrite16Callback old_write16_cb = cpu->write16_cb;
         M68kWrite32Callback old_write32_cb = cpu->write32_cb;
+        struct M68kRomFetchScope *old_rom_fetch_scope = cpu->rom_fetch_scope;
 
         memcpy(cpu, src, sizeof(M68kCpu));
 
@@ -1886,6 +1922,9 @@ void m68k_set_context(M68kCpu* cpu, const void* src) {
         cpu->write8_cb = old_write8_cb;
         cpu->write16_cb = old_write16_cb;
         cpu->write32_cb = old_write32_cb;
+        /* Like callbacks and fault_trap, this is an owner-bound host resource,
+         * not transferable guest state. A saved context can outlive its slice. */
+        cpu->rom_fetch_scope = old_rom_fetch_scope;
     }
 }
 

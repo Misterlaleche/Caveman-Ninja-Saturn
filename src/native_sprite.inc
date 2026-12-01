@@ -36,22 +36,21 @@ static int fuse_native_sprite_packets(void)
     unsigned id=flip?CN_NATIVE_SPRITE_PACK_FLIP:CN_NATIVE_SPRITE_PACK;
     unsigned count=cpu.d_regs[0].l&0xffffu,object=cpu.a_regs[0].l;
     unsigned source=cpu.a_regs[3].l,destination=cpu.a_regs[2].l;
-    if(!native_signature_valid[id] || !count ||
+    if(!native_signature_valid[id] ||
        ((object|source|destination)&1u) || object<0x184000u || object>0x187fccu ||
        source>CN_PROGRAM_BYTES-16u || destination<0x1a4000u || destination>0x1a47f0u)
         return 0;
     unsigned index=(object-0x184000u)>>1;
     unsigned x=board.ram[index+0x30u/2u],y=board.ram[index+0x32u/2u];
     unsigned attributes=board.ram[index]&255u,palette=cpu.d_regs[6].l&0xffffu;
-    unsigned used=0;
-    while(used<count && source<=CN_PROGRAM_BYTES-16u && destination<=0x1a47f0u){
+    unsigned used=0,last_dx=0,last_attr=0,last_flags=0;
+    while(used<=count && source<=CN_PROGRAM_BYTES-16u && destination<=0x1a47f0u){
         const unsigned char *record=program+source;
-        unsigned cycles=(flip?300u:272u)+(record[1]?14u:0u);
-        /* Reserve the worst full next original iteration, including the
-         * terminal DBF's extra four cycles. It restores CCR, instruction and
-         * bus/fault metadata before any scanline slice may return. */
-        unsigned reserve=flip?318u:290u;
-        if(cpu.cycles_remaining<=(int)(cycles+reserve))break;
+        unsigned body_cycles=(flip?300u:272u)+(record[1]?14u:0u);
+        /* All preceding instructions fit. Final DBF may overdraw, costing
+         * ten cycles taken or fourteen when count zero becomes ffff. */
+        if(cpu.cycles_remaining<=(int)(body_cycles-10u))break;
+        unsigned cycles=body_cycles+(used==count?4u:0u);
         unsigned dx=native_sprite_rom_word(record+4);
         if(flip)dx=(0u-dx-16u)&0xffffu;
         unsigned attr=record[1]?record[1]:attributes;
@@ -62,12 +61,19 @@ static int fuse_native_sprite_packets(void)
         dest[1]=(u16)native_sprite_rom_word(record+2);dest[2]=(u16)sx;
         /* Original packets leave their fourth word untouched. MOVE.W of
          * the X offset and the later MOVE.B retain the other lanes in D1. */
-        cpu.d_regs[1].l=(cpu.d_regs[1].l&0xffff0000u)|(dx&0xff00u)|attr;
+        last_dx=dx;last_attr=attr;
+        /* OR.W supplies NZVC, and X survives the preceding coordinate ADD. */
+        last_flags=((x+dx)>0xffffu?M68K_SR_X:0u)|
+            ((sx&0x8000u)?M68K_SR_N:0u)|((sx&0xffffu)?0u:M68K_SR_Z);
         source+=8u;destination+=8u;cpu.cycles_remaining-=(int)cycles;++used;
     }
     if(!used)return 0;
-    cpu.d_regs[0].l=(cpu.d_regs[0].l&0xffff0000u)|(count-used);
+    cpu.d_regs[0].l=(cpu.d_regs[0].l&0xffff0000u)|((count-used)&0xffffu);
+    cpu.d_regs[1].l=(cpu.d_regs[1].l&0xffff0000u)|(last_dx&0xff00u)|last_attr;
     cpu.a_regs[2].l=destination;cpu.a_regs[3].l=source;
+    cpu.sr=(u16)((cpu.sr&~0x1fu)|last_flags);
+    native_block_finish(used>count?(flip?0x334eu:0x32e8u):(flip?0x32f0u:0x3294u),
+                        flip?0x334au:0x32e4u,0x51c8u,flip?0x333cu:0x32d6u);
     board_native_iterations[id]+=used;
     return 1;
 }

@@ -12,13 +12,16 @@ typedef struct {
     uint32_t load_failures, resident_bytes, active_music, active_fx;
     uint32_t underruns, underruns_total, last_command, last_control;
     uint32_t last_tick, last_unsupported, command_hash, enabled;
-    /* Last raw values derived from >=80 controls in the original driver.
-       These are not live HuC6280 RAM: the original sequencer can later change
-       them. Rendered assets cannot implement these control changes. */
+    /* Last raw values derived from >=80 controls. These are not live HuC6280
+       RAM. Delivered9d is applied to the independent FM layer; other high
+       controls remain explicitly unsupported. RESET00 clears these fields. */
     uint32_t control_27, control_28, control_29, control_2a, control_2b;
     uint32_t recent_count, recent[32], command_counts[256];
 } CnSoundStats;
 extern volatile CnSoundStats cn_sound_stats;
+/* Separate from the fixed sound telemetry ABI. Counts only the demonstrated
+ * overwritten9d in the cold tick1 protection-table copy, not arbitrary drops. */
+extern volatile uint32_t cn_sound_boot_latch_overwrites;
 
 /* Separate fixed ABI: 20 big-endian uint32_t words on Saturn, 80 bytes.
  * The bounded reservation includes an in-flight PCM load until success or
@@ -61,6 +64,7 @@ typedef struct {
     int (*music_playing)(void);
     void (*unload)(unsigned index);
     void (*set_music_volume)(unsigned volume);
+    void (*set_music_fm_level)(unsigned attenuation);
 } CnSoundTestBackend;
 void sound_test_backend(const CnSoundTestBackend *backend);
 #endif

@@ -1,6 +1,17 @@
 /* Original World ver4 adjacent object-ordering pass. Included only with
  * CN_NATIVE_BLOCKS, after the ordinary board memory accessors. The caller
  * requires execution_is_unobserved() before entering this block. */
+/* Completed iterations publish the exact original instruction boundary. */
+static inline void native_block_finish(u32 pc,u32 ppc,u16 ir,u32 fault_pc)
+{
+    cpu.pc=pc;cpu.ppc=ppc;cpu.ir=ir;
+    cpu.fault_pc=fault_pc;cpu.fault_pc_valid=false;
+    cpu.exception_thrown=0;cpu.in_address_error=false;cpu.in_bus_error=false;
+    cpu.fault_program_access=false;cpu.fault_valid=false;cpu.group0_fault=false;
+    cpu.fault_trap_active=false;cpu.memory_callback_state=0;
+    /* Both loops execute successful MOVE stores, clearing only validity. */
+    cpu.fault_bus_word_valid=false;
+}
 static void prepare_native_object_sort(void)
 {
     static const unsigned char signature[]={
@@ -41,7 +52,7 @@ static int fuse_native_object_sort(void)
         return 0;
     unsigned count=cpu.d_regs[0].l&255u;
     u32 left=cpu.a_regs[2].l,right=cpu.a_regs[3].l;
-    if(count<2u || count>76u || cpu.a_regs[0].l!=0x36feu ||
+    if(!count || count>76u || cpu.a_regs[0].l!=0x36feu ||
        left<0x18749au || left>0x1874e5u || right!=left+1u ||
        count>0x1874e6u-left)return 0;
     unsigned first=native_sort_byte(left),second=native_sort_byte(right);
@@ -76,7 +87,7 @@ static int fuse_native_object_sort(void)
     if(preserve)d1=native_sort_swap(d1);
     cpu.d_regs[2].l=d2;cpu.d_regs[3].l=d3;
     cpu.a_regs[4].l=a4;cpu.a_regs[5].l=a5;
-    if(cpu.cycles_remaining<=(int)(cycles+260u)){
+    if(cpu.cycles_remaining<=(int)(cycles-10u)){
         /* Enough time for the key comparisons and at least one cycle of
          * budget for the original first MOVE.B. It therefore runs before
          * this slice can return, overwriting NZVC and access metadata.
@@ -93,10 +104,12 @@ static int fuse_native_object_sort(void)
     cpu.d_regs[0].l=(cpu.d_regs[0].l&~255u)|(count-1u);
     cpu.d_regs[1].l=d1;
     cpu.a_regs[2].l=left+1u;cpu.a_regs[3].l=right+1u;
-    /* SUBQ.B #1,D0 is positive/nonzero for the guarded count 2..76 and
-     * writes all five CCR bits, including X. BNE is consequently taken. */
-    cpu.sr&=(u16)~0x1fu;
-    cpu.cycles_remaining-=(int)cycles;
+    /* Last BNE is ten cycles taken, eight when SUBQ.B produces zero.
+     * The preceding MOVE.B D1,(A3)+ leaves numeric fault_pc=25d74. */
+    cpu.sr=(u16)((cpu.sr&~0x1fu)|(count==1u?M68K_SR_Z:0u));
+    cpu.cycles_remaining-=(int)(cycles-(count==1u?2u:0u));
+    native_block_finish(count==1u?0x25d76u:0x25d24u,
+                        0x25d74u,0x66aeu,0x25d74u);
     ++board_native_iterations[CN_NATIVE_OBJECT_SORT];
     return 1;
 }

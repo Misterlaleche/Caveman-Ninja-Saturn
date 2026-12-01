@@ -32,23 +32,38 @@ typedef struct {
 typedef struct {
     jo_vdp1_command *commands;
     unsigned short *keys;
-    unsigned int room, used;
+    unsigned int room, used, prepared, overflow;
 } Emit;
 
 typedef struct {
-    unsigned short words[2048], ids[2048];
-    unsigned int count, valid;
+    unsigned short ids[2048];
+    unsigned int count, board_epoch, id_generation;
 } MapDemand;
+
+typedef struct {
+    unsigned char slots[(CN_ASSETS_BG_SLOTS + 7u) / 8u], missing;
+} MapResidency;
 
 static View views[VIEW_COUNT];
 static unsigned short map_shadow[VIEW_COUNT][3][2048];
 static unsigned int map_config[VIEW_COUNT][3];
-static unsigned int map_epoch[VIEW_COUNT][3];
+static unsigned int map_word_generation[VIEW_COUNT][3], last_board_epoch;
+static MapResidency map_residency[VIEW_COUNT][3];
 static unsigned char char_nonempty[4096 / 8], sprite_nonempty[16384 / 8];
 static unsigned int vdp1_base[4], vdp2_base[4];
 static CnVideoStats cn_video_stats;
 static volatile CnVideoWorkStats cn_video_work_stats;
+volatile CnVideoPhaseStats cn_video_phase_stats;
+volatile CnVideoHudStats cn_video_hud_stats;
+volatile CnVideoMapStats cn_video_map_stats;
+volatile CnVideoSpriteStats cn_video_sprite_stats;
 static MapDemand map_demand[3];
+/* Full streaming glyphs are immutable and use their original ID as the
+   physical slot. Two words cover one complete 64-cell HUD row; scrolling
+   rotates this occupancy mask instead of visiting transparent cells. */
+static struct {
+    unsigned int bits[32][2], board_epoch, id_generation;
+} hud_rows;
 static Emit emit;
 /* Only the VBlank callback writes these. Cache metadata is main-thread only:
    an interrupt never races a pin-mask read/modify/write or a slot upload. */
@@ -188,19 +203,48 @@ static void choose_planes(unsigned int planes[3], bool mirror, unsigned int *lim
             planes[slot++] = plane;
 }
 
-static unsigned int background_pattern(unsigned int plane, unsigned int code)
+static unsigned int background_pattern(unsigned int plane, unsigned int code,
+                                        MapResidency *residency, bool streaming)
 {
     unsigned int kind = plane == 1 ? CN_ASSET_TILES1 : CN_ASSET_TILES2;
     int slot = assets_slot(kind, code);
-    if (slot < 0)
+    if (slot < 0) {
+        residency->missing = 1;
         return BG_TEXTURE_OFFSET / 32; /* Clear pattern; miss is observable. */
+    }
+    if (streaming)
+        residency->slots[(unsigned int)slot >> 3] |= (unsigned char)(1u << (slot & 7));
     return (vdp2_base[kind] + (unsigned int)slot * 128) / 32;
+}
+
+static void invalidate_background_slot(unsigned int physical_slot)
+{
+    unsigned int byte = physical_slot >> 3, bit = 1u << (physical_slot & 7u);
+    ++cn_video_map_stats.slot_uploads;
+    for (unsigned int view = 0; view < VIEW_COUNT; ++view)
+        for (unsigned int slot = 0; slot < 3; ++slot) {
+            if (map_config[view][slot] == ~0u)
+                continue;
+            const MapResidency *residency = &map_residency[view][slot];
+            bool dependent = (residency->slots[byte] & bit) != 0;
+            if (dependent || residency->missing) {
+                map_config[view][slot] = ~0u;
+                cn_video_map_stats.dependency_invalidations += dependent;
+                cn_video_map_stats.fallback_invalidations += residency->missing != 0;
+            }
+        }
 }
 
 static void prepare_maps(unsigned int view_index, const unsigned int planes[3], bool mirror,
                          unsigned int *limits)
 {
     static const unsigned int palette_base[4] = {0, 16, 32, 80};
+    bool streaming = assets_streaming();
+    /* Board resets/wraps invalidate every cached word. Physical background
+       rebindings invalidate their exact dependent maps in the uploader. */
+    if (last_board_epoch != board_map_generations.epoch || !board_map_generations.epoch)
+        jo_memset(map_config, 0xff, sizeof(map_config));
+    last_board_epoch = board_map_generations.epoch;
     for (unsigned int slot = 0; slot < 3; ++slot) {
         unsigned int plane = planes[slot];
         if (!enabled(plane))
@@ -212,9 +256,20 @@ static void prepare_maps(unsigned int view_index, const unsigned int planes[3], 
         }
         unsigned int upper = plane >= 2 && !(control(plane, 7) & 0xf0u);
         unsigned int config = plane | (upper << 3) | ((flags & 3u) << 4) | ((unsigned)mirror << 6);
-        bool all = map_config[view_index][slot] != config ||
-                   map_epoch[view_index][slot] != assets_background_epoch();
-        map_config[view_index][slot] = config;
+        bool all = map_config[view_index][slot] != config;
+        unsigned int generation = board_map_generations.word[plane];
+        if (!all && map_word_generation[view_index][slot] == generation)
+            continue;
+        MapResidency *residency = &map_residency[view_index][slot];
+        if (all) {
+            jo_memset(residency, 0, sizeof(*residency));
+            ++cn_video_map_stats.full_maps;
+        }
+        /* Partial edits only add dependencies. Keeping a removed cell's old
+           slot is conservative: it can cause a later full refresh, never a
+           stale reference. A full map refresh rebuilds the exact set. */
+        unsigned int written = 0;
+        cn_video_work_stats.map_cells_scanned += 2048;
         volatile unsigned int *destination = (volatile unsigned int *)(JO_VDP2_VRAM_A0 +
             view_index * MAP_BYTES + slot * 8192);
         for (unsigned int index = 0; index < 2048; ++index) {
@@ -229,13 +284,17 @@ static void prepare_maps(unsigned int view_index, const unsigned int planes[3], 
             }
             if (mirror)
                 flip ^= 3u;
-            unsigned int pattern = background_pattern(plane, (word & 4095u) + upper * 4096u);
+            unsigned int pattern = background_pattern(plane, (word & 4095u) + upper * 4096u,
+                                                       residency, streaming);
             unsigned int value = ((palette + palette_base[plane]) << 16) | pattern | (flip << 30);
             if (plane == 1)
                 value |= 1u << 29; /* PF2: enable dot-specific priority. */
             destination[mirror ? 2047 - index : index] = value;
+            ++written;
         }
-        map_epoch[view_index][slot] = assets_background_epoch();
+        cn_video_work_stats.map_cells_written += written;
+        map_config[view_index][slot] = config;
+        map_word_generation[view_index][slot] = generation;
     }
 }
 
@@ -349,8 +408,55 @@ static void sprite_piece(int x, int y, unsigned int size, int source, unsigned i
     sprite_rectangle(x, y, size, size, source, palette, flip, depth);
 }
 
+static void prepare_sprite(int x, int y, unsigned int tile, unsigned int palette,
+                            unsigned int flip, int depth)
+{
+    /* The reserved area belongs to the building frame until the main-thread
+       __jo_vdp1_end_frame after this callback. VBlank never changes its
+       pointer. Original IDs remain private until resolution and compaction;
+       only the final emit.used commands are committed to Jo. */
+    if (emit.prepared >= emit.room) {
+        emit.overflow = 1;
+        return;
+    }
+    unsigned int index = emit.prepared++;
+    jo_vdp1_command *piece = emit.commands + index;
+    piece->ctrl = (unsigned short)(flip << 4);
+    piece->pmod = JO_VDP1_END_CODE_DISABLE | JO_VDP1_COLOR_MODE_16_BANK;
+    piece->colr = (unsigned short)palette;
+    piece->srca = (unsigned short)tile;
+    piece->size = 0x0210u;
+    piece->xa = (short)x;
+    piece->ya = (short)y;
+    emit.keys[index] = __jo_vdp1_sort_key((jo_fixed)(depth * 65536));
+}
+
+static void draw_prepared_sprites(void)
+{
+    for (unsigned int input = 0; input < emit.prepared; ++input) {
+        const jo_vdp1_command *piece = emit.commands + input;
+        int source = texture(CN_ASSET_SPRITES, piece->srca);
+        if (source < 0)
+            continue;
+        unsigned int output = emit.used++;
+        jo_vdp1_command *destination = emit.commands + output;
+        /* Output never overtakes input. Copy only fields consumed by a normal
+           sprite, preserving the same unused bytes as the original emitter. */
+        destination->ctrl = piece->ctrl;
+        destination->pmod = piece->pmod;
+        destination->colr = piece->colr;
+        destination->size = piece->size;
+        destination->xa = piece->xa;
+        destination->ya = piece->ya;
+        destination->srca = (unsigned short)source;
+        destination->link = destination->grda = 0;
+        emit.keys[output] = emit.keys[input];
+    }
+}
+
 static void draw_sprites(bool mirror, bool demand_only)
 {
+    unsigned int decoded = 0;
     /* Priority bitmap rendering in MAME visits 255..0 and blocks later
        opaque sprite pixels. Painter-order VDP1 must therefore visit 0..255;
        each winning sprite's own priority then participates in VDP2 mixing. */
@@ -390,44 +496,38 @@ static void draw_sprites(bool mirror, bool demand_only)
                 if (px >= 320 || px <= -16 || py >= 240 || py <= -16)
                     continue;
                 unsigned int tile = (unsigned int)((int)code - multi * increment - (int)(column * count)) & 16383u;
-                if (demand_only)
+                if (demand_only) {
                     assets_require(CN_ASSET_SPRITES, tile);
-                else
+                    ++decoded;
+                    prepare_sprite(px, py, tile, color, fx | (fy << 1), 1000 - (int)(index / 4));
+                } else
                     sprite_piece(px, py, 16, texture(CN_ASSET_SPRITES, tile), color,
                                  fx | (fy << 1), 1000 - (int)(index / 4));
             }
         }
     }
+    cn_video_sprite_stats.decoded_pieces += decoded;
 }
 
 static const MapDemand *background_ids(unsigned int plane)
 {
     MapDemand *cached = &map_demand[plane - 1];
-    unsigned int compared = 0;
-    bool changed = !cached->valid;
-    if (!changed)
-        for (unsigned int cell = 0; cell < 2048; ++cell) {
-            ++compared;
-            if (cached->words[cell] != (board.map[plane][cell] & 4095u)) {
-                changed = true;
-                break;
-            }
-        }
-    cn_video_work_stats.demand_cells_compared += compared;
-    if (changed) {
+    if (!board_map_generations.epoch || cached->board_epoch != board_map_generations.epoch ||
+        cached->id_generation != board_map_generations.id[plane]) {
         unsigned char seen[512];
         jo_memset(seen, 0, sizeof(seen));
         cached->count = 0;
         for (unsigned int cell = 0; cell < 2048; ++cell) {
             unsigned int code = board.map[plane][cell] & 4095u;
-            cached->words[cell] = (unsigned short)code;
             unsigned int flag = 1u << (code & 7u);
             if (!(seen[code >> 3] & flag)) {
                 seen[code >> 3] |= (unsigned char)flag;
                 cached->ids[cached->count++] = (unsigned short)code;
             }
         }
-        cached->valid = 1;
+        cached->board_epoch = board_map_generations.epoch;
+        cached->id_generation = board_map_generations.id[plane];
+        cn_video_work_stats.demand_cells_scanned += 2048;
         ++cn_video_work_stats.demand_rebuilds;
     }
     return cached;
@@ -472,6 +572,40 @@ static bool hud_rows_aligned(unsigned int sy)
     return true;
 }
 
+static void prepare_hud_rows(void)
+{
+    if (board_map_generations.epoch &&
+        hud_rows.board_epoch == board_map_generations.epoch &&
+        hud_rows.id_generation == board_map_generations.id[0])
+        return;
+    for (unsigned int row = 0; row < 32; ++row)
+        for (unsigned int half = 0; half < 2; ++half) {
+            unsigned int bits = 0;
+            for (unsigned int column = 0; column < 32; ++column) {
+                unsigned int code = board.map[0][row * 64 + half * 32 + column] & 4095u;
+                if (char_nonempty[code >> 3] & (1u << (code & 7u)))
+                    bits |= 1u << column;
+            }
+            hud_rows.bits[row][half] = bits;
+        }
+    hud_rows.board_epoch = board_map_generations.epoch;
+    hud_rows.id_generation = board_map_generations.id[0];
+    ++cn_video_hud_stats.rebuilds;
+    cn_video_hud_stats.cells_scanned += 2048;
+}
+
+/* SH2 has no count-trailing-zero instruction. A bounded word/byte/nibble
+   search avoids a compiler runtime helper and skips whole empty row spans. */
+static unsigned int hud_first_bit(unsigned int bits)
+{
+    static const unsigned char nibble[16] = {0, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0};
+    unsigned int offset = 0;
+    if (!(bits & 0xffffu)) { bits >>= 16; offset = 16; }
+    if (!(bits & 0xffu)) { bits >>= 8; offset += 8; }
+    if (!(bits & 0xfu)) { bits >>= 4; offset += 4; }
+    return offset + nibble[bits & 15u];
+}
+
 static void draw_hud(bool mirror, unsigned int *limits)
 {
     if (!enabled(0))
@@ -484,10 +618,13 @@ static void draw_hud(bool mirror, unsigned int *limits)
     unsigned int sy = board.ctrl[0][2] + 8u + column_offset(0, limits);
     bool variable = varying_rows(0, mirror);
     bool odd_rows = assets_streaming();
+    if (odd_rows)
+        prepare_hud_rows();
     bool strips = variable && (odd_rows || hud_rows_aligned(sy)) &&
                   !(mirror && (flags & 0x60u) == 0x60u);
     if (variable && !strips)
         *limits |= CN_VIDEO_HUD_ROW_SCROLL;
+    unsigned int candidates = 0, empty_strips = 0;
     for (unsigned int row = 0; row < 31; ++row) {
         int y = (int)(row * 8) - (int)(sy & 7u);
         unsigned int cy = ((sy >> 3) + row) & 31u;
@@ -499,35 +636,62 @@ static void draw_hud(bool mirror, unsigned int *limits)
                    row_offset(0, (unsigned int)(y + (int)(top + height)), false) == offset)
                 height += granularity;
             unsigned int sx = board.ctrl[0][1] + offset - 32u;
-            for (unsigned int column = 0; column < 41; ++column) {
-                unsigned int cx = ((sx >> 3) + column) & 63u;
-                unsigned int word = board.map[0][cy * 64 + cx];
-                int x = (int)(column * 8) - (int)(sx & 7u);
-                int py = y + (int)top;
-                if (x >= 320 || x + 8 <= 0 || py >= 240 || py + (int)height <= 0)
-                    continue;
-                unsigned int flip = 0, palette = word >> 12;
-                if ((word & 0x8000u) && (flags & 3u)) {
-                    flip = flags & 3u;
-                    palette &= 7u;
+            unsigned int visible[2] = {~0u, 0x1ffu};
+            if (odd_rows) {
+                unsigned int first = (sx >> 3) & 63u, shift = first & 31u;
+                unsigned int low = hud_rows.bits[cy][first >> 5];
+                unsigned int high = hud_rows.bits[cy][(first >> 5) ^ 1u];
+                visible[0] = low >> shift;
+                visible[1] = high >> shift;
+                if (shift) {
+                    visible[0] |= high << (32u - shift);
+                    visible[1] |= low << (32u - shift);
                 }
-                int source = texture(CN_ASSET_CHARS, word & 4095u);
-                if (source >= 0) {
-                    unsigned int first = flip & 2u ? 8u - top - height : top;
-                    if (first & 1u)
-                        source += CN_ASSETS_CHAR_BYTES / 8u;
-                    source += (int)(first / 2u);
+                visible[1] &= 0x1ffu; /* Exactly columns 32..40 of the view. */
+            }
+            if (!(visible[0] | visible[1]))
+                ++empty_strips;
+            for (unsigned int half = 0; half < 2; ++half) {
+                unsigned int bits = visible[half];
+                while (bits) {
+                    unsigned int column = half * 32u + hud_first_bit(bits);
+                    bits &= bits - 1u;
+                    ++candidates;
+                    unsigned int cx = ((sx >> 3) + column) & 63u;
+                    unsigned int word = board.map[0][cy * 64 + cx];
+                    int x = (int)(column * 8) - (int)(sx & 7u);
+                    int py = y + (int)top;
+                    if (x >= 320 || x + 8 <= 0 || py >= 240 || py + (int)height <= 0)
+                        continue;
+                    unsigned int flip = 0, palette = word >> 12;
+                    if ((word & 0x8000u) && (flags & 3u)) {
+                        flip = flags & 3u;
+                        palette &= 7u;
+                    }
+                    /* The mask proved this full-stream glyph is nonempty. The
+                       legacy partial bank still uses its checked ID mapping. */
+                    int source = odd_rows ? (int)(vdp1_base[CN_ASSET_CHARS] / 8u +
+                                                  (word & 4095u) * 4u) :
+                                            texture(CN_ASSET_CHARS, word & 4095u);
+                    if (source >= 0) {
+                        unsigned int first = flip & 2u ? 8u - top - height : top;
+                        if (first & 1u)
+                            source += CN_ASSETS_CHAR_BYTES / 8u;
+                        source += (int)(first / 2u);
+                    }
+                    if (mirror) {
+                        x = 320 - x - 8;
+                        py = 240 - py - (int)height;
+                        flip ^= 3u;
+                    }
+                    sprite_rectangle(x, py, 8, height, source, 0xc000u | palette * 16, flip, 0);
                 }
-                if (mirror) {
-                    x = 320 - x - 8;
-                    py = 240 - py - (int)height;
-                    flip ^= 3u;
-                }
-                sprite_rectangle(x, py, 8, height, source, 0xc000u | palette * 16, flip, 0);
             }
             top += height;
         }
     }
+    cn_video_hud_stats.candidates += candidates;
+    cn_video_hud_stats.empty_strips += empty_strips;
 }
 
 static void rectangle(int x0, int y0, int x1, int y1, unsigned int color, int depth)
@@ -538,6 +702,9 @@ static void rectangle(int x0, int y0, int x1, int y1, unsigned int color, int de
     c->ctrl = JO_VDP1_CMD_POLYGON;
     c->pmod = JO_VDP1_END_CODE_DISABLE | JO_VDP1_TRANSPARENT_PIXEL_DISABLE;
     c->colr = (unsigned short)(0xc000u | color);
+    /* These fields are unused by polygons. Clear private prepared tile IDs
+       when a resource/command warning occupies a discarded sprite slot. */
+    c->srca = c->size = 0;
     c->xa = c->xd = (short)x0;
     c->xb = c->xc = (short)x1;
     c->ya = c->yb = (short)y0;
@@ -676,6 +843,7 @@ static bool upload_stream_tile(void *context, unsigned int kind, unsigned int sl
             for (unsigned int column = 0; column < 4; ++column)
                 cells[cell * 32 + row * 4 + column] = pixels[offset + row * 8 + column];
     }
+    invalidate_background_slot(slot);
     jo_dma_copy(cells, (void *)(JO_VDP2_VRAM + BG_TEXTURE_OFFSET + 128u + slot * 128u), 128u);
     return true;
 }
@@ -686,12 +854,19 @@ bool video_init(void)
         return false;
     jo_memset(&cn_video_stats, 0, sizeof(cn_video_stats));
     cn_video_work_stats = (CnVideoWorkStats){0};
+    cn_video_phase_stats = (CnVideoPhaseStats){0};
+    cn_video_hud_stats = (CnVideoHudStats){0};
+    cn_video_map_stats = (CnVideoMapStats){0};
+    cn_video_sprite_stats = (CnVideoSpriteStats){0};
+    jo_memset(&hud_rows, 0, sizeof(hud_rows));
     jo_memset(map_demand, 0, sizeof(map_demand));
     jo_memset(views, 0, sizeof(views));
     jo_memset(map_config, 0xff, sizeof(map_config));
     jo_memset(char_nonempty, 0, sizeof(char_nonempty));
     jo_memset(sprite_nonempty, 0, sizeof(sprite_nonempty));
-    jo_memset(map_epoch, 0, sizeof(map_epoch));
+    jo_memset(map_residency, 0, sizeof(map_residency));
+    jo_memset(map_word_generation, 0, sizeof(map_word_generation));
+    last_board_epoch = 0;
     displayed_valid = 0;
     /* Jo returns zero on allocation failure. Reserve the callback before
        taking over VDP2, while the ordinary loading/error screen still works. */
@@ -757,10 +932,18 @@ bool video_init(void)
     return true;
 }
 
+static inline unsigned int phase_end(unsigned int start, volatile unsigned int *total)
+{
+    unsigned int end = jo_get_ticks();
+    *total += end - start;
+    return end;
+}
+
 void video_draw(void)
 {
     if (!cn_video_stats.ready)
         return;
+    unsigned int start = jo_get_ticks();
     unsigned int tag = __jo_vdp1_frame_tag();
     unsigned int index = tag & (VIEW_COUNT - 1);
     if (assets_streaming()) {
@@ -786,19 +969,33 @@ void video_draw(void)
             if (enabled(plane) && (control(plane, 6) & 0x60u) == 0x60u)
                 limits |= CN_VIDEO_MIRROR_ROW_COLUMN;
     choose_planes(planes, mirror, &limits);
-    if (assets_streaming()) {
+    start = phase_end(start, &cn_video_phase_stats.select_ms);
+    emit.commands = __jo_vdp1_reserve_commands(JO_VDP1_MAX_COMMANDS, &emit.keys, &emit.room);
+    emit.used = emit.prepared = emit.overflow = 0;
+    unsigned int complete_room = emit.room;
+    emit.room = emit.room > 2 ? emit.room - 2 : 0;
+    if (assets_streaming())
         require_view(planes, mirror);
+    start = phase_end(start, &cn_video_phase_stats.demand_ms);
+    if (assets_streaming()) {
         /* Missing resources remain explicit fallbacks with diagnostic bits.
            Only unpinned slots can be written, including on an incomplete view. */
         assets_view_resolve();
     }
+    start = phase_end(start, &cn_video_phase_stats.resolve_ms);
     prepare_maps(index, planes, mirror, &limits);
+    start = phase_end(start, &cn_video_phase_stats.maps_ms);
     prepare_view(view, index, planes, mirror, &limits);
-    emit.commands = __jo_vdp1_reserve_commands(JO_VDP1_MAX_COMMANDS, &emit.keys, &emit.room);
-    emit.used = 0;
-    unsigned int complete_room = emit.room;
-    emit.room = emit.room > 2 ? emit.room - 2 : 0;
-    draw_sprites(mirror, false);
+    start = phase_end(start, &cn_video_phase_stats.view_ms);
+    if (assets_streaming() && !emit.overflow) {
+        draw_prepared_sprites();
+        ++cn_video_sprite_stats.reused_frames;
+    } else {
+        draw_sprites(mirror, false);
+        cn_video_sprite_stats.overflow_frames += emit.overflow != 0;
+    }
+    cn_video_sprite_stats.emitted_pieces += emit.used;
+    start = phase_end(start, &cn_video_phase_stats.sprites_ms);
     draw_hud(mirror, &limits);
     emit.room = complete_room;
     cn_video_stats.missing_resources = assets_stats()->misses;
@@ -817,6 +1014,7 @@ void video_draw(void)
     __asm__ volatile("" ::: "memory");
     view->valid = 1;
     ++cn_video_stats.frames_built;
+    phase_end(start, &cn_video_phase_stats.hud_ms);
 }
 
 const CnVideoStats *video_stats(void)

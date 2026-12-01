@@ -1,6 +1,8 @@
 #include <jo/jo.h>
 #include <internal/fs.h>
+#include <stddef.h>
 #include <string.h>
+#include "board.h"
 #include "disc.h"
 
 /* Isolated adapter to the verified Jo Engine2026.3 sector interface. Unlike
@@ -10,15 +12,79 @@
 volatile CnDiscStats cn_disc_stats;
 volatile CnDiscCacheStats cn_disc_cache_stats;
 volatile CnDiscIoStats cn_disc_io_stats;
+volatile CnDiscMemoryStats cn_disc_memory_stats;
 static void *graphics_handle;
 static unsigned next_sector;
-enum { PAGE_BYTES=2048, BLOCK_PAGES=4, CACHE_BLOCKS=16,
-       BLOCK_BYTES=PAGE_BYTES*BLOCK_PAGES };
-static unsigned char block_cache[CACHE_BLOCKS][BLOCK_BYTES] __attribute__((aligned(4)));
+enum { PAGE_BYTES=2048, BLOCK_PAGES=4, CACHE_BLOCKS=31,
+       BLOCK_BYTES=PAGE_BYTES*BLOCK_PAGES, GUARD_WORDS=4,
+       CACHE_MEMORY_BASE=0x002c0000, LOW_RAM_END=0x00300000,
+       GUARD_HEAD=0x434e4c30, GUARD_TAIL=0x434e4c31 };
+typedef struct {
+    volatile uint32_t head[GUARD_WORDS];
+    unsigned char data[CACHE_BLOCKS][BLOCK_BYTES];
+    volatile uint32_t tail[GUARD_WORDS];
+} DiscCacheMemory;
+_Static_assert(sizeof(CnDiscMemoryStats)==40, "disc memory telemetry ABI");
+_Static_assert(CACHE_BLOCKS<256, "LRU ranks fit in a byte");
+_Static_assert(CACHE_MEMORY_BASE==0x00200000u+CN_PROGRAM_BYTES,
+               "disc cache must follow immutable MAIN");
+_Static_assert(offsetof(DiscCacheMemory,data)==16, "leading guard extent");
+_Static_assert(offsetof(DiscCacheMemory,tail)==16+CACHE_BLOCKS*BLOCK_BYTES,
+               "trailing guard extent");
+_Static_assert(sizeof(DiscCacheMemory)==32+CACHE_BLOCKS*BLOCK_BYTES,
+               "guarded disc allocation extent");
+_Static_assert((CACHE_MEMORY_BASE+offsetof(DiscCacheMemory,data))%16==0,
+               "CD CPU-DMA destination alignment");
+_Static_assert(CACHE_MEMORY_BASE+sizeof(DiscCacheMemory)<=LOW_RAM_END,
+               "disc cache must stay inside Low Work RAM");
+#ifdef CN_SATURN
+/* SDK fs.c uses __jo_dma_read_port32: SH2 DMAC channel 0, not SCU DMA.
+   It preserves the music callback and purges cache before/after the transfer.
+   This allocation ends at 0x002fe020, leaving 8160 bytes before Low RAM ends. */
+static DiscCacheMemory *const cache_memory=(DiscCacheMemory *)(uintptr_t)CACHE_MEMORY_BASE;
+#else
+static DiscCacheMemory host_cache_memory __attribute__((aligned(16)));
+static DiscCacheMemory *const cache_memory=&host_cache_memory;
+#endif
+#define block_cache (cache_memory->data)
 /* Zero is invalid; each tag is an absolute block-start sector plus one.
    Ranks form a bounded LRU permutation, without a wrapping timestamp. */
 static unsigned block_tags[CACHE_BLOCKS];
 static unsigned char block_rank[CACHE_BLOCKS];
+
+static uint32_t native_address(const volatile void *address)
+{
+#ifdef CN_SATURN
+    return (uint32_t)(uintptr_t)address;
+#else
+    (void)address;
+    return 0;
+#endif
+}
+
+static void memory_reset(void)
+{
+    for(unsigned i=0;i<GUARD_WORDS;++i) {
+        cache_memory->head[i]=GUARD_HEAD;
+        cache_memory->tail[i]=GUARD_TAIL;
+    }
+    cn_disc_memory_stats=(CnDiscMemoryStats){
+        0x434e444d,1,native_address(cache_memory),sizeof(*cache_memory),
+        native_address(block_cache),sizeof(block_cache),
+        native_address(cache_memory->head),native_address(cache_memory->tail),0,0
+    };
+}
+
+static bool memory_valid(void)
+{
+    ++cn_disc_memory_stats.guard_checks;
+    for(unsigned i=0;i<GUARD_WORDS;++i)
+        if(cache_memory->head[i]!=GUARD_HEAD || cache_memory->tail[i]!=GUARD_TAIL) {
+            ++cn_disc_memory_stats.guard_failures;
+            return false;
+        }
+    return true;
+}
 
 void cn_disc_graphics_close(void)
 {
@@ -43,6 +109,7 @@ bool cn_disc_graphics_open(unsigned *size)
     cn_disc_stats=(CnDiscStats){0};
     cn_disc_cache_stats=(CnDiscCacheStats){0,sizeof(block_cache)};
     cn_disc_io_stats=(CnDiscIoStats){0};
+    memory_reset();
     next_sector=0;
     for(unsigned i=0;i<CACHE_BLOCKS;++i) {
         block_tags[i]=0;block_rank[i]=(unsigned char)i;
@@ -75,6 +142,7 @@ bool cn_disc_graphics_read(void *context,unsigned offset,void *destination,unsig
         return false;
     }
     if(!cn_disc_stats.ready) return false;
+    if(!memory_valid()) return io_failed();
     if(!graphics_handle || __jo_fs_get_file_size(graphics_handle)!=(int)size)
         return io_failed();
     cn_disc_stats.last_offset=offset;
@@ -103,7 +171,9 @@ bool cn_disc_graphics_read(void *context,unsigned offset,void *destination,unsig
     /* Equal count/capacity is essential: Jo advances the opaque cursor by the
        sector count even when a caller supplies a smaller destination. Clip the
        last block to EOF and fail fast on any short/negative result. */
-    if(__jo_fs_read_sectors(graphics_handle,(int)sectors,block_cache[slot],(int)fill_bytes)!=(int)fill_bytes)
+    int received=__jo_fs_read_sectors(graphics_handle,(int)sectors,block_cache[slot],(int)fill_bytes);
+    if(!memory_valid()) return io_failed();
+    if(received!=(int)fill_bytes)
         return io_failed();
     next_sector=first+sectors;
     block_tags[slot]=first+1;
