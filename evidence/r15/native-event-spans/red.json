@@ -1,0 +1,13 @@
+{
+  "expected_red": true,
+  "complete_state_triples": 3736,
+  "state_mismatches": 0,
+  "activity_failures": 753,
+  "old_and_candidate_slices": 1009416,
+  "production_base": "403861845c3fd69d345e1203ebffc0304c3af2b6",
+  "production_unchanged": true,
+  "test_sha256": "9ad2cd5a8c3cde9b6bcca7f72dc2815d5c21c985a38a64cb81c444ee6dc6a5f5",
+  "log_sha256": "585122927150e69ab39b30df158156e6eee68ff403903dd79f4239aabb70a691",
+  "oracle": "3ee4502f5f01e6c414231c8548fe4e6e8e5e9c6e",
+  "command": "cc -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -Isrc tests/test_native_event_spans.c src/core/src/m68k/*.c ../host_tools/r15-core/frozen-differential/oracle_*.o"
+}

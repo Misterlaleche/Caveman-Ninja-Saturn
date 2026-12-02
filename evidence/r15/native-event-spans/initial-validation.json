@@ -1,0 +1,22 @@
+{
+  "base": "403861845c3fd69d345e1203ebffc0304c3af2b6",
+  "status": "Initial semantic and renderer gates pass; additional edge gate and native timing pending.",
+  "source_sha256": {
+    "src/board.c": "15d0e6d7d65b629e69d6540918286a9a6dda0654c68145b82610ed9be1f1a88a",
+    "tests/test_native_event_spans.c": "9ad2cd5a8c3cde9b6bcca7f72dc2815d5c21c985a38a64cb81c444ee6dc6a5f5",
+    "tools/graphics/compare_renderers.py": "80f22b7e85c24bea52da15685a6a57215775364fbd1ca9024bd20bb159951193"
+  },
+  "evidence_sha256": {
+    "red.json": "d0579034374cc5a8b74dc499e95674c2c2855a910457813264397bfa45eee617",
+    "green.json": "f8a2c8124833be3ba41eb27a8462a7fd8b3656622c899115d4a668d35290e911",
+    "idle-regression.json": "b43b7bf6d66b8a96aa9878d5dc44740cbf43e04d523f777796e728105d224849",
+    "replay.json": "ce67e549c36e4eb1fd3927c182927bbebb545554808de6432ec25299d41ee27e",
+    "renderer.json": "48dae4f978947320779e554a356ee0f54e01236d72ef0eef0aec274ff217dfed",
+    "prelink.json": "96dd843e1c2bff946dacbfc9b64f116956ac03476b0bef081d79359a6b0abc34",
+    "prelink-commands.json": "75788292fb4971599da3d01173253873d41629df17f9a1e8cb09d7d896adda41",
+    "design-review.json": "5b3a6e5a75ae803ae68785aaf180417c96340ce0d6e065928b1fea3e6504f253"
+  },
+  "physical_saturn_tested": false,
+  "cadence_fixed": false,
+  "disc_delivery_authorized": false
+}

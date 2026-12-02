@@ -1,0 +1,154 @@
+{
+  "source_revision": "403861845c3fd69d345e1203ebffc0304c3af2b6",
+  "source_board_sha256": "15d0e6d7d65b629e69d6540918286a9a6dda0654c68145b82610ed9be1f1a88a",
+  "candidate_elf_sha256": "2c288eeb3d141de5080d2594e19ec1270086006554fcb56e286f0f0c2966a26b",
+  "baseline_assembly_binding": {
+    "allocated_sections_identical": true,
+    "raw_identical": true,
+    "retained_elf_sha256": "614360c01f6fad33634d033fdadfe1816d70baf69cf1153ebfdf38d875c1328c",
+    "actual_elf_sha256": "9db7ae98d4d1fe49bc62579456c98ada27cda9e0c3e5975955b2decbbb2d19de"
+  },
+  "frames": {
+    "baseline": {
+      "_frame": {
+        "locals": 264,
+        "saved_bytes": 32,
+        "total": 296,
+        "static_calls": 151
+      },
+      "_board_fuse_step": {
+        "locals": 0,
+        "saved_bytes": 8,
+        "total": 8,
+        "static_calls": 12
+      },
+      "_native_hot_run": {
+        "locals": 52,
+        "saved_bytes": 32,
+        "total": 84,
+        "static_calls": 2
+      },
+      "_m68k_execute_sliced_rom.constprop.34": {
+        "locals": 16,
+        "saved_bytes": 32,
+        "total": 48,
+        "static_calls": 96
+      }
+    },
+    "candidate": {
+      "_frame": {
+        "locals": 248,
+        "saved_bytes": 32,
+        "total": 280,
+        "static_calls": 144
+      },
+      "_native_event_scanlines": {
+        "locals": 12,
+        "saved_bytes": 32,
+        "total": 44,
+        "static_calls": 4
+      },
+      "_board_execute_cycles": {
+        "locals": 68,
+        "saved_bytes": 32,
+        "total": 100,
+        "static_calls": 9
+      },
+      "_board_begin_scanline": {
+        "locals": 0,
+        "saved_bytes": 4,
+        "total": 4,
+        "static_calls": 2
+      },
+      "_board_fuse_step": {
+        "locals": 0,
+        "saved_bytes": 8,
+        "total": 8,
+        "static_calls": 12
+      },
+      "_native_hot_run": {
+        "locals": 52,
+        "saved_bytes": 32,
+        "total": 84,
+        "static_calls": 2
+      },
+      "_m68k_execute_sliced_rom.constprop.34": {
+        "locals": 16,
+        "saved_bytes": 32,
+        "total": 48,
+        "static_calls": 96
+      }
+    }
+  },
+  "paths": [
+    {
+      "path": "ordinary sliced execution, before unchanged core",
+      "baseline_bytes": 296,
+      "candidate_bytes": 380,
+      "delta_bytes": 84,
+      "candidate_terms": [
+        280,
+        100
+      ]
+    },
+    {
+      "path": "partial event span suffix, before unchanged core",
+      "baseline_bytes": 296,
+      "candidate_bytes": 424,
+      "delta_bytes": 128,
+      "candidate_terms": [
+        280,
+        44,
+        100
+      ]
+    },
+    {
+      "path": "direct event span native route, before same selector",
+      "baseline_bytes": 344,
+      "candidate_bytes": 324,
+      "delta_bytes": -20,
+      "baseline_terms": [
+        296,
+        48
+      ],
+      "candidate_terms": [
+        280,
+        44
+      ]
+    },
+    {
+      "path": "partial suffix sliced native route, before same selector",
+      "baseline_bytes": 344,
+      "candidate_bytes": 472,
+      "delta_bytes": 128,
+      "baseline_terms": [
+        296,
+        48
+      ],
+      "candidate_terms": [
+        280,
+        44,
+        100,
+        48
+      ]
+    }
+  ],
+  "maximum_added_known_scheduler_stack_bytes": 128,
+  "common_native_core_function_shape_comparisons": 25,
+  "common_native_core_frame_and_call_shapes_unchanged": true,
+  "new_wrapper_dynamic_stack_allocations": false,
+  "new_wrapper_outgoing_stack_arguments": false,
+  "frame_transient_far_branch_spill_bytes": 4,
+  "frame_transient_spill_not_live_across_affected_calls": true,
+  "stage_map_entries_excluded_from_event_loop": [
+    "0x446",
+    "0x44e"
+  ],
+  "heap": {
+    "usable_bytes": 400944,
+    "active_requirement_bytes": 400248,
+    "margin_bytes": 696
+  },
+  "scope": "Exact scheduler-owned maximum additional live stack before shared unchanged core/native callees. This is not a measured runtime high-water mark or a claim that whole-program stack use is only 424/472 bytes. Shared callee frames, hardware interrupt stack, and prior callers remain additional.",
+  "structural_review": "The partial suffix nests both new helper and newly outlined board_execute_cycles. This is a real +128-byte live-stack tradeoff. No changed common core/native frame/call shape or new allocated object was found; selector/hot runner shapes are unchanged. Native performance remains a root-owned gate."
+}

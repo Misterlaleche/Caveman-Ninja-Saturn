@@ -1,0 +1,174 @@
+{
+  "decision": "ACCEPT_EVENT_SPANS_NATIVE_GAIN",
+  "source_commit": "ed7479ec0d16d5f45e18401c2ce20f211c68fdb2",
+  "baseline_commit": "403861845c3fd69d345e1203ebffc0304c3af2b6",
+  "source_board_sha256": "15d0e6d7d65b629e69d6540918286a9a6dda0654c68145b82610ed9be1f1a88a",
+  "all_checkpoint_digests_and_native_gates_pass": true,
+  "audio_enabled": true,
+  "graphics_mode": "stream",
+  "windows": [
+    {
+      "ticks": [
+        300,
+        360
+      ],
+      "baseline": {
+        "capture_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 2013,
+        "first_tick": 300,
+        "last_tick": 360,
+        "logic_ms": 943,
+        "mean_logic_ms_per_update": 15.716666666666667,
+        "mean_video_ms_per_update": 11.683333333333334,
+        "updates": 60,
+        "updates_per_emulated_second": 29.806259314456035,
+        "video_ms": 701
+      },
+      "candidate": {
+        "capture_overhead_ms_in_elapsed": 22,
+        "elapsed_ms": 1977,
+        "first_tick": 300,
+        "last_tick": 360,
+        "logic_ms": 912,
+        "mean_logic_ms_per_update": 15.2,
+        "mean_video_ms_per_update": 11.55,
+        "updates": 60,
+        "updates_per_emulated_second": 30.349013657056144,
+        "video_ms": 693
+      },
+      "delta": {
+        "elapsed_ms": -36,
+        "logic_ms": -31,
+        "video_ms": -8,
+        "capture_overhead_ms_in_elapsed": 1
+      },
+      "elapsed_change_percent": -1.7883755588673622
+    },
+    {
+      "ticks": [
+        360,
+        600
+      ],
+      "baseline": {
+        "capture_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 24360,
+        "first_tick": 360,
+        "last_tick": 600,
+        "logic_ms": 17048,
+        "mean_logic_ms_per_update": 71.03333333333333,
+        "mean_video_ms_per_update": 18.7125,
+        "updates": 240,
+        "updates_per_emulated_second": 9.852216748768473,
+        "video_ms": 4491
+      },
+      "candidate": {
+        "capture_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 20419,
+        "first_tick": 360,
+        "last_tick": 600,
+        "logic_ms": 13124,
+        "mean_logic_ms_per_update": 54.68333333333333,
+        "mean_video_ms_per_update": 18.795833333333334,
+        "updates": 240,
+        "updates_per_emulated_second": 11.753758754101572,
+        "video_ms": 4511
+      },
+      "delta": {
+        "elapsed_ms": -3941,
+        "logic_ms": -3924,
+        "video_ms": 20,
+        "capture_overhead_ms_in_elapsed": 0
+      },
+      "elapsed_change_percent": -16.17816091954023
+    },
+    {
+      "ticks": [
+        600,
+        1200
+      ],
+      "baseline": {
+        "capture_overhead_ms_in_elapsed": 23,
+        "elapsed_ms": 60496,
+        "first_tick": 600,
+        "last_tick": 1200,
+        "logic_ms": 49236,
+        "mean_logic_ms_per_update": 82.06,
+        "mean_video_ms_per_update": 13.411666666666667,
+        "updates": 600,
+        "updates_per_emulated_second": 9.918011108172442,
+        "video_ms": 8047
+      },
+      "candidate": {
+        "capture_overhead_ms_in_elapsed": 22,
+        "elapsed_ms": 50036,
+        "first_tick": 600,
+        "last_tick": 1200,
+        "logic_ms": 38770,
+        "mean_logic_ms_per_update": 64.61666666666666,
+        "mean_video_ms_per_update": 13.393333333333333,
+        "updates": 600,
+        "updates_per_emulated_second": 11.991366216324247,
+        "video_ms": 8036
+      },
+      "delta": {
+        "elapsed_ms": -10460,
+        "logic_ms": -10466,
+        "video_ms": -11,
+        "capture_overhead_ms_in_elapsed": -1
+      },
+      "elapsed_change_percent": -17.29039936524729
+    }
+  ],
+  "baseline_aggregate": {
+    "capture_overhead_ms_in_elapsed": 65,
+    "elapsed_ms": 86869,
+    "first_tick": 300,
+    "last_tick": 1200,
+    "logic_ms": 67227,
+    "mean_logic_ms_per_update": 74.69666666666667,
+    "mean_video_ms_per_update": 14.71,
+    "updates": 900,
+    "updates_per_emulated_second": 10.360427770551059,
+    "video_ms": 13239
+  },
+  "candidate_aggregate": {
+    "capture_overhead_ms_in_elapsed": 65,
+    "elapsed_ms": 72432,
+    "first_tick": 300,
+    "last_tick": 1200,
+    "logic_ms": 52806,
+    "mean_logic_ms_per_update": 58.67333333333333,
+    "mean_video_ms_per_update": 14.71111111111111,
+    "updates": 900,
+    "updates_per_emulated_second": 12.42544731610338,
+    "video_ms": 13240
+  },
+  "aggregate_elapsed_delta_ms": -14437,
+  "exact_elf_sha256": "fc7a3b596c12dd7cad9bc13a355b89aa8b3a481cba46568b1a73dadbbb279854",
+  "exact_raw_sha256": "49dae089e7140c555e044d6057f3c98ceb4648dab34853758508584ce0b7c5ca",
+  "stack_tradeoff": {
+    "maximum_added_known_scheduler_prefix_bytes": 128,
+    "whole_program_peak_claim": false,
+    "review": "Accepted bounded nonrecursive nesting; 25 shared core/native function shapes unchanged; no dynamic stack allocations or outgoing wrapper stack arguments; existing 16384-byte stack reservation retained."
+  },
+  "main_usable_heap_bytes": 400944,
+  "hard_heap_requirement_bytes": 400248,
+  "heap_margin_bytes": 696,
+  "physical_saturn_tested": false,
+  "cadence_fixed": false,
+  "release_or_disc_delivered": false,
+  "limitations": [
+    "One completed deterministic full-audio run for this candidate; emulated Saturn clock, not physical Saturn.",
+    "Original cadence remains unmet; extended representative route required before a release claim.",
+    "Initial transport-disconnected launch did not create output. First builder attempt stopped before compilation for missing sparse-checkout tracked audio catalog; exact files restored, failed attempt preserved."
+  ],
+  "evidence_sha256": {
+    "edges.json": "72827579af5dd23e4ead3021119c517fba61016d95780987184f331b30a80311",
+    "independent-final-review.json": "d5f0fe96355e512149f92f8640e11f008bcab5e384d97734c2e5fde7392fa871",
+    "stack-review.json": "0dfd0e5ad32a3e8ad0b000c50dc440502536fb09c5ccd36d8d521e74caba553a",
+    "STACK_REVIEW.md": "ae518855b8814380519102568e894b047aaf8f9241ded28acadfffa7118c0256",
+    "native-build-binding.json": "39ddd6016262be0c3b9e29c70a206cb67c6cd442f0c42aa44f0e0520ba4c5771",
+    "native-benchmark.json": "f8861764777da37ab265d6b85e62480b07dd40623f82506e222abc84f15f191b",
+    "prebuild-failure.json": "22b117141e150011b038558f1cb3e27bd607f96fcf1693b66559b2dbace7d1d2"
+  }
+}

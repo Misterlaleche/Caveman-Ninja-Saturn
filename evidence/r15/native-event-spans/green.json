@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "exit_code": 0,
+  "output": "Native event spans: 3736 full-state triples, 3648 reduced cases, 1009416 -> 51122 slices, 0 missing activity assertions\n",
+  "board_sha256": "15d0e6d7d65b629e69d6540918286a9a6dda0654c68145b82610ed9be1f1a88a",
+  "test_sha256": "9ad2cd5a8c3cde9b6bcca7f72dc2815d5c21c985a38a64cb81c444ee6dc6a5f5",
+  "binary_sha256": "7656b37c6bdb483ff004100e9c7ee210a6675f4955fff0f886871923e55fbcd3",
+  "oracle": "3ee4502f5f01e6c414231c8548fe4e6e8e5e9c6e",
+  "replayed_retained_binary": true
+}

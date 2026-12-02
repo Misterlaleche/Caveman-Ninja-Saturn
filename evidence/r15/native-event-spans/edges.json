@@ -1,0 +1,63 @@
+{
+  "recorded_utc": "2026-12-02T23:45:59.277560+00:00",
+  "passed": true,
+  "exit_code": 0,
+  "output": "Native event-span edges: 906 cases; 902 complete frozen/current/candidate triples; 4 exact stage-generation pairs; 674 progressed; 232 first refusals; 120 native protection cases; 7 explicit HBlank boundaries\n",
+  "board_sha256": "15d0e6d7d65b629e69d6540918286a9a6dda0654c68145b82610ed9be1f1a88a",
+  "test_sha256": "aaca4fddb5014b39b8e7dc50a4c71b03e68ed1d1887845ed7d9b43e59ae0e223",
+  "binary_sha256": "f4aca49f3cb64e95811d2527ee97f8cc5c991a980223e88069093b54e6777d7c",
+  "oracle_revision": "3ee4502f5f01e6c414231c8548fe4e6e8e5e9c6e",
+  "oracle_objects": {
+    "oracle_m68k.o": "3ce574bf820d3cd6dcd32914b5ed4dd2ad8b4532ae26bd21343b2c0601687d5b",
+    "oracle_ops_bit.o": "2ba6347d7460a4836f9812e1348a3e72850a3c7789e8bcb0291ac4030cb6555f",
+    "oracle_ops_arith.o": "eda37bd5603c2335fbf0df0952b172e994cdcd60e8e3f6658d6b4abed84a382e",
+    "oracle_ops_logic.o": "c6f83a731ef55a4d458b48741296b79ed6f06ff3c04bd5edbb6e143735bb0407",
+    "oracle_ops_control.o": "e9c5bf9408a339ee06fbbe477defbe25224e503a79dfb1b0f92029d48cf5180e",
+    "oracle_ops_move.o": "8d202f291090ab6f228bffb43b1d964141ad291c95e60826b898c20b6e32bb6a"
+  },
+  "commands": {
+    "compile": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-flto",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=1",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-event-spans/src",
+      "/workspace/scratch/2e50c771c446/caveman-r15-event-spans/tests/test_native_event_spans_edges.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-event-spans/src/core/src/m68k/m68k.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-event-spans/src/core/src/m68k/ops_arith.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-event-spans/src/core/src/m68k/ops_bit.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-event-spans/src/core/src/m68k/ops_control.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-event-spans/src/core/src/m68k/ops_logic.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-event-spans/src/core/src/m68k/ops_move.c",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_m68k.o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_arith.o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_bit.o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_control.o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_logic.o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_move.o",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-event-spans/edges/edges"
+    ],
+    "run": [
+      "/workspace/scratch/2e50c771c446/host_tools/r15-event-spans/edges/edges"
+    ],
+    "cwd": "/workspace/scratch/2e50c771c446/caveman-r15-event-spans"
+  },
+  "complete_frozen_state_triples": 902,
+  "current_per_line_generation_pairs": 4,
+  "only_opaque_jump_buffer_excluded_from_full_states": true,
+  "stage_pair_qualification": "These four stage handoffs preserve the existing native per-invocation map notification contract. The independent frozen interpreter performs per-word notifications and is not falsely claimed as their host-generation oracle.",
+  "production_edits": false,
+  "native_emulator_runs": false,
+  "initial_log_preserved": "result-initial.log",
+  "post_event_assertions": "27 full-clear cases assert spans ending exactly at8/raster121/248, then run the first ordinary event line."
+}

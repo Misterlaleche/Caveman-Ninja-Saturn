@@ -1,0 +1,103 @@
+{
+  "source_board_sha256": "15d0e6d7d65b629e69d6540918286a9a6dda0654c68145b82610ed9be1f1a88a",
+  "native_build_revision": "R14",
+  "preflight_source_revision": "403861845c3fd69d345e1203ebffc0304c3af2b6",
+  "preflight_elf_sha256": "2c288eeb3d141de5080d2594e19ec1270086006554fcb56e286f0f0c2966a26b",
+  "actual_elf_sha256": "fc7a3b596c12dd7cad9bc13a355b89aa8b3a481cba46568b1a73dadbbb279854",
+  "elf_file_identical": false,
+  "preflight_raw_sha256": "49dae089e7140c555e044d6057f3c98ceb4648dab34853758508584ce0b7c5ca",
+  "actual_raw_sha256": "49dae089e7140c555e044d6057f3c98ceb4648dab34853758508584ce0b7c5ca",
+  "raw_identical": true,
+  "allocated_sections_identical": true,
+  "allocated_sections": {
+    "JO_START": {
+      "address": "06004000",
+      "bytes": 88,
+      "type": 1,
+      "flags": 6,
+      "sha256": "41e629e0f642605d431fc57dbd8b8930e6144a9e91e32e2dc3b61db89ca6d18c"
+    },
+    ".text": {
+      "address": "06004060",
+      "bytes": 268524,
+      "type": 1,
+      "flags": 6,
+      "sha256": "f9f51eda6909ab3958b61ae6424a697f290aaa9964c78dba17db8aee6aa27498"
+    },
+    ".rodata": {
+      "address": "06045960",
+      "bytes": 25408,
+      "type": 1,
+      "flags": 2,
+      "sha256": "de5176569750068c17fc1f2452966f8deea924cf0e959687a537a5bb6b7cc49c"
+    },
+    ".data": {
+      "address": "0604bca0",
+      "bytes": 1628,
+      "type": 1,
+      "flags": 3,
+      "sha256": "cca4f8675e1c81105c78ede48d77de6bfc536e94aa72f1e18f79634be04b18a5"
+    },
+    ".bss": {
+      "address": "0604c300",
+      "bytes": 274360,
+      "type": 8,
+      "flags": 3,
+      "sha256": null
+    },
+    "JO_WORK": {
+      "address": "06090000",
+      "bytes": 40396,
+      "type": 8,
+      "flags": 3,
+      "sha256": null
+    }
+  },
+  "selected_function_symbols_and_bytes_identical": {
+    "_frame": {
+      "address": "060132bc",
+      "bytes": 13592,
+      "sha256": "850bc4bf3d998174981512ec9f2ff13a36bd665f21127cf4e527db94dd6f7cce"
+    },
+    "_native_event_scanlines": {
+      "address": "0601cc24",
+      "bytes": 572,
+      "sha256": "d7bc29e5f9cfe5028c84e2a1ac94f777e5502f604c06f6748018ec5b9b64d95f"
+    },
+    "_board_execute_cycles": {
+      "address": "0601c9c8",
+      "bytes": 604,
+      "sha256": "2349a6561cda90f7fcc27243978313103be4dfa81af535446298cc26ef789f03"
+    },
+    "_board_begin_scanline": {
+      "address": "0601a650",
+      "bytes": 156,
+      "sha256": "b35b39a5b4c4ac068ddd8a4c9ea25fbdf3bac09d467aef503f54502d14ac66b5"
+    },
+    "_board_fuse_step": {
+      "address": "0601c5bc",
+      "bytes": 1036,
+      "sha256": "fe26a25bf184ab16c39ea72c32b1d770a42a447b0059e1da165799ba0d9b8f4c"
+    },
+    "_native_hot_run": {
+      "address": "0601a7e4",
+      "bytes": 3512,
+      "sha256": "4c7b40c89abf6ca193ef1688188d4542f1c672ddf6f2d00400b1bfab01d74f69"
+    }
+  },
+  "compiler_sha256": "02e24e5ebc1bed33b47138f51491812156c4fc66fd10b85ccd37485de48d75f1",
+  "compiler_matches_preflight": true,
+  "actual_build_receipt": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-event-spans-retry/build/build_receipt.json",
+  "actual_build_receipt_status_when_read": "compiled_and_disc_verified",
+  "elf_and_raw_stable_while_read": true,
+  "jo_work_start": "06090000",
+  "jo_work_end": "06099dcc",
+  "main_usable_heap_bytes": 400944,
+  "active_heap_requirement_bytes": 400248,
+  "heap_margin_bytes": 696,
+  "hard_memory_gate_passes": true,
+  "stack_evidence": "assembly-first/stack-review.json",
+  "native_run_owner": "root",
+  "emulator_launched_by_this_audit": false,
+  "native_timing_not_inferred_from_binary_identity": true
+}

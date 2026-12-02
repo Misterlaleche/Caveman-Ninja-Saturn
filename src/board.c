@@ -682,6 +682,52 @@ void board_begin_scanline(unsigned line)
 }
 
 #if CN_SLICE_EXEC && CN_NATIVE_ROUTINES
+/* Only native bodies run in an enlarged budget. Their admitted accesses can
+ * observe protection latch/bank state and the fixed vblank level, but never
+ * horizontal position or the IRQ controller. A refused suffix returns to the
+ * ordinary scheduler before any unsupported instruction executes. Stage map
+ * updates are excluded: their notification grouping depends on slice size. */
+static CN_FUSION_NOINLINE unsigned native_event_scanlines(unsigned line)
+{
+    if(!slice_exec_enabled || !native_routines_enabled ||
+       !native_cpu_state_is_unobserved() || !slice_callbacks_are_trusted() ||
+       cpu.operand_program_space || cpu.fault_bus_word_valid ||
+       cpu.cycles_remaining>0 || cpu.cycles_remaining<-(int)CN_CYCLES_PER_LINE ||
+       cpu.pc==0x446u || cpu.pc==0x44eu || !native_dispatch_entry(cpu.pc))return 0;
+    unsigned end=line<8u?8u:line<248u?248u:CN_LINES;
+    if(!(irq_control&2u) && raster_line>line && raster_line<end &&
+       raster_line>=8u && raster_line<248u)end=raster_line;
+    if(end-line<=1u)return 0;
+    int previous_target=cpu.target_cycles,previous_remaining=cpu.cycles_remaining;
+    unsigned char previous_trust=native_slice_callbacks_trusted;
+    native_slice_callbacks_trusted=1;
+    m68k_modify_timeslice(&cpu,(int)((end-line)*CN_CYCLES_PER_LINE));
+    unsigned progressed=0;
+    while(cpu.cycles_remaining>0){
+        if(cpu.pc==0x446u || cpu.pc==0x44eu || !board_fuse_step(&cpu))break;
+        progressed=1;
+    }
+    native_slice_callbacks_trusted=previous_trust;
+    if(!progressed){
+        cpu.target_cycles=previous_target;cpu.cycles_remaining=previous_remaining;
+        return 0;
+    }
+    if(cpu.cycles_remaining<=0){
+        line_start_cycles=cpu.target_cycles-CN_CYCLES_PER_LINE;
+        return end-line;
+    }
+    /* Publish the same containing physical line before ordinary execution.
+     * Exact boundaries begin the next line with zero debt. A positive native
+     * remainder proves that this line is still before the next board event. */
+    int executed=cpu.target_cycles-cpu.cycles_remaining;
+    unsigned completed=(unsigned)(executed-previous_target)/CN_CYCLES_PER_LINE;
+    cpu.target_cycles=previous_target+(int)(completed*CN_CYCLES_PER_LINE);
+    cpu.cycles_remaining=cpu.target_cycles-executed;
+    if(completed)board_begin_scanline(line+completed);
+    board_execute_cycles(CN_CYCLES_PER_LINE);
+    return completed+1u;
+}
+
 /* A proved waiting kernel cannot observe the intervening horizontal edges.
  * Admit only unchanged loop conditions and stop before the next different
  * board event. The ordinary kernels still execute every original cycle. */
@@ -738,6 +784,8 @@ void board_step(unsigned short pad,unsigned short system)
         board_begin_scanline(line);
         unsigned span=1;
 #if CN_SLICE_EXEC && CN_NATIVE_ROUTINES
+        span=native_event_scanlines(line);
+        if(span){line+=span;continue;}
         span=native_idle_scanlines(line);
 #endif
         board_execute_cycles((int)(span*CN_CYCLES_PER_LINE));

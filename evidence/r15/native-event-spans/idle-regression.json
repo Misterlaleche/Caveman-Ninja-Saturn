@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "exit_code": 0,
+  "command": [
+    "cc",
+    "-std=c11",
+    "-O2",
+    "-flto",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wclobbered",
+    "-DCN_NATIVE_ROUTINES=1",
+    "-DCN_NATIVE_BLOCKS=1",
+    "-DCN_FAST_POLLS=1",
+    "-DCN_SLICE_EXEC=1",
+    "-Isrc",
+    "tests/test_idle_spans.c",
+    "src/core/src/m68k/m68k.c",
+    "src/core/src/m68k/ops_arith.c",
+    "src/core/src/m68k/ops_bit.c",
+    "src/core/src/m68k/ops_control.c",
+    "src/core/src/m68k/ops_logic.c",
+    "src/core/src/m68k/ops_move.c",
+    "-o",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-event-spans/idle-regression/idle-spans"
+  ],
+  "board_sha256": "15d0e6d7d65b629e69d6540918286a9a6dda0654c68145b82610ed9be1f1a88a",
+  "test_sha256": "aced695767d33b7a36b3ab1a917d65a35c05aed146af7f07a6fce6a954aebca8",
+  "log": "Idle spans: 5837 complete-state cases, 4289 reduced-slice cases, 13/13 entry paths reduced\n",
+  "binary_sha256": "5d593b76c3e31c8abd580dbc0bf6d0956630de96e8fa287533fb5c9b72387549"
+}

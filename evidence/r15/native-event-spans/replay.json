@@ -1,0 +1,333 @@
+{
+  "passed": true,
+  "files": [
+    {
+      "path": "events.csv",
+      "same": true,
+      "sha256": "02e29db810ff9669863ec913208764a91fb70ed8ba20b82723ff6a63188b2ae6"
+    },
+    {
+      "path": "usage.json",
+      "same": true,
+      "sha256": "0e67f7318053488b20c5efec1cf848d71d66267a12ad7cac4c599ef67cf1c912"
+    },
+    {
+      "path": "snapshots/frame_000000.json",
+      "same": true,
+      "sha256": "315caa4c0478c459c1a9bb7cf1858fc991bad83429eebeb2bf21b4cb72a8d907"
+    },
+    {
+      "path": "snapshots/frame_000060.json",
+      "same": true,
+      "sha256": "f4cd54d70e834eb5cc9c0dd3b6020765dce857da51780884e623c2eb8f2bafee"
+    },
+    {
+      "path": "snapshots/frame_000120.json",
+      "same": true,
+      "sha256": "8f21d31c60e9aca32b6b4a8d591cb1a0d54ff65e07000ab481911b11bad1f316"
+    },
+    {
+      "path": "snapshots/frame_000180.json",
+      "same": true,
+      "sha256": "a36c33a0e7e589326c16c9e25b3326a2d496a301a717bad8f777b73c7b38ea4f"
+    },
+    {
+      "path": "snapshots/frame_000240.json",
+      "same": true,
+      "sha256": "e5088657db508f170b715639c1c8e198186b7ecc0b1cb6b03160cd87b4f9fbcb"
+    },
+    {
+      "path": "snapshots/frame_000300.json",
+      "same": true,
+      "sha256": "a4e0fa842513585a7d54f55db8cc52c8c0a653a2f9e5a679846681e670f3a08e"
+    },
+    {
+      "path": "snapshots/frame_000360.json",
+      "same": true,
+      "sha256": "9d40b6538dffe7da4b806befc50807255d5f1b891dad0ba97634b112887c491f"
+    },
+    {
+      "path": "snapshots/frame_000420.json",
+      "same": true,
+      "sha256": "b258ba1e81bfaa0b6245b333a6f924660f5da82583bd5b75e58632d66b59d475"
+    },
+    {
+      "path": "snapshots/frame_000480.json",
+      "same": true,
+      "sha256": "1fa5bd508a74841e06dfc191d0cd2efdb9ac1594ea5fbe89709087ee6568699d"
+    },
+    {
+      "path": "snapshots/frame_000540.json",
+      "same": true,
+      "sha256": "aa4f860c85cebd72129cd0b97091c197363ce5bb9048d311d63458a6f41b7707"
+    },
+    {
+      "path": "snapshots/frame_000600.json",
+      "same": true,
+      "sha256": "a25bd304ad2d72cd08e6331569de5cd19d159221628bb09f23316de4276f696c"
+    },
+    {
+      "path": "snapshots/frame_000660.json",
+      "same": true,
+      "sha256": "19a3b2692675f069f419d0042bf2965bd5cb9b183769219da9e54aa5a1f275ef"
+    },
+    {
+      "path": "snapshots/frame_000720.json",
+      "same": true,
+      "sha256": "a3a136cc6df905f0c10728ce769b8382455f6bd5114a85e404fa8c1639cf11e0"
+    },
+    {
+      "path": "snapshots/frame_000780.json",
+      "same": true,
+      "sha256": "8b9e6adbd8523497acac059fadae619fea0e5410c700b93c4c6c10da2aef2384"
+    },
+    {
+      "path": "snapshots/frame_000840.json",
+      "same": true,
+      "sha256": "f238a062844270d68f5dacfd8c225d3de9a8fd275696e52f5d9560e9cab93310"
+    },
+    {
+      "path": "snapshots/frame_000900.json",
+      "same": true,
+      "sha256": "a13fdac602d85f9ce7381202160668032931b649328080b75dd74195c4a4983d"
+    },
+    {
+      "path": "snapshots/frame_000960.json",
+      "same": true,
+      "sha256": "6d5c104ce750a3a8a2e00f50c5b09fbab08f6748f39addcc8c7dcc50ef66c432"
+    },
+    {
+      "path": "snapshots/frame_001020.json",
+      "same": true,
+      "sha256": "577882c4e3f7a59386b9eb4c38aba7997df6518a373c06ffd99660364bfe33aa"
+    },
+    {
+      "path": "snapshots/frame_001080.json",
+      "same": true,
+      "sha256": "ff9ba8921b9a65e24be29d90a5c5a9c7414be432ac535d30cba5cc7f54c6a3de"
+    },
+    {
+      "path": "snapshots/frame_001140.json",
+      "same": true,
+      "sha256": "0ad718cb5eeb427cd15467d96a060e4cb92425955975532f810401f01fdebed3"
+    },
+    {
+      "path": "snapshots/frame_001200.json",
+      "same": true,
+      "sha256": "6056f68d9fc9cd7f0f519e3c08ba13c544fca2a64da45dca81cb21e5cac2676b"
+    }
+  ],
+  "counters": {
+    "0": {
+      "board_poll_skipped_iterations": 0,
+      "board_native_iterations[0]": 0,
+      "board_native_iterations[1]": 0,
+      "board_native_iterations[2]": 0,
+      "board_native_iterations[3]": 0,
+      "board_native_iterations[4]": 0,
+      "board_native_iterations[5]": 0,
+      "board_native_iterations[6]": 0,
+      "board_native_iterations[7]": 0,
+      "board_native_routine_instructions": 0,
+      "board_native_sprite_driver_instructions": 0,
+      "board_native_kernel_instructions[0]": 0,
+      "board_native_kernel_instructions[1]": 0,
+      "board_native_kernel_instructions[2]": 0,
+      "board_native_function_instructions[0]": 0,
+      "board_native_function_instructions[1]": 0,
+      "board_native_function_entries[0]": 0,
+      "board_native_function_entries[1]": 0,
+      "board_native_objects_instructions": 0,
+      "board_native_objects_entries": 0,
+      "board_native_objects_dispatches": 0,
+      "board_native_maps_instructions": 0,
+      "board_native_maps_entries": 0,
+      "board_native_maps_dispatches": 0,
+      "board_native_velocity_instructions": 0,
+      "board_native_velocity_entries": 0,
+      "board_native_velocity_dispatches": 0,
+      "board_native_body_chains": 0,
+      "board_native_body_links": 0,
+      "board_slice_executions": 0,
+      "board_slice_fallbacks": 0,
+      "board_rom_bus_fetches": 0,
+      "board_native_hot_control_instructions": 0
+    },
+    "300": {
+      "board_poll_skipped_iterations": 0,
+      "board_native_iterations[0]": 25606,
+      "board_native_iterations[1]": 0,
+      "board_native_iterations[2]": 7501,
+      "board_native_iterations[3]": 23098,
+      "board_native_iterations[4]": 208,
+      "board_native_iterations[5]": 621,
+      "board_native_iterations[6]": 396,
+      "board_native_iterations[7]": 7400,
+      "board_native_routine_instructions": 20828,
+      "board_native_sprite_driver_instructions": 3000,
+      "board_native_kernel_instructions[0]": 2847760,
+      "board_native_kernel_instructions[1]": 0,
+      "board_native_kernel_instructions[2]": 0,
+      "board_native_function_instructions[0]": 0,
+      "board_native_function_instructions[1]": 0,
+      "board_native_function_entries[0]": 0,
+      "board_native_function_entries[1]": 0,
+      "board_native_objects_instructions": 0,
+      "board_native_objects_entries": 0,
+      "board_native_objects_dispatches": 0,
+      "board_native_maps_instructions": 0,
+      "board_native_maps_entries": 0,
+      "board_native_maps_dispatches": 0,
+      "board_native_velocity_instructions": 0,
+      "board_native_velocity_entries": 0,
+      "board_native_velocity_dispatches": 0,
+      "board_native_body_chains": 0,
+      "board_native_body_links": 0,
+      "board_slice_executions": 3944,
+      "board_slice_fallbacks": 0,
+      "board_rom_bus_fetches": 48022,
+      "board_native_hot_control_instructions": 63595
+    },
+    "360": {
+      "board_poll_skipped_iterations": 0,
+      "board_native_iterations[0]": 26319,
+      "board_native_iterations[1]": 0,
+      "board_native_iterations[2]": 7576,
+      "board_native_iterations[3]": 28873,
+      "board_native_iterations[4]": 310,
+      "board_native_iterations[5]": 671,
+      "board_native_iterations[6]": 401,
+      "board_native_iterations[7]": 7474,
+      "board_native_routine_instructions": 21050,
+      "board_native_sprite_driver_instructions": 3030,
+      "board_native_kernel_instructions[0]": 3584524,
+      "board_native_kernel_instructions[1]": 0,
+      "board_native_kernel_instructions[2]": 0,
+      "board_native_function_instructions[0]": 0,
+      "board_native_function_instructions[1]": 0,
+      "board_native_function_entries[0]": 0,
+      "board_native_function_entries[1]": 0,
+      "board_native_objects_instructions": 0,
+      "board_native_objects_entries": 0,
+      "board_native_objects_dispatches": 0,
+      "board_native_maps_instructions": 0,
+      "board_native_maps_entries": 0,
+      "board_native_maps_dispatches": 0,
+      "board_native_velocity_instructions": 0,
+      "board_native_velocity_entries": 0,
+      "board_native_velocity_dispatches": 0,
+      "board_native_body_chains": 0,
+      "board_native_body_links": 0,
+      "board_slice_executions": 4722,
+      "board_slice_fallbacks": 0,
+      "board_rom_bus_fetches": 57076,
+      "board_native_hot_control_instructions": 77814
+    },
+    "600": {
+      "board_poll_skipped_iterations": 0,
+      "board_native_iterations[0]": 72618,
+      "board_native_iterations[1]": 6302,
+      "board_native_iterations[2]": 22676,
+      "board_native_iterations[3]": 46198,
+      "board_native_iterations[4]": 415,
+      "board_native_iterations[5]": 5470,
+      "board_native_iterations[6]": 1212,
+      "board_native_iterations[7]": 21046,
+      "board_native_routine_instructions": 111833,
+      "board_native_sprite_driver_instructions": 17820,
+      "board_native_kernel_instructions[0]": 5190099,
+      "board_native_kernel_instructions[1]": 26368,
+      "board_native_kernel_instructions[2]": 7448,
+      "board_native_function_instructions[0]": 26461,
+      "board_native_function_instructions[1]": 3473,
+      "board_native_function_entries[0]": 1616,
+      "board_native_function_entries[1]": 288,
+      "board_native_objects_instructions": 6341,
+      "board_native_objects_entries": 592,
+      "board_native_objects_dispatches": 2021,
+      "board_native_maps_instructions": 117721,
+      "board_native_maps_entries": 3529,
+      "board_native_maps_dispatches": 669,
+      "board_native_velocity_instructions": 0,
+      "board_native_velocity_entries": 0,
+      "board_native_velocity_dispatches": 0,
+      "board_native_body_chains": 2241,
+      "board_native_body_links": 4693,
+      "board_slice_executions": 12583,
+      "board_slice_fallbacks": 0,
+      "board_rom_bus_fetches": 143905,
+      "board_native_hot_control_instructions": 263316
+    },
+    "1200": {
+      "board_poll_skipped_iterations": 0,
+      "board_native_iterations[0]": 204133,
+      "board_native_iterations[1]": 51640,
+      "board_native_iterations[2]": 67339,
+      "board_native_iterations[3]": 46198,
+      "board_native_iterations[4]": 415,
+      "board_native_iterations[5]": 19719,
+      "board_native_iterations[6]": 8933,
+      "board_native_iterations[7]": 61694,
+      "board_native_routine_instructions": 398125,
+      "board_native_sprite_driver_instructions": 69580,
+      "board_native_kernel_instructions[0]": 8531105,
+      "board_native_kernel_instructions[1]": 237836,
+      "board_native_kernel_instructions[2]": 133518,
+      "board_native_function_instructions[0]": 478426,
+      "board_native_function_instructions[1]": 220405,
+      "board_native_function_entries[0]": 29769,
+      "board_native_function_entries[1]": 13195,
+      "board_native_objects_instructions": 156478,
+      "board_native_objects_entries": 11682,
+      "board_native_objects_dispatches": 29601,
+      "board_native_maps_instructions": 210429,
+      "board_native_maps_entries": 7064,
+      "board_native_maps_dispatches": 2549,
+      "board_native_velocity_instructions": 0,
+      "board_native_velocity_entries": 0,
+      "board_native_velocity_dispatches": 0,
+      "board_native_body_chains": 22143,
+      "board_native_body_links": 95101,
+      "board_slice_executions": 36575,
+      "board_slice_fallbacks": 0,
+      "board_rom_bus_fetches": 368152,
+      "board_native_hot_control_instructions": 868943
+    }
+  },
+  "compile": [
+    "cc",
+    "-std=c11",
+    "-O2",
+    "-flto",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wclobbered",
+    "-DCN_NATIVE_ROUTINES=1",
+    "-DCN_NATIVE_BLOCKS=1",
+    "-DCN_FAST_POLLS=1",
+    "-DCN_SLICE_EXEC=1",
+    "-Isrc",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-hot-dispatch/replay/host.c",
+    "src/board.c",
+    "src/core/src/m68k/m68k.c",
+    "src/core/src/m68k/ops_arith.c",
+    "src/core/src/m68k/ops_bit.c",
+    "src/core/src/m68k/ops_control.c",
+    "src/core/src/m68k/ops_logic.c",
+    "src/core/src/m68k/ops_move.c",
+    "-o",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-event-spans/replay-first/host"
+  ],
+  "run": [
+    "/workspace/scratch/2e50c771c446/host_tools/r15-event-spans/replay-first/host",
+    "/workspace/scratch/2e50c771c446/recovered/r13-inputs/MAIN.BIN",
+    "1200",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-event-spans/replay-first/play",
+    "play",
+    "quiet"
+  ],
+  "source_sha256": "15d0e6d7d65b629e69d6540918286a9a6dda0654c68145b82610ed9be1f1a88a",
+  "no_guest_observers": true,
+  "native_timing_claim": false
+}

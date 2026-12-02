@@ -1,0 +1,10 @@
+{
+  "diagnostic_only": true,
+  "native_executed": false,
+  "reason": "Sparse worktree omitted tracked data/audio catalog; builder input audit stopped before compiling. Restore exact tracked files, no source modification.",
+  "restored_exact_base_files": {
+    "data/audio/catalog.inc": "939abea8b821dea76a03a694a6f4871cc0056c0929d0e5b1b41520ba43aee463",
+    "data/audio/manifest.json": "85e425dc6364b4e0964f88e3d705f750313d0114816b013a6e0771021f8e8060"
+  },
+  "next_attempt": "../r15-windows-event-spans-retry"
+}
