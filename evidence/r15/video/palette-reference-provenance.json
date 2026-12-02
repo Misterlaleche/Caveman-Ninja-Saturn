@@ -1,0 +1,13 @@
+{
+  "scope": "Both compared renderers use the same R14 CPU plus palette notification metadata. Only baseline copy board.c/board.h replaced; immutable R14 source unchanged. Metadata is outside guest Board and replay state.",
+  "replaced": {
+    "board.c": {
+      "immutable_R14_original_sha256": "0fa0f556574d2f8653f0726333408a1b2e8e6d7ff4e132aa3ae0e1ae61ab31c3",
+      "common_notification_board_sha256": "a31880f56c61ea72c5543d550f13019027b06140bc6e7126387966d5e1d549e7"
+    },
+    "board.h": {
+      "immutable_R14_original_sha256": "3093a2d0a1acef589be943140b09c1be451ff55e715f791f3c3ed580dad26a44",
+      "common_notification_board_sha256": "6831a4831f657d8e8d613563319f2a4945e3162d4d2d2ebb1b7610e093c6186d"
+    }
+  }
+}

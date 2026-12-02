@@ -1,0 +1,168 @@
+diff --git a/src/native_routines.inc b/src/native_routines.inc
+index 8f350d5..a828a1e 100644
+--- a/src/native_routines.inc
++++ b/src/native_routines.inc
+@@ -55,10 +55,34 @@ static inline void native_arithmetic_flags(u32 source,u32 dest,u32 result,
+     cpu.sr=(u16)((cpu.sr&~(keepx?15u:31u))|flags|(!keepx&&carry?16u:0u));
+ }
+ 
++/* Exact eight-instruction coordinate prefix at 0x3118. The generated caller
++ * proves the budget and retains the original instruction tails. This guard
++ * proves all four object fields before the first write. Keep the X write
++ * before the Y reads: object fields may alias the global scroll words. */
++#define CN_NATIVE_COORDINATE_BLOCK_IMPL 1
++static unsigned native_coordinate_blocks;
++static inline int native_coordinate_block(void)
++{
++    u32 offset=cpu.a_regs[0].l-0x184000u;
++    if((offset&1u) || offset>0x3fccu)return 0;
++    u16 *object=&board.ram[offset>>1];
++    u16 x=(u16)(object[5]-board.ram[0xd82u/2u]);
++    object[0x30u/2u]=(u16)(x^0xffu);
++    u16 old_y=object[0x12u/2u],scroll_y=board.ram[0xd86u/2u];
++    u16 y=(u16)((u16)(old_y-scroll_y)^0xffu);
++    cpu.d_regs[1].l=(cpu.d_regs[1].l&0xffff0000u)|y;
++    object[0x32u/2u]=y;
++    cpu.sr=(u16)((cpu.sr&~31u)|(scroll_y>old_y?16u:0u)|
++                 (y?0u:4u)|((y&0x8000u)?8u:0u));
++    ++native_coordinate_blocks;
++    return 1;
++}
++
+ #include "native_routines_generated.inc"
+ 
+ static void prepare_native_routines(void)
+ {
++    native_coordinate_blocks=0;
+     native_routines_valid=1;
+     for(unsigned i=0;i<sizeof(native_routine_signatures)/sizeof(*native_routine_signatures);i++){
+         if(memcmp(program+native_routine_signatures[i].pc,
+diff --git a/src/native_routines_generated.inc b/src/native_routines_generated.inc
+index a85c83e..efdb561 100644
+--- a/src/native_routines_generated.inc
++++ b/src/native_routines_generated.inc
+@@ -342,6 +342,10 @@ default:return 0;
+ }
+ L_3118: {
+ if(remaining<=0)goto native_done;
++if(remaining>84 && native_coordinate_block()){
++last_pc=0x3138u;last_ir=0x3141u;fault_pc=0x313cu;fault_valid=1;
++remaining-=96;retired+=8;next_pc=0x313cu;goto native_done;
++}
+ u32 sa=(cpu.a_regs[0].l+0xau);
+ if(!native_memory_ok(sa,2u,0))goto native_done;
+ u32 sv=native_read(sa,2u);
+diff --git a/tests/test_native_coordinate_block.c b/tests/test_native_coordinate_block.c
+new file mode 100644
+index 0000000..aa1569f
+--- /dev/null
++++ b/tests/test_native_coordinate_block.c
+@@ -0,0 +1,78 @@
++/* Reuse the independent original-ROM fixture, not its generated semantics. */
++#include "../src/board.c"
++#define main existing_routine_regressions
++#include "test_native_routines.c"
++#undef main
++#ifndef CN_NATIVE_COORDINATE_BLOCK_IMPL
++#define native_coordinate_blocks 0u
++#endif
++
++static unsigned long long coordinate_blocks;
++static void run_address(unsigned address,unsigned pattern,unsigned flags,
++                        unsigned budget,int enabled,Result *result,const u16 *y_inputs)
++{
++    board_reset(rom,CN_DEFAULT_DIP);
++    board_set_native_routines(enabled);board_set_slice_exec(enabled);
++    board_set_native_blocks(0);board_set_fast_polls(0);
++    board_set_native_kernels(0);board_set_native_functions(0);board_set_native_bodies(0);
++    for(unsigned i=0;i<8192;i++)board.ram[i]=(u16)value(pattern,i);
++    if(y_inputs){
++        board.ram[(address-0x184000u+0x12u)/2u]=y_inputs[0];
++        board.ram[0xd86u/2u]=y_inputs[1];
++    }
++    cpu.a_regs[0].l=address;cpu.a_regs[7].l=cpu.ssp=0x187ff0u;
++    cpu.d_regs[1].l=0xa55a1234u;cpu.pc=0x3118u;cpu.ppc=0xabcdefu;
++    cpu.ir=0x9876;cpu.sr=(u16)(0x2700u|flags);
++    cpu.fault_pc=0xdeadbeefu;cpu.fault_pc_valid=true;
++    cpu.fault_address=0xfedcbau;cpu.fault_ir=0x1234;cpu.fault_ssw=0x5678;
++    cpu.fault_bus_word=0x1357;cpu.fault_bus_word_valid=false;
++    cpu.exception_thrown=7;cpu.in_address_error=true;cpu.in_bus_error=true;
++    cpu.fault_valid=true;cpu.fault_program_access=true;cpu.group0_fault=true;
++    cpu.cycles_remaining=0;cpu.target_cycles=0;
++    board_begin_scanline(8);board_execute_cycles((int)budget);
++    memset(result,0,sizeof(*result));result->cpu=cpu;
++    memset(result->cpu.fault_trap,0,sizeof(result->cpu.fault_trap));
++    result->board=board;board_get_devices(&result->devices);
++}
++int main(void)
++{
++    load_inputs();
++    const unsigned entries[]={0x3118,0x311c,0x3122,0x3126,0x312a,0x312e,0x3134,0x3138};
++    for(unsigned e=0;e<8;e++)for(unsigned budget=0;budget<=100;budget++)
++    for(unsigned pattern=0;pattern<9;pattern++){
++        Case t=normal(entries[e]);t.budget=budget;t.debt=0;
++        t.pattern=pattern;t.flags=(budget+pattern+e)&31u;
++        compare(t,budget<=t.debt);coordinate_blocks+=native_coordinate_blocks;
++    }
++    const unsigned addresses[]={0x184000,0x184001,0x183ffe,0x187fcc,0x187fce,
++        0x187ffe,0x188000,0x1184200,0x70000,0x1a4100,0x1bc000,
++        0x184d50,0x184d52,0x184d54,0x184d56,0x184d64,0x184d70,0x184d74,0x184d76};
++    for(unsigned a=0;a<sizeof(addresses)/sizeof(*addresses);a++)
++    for(unsigned pattern=0;pattern<9;pattern++)for(unsigned flags=0;flags<32;flags++){
++        run_address(addresses[a],pattern,flags,96,0,&expected,0);
++        run_address(addresses[a],pattern,flags,96,1,&actual,0);++checks;
++        if(memcmp(&expected,&actual,sizeof(expected))){
++            fprintf(stderr,"FAIL coordinate alias address=%x pattern=%u flags=%u\n",addresses[a],pattern,flags);
++            return 1;
++        }
++        coordinate_blocks+=native_coordinate_blocks;
++    }
++    for(unsigned budget=84;budget<=100;budget++)for(unsigned debt=1;debt<=6;debt++){
++        Case t=normal(0x3118u);t.budget=budget;t.debt=debt;t.pattern=8;t.flags=31;
++        compare(t,0);coordinate_blocks+=native_coordinate_blocks;
++    }
++    /* The pattern generator alone never yields final Z. Explicit operands
++     * exercise Z with/without X and a positive result with X set. */
++    const u16 y_inputs[][2]={{0x00ff,0},{0,0xff01},{0,0xffff}};
++    const unsigned final_ccr[]={4,20,16};
++    for(unsigned pair=0;pair<3;pair++)for(unsigned flags=0;flags<32;flags++){
++        run_address(0x184200u,8,flags,96,0,&expected,y_inputs[pair]);
++        run_address(0x184200u,8,flags,96,1,&actual,y_inputs[pair]);++checks;
++        if(memcmp(&expected,&actual,sizeof(expected)) || (actual.cpu.sr&31u)!=final_ccr[pair])
++            fail("explicit coordinate final CCR differs");
++        coordinate_blocks+=native_coordinate_blocks;
++    }
++    fprintf(stderr,"Coordinate block: %u complete-state cases, %llu block executions\n",checks,coordinate_blocks);
++    if(!coordinate_blocks)fail("required coordinate semantic-block activity absent");
++    return 0;
++}
+diff --git a/tools/native/translate.py b/tools/native/translate.py
+index 95cb22c..8875e9e 100644
+--- a/tools/native/translate.py
++++ b/tools/native/translate.py
+@@ -175,6 +175,13 @@ def emit_instruction(i,sites):
+     pre,body,fv,cycles,nexts=(part[k] for k in ('pre','body','fault','cycles','nexts'))
+     lines += [f'L_{pc:x}: {{', 'if(remaining<=0)goto native_done;']
+     if pc in FUSIONS:lines.append('if(retired)goto native_done; /* old fusion has first refusal */')
++    if pc==0x3118:
++        # The eighth instruction starts after 84 cycles; it may overshoot
++        # the slice exactly as the original single-instruction path does.
++        lines += ['if(remaining>84 && native_coordinate_block()){',
++                  'last_pc=0x3138u;last_ir=0x3141u;fault_pc=0x313cu;fault_valid=1;',
++                  'remaining-=96;retired+=8;next_pc=0x313cu;goto native_done;',
++                  '}']
+     lines += pre
+     lines += [f'last_pc={hx(pc)};last_ir={hx(word)};fault_valid={int(fv is not None)};']
+     if fv is not None:lines.append(f'fault_pc={hx(fv)};')
+@@ -193,6 +200,11 @@ def emit_instruction(i,sites):
+ def generate(rom,instructions):
+     accepted=[i for i in instructions if i['op'] in OPS]
+     sites={i['pc'] for i in accepted}
++    coordinate=[i for i in accepted if 0x3118<=i['pc']<=0x3138]
++    if [i['pc'] for i in coordinate]!=[0x3118,0x311c,0x3122,0x3126,0x312a,0x312e,0x3134,0x3138]:
++        raise ValueError('Coordinate semantic-block instruction set changed')
++    if [instruction_parts(i)['cycles'] for i in coordinate]!=[12,16,8,12,12,16,8,12]:
++        raise ValueError('Coordinate semantic-block cycles changed')
+     text=['/* Generated by tools/native/translate.py; do not edit. */']
+     signatures=[];raw=[]
+     for i in accepted:

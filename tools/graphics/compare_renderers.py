@@ -80,7 +80,8 @@ def main():
     write_headers(out / 'stub')
     commands, libraries = [], []
     inputs = [base / name for base in (baseline, candidate) for name in
-              ('src/video.c', 'src/video.h', 'tests/graphics_video_harness.c')]
+              ('src/video.c', 'src/video.h', 'src/assets.c', 'src/assets.h',
+               'tests/graphics_video_harness.c')]
     inputs += [p for p in (baseline / 'src').rglob('*') if p.suffix in ('.c', '.h', '.inc')]
     inputs += [candidate / name for name in ('src/assets.h', 'src/board.h', 'src/core/include/m68k.h')]
     inputs += [baseline / 'tests/test_graphics_video.py', baseline / 'tests/test_graphics_stream.py',
@@ -94,7 +95,7 @@ def main():
         command = ['cc', '-O2', '-std=c11', '-Wall', '-Wextra', '-Werror', '-shared', '-fPIC',
                    '-DCN_NATIVE_BLOCKS=1', '-DCN_FAST_POLLS=1', '-DCN_SLICE_EXEC=1', '-DCN_NATIVE_ROUTINES=1',
                    '-I', str(out / 'stub'), '-I', str(baseline / 'src'), str(source),
-                   str(baseline / 'src/assets.c'), str(baseline / 'src/board.c'),
+                   str(renderer / 'src/assets.c'), str(baseline / 'src/board.c'),
                    *map(str, sorted((baseline / 'src/core/src/m68k').glob('*.c'))), '-o', str(target)]
         built = subprocess.run(command, capture_output=True, text=True)
         (out / (name + '_compile.log')).write_text(built.stdout + built.stderr)
@@ -154,7 +155,8 @@ def main():
         if work[name]['frames_built'] != args.ticks:
             raise RuntimeError((name, 'Incomplete renderer activity', work[name], args.ticks))
     report = {'passed': True, 'scope': 'Original play-v1 with two-frame display lag. Both variants use '
-              'the immutable baseline CPU/assets; only renderer/harness differs. Host fake hardware, not Saturn timing.',
+              'the immutable baseline CPU; each variant uses its own renderer/assets/harness. '
+              'Host fake hardware, not Saturn timing.',
               'ticks': args.ticks, 'display_lag': 2, 'bytes_compared': bytes_compared,
               'area_stream_sha256': {name: hasher.hexdigest() for name, hasher in hashers.items()},
               'inputs_sha256': before, 'compile_commands': commands, 'work': work}

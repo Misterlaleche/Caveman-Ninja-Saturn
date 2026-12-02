@@ -1,0 +1,37 @@
+{
+  "scope": "Actual optimized renderer counter, host play-v1; no native timing claim. Same library previously passed full output comparison.",
+  "library_sha256": "b1f152b58b29ec875592806bcc37a5a11e82dac7cca51603d9e39fa8af32bd55",
+  "completed_tick_rebuilds": {
+    "0": 0,
+    "300": 12,
+    "360": 12,
+    "600": 158,
+    "1200": 158
+  },
+  "windows": [
+    {
+      "after_tick": 0,
+      "through_tick": 300,
+      "rebuilds": 12,
+      "avoided_conversions": 288
+    },
+    {
+      "after_tick": 300,
+      "through_tick": 360,
+      "rebuilds": 0,
+      "avoided_conversions": 60
+    },
+    {
+      "after_tick": 360,
+      "through_tick": 600,
+      "rebuilds": 146,
+      "avoided_conversions": 94
+    },
+    {
+      "after_tick": 600,
+      "through_tick": 1200,
+      "rebuilds": 0,
+      "avoided_conversions": 600
+    }
+  ]
+}

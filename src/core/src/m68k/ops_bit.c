@@ -37,8 +37,7 @@ void m68k_exec_btst(M68kCpu* cpu, u16 opcode) {
     if (is_register) {
         data = cpu->d_regs[reg].l;
     } else {
-        M68kEA ea = m68k_calc_ea(cpu, mode, reg, SIZE_BYTE);
-        data = ea.value & 0xFF;
+        data = m68k_calc_ea_value(cpu, mode, reg, SIZE_BYTE) & 0xFF;
     }
 
     if (data & mask)

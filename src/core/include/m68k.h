@@ -370,6 +370,42 @@ int m68k_execute_sliced_rom(M68kCpu* cpu, int cycles, M68kSliceCallback before_s
 int m68k_execute_sliced_rom_bus(M68kCpu* cpu, int cycles, M68kSliceCallback before_step,
                                 const u8* rom, u32 rom_bytes, unsigned *direct_words);
 
+#define M68K_MAPPED_BUS_API 1
+/** @brief One ordinary, host-native 16-bit RAM window at an even bus address.
+ * The words use host u16 values; the guest byte order remains big-endian.
+ * The window must contain at least four bytes and have an even byte length.
+ * Its host storage must be aligned, and may not overlap the CPU, descriptor
+ * or immutable ROM. Its 24-bit guest range may not overlap the ROM range.
+ */
+typedef struct {
+    u16 *words;
+    u32 address;
+    u32 bytes;
+} M68kPlainRam;
+
+/** @brief Opt-in ROM and ordinary-RAM data bypass during one trusted slice.
+ * The caller extends the immutable ROM promise to data reads and guarantees
+ * that its current non-NULL data callbacks implement exactly these mappings
+ * without waits, device effects, observer notifications or faults inside a
+ * complete aligned access. All other addresses retain their original bus.
+ *
+ * The RAM descriptor is copied and validated once. An invalid or NULL RAM
+ * descriptor uses m68k_execute_sliced_rom_bus unchanged. Callback identity,
+ * FC/wait/instruction/PC observers, alignment and complete-range bounds are
+ * checked on every data access; changing a relevant callback disables its
+ * bypass immediately, including within the current instruction. Writes to
+ * ROM, MMIO, odd accesses and cross-boundary accesses use the original bus.
+ * High address aliases use the same 24-bit mask as the ordinary callbacks;
+ * rejected accesses retain their raw address for original fault metadata.
+ * Host mapping storage must remain valid throughout the call. The private
+ * scope is restored on return, including recovered guest faults, and is not
+ * imported by context restoration. The sliced API's non-reentrancy contract
+ * still applies; a distinct CPU may execute recursively with its own scope.
+ */
+int m68k_execute_sliced_mapped_bus(M68kCpu* cpu, int cycles, M68kSliceCallback before_step,
+                                   const u8* rom, u32 rom_bytes,
+                                   const M68kPlainRam* ram, unsigned *direct_words);
+
 
 /**
  * @brief Get cycles consumed in the active timeslice accounting model.

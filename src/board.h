@@ -23,6 +23,13 @@ typedef struct {
 } BoardMapGenerations;
 extern BoardMapGenerations board_map_generations;
 void board_map_notify(unsigned plane,unsigned changed_bits);
+/* Converted-palette dependencies, outside Board and the guest/replay ABI.
+ * Bus writes notify only after an effective change. A future direct writer
+ * or partial Board restore must notify with the OR of changed palette bits.
+ * Reset changes the epoch; epoch zero permanently disables renderer reuse. */
+typedef struct { unsigned epoch, word; } BoardPaletteGenerations;
+extern BoardPaletteGenerations board_palette_generations;
+void board_palette_notify(unsigned changed_bits);
 extern M68kCpu cpu;
 /* Read-only device state for deterministic replay and protection audits.
  * This is separate from the renderer-facing Board ABI. */

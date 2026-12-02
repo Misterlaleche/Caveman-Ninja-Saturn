@@ -1,0 +1,45 @@
+{
+  "reviewer": "performance_trace",
+  "review_kind": "static source review; no test or native benchmark execution",
+  "production_blockers": [],
+  "source_sha256": {
+    "src/native_routines.inc": "f8a2fea5d33bb6276beaf4e09cde52e9cdc1dd7f696cc58ac2c9f32fb78491fc",
+    "src/native_routines_generated.inc": "6e09ffc1240c020dedd8882ea710f5de281db60c349e1d20fc254b33270884e7",
+    "tools/native/translate.py": "ffcda3ef48279680b887abe37ba158f0d94cf5c7621d097d9f4a441c4d8fb23e",
+    "tests/test_native_coordinate_block.c": "7e6a7e43d5a42f7f41bd92b0429c86c003fac159a5c48654d06f9a5c88e5738c",
+    "tests/test_native_routines.c": "20a502a70ffcdaa6c4f44398f1c8a49faf848d5fe83dd9904cf92fee622b31ba",
+    "evidence/r15/coordinate-block/DESIGN.md": "39b2f7cab24e3c37d4d07fd63a8626178f9443ace46cfc23e30b831fd0a1b51d"
+  },
+  "checked": [
+    "All four object words preflighted inside canonical aligned WRAM before the first write; out-of-range/odd/high aliases decline without mutation.",
+    "X output is stored before either Y operand is read, preserving aliases with fixed scroll words.",
+    "D1 upper word remains unchanged; final X is unsigned Y-subtraction borrow, final N/Z are from final MOVE.W result, C/V clear, upper SR retained.",
+    "The eight original costs are 12+16+8+12+12+16+8+12=96. remaining>84 exactly admits the final 12-cycle instruction, including permitted overshoot.",
+    "Success publishes PPC=0x3138, IR=0x3141, PC/fault_PC=0x313c, fault_valid=1 and eight retired instructions through unchanged native_done.",
+    "Original generated entry tails, global ROM-byte signature gate and live native guard remain intact. Generator pins the sequence PCs and cycles and its CLI requires original ROM SHA-256."
+  ],
+  "tests_inspected": [
+    "New focused fixture, GREEN 12744 complete states and 2970 block executions; RED same complete-state count and zero block activity.",
+    "Existing native routine fixture guard/signature mutation coverage and independent per-instruction fallback path."
+  ],
+  "test_gaps": [
+    {
+      "gap": "Focused loop uses debt=budget%7, so effective budgets are multiples of seven; boundary coverage is not exhaustive.",
+      "suggestion": "Add debt=0 effective budgets 84 through 97, including active-block counter checks at 85 through 96."
+    },
+    {
+      "gap": "Static evaluation of current constant/pseudorandom RAM patterns and aliases yields final CCR values 0,8,24, with no final zero result.",
+      "suggestion": "Add explicit old_y/scroll_y pairs (0x00ff,0), (0,0xff01), (0,0xffff) to cover Z without/with X and positive nonzero result with X."
+    }
+  ],
+  "performance_claim": false,
+  "production_edits": false,
+  "followup": {
+    "production_source_unchanged": true,
+    "both_test_gaps_addressed": true,
+    "test_sha256": "f732fc77cc302006a72bdbe8b2b4b5d786860d072b40e3aa4888a720df2194d4",
+    "observed_green_log": "Coordinate block: 12942 complete-state cases, 3195 block executions",
+    "inspection": "Debt-zero exhaustive 0\u2013100 entry budgets, separate debt1\u20136 boundary cases, and explicit final CCR4/20/16 operand fixtures are present. Static inspection only; did not execute suite.",
+    "native_adoption": "Root reports rejection from native elapsed-time regression; no speed claim from this review."
+  }
+}

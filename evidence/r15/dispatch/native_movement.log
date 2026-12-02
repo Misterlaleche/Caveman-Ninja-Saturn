@@ -1,0 +1,5 @@
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+movement original instruction starts exercised: 390; native continuation activity: 390
+movement capture records: 0
+native movement: 43143 full-state comparisons

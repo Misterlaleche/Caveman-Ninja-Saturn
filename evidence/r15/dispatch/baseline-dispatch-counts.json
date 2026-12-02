@@ -1,0 +1,10 @@
+{
+  "board_fuse_step": 1167026,
+  "fuse_native_kernels": 509700,
+  "fuse_native_routines": 118819,
+  "fuse_native_functions": 847443,
+  "fuse_native_bodies": 152374,
+  "native_objects_entry": 1022390,
+  "execution_is_unobserved": 623021,
+  "slice_callbacks_are_trusted": 164400
+}

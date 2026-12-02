@@ -1,0 +1,38 @@
+tests/test_board.c: In function ‘test_palette_generations’:
+tests/test_board.c:100:2: error: unknown type name ‘BoardPaletteGenerations’; did you mean ‘BoardMapGenerations’?
+  100 |  BoardPaletteGenerations before=board_palette_generations;
+      |  ^~~~~~~~~~~~~~~~~~~~~~~
+      |  BoardMapGenerations
+tests/test_board.c:100:33: error: ‘board_palette_generations’ undeclared (first use in this function); did you mean ‘test_palette_generations’?
+  100 |  BoardPaletteGenerations before=board_palette_generations;
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 test_palette_generations
+tests/test_board.c:100:33: note: each undeclared identifier is reported only once for each function it appears in
+tests/test_board.c:108:87: error: request for member ‘word’ in something not a structure or union
+  108 |  EQ("each effective palette byte write notifies",board_palette_generations.word,before.word+2);
+      |                                                                                       ^
+tests/test_board.c:11:88: note: in definition of macro ‘EQ’
+   11 | #define EQ(label,got,want) do { unsigned long a=(unsigned long)(got),b=(unsigned long)(want); \
+      |                                                                                        ^~~~
+tests/test_board.c:115:85: error: request for member ‘word’ in something not a structure or union
+  115 |  EQ("palette long notifies both changed words",board_palette_generations.word,before.word+3);
+      |                                                                                     ^
+tests/test_board.c:11:88: note: in definition of macro ‘EQ’
+   11 | #define EQ(label,got,want) do { unsigned long a=(unsigned long)(got),b=(unsigned long)(want); \
+      |                                                                                        ^~~~
+tests/test_board.c:119:80: error: request for member ‘word’ in something not a structure or union
+  119 |  EQ("unchanged last word does not notify",board_palette_generations.word,before.word);
+      |                                                                                ^
+tests/test_board.c:11:88: note: in definition of macro ‘EQ’
+   11 | #define EQ(label,got,want) do { unsigned long a=(unsigned long)(got),b=(unsigned long)(want); \
+      |                                                                                        ^~~~
+tests/test_board.c:121:2: error: implicit declaration of function ‘board_palette_notify’; did you mean ‘board_map_notify’? [-Wimplicit-function-declaration]
+  121 |  board_palette_notify(0);
+      |  ^~~~~~~~~~~~~~~~~~~~
+      |  board_map_notify
+tests/test_board.c:125:74: error: request for member ‘word’ in something not a structure or union
+  125 |  EQ("direct changed batch notifies",board_palette_generations.word,before.word+1);
+      |                                                                          ^
+tests/test_board.c:11:88: note: in definition of macro ‘EQ’
+   11 | #define EQ(label,got,want) do { unsigned long a=(unsigned long)(got),b=(unsigned long)(want); \
+      |                                                                                        ^~~~

@@ -1,0 +1,6 @@
+test_palette_reuse_preserves_delayed_views_bus_edits_reset_and_wrap (test_graphics_video.GraphicsVideoTests.test_palette_reuse_preserves_delayed_views_bus_edits_reset_and_wrap) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.800s
+
+OK

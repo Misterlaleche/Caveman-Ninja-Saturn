@@ -156,27 +156,27 @@ void m68k_exec_jmp(M68kCpu* cpu, u16 opcode) {
 
     bool is_jsr = ((opcode >> 6) & 1) == 0;
 
-    M68kEA ea = m68k_calc_ea_ctl(cpu, mode, reg, true);
+    u32 address = m68k_calc_ea_control_address(cpu, mode, reg, true);
 
     if (is_jsr) {
         /* JSR faults on the target prefetch before pushing the return
          * address, and the pushed frame PC is the PC after EA
          * resolution. */
-        if (ea.address & 1) {
-            m68k_raise_odd_target_fault(cpu, ea.address, cpu->pc);
+        if (address & 1) {
+            m68k_raise_odd_target_fault(cpu, address, cpu->pc);
             return;
         }
-        if (m68k_is_unmapped_target(cpu, ea.address)) {
-            m68k_raise_bus_target_fault(cpu, ea.address, cpu->pc);
+        if (m68k_is_unmapped_target(cpu, address)) {
+            m68k_raise_bus_target_fault(cpu, address, cpu->pc);
             return;
         }
         m68k_push_32(cpu, cpu->pc);
-    } else if (!(ea.address & 1) && m68k_is_unmapped_target(cpu, ea.address)) {
-        m68k_raise_bus_target_fault(cpu, ea.address, cpu->ppc + 2);
+    } else if (!(address & 1) && m68k_is_unmapped_target(cpu, address)) {
+        m68k_raise_bus_target_fault(cpu, address, cpu->ppc + 2);
         return;
     }
 
-    m68k_set_pc(cpu, ea.address);
+    m68k_set_pc(cpu, address);
 }
 
 void m68k_exec_rts(M68kCpu* cpu, u16 opcode) {
@@ -232,9 +232,9 @@ void m68k_exec_chk(M68kCpu* cpu, u16 opcode) {
         return;
     }
 
-    M68kEA ea = m68k_calc_ea(cpu, mode, reg, SIZE_WORD);
+    u32 value = m68k_calc_ea_value(cpu, mode, reg, SIZE_WORD);
     s16 src = (s16)(cpu->d_regs[reg_idx].l & 0xFFFF);
-    s16 bound = (s16)ea.value;
+    s16 bound = (s16)value;
 
     cpu->sr &= ~(M68K_SR_N | M68K_SR_Z | M68K_SR_V | M68K_SR_C);
     if (src < 0) {

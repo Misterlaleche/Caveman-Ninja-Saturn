@@ -1,0 +1,34 @@
+{
+  "source_base": "801c654",
+  "decision": "REJECTED",
+  "reason": "No total-time improvement in title, transition, or gameplay. Full-state correctness passes; retain the original helper policy.",
+  "windows": [
+    {
+      "first_tick": 300,
+      "last_tick": 360,
+      "baseline_ms": 3196,
+      "candidate_ms": 3213,
+      "total_time_change_percent": 0.5319148936170137,
+      "baseline_updates_per_second": 18.773466833541928,
+      "candidate_updates_per_second": 18.674136321195146
+    },
+    {
+      "first_tick": 360,
+      "last_tick": 600,
+      "baseline_ms": 38306,
+      "candidate_ms": 38541,
+      "total_time_change_percent": 0.6134809168276467,
+      "baseline_updates_per_second": 6.265337022920691,
+      "candidate_updates_per_second": 6.227134739627929
+    },
+    {
+      "first_tick": 600,
+      "last_tick": 1200,
+      "baseline_ms": 79925,
+      "candidate_ms": 80067,
+      "total_time_change_percent": 0.17766656240225664,
+      "baseline_updates_per_second": 7.507037847982484,
+      "candidate_updates_per_second": 7.493724006144854
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "window": "600 <= board.ticks < 1200, canonical play-v1",
+  "method": "Compiler function instrumentation on board translation unit only; no guest instruction observer callbacks installed. Counts are not target timing.",
+  "baseline_tree": "/workspace/scratch/2e50c771c446/caveman-r14",
+  "baseline_board_matches_3ee4502": true,
+  "events_and_usage_equal": true,
+  "native_dispatch_attempts_unchanged": true,
+  "baseline_counts": "baseline-dispatch-counts.json",
+  "candidate_counts": "candidate-dispatch-counts.json"
+}

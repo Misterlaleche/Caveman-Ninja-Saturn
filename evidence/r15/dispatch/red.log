@@ -1,0 +1,21 @@
+ordinary pc=100 family_calls=2 slow_guard_calls=0
+FAIL ordinary PC must reject before native families and guards
+ordinary pc=311a family_calls=1 slow_guard_calls=1
+FAIL ordinary PC must reject before native families and guards
+ordinary pc=3119 family_calls=1 slow_guard_calls=1
+FAIL ordinary PC must reject before native families and guards
+ordinary pc=11e22 family_calls=3 slow_guard_calls=1
+FAIL ordinary PC must reject before native families and guards
+ordinary pc=22a3a family_calls=4 slow_guard_calls=0
+FAIL ordinary PC must reject before native families and guards
+ordinary pc=3354c family_calls=5 slow_guard_calls=1
+FAIL ordinary PC must reject before native families and guards
+ordinary pc=45390 family_calls=5 slow_guard_calls=2
+FAIL ordinary PC must reject before native families and guards
+ordinary pc=1003118 family_calls=2 slow_guard_calls=0
+FAIL ordinary PC must reject before native families and guards
+ordinary pc=fffffffe family_calls=2 slow_guard_calls=0
+FAIL ordinary PC must reject before native families and guards
+trusted slice trust_checks=1 repeated_slow_guards=1
+FAIL trusted slice must not repeat full callback identity checks
+R15 native dispatch: 5274 checks, 10 failures

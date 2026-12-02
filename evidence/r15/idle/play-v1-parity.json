@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "checks": {
+    "frame_000000.json": true,
+    "frame_000060.json": true,
+    "frame_000120.json": true,
+    "frame_000180.json": true,
+    "frame_000240.json": true,
+    "frame_000300.json": true,
+    "frame_000360.json": true,
+    "frame_000420.json": true,
+    "frame_000480.json": true,
+    "frame_000540.json": true,
+    "frame_000600.json": true,
+    "frame_000660.json": true,
+    "frame_000720.json": true,
+    "frame_000780.json": true,
+    "frame_000840.json": true,
+    "frame_000900.json": true,
+    "frame_000960.json": true,
+    "frame_001020.json": true,
+    "frame_001080.json": true,
+    "frame_001140.json": true,
+    "frame_001200.json": true,
+    "events.csv": true,
+    "usage.json": true
+  },
+  "normalization": "Snapshot instruction/exception monitor counters removed because oracle observers disable native execution; all guest CPU/board/device fields preserved."
+}

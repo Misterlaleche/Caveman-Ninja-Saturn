@@ -1,0 +1,2 @@
+FAIL eligible idle entries still invoke one CPU slice per line
+Idle spans: 5824 complete-state cases, 0 reduced-slice cases, 0/13 entry paths reduced

@@ -1,0 +1,111 @@
+{
+  "mixed": {
+    "passed": true,
+    "ccr": "01",
+    "windows": [
+      {
+        "capture_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 3474,
+        "first_tick": 300,
+        "last_tick": 360,
+        "logic_ms": 2143,
+        "mean_logic_ms_per_update": 35.71666666666667,
+        "mean_video_ms_per_update": 16.066666666666666,
+        "updates": 60,
+        "updates_per_emulated_second": 17.271157167530223,
+        "video_ms": 964
+      },
+      {
+        "capture_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 43041,
+        "first_tick": 360,
+        "last_tick": 600,
+        "logic_ms": 34529,
+        "mean_logic_ms_per_update": 143.87083333333334,
+        "mean_video_ms_per_update": 23.420833333333334,
+        "updates": 240,
+        "updates_per_emulated_second": 5.576078622708581,
+        "video_ms": 5621
+      },
+      {
+        "capture_overhead_ms_in_elapsed": 23,
+        "elapsed_ms": 91374,
+        "first_tick": 600,
+        "last_tick": 1200,
+        "logic_ms": 76436,
+        "mean_logic_ms_per_update": 127.39333333333333,
+        "mean_video_ms_per_update": 20.371666666666666,
+        "updates": 600,
+        "updates_per_emulated_second": 6.566419331538512,
+        "video_ms": 12223
+      }
+    ],
+    "checks": {
+      "exact_checkpoints_published": true,
+      "matches_host_play_v1_digests": true,
+      "native_acceptance": true,
+      "nondecreasing_timing_counters": true,
+      "positive_window_elapsed_ms": true,
+      "source_unchanged": true
+    }
+  },
+  "instructions": {
+    "passed": true,
+    "ccr": "05",
+    "windows": [
+      {
+        "capture_overhead_ms_in_elapsed": 27,
+        "elapsed_ms": 4893,
+        "first_tick": 300,
+        "last_tick": 360,
+        "logic_ms": 3009,
+        "mean_logic_ms_per_update": 50.15,
+        "mean_video_ms_per_update": 23.35,
+        "updates": 60,
+        "updates_per_emulated_second": 12.262415695892091,
+        "video_ms": 1401
+      },
+      {
+        "capture_overhead_ms_in_elapsed": 27,
+        "elapsed_ms": 57411,
+        "first_tick": 360,
+        "last_tick": 600,
+        "logic_ms": 47060,
+        "mean_logic_ms_per_update": 196.08333333333334,
+        "mean_video_ms_per_update": 30.029166666666665,
+        "updates": 240,
+        "updates_per_emulated_second": 4.18038355019073,
+        "video_ms": 7207
+      },
+      {
+        "capture_overhead_ms_in_elapsed": 32,
+        "elapsed_ms": 127793,
+        "first_tick": 600,
+        "last_tick": 1200,
+        "logic_ms": 106516,
+        "mean_logic_ms_per_update": 177.52666666666667,
+        "mean_video_ms_per_update": 29.928333333333335,
+        "updates": 600,
+        "updates_per_emulated_second": 4.695092845461019,
+        "video_ms": 17957
+      }
+    ],
+    "checks": {
+      "exact_checkpoints_published": true,
+      "matches_host_play_v1_digests": true,
+      "native_acceptance": true,
+      "nondecreasing_timing_counters": true,
+      "positive_window_elapsed_ms": true,
+      "source_unchanged": true
+    }
+  },
+  "identity": {
+    "raw_bytes_equal": true,
+    "changed_byte_count": 1,
+    "changed_addresses": [
+      "0x6047d9f"
+    ],
+    "same_text_except_mode": true
+  },
+  "qualification": "Private R14 full-audio cache-policy experiment. Source/SDK unmodified, app writes CCR using cache-through function. All guest states/digests retained; no host/emulator memory patching."
+}

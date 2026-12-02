@@ -1,0 +1,7 @@
+{
+  "source": "801c654",
+  "hypothesis": "R15 SH2 sampling attributes8.99% exact symbols to fuse_native_routines and1.86% midpoint to native_read. Force the five existing checked native helper bodies inline so constant addresses/sizes and preflight proofs can remove repeated branches and call overhead. No helper behavior or guards are changed.",
+  "original_sha256": "53bb9b66b1d8ff90aedae17df55e14531c2be3f8a949253410e26aa6cbf5a96c",
+  "candidate_sha256": "d04cdf200ef342afcb52e8912dd73bc91ee29ca307577d00733fb93e06958fa5",
+  "adoption": "Full-state native regression gates and exact full-audio total-time improvement required; reject if code growth harms memory or cadence."
+}

@@ -6,9 +6,7 @@ static unsigned char native_kernels_enabled;
 static int native_kernel_allowed(void)
 {
     return native_kernels_enabled && native_routines_enabled &&
-        execution_is_unobserved() && cpu.int_ack==interrupt_ack &&
-        !cpu.reset_cb && !cpu.tas_cb && !cpu.illg_cb &&
-        !cpu.operand_program_space && !cpu.fault_bus_word_valid;
+        native_routine_execution_is_unobserved();
 }
 static inline void native_kernel_finish(u32 pc,u32 ppc,u16 ir,u32 fault_pc,
                                        int fault_pc_valid,int remaining)

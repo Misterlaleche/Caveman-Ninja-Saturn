@@ -26,7 +26,10 @@ typedef struct {
     unsigned char kind, pins;
 } CacheEntry;
 typedef struct {
-    unsigned int tag, valid;
+    unsigned int tag, valid, complete;
+    /* Derived membership only. CacheEntry.pins remains the lifetime
+       authority; a valid source view cannot have any of these slots reused. */
+    uint32_t backgrounds[(CN_ASSETS_BG_SLOTS + 31u) / 32u];
 } CacheView;
 
 static CacheEntry cache[CN_ASSETS_BG_SLOTS + CN_ASSETS_SPRITE_SLOTS];
@@ -37,7 +40,7 @@ static CacheView cache_views[CN_ASSETS_VIEW_COUNT];
 static unsigned char demand[CN_ASSET_MISSING_BYTES];
 static unsigned char page[CN_ASSETS_PAGE_BYTES] __attribute__((aligned(4)));
 static unsigned int source_offsets[CN_ASSET_KIND_COUNT];
-static unsigned int cache_clock[2], current_view, current_valid;
+static unsigned int cache_clock[2], current_view, current_valid, current_demands_valid;
 static unsigned int pinned_counts[2];
 static unsigned int pending_demands;
 static unsigned int page_offset, page_valid, chars_uploaded;
@@ -62,7 +65,7 @@ static void reset_assets(void)
     stream_read_context = 0;
     stream_upload = 0;
     stream_upload_context = 0;
-    current_valid = page_valid = chars_uploaded = presented_valid = pending_demands = 0;
+    current_valid = current_demands_valid = page_valid = chars_uploaded = presented_valid = pending_demands = 0;
     cache_clock[0] = cache_clock[1] = 0;
     pinned_counts[0] = pinned_counts[1] = 0;
     for (unsigned int i = 0; i < sizeof(active_pins) / sizeof(active_pins[0]); ++i)
@@ -360,15 +363,57 @@ bool assets_view_begin(unsigned int tag)
     unsigned int index = tag & (CN_ASSETS_VIEW_COUNT - 1);
     if (cache_views[index].valid || (presented_valid && !tag_before(presented_tag, tag)))
         return lifetime_error();
-    cache_views[index] = (CacheView){tag, 1};
+    cache_views[index] = (CacheView){.tag = tag, .valid = 1};
     current_view = index;
     current_valid = 1;
+    current_demands_valid = 1;
     pending_demands = 0;
     for (unsigned int i = 0; i < sizeof(demand); ++i)
         demand[i] = 0;
     ++cn_asset_stream_stats.active_views;
     if (cn_asset_stream_stats.active_views > cn_asset_stream_stats.peak_active_views)
         cn_asset_stream_stats.peak_active_views = cn_asset_stream_stats.active_views;
+    return true;
+}
+
+/* SH-2 has no count-trailing-zero instruction. Skip empty words, then locate
+   each occupied slot without visiting all 2047 entries or original IDs. */
+static unsigned int first_pin(uint32_t bits)
+{
+    static const unsigned char nibble[16] = {0, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0};
+    unsigned int offset = 0;
+    if (!(bits & 0xffffu)) { bits >>= 16; offset = 16; }
+    if (!(bits & 0xffu)) { bits >>= 8; offset += 8; }
+    if (!(bits & 0xfu)) { bits >>= 4; offset += 4; }
+    return offset + nibble[bits & 15u];
+}
+
+bool assets_view_reuse_backgrounds(unsigned int tag)
+{
+    unsigned int index = tag & (CN_ASSETS_VIEW_COUNT - 1);
+    const CacheView *source = &cache_views[index];
+    if (!assets_streaming() || !current_valid || index == current_view ||
+        !source->valid || source->tag != tag || !source->complete)
+        return false;
+    /* Main-thread only: presentation retires views only in
+       assets_view_presented(), never in the display interrupt. Source pins
+       are therefore still held for this whole operation. Eviction/upload
+       can touch only zero-pin slots, so no source slot can be reassigned.
+       Validate the whole view before changing any destination pin. */
+    CacheView *destination = &cache_views[current_view];
+    unsigned int pin = 1u << current_view;
+    destination->complete = 0;
+    for (unsigned int word = 0; word < sizeof(source->backgrounds) / sizeof(source->backgrounds[0]); ++word) {
+        uint32_t bits = source->backgrounds[word];
+        destination->backgrounds[word] |= bits;
+        while (bits) {
+            unsigned int slot = word * 32u + first_pin(bits);
+            cache[slot].pins |= (unsigned char)pin;
+            bits &= bits - 1u;
+        }
+    }
+    /* Every inherited slot was already pinned. Union membership and peak
+       counts stay unchanged; no demand is missing or needs a sector read. */
     return true;
 }
 
@@ -382,6 +427,10 @@ bool assets_require(unsigned int kind, unsigned int code)
     ++cn_asset_stats.requests;
     if (!assets_streaming() || !current_valid || kind >= CN_ASSET_KIND_COUNT ||
         code >= universes[kind]) {
+        if (current_valid) {
+            cache_views[current_view].complete = 0;
+            current_demands_valid = 0;
+        }
         missing(kind, code);
         return false;
     }
@@ -391,6 +440,7 @@ bool assets_require(unsigned int kind, unsigned int code)
     unsigned int flag = 1u << (bit & 7);
     if (demand[bit >> 3] & flag)
         return true; /* Most full-map cells repeat a previously pinned ID. */
+    cache_views[current_view].complete = 0;
     demand[bit >> 3] |= (unsigned char)flag;
     unsigned int value = slots[bit];
     if (value) {
@@ -401,6 +451,8 @@ bool assets_require(unsigned int kind, unsigned int code)
             active_pins[index >> 5] |= UINT32_C(1) << (index & 31);
         }
         entry->pins |= (unsigned char)(1u << current_view);
+        if (kind != CN_ASSET_SPRITES)
+            cache_views[current_view].backgrounds[index >> 5] |= UINT32_C(1) << (index & 31);
     } else
         ++pending_demands;
     return true;
@@ -487,6 +539,8 @@ bool assets_view_resolve(void)
                 *entry = (CacheEntry){(unsigned short)code, (unsigned char)kind,
                                      (unsigned char)(1u << current_view)};
                 active_pins[index >> 5] |= UINT32_C(1) << (index & 31);
+                if (kind != CN_ASSET_SPRITES)
+                    cache_views[current_view].backgrounds[index >> 5] |= UINT32_C(1) << (index & 31);
                 ++pinned_counts[kind == CN_ASSET_SPRITES];
                 slots[slot_base[kind] + code] = (unsigned short)(slot + 1);
                 --pending_demands;
@@ -503,6 +557,10 @@ bool assets_view_resolve(void)
         cn_asset_stream_stats.peak_sprite_pins = pinned_counts[1];
     if (pinned_counts[0] > cn_asset_stream_stats.peak_background_pins)
         cn_asset_stream_stats.peak_background_pins = pinned_counts[0];
+    /* A rejected declaration is not pending (it has no valid original ID),
+       so an otherwise successful retry cannot make this view inheritable.
+       Preserve resolve's existing result for its valid pending requests. */
+    cache_views[current_view].complete = complete && current_demands_valid;
     return complete;
 }
 

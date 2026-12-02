@@ -42,6 +42,14 @@ M68kEA m68k_calc_ea(M68kCpu* cpu, int mode, int reg, M68kSize size);
 M68kEA m68k_calc_ea_addr(M68kCpu* cpu, int mode, int reg, M68kSize size);
 M68kEA m68k_calc_ea_ctl(M68kCpu* cpu, int mode, int reg, bool is_jmp);
 M68kEA m68k_calc_ea_addr_nocost(M68kCpu* cpu, int mode, int reg, M68kSize size);
+
+#define M68K_SCALAR_EA_API 1
+/* Scalar results for consumers that do not need an aggregate destination.
+ * These preserve the aggregate APIs' complete side effects, fault metadata,
+ * callback order and cycle costs; they only avoid materializing unused fields. */
+u32 m68k_calc_ea_value(M68kCpu* cpu, int mode, int reg, M68kSize size);
+u32 m68k_calc_ea_control_address(M68kCpu* cpu, int mode, int reg, bool is_jmp);
+u32 m68k_calc_ea_address_nocost(M68kCpu* cpu, int mode, int reg, M68kSize size);
 static const int m68k_ea_cycle_table[12][2] = {
     {0, 0},   {0, 0},  {4, 8},   {4, 8},  {6, 10},  {8, 12},
     {10, 14}, {8, 12}, {12, 16}, {8, 12}, {10, 14}, {4, 8},

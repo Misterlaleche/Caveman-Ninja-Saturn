@@ -110,6 +110,78 @@ class GraphicsStreamTests(unittest.TestCase):
             self.assertTrue(self.native.assets_require(kind, code), (kind, code))
         return self.native.assets_view_resolve()
 
+    def reuse_backgrounds(self, tag):
+        reuse = getattr(self.native, "assets_view_reuse_backgrounds", None)
+        self.assertIsNotNone(reuse, "asset views need a checked live-background reuse operation")
+        reuse.argtypes = (ctypes.c_uint,)
+        reuse.restype = ctypes.c_bool
+        return reuse(tag)
+
+    def test_reused_background_pins_survive_retirement_and_cache_pressure(self):
+        self.assertTrue(self.begin(0, [(1, code) for code in range(2047)]))
+        self.assertTrue(self.native.assets_view_begin(1))
+        reads, uploads = len(self.reads), dict(self.uploads)
+        self.assertTrue(self.reuse_backgrounds(0))
+        self.assertTrue(self.native.assets_view_resolve())
+        self.assertEqual(len(self.reads), reads)
+        self.assertEqual(self.uploads, uploads)
+        self.assertEqual(self.native.cn_asset_test_pin_at(0), 3)
+        self.assertEqual(self.native.cn_asset_test_pin_at(2046), 3)
+        self.assertTrue(self.native.assets_view_presented(1))
+        self.assertEqual(self.native.cn_asset_test_pin_at(0), 2)
+        self.assertEqual(self.native.cn_asset_test_pin_at(2046), 2)
+        self.assertFalse(self.begin(2, [(1, 2047)]))
+        self.assertEqual(self.native.assets_stream_stats().contents.capacity_failures, 1)
+        self.assertEqual(self.native.cn_asset_test_pin_at(0), 2)
+        self.assertTrue(self.native.assets_view_begin(3))
+        before = self.native.cn_asset_test_pin_count()
+        self.assertFalse(self.reuse_backgrounds(0))  # Retired source.
+        self.assertFalse(self.reuse_backgrounds(2))  # Incomplete source.
+        self.assertFalse(self.reuse_backgrounds(3))  # Cannot copy the building view to itself.
+        self.assertEqual(self.native.cn_asset_test_pin_count(), before)
+        self.assertEqual(self.native.assets_stream_stats().contents.lifetime_errors, 0)
+        self.assertTrue(self.native.assets_require(1, 9))
+        self.assertTrue(self.native.assets_view_resolve())
+        self.assertTrue(self.native.assets_view_presented(3))
+        self.assertTrue(self.begin(4, [(1, 9), (1, 2047)]))
+        self.assertEqual(self.assert_pixels(1, 9), 9)
+        self.assertEqual(self.assert_pixels(1, 2047), 0)
+        self.assertFalse(self.reuse_backgrounds(0))  # Retired tag aliases current index.
+
+    def test_incomplete_background_resolution_falls_back_and_can_recover(self):
+        self.fail_read = 2048 + 4096 * 32
+        self.assertFalse(self.begin(0, [(1, 5)]))
+        self.assertTrue(self.native.assets_view_begin(1))
+        self.assertFalse(self.reuse_backgrounds(0))
+        self.assertEqual(self.native.cn_asset_test_pin_count(), 0)
+        self.fail_read = None
+        self.assertTrue(self.native.assets_require(1, 5))
+        self.assertTrue(self.native.assets_view_resolve())
+        slot = self.assert_pixels(1, 5)
+        self.assertTrue(self.native.assets_view_begin(2))
+        self.assertTrue(self.reuse_backgrounds(1))
+        self.assertTrue(self.native.assets_view_resolve())
+        self.assertEqual(self.native.cn_asset_test_pin_at(slot), 6)
+        self.assertTrue(self.native.assets_view_presented(2))
+        self.assertEqual(self.native.cn_asset_test_pin_at(slot), 4)
+
+    def test_rejected_declaration_cannot_become_a_reusable_complete_view(self):
+        self.assertTrue(self.begin(0, [(1, 5)]))
+        slot = self.assert_pixels(1, 5)
+        self.assertFalse(self.native.assets_require(1, 4096))
+        # Preserve the existing resolve result: all valid pending IDs are
+        # resident, but the rejected declaration still forbids inheritance.
+        self.assertTrue(self.native.assets_view_resolve())
+        self.assertTrue(self.native.assets_view_begin(1))
+        self.assertFalse(self.reuse_backgrounds(0))
+        self.assertEqual(self.native.cn_asset_test_pin_at(slot), 1)
+        self.assertTrue(self.native.assets_require(1, 5))
+        self.assertTrue(self.native.assets_view_resolve())
+        self.assertTrue(self.native.assets_view_begin(2))
+        self.assertTrue(self.reuse_backgrounds(1))
+        self.assertTrue(self.native.assets_view_resolve())
+        self.assertEqual(self.native.cn_asset_test_pin_at(slot), 7)
+
     def assert_pixels(self, kind, code):
         slot = self.native.assets_slot(kind, code)
         self.assertGreaterEqual(slot, 0)

@@ -12,11 +12,23 @@
  * check_exceptions argument and avoids an ABI round-trip for trace_active. */
 #if defined(__GNUC__)
 #define M68K_STEP_INLINE static inline __attribute__((always_inline))
+#define M68K_BUS_NOINLINE __attribute__((noinline))
 #else
 #define M68K_STEP_INLINE static inline
+#define M68K_BUS_NOINLINE
 #endif
 
 enum { MEMORY_CALLBACK_IDLE, MEMORY_CALLBACK_ACTIVE, MEMORY_CALLBACK_FAILED };
+
+struct M68kMappedBusScope {
+    M68kPlainRam ram;
+    M68kRead8Callback read8;
+    M68kRead16Callback read16;
+    M68kRead32Callback read32;
+    M68kWrite8Callback write8;
+    M68kWrite16Callback write16;
+    M68kWrite32Callback write32;
+};
 
 /* Owned by m68k_execute_sliced_rom_bus's stack frame, outside the architectural
  * context. A separate CPU may execute recursively without sharing its view. */
@@ -25,6 +37,7 @@ struct M68kRomFetchScope {
     u32 bytes;
     M68kRead16Callback reader;
     unsigned words;
+    const struct M68kMappedBusScope *mapped;
 };
 
 void m68k_init(M68kCpu* cpu, u8* memory, u32 memory_size) {
@@ -259,7 +272,7 @@ static inline void apply_wait_bus(M68kCpu* cpu, u32 address, M68kSize size, bool
     }
 }
 
-u8 m68k_read_8(M68kCpu* cpu, u32 address) {
+static M68K_BUS_NOINLINE u8 m68k_read_8_bus(M68kCpu* cpu, u32 address) {
     u32 raw_address = address;
     address = mask_address_24(address);
     apply_wait_bus(cpu, address, SIZE_BYTE, false);
@@ -282,7 +295,7 @@ u8 m68k_read_8(M68kCpu* cpu, u32 address) {
     return 0;
 }
 
-u16 m68k_read_16(M68kCpu* cpu, u32 address) {
+static M68K_BUS_NOINLINE u16 m68k_read_16_bus(M68kCpu* cpu, u32 address) {
     u32 raw_address = address;
     address = mask_address_24(address);
     apply_wait_bus(cpu, address, SIZE_WORD, false);
@@ -313,7 +326,7 @@ u16 m68k_read_16(M68kCpu* cpu, u32 address) {
     return 0;
 }
 
-u32 m68k_read_32(M68kCpu* cpu, u32 address) {
+static M68K_BUS_NOINLINE u32 m68k_read_32_bus(M68kCpu* cpu, u32 address) {
     u32 raw_address = address;
     address = mask_address_24(address);
     apply_wait_bus(cpu, address, SIZE_LONG, false);
@@ -345,7 +358,7 @@ u32 m68k_read_32(M68kCpu* cpu, u32 address) {
     return 0;
 }
 
-void m68k_write_8(M68kCpu* cpu, u32 address, u8 value) {
+static M68K_BUS_NOINLINE void m68k_write_8_bus(M68kCpu* cpu, u32 address, u8 value) {
     u32 raw_address = address;
     address = mask_address_24(address);
     apply_wait_bus(cpu, address, SIZE_BYTE, true);
@@ -367,7 +380,7 @@ void m68k_write_8(M68kCpu* cpu, u32 address, u8 value) {
     }
 }
 
-void m68k_write_16(M68kCpu* cpu, u32 address, u16 value) {
+static M68K_BUS_NOINLINE void m68k_write_16_bus(M68kCpu* cpu, u32 address, u16 value) {
     u32 raw_address = address;
     address = mask_address_24(address);
     apply_wait_bus(cpu, address, SIZE_WORD, true);
@@ -398,7 +411,7 @@ void m68k_write_16(M68kCpu* cpu, u32 address, u16 value) {
     }
 }
 
-void m68k_write_32(M68kCpu* cpu, u32 address, u32 value) {
+static M68K_BUS_NOINLINE void m68k_write_32_bus(M68kCpu* cpu, u32 address, u32 value) {
     u32 raw_address = address;
     address = mask_address_24(address);
     apply_wait_bus(cpu, address, SIZE_LONG, true);
@@ -431,19 +444,138 @@ void m68k_write_32(M68kCpu* cpu, u32 address, u32 value) {
     }
 }
 
-u16 m68k_fetch(M68kCpu* cpu) {
-    struct M68kRomFetchScope *view = cpu->rom_fetch_scope;
-    if (view && cpu->read16_cb == view->reader &&
-        !cpu->wait_bus && !cpu->fc_cb && !cpu->instr_hook_cb && !cpu->pc_changed_cb) {
-        u32 address = mask_address_24(cpu->pc);
-        if (!(address & 1u) && address + 1u < view->bytes) {
-            u16 value = m68k_rom_word(view->rom + address);
+/* No observer eligibility is cached. A bus callback outside the mapping can
+ * install an observer or replace a data callback between two accesses of one
+ * instruction. The next access must take the original route immediately. */
+M68K_STEP_INLINE const struct M68kRomFetchScope *mapped_bus_view(M68kCpu *cpu) {
+    const struct M68kRomFetchScope *view = cpu->rom_fetch_scope;
+    if (view && view->mapped && !cpu->wait_bus && !cpu->fc_cb &&
+        !cpu->instr_hook_cb && !cpu->pc_changed_cb) return view;
+    return NULL;
+}
+
+u8 m68k_read_8(M68kCpu* cpu, u32 raw_address) {
+    const struct M68kRomFetchScope *view = mapped_bus_view(cpu);
+    if (view && view->mapped->read8 && cpu->read8_cb == view->mapped->read8) {
+        const M68kPlainRam *ram = &view->mapped->ram;
+        u32 address = mask_address_24(raw_address);
+        u32 offset = address - ram->address;
+        u8 value;
+        if (offset <= ram->bytes - 1u) {
+            u16 word = ram->words[offset >> 1];
+            value = (u8)((address & 1u) ? word : word >> 8);
+        } else if (view->rom && address < view->bytes) {
+            value = view->rom[address];
+        } else {
+            return m68k_read_8_bus(cpu, raw_address);
+        }
+        cpu->memory_callback_state = MEMORY_CALLBACK_IDLE;
+        return value;
+    }
+    return m68k_read_8_bus(cpu, raw_address);
+}
+
+u16 m68k_read_16(M68kCpu* cpu, u32 raw_address) {
+    const struct M68kRomFetchScope *view = mapped_bus_view(cpu);
+    if (view && !(raw_address & 1u) && view->mapped->read16 &&
+        cpu->read16_cb == view->mapped->read16) {
+        const M68kPlainRam *ram = &view->mapped->ram;
+        u32 address = mask_address_24(raw_address);
+        u32 offset = address - ram->address;
+        u16 value;
+        if (offset <= ram->bytes - 2u) {
+            value = ram->words[offset >> 1];
+        } else if (view->rom && address + 1u < view->bytes) {
+            value = m68k_rom_word(view->rom + address);
+        } else {
+            return m68k_read_16_bus(cpu, raw_address);
+        }
+        cpu->memory_callback_state = MEMORY_CALLBACK_IDLE;
+        return value;
+    }
+    return m68k_read_16_bus(cpu, raw_address);
+}
+
+u32 m68k_read_32(M68kCpu* cpu, u32 raw_address) {
+    const struct M68kRomFetchScope *view = mapped_bus_view(cpu);
+    if (view && !(raw_address & 1u) && view->mapped->read32 &&
+        cpu->read32_cb == view->mapped->read32) {
+        const M68kPlainRam *ram = &view->mapped->ram;
+        u32 address = mask_address_24(raw_address);
+        u32 offset = address - ram->address;
+        u32 value;
+        if (offset <= ram->bytes - 4u) {
+            const u16 *word = ram->words + (offset >> 1);
+            u32 high = word[0];
+            value = (high << 16) | word[1];
+        } else if (view->rom && address + 3u < view->bytes) {
+            u32 high = m68k_rom_word(view->rom + address);
+            value = (high << 16) | m68k_rom_word(view->rom + address + 2u);
+        } else {
+            return m68k_read_32_bus(cpu, raw_address);
+        }
+        cpu->memory_callback_state = MEMORY_CALLBACK_IDLE;
+        return value;
+    }
+    return m68k_read_32_bus(cpu, raw_address);
+}
+
+void m68k_write_8(M68kCpu* cpu, u32 raw_address, u8 value) {
+    const struct M68kRomFetchScope *view = mapped_bus_view(cpu);
+    if (view && view->mapped->write8 && cpu->write8_cb == view->mapped->write8) {
+        const M68kPlainRam *ram = &view->mapped->ram;
+        u32 address = mask_address_24(raw_address);
+        u32 offset = address - ram->address;
+        if (offset <= ram->bytes - 1u) {
+            u16 *word = ram->words + (offset >> 1);
+            if (address & 1u) *word = (u16)((*word & 0xff00u) | value);
+            else *word = (u16)((*word & 0x00ffu) | ((u16)value << 8));
             cpu->memory_callback_state = MEMORY_CALLBACK_IDLE;
-            cpu->pc += 2;
-            ++view->words;
-            return value;
+            return;
         }
     }
+    m68k_write_8_bus(cpu, raw_address, value);
+}
+
+void m68k_write_16(M68kCpu* cpu, u32 raw_address, u16 value) {
+    const struct M68kRomFetchScope *view = mapped_bus_view(cpu);
+    if (view && !(raw_address & 1u) && view->mapped->write16 &&
+        cpu->write16_cb == view->mapped->write16) {
+        const M68kPlainRam *ram = &view->mapped->ram;
+        u32 address = mask_address_24(raw_address);
+        u32 offset = address - ram->address;
+        if (offset <= ram->bytes - 2u) {
+            ram->words[offset >> 1] = value;
+            cpu->memory_callback_state = MEMORY_CALLBACK_IDLE;
+            return;
+        }
+    }
+    m68k_write_16_bus(cpu, raw_address, value);
+}
+
+void m68k_write_32(M68kCpu* cpu, u32 raw_address, u32 value) {
+    const struct M68kRomFetchScope *view = mapped_bus_view(cpu);
+    if (view && !(raw_address & 1u) && view->mapped->write32 &&
+        cpu->write32_cb == view->mapped->write32) {
+        const M68kPlainRam *ram = &view->mapped->ram;
+        u32 address = mask_address_24(raw_address);
+        u32 offset = address - ram->address;
+        if (offset <= ram->bytes - 4u) {
+            u16 *word = ram->words + (offset >> 1);
+            word[0] = (u16)(value >> 16);
+            word[1] = (u16)value;
+            cpu->memory_callback_state = MEMORY_CALLBACK_IDLE;
+            return;
+        }
+    }
+    m68k_write_32_bus(cpu, raw_address, value);
+}
+
+/* Keep the checked ROM path below independent of the register pressure in
+ * callback/fault processing. On SH-2 a combined function saves six registers
+ * even for an admitted ROM word. This boundary changes no bus operations or
+ * guards, and the fallback still owns every observable access. */
+static M68K_BUS_NOINLINE u16 m68k_fetch_bus(M68kCpu* cpu) {
     set_fc(cpu, true);
     u32 raw_fetch_addr = cpu->pc;
     u32 fetch_addr = mask_address_24(raw_fetch_addr);
@@ -477,6 +609,22 @@ u16 m68k_fetch(M68kCpu* cpu) {
 
     cpu->pc += 2;
     return opcode;
+}
+
+u16 m68k_fetch(M68kCpu* cpu) {
+    struct M68kRomFetchScope *view = cpu->rom_fetch_scope;
+    if (view && cpu->read16_cb == view->reader &&
+        !cpu->wait_bus && !cpu->fc_cb && !cpu->instr_hook_cb && !cpu->pc_changed_cb) {
+        u32 address = mask_address_24(cpu->pc);
+        if (!(address & 1u) && address + 1u < view->bytes) {
+            u16 value = m68k_rom_word(view->rom + address);
+            cpu->memory_callback_state = MEMORY_CALLBACK_IDLE;
+            cpu->pc += 2;
+            ++view->words;
+            return value;
+        }
+    }
+    return m68k_fetch_bus(cpu);
 }
 
 u32 fetch_extension(M68kCpu* cpu) { return m68k_fetch(cpu); }
@@ -534,7 +682,11 @@ static void set_fault_pc(M68kCpu* cpu, int mode, int reg, M68kSize size) {
     cpu->fault_pc_valid = true;
 }
 
-static M68kEA m68k_calc_ea_ex(M68kCpu* cpu, int mode, int reg, M68kSize size, bool fetch_value) {
+/* One resolver owns all EA ordering and metadata. Inline only into the
+ * aggregate/scalar entry points below, where unused result fields disappear;
+ * opcode handlers still call those bounded entry points. */
+M68K_STEP_INLINE M68kEA m68k_resolve_ea(M68kCpu* cpu, int mode, int reg, M68kSize size,
+                                      bool fetch_value) {
     M68kEA ea = {0};
 
     set_fault_pc(cpu, mode, reg, size);
@@ -660,6 +812,10 @@ static M68kEA m68k_calc_ea_ex(M68kCpu* cpu, int mode, int reg, M68kSize size, bo
     return ea;
 }
 
+static M68kEA m68k_calc_ea_ex(M68kCpu* cpu, int mode, int reg, M68kSize size, bool fetch_value) {
+    return m68k_resolve_ea(cpu, mode, reg, size, fetch_value);
+}
+
 M68kEA m68k_calc_ea(M68kCpu* cpu, int mode, int reg, M68kSize size) {
     /* A long operand faults on its first word, so only the word share
      * of the EA cost is spent before the read; the remainder is charged
@@ -670,6 +826,15 @@ M68kEA m68k_calc_ea(M68kCpu* cpu, int mode, int reg, M68kSize size) {
     M68kEA ea = m68k_calc_ea_ex(cpu, mode, reg, size, true);
     cpu->cycles_remaining -= full - pre;
     return ea;
+}
+
+u32 m68k_calc_ea_value(M68kCpu* cpu, int mode, int reg, M68kSize size) {
+    int full = m68k_ea_cycles(mode, reg, size);
+    int pre = (size == SIZE_LONG) ? m68k_ea_cycles(mode, reg, SIZE_WORD) : full;
+    cpu->cycles_remaining -= pre;
+    u32 value = m68k_resolve_ea(cpu, mode, reg, size, true).value;
+    cpu->cycles_remaining -= full - pre;
+    return value;
 }
 
 M68kEA m68k_calc_ea_addr(M68kCpu* cpu, int mode, int reg, M68kSize size) {
@@ -733,6 +898,19 @@ M68kEA m68k_calc_ea_ctl(M68kCpu* cpu, int mode, int reg, bool is_jmp) {
 
 M68kEA m68k_calc_ea_addr_nocost(M68kCpu* cpu, int mode, int reg, M68kSize size) {
     return m68k_calc_ea_ex(cpu, mode, reg, size, false);
+}
+
+u32 m68k_calc_ea_address_nocost(M68kCpu* cpu, int mode, int reg, M68kSize size) {
+    return m68k_resolve_ea(cpu, mode, reg, size, false).address;
+}
+
+u32 m68k_calc_ea_control_address(M68kCpu* cpu, int mode, int reg, bool is_jmp) {
+    if (mode < 2 || mode == 3 || mode == 4 || (mode == 7 && reg > 3)) {
+        m68k_raise_illegal_ea(cpu);
+        return 0;
+    }
+    cpu->cycles_remaining -= m68k_control_ea_cycles(mode, reg, is_jmp);
+    return m68k_calc_ea_address_nocost(cpu, mode, reg, SIZE_LONG);
 }
 
 /* MOVEM lead-in times before the 4 (word) or 8 (long) cycles per register. */
@@ -1845,11 +2023,58 @@ int m68k_execute_sliced_rom(M68kCpu* cpu, int cycles_requested, M68kSliceCallbac
 int m68k_execute_sliced_rom_bus(M68kCpu* cpu, int cycles_requested,
                                 M68kSliceCallback before_step,
                                 const u8* rom, u32 rom_bytes, unsigned *direct_words) {
-    struct M68kRomFetchScope view = {rom, rom_bytes, cpu->read16_cb, 0};
+    struct M68kRomFetchScope view = {rom, rom_bytes, cpu->read16_cb, 0, NULL};
     struct M68kRomFetchScope *previous = cpu->rom_fetch_scope;
     cpu->rom_fetch_scope = rom ? &view : NULL;
     /* The recovery target lives in the inner slice. Its longjmp unwinds only
      * the current instruction, so this owner always restores its scope. */
+    int consumed = m68k_execute_sliced_rom(cpu, cycles_requested, before_step, rom, rom_bytes);
+    cpu->rom_fetch_scope = previous;
+    if (direct_words) *direct_words += view.words;
+    return consumed;
+}
+
+static bool host_span_valid(const void *pointer, u32 bytes) {
+    return pointer && (uintptr_t)pointer <= UINTPTR_MAX - bytes;
+}
+
+/* Called only for spans already proved not to wrap. These are host storage
+ * overlaps, distinct from guest 24-bit aliases handled at each bus access. */
+static bool host_spans_overlap(const void *a, size_t a_bytes, const void *b, size_t b_bytes) {
+    return a_bytes && b_bytes && (uintptr_t)a < (uintptr_t)b + b_bytes &&
+        (uintptr_t)b < (uintptr_t)a + a_bytes;
+}
+
+static bool plain_ram_valid(M68kCpu *cpu, const u8 *rom, u32 rom_bytes,
+                             const M68kPlainRam *ram) {
+    if (!ram || !ram->words || ((uintptr_t)ram->words & 1u) ||
+        ram->bytes < 4u || (ram->bytes & 1u) || (ram->address & 1u) ||
+        ram->address > 0x00ffffffu || ram->bytes > 0x01000000u - ram->address ||
+        !host_span_valid(ram->words, ram->bytes)) return false;
+    if (rom && (rom_bytes > 0x01000000u || ram->address < rom_bytes ||
+        !host_span_valid(rom, rom_bytes))) return false;
+    if (host_spans_overlap(ram->words, ram->bytes, cpu, sizeof(*cpu)) ||
+        host_spans_overlap(ram->words, ram->bytes, ram, sizeof(*ram)) ||
+        (rom && host_spans_overlap(ram->words, ram->bytes, rom, rom_bytes))) return false;
+    return true;
+}
+
+int m68k_execute_sliced_mapped_bus(M68kCpu* cpu, int cycles_requested,
+                                   M68kSliceCallback before_step,
+                                   const u8* rom, u32 rom_bytes,
+                                   const M68kPlainRam* ram, unsigned *direct_words) {
+    if (!plain_ram_valid(cpu, rom, rom_bytes, ram))
+        return m68k_execute_sliced_rom_bus(cpu, cycles_requested, before_step,
+                                          rom, rom_bytes, direct_words);
+    const struct M68kMappedBusScope mapped = {
+        *ram, cpu->read8_cb, cpu->read16_cb, cpu->read32_cb,
+        cpu->write8_cb, cpu->write16_cb, cpu->write32_cb
+    };
+    struct M68kRomFetchScope view = {rom, rom ? rom_bytes : 0, cpu->read16_cb, 0, &mapped};
+    struct M68kRomFetchScope *previous = cpu->rom_fetch_scope;
+    cpu->rom_fetch_scope = &view;
+    /* As in the ROM-only entry, guest faults recover in the inner slice;
+     * neither the descriptor nor its host lifetime enters architectural state. */
     int consumed = m68k_execute_sliced_rom(cpu, cycles_requested, before_step, rom, rom_bytes);
     cpu->rom_fetch_scope = previous;
     if (direct_words) *direct_words += view.words;

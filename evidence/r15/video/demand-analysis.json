@@ -1,0 +1,382 @@
+{
+  "scope": "Host fake hardware, real renderer/assets/disc-cache policy, original play-v1; immutable R14 CPU, two-frame display lag. No Saturn timing, audio ownership or CD latency model.",
+  "renderer_commit": "1d242f629aee9e1107903ea79e5a4339f5ed97b3",
+  "trace_sha256": "a5c66148ff686c0717752d660b729f15820352e7b2c232c7eba4b374daf334ec",
+  "trace_bytes": 58297,
+  "analysis_sha256": "46494e14175b72e07baa97e2ca4361bc24900294799521631fe91f441a219bcb",
+  "actual_policy_replayed_callback_for_callback": true,
+  "focused_model_self_checks_passed": true,
+  "last": {
+    "tick": 1200,
+    "page_reads": 434,
+    "tiles_uploaded": 5916,
+    "evictions": 0,
+    "resident_sprites": 918,
+    "resident_backgrounds": 902,
+    "peak_sprite_pins": 136,
+    "peak_background_pins": 590,
+    "disc_reads": 84,
+    "disc_hits": 350,
+    "disc_sectors": 336,
+    "disc_seek_bytes": 41926656,
+    "map_cells_scanned": 593920,
+    "map_cells_written": 40776,
+    "demand_rebuilds": 88,
+    "frames_built": 1200
+  },
+  "windows": [
+    {
+      "after_tick": -1,
+      "through_tick": 0,
+      "callbacks": 65,
+      "unique_pages": 65,
+      "unique_8k_blocks": 17,
+      "fills": 17,
+      "original_ids_by_kind": {}
+    },
+    {
+      "after_tick": 0,
+      "through_tick": 300,
+      "callbacks": 29,
+      "unique_pages": 20,
+      "unique_8k_blocks": 11,
+      "fills": 10,
+      "original_ids_by_kind": {
+        "1": 1,
+        "2": 169,
+        "3": 48
+      }
+    },
+    {
+      "after_tick": 300,
+      "through_tick": 360,
+      "callbacks": 8,
+      "unique_pages": 8,
+      "unique_8k_blocks": 3,
+      "fills": 3,
+      "original_ids_by_kind": {
+        "1": 1,
+        "2": 91,
+        "3": 129
+      }
+    },
+    {
+      "after_tick": 360,
+      "through_tick": 600,
+      "callbacks": 86,
+      "unique_pages": 59,
+      "unique_8k_blocks": 28,
+      "fills": 26,
+      "original_ids_by_kind": {
+        "1": 231,
+        "2": 366,
+        "3": 278
+      }
+    },
+    {
+      "after_tick": 600,
+      "through_tick": 1200,
+      "callbacks": 246,
+      "unique_pages": 87,
+      "unique_8k_blocks": 38,
+      "fills": 28,
+      "original_ids_by_kind": {
+        "1": 458,
+        "2": 132,
+        "3": 678
+      }
+    }
+  ],
+  "distinct_8k_blocks": 82,
+  "repeat_8k_fills": [
+    {
+      "tick": 875,
+      "block": 21,
+      "sector": 85
+    },
+    {
+      "tick": 1005,
+      "block": 226,
+      "sector": 905
+    }
+  ],
+  "observed_route_after500": {
+    "pages": 115,
+    "blocks_8k": 48
+  },
+  "cache_variants": [
+    {
+      "block_sectors": 1,
+      "cache_entries": 124,
+      "cache_data_bytes": 253952,
+      "fills": 223,
+      "sectors": 223,
+      "windows": [
+        {
+          "after_tick": -1,
+          "through_tick": 0,
+          "fills": 65,
+          "sectors": 65,
+          "optimistic_same_tick_contiguous_fills": 1
+        },
+        {
+          "after_tick": 0,
+          "through_tick": 300,
+          "fills": 20,
+          "sectors": 20,
+          "optimistic_same_tick_contiguous_fills": 11
+        },
+        {
+          "after_tick": 300,
+          "through_tick": 360,
+          "fills": 8,
+          "sectors": 8,
+          "optimistic_same_tick_contiguous_fills": 1
+        },
+        {
+          "after_tick": 360,
+          "through_tick": 600,
+          "fills": 58,
+          "sectors": 58,
+          "optimistic_same_tick_contiguous_fills": 31
+        },
+        {
+          "after_tick": 600,
+          "through_tick": 1200,
+          "fills": 72,
+          "sectors": 72,
+          "optimistic_same_tick_contiguous_fills": 60
+        }
+      ]
+    },
+    {
+      "block_sectors": 2,
+      "cache_entries": 62,
+      "cache_data_bytes": 253952,
+      "fills": 139,
+      "sectors": 278,
+      "windows": [
+        {
+          "after_tick": -1,
+          "through_tick": 0,
+          "fills": 33,
+          "sectors": 66,
+          "optimistic_same_tick_contiguous_fills": 1
+        },
+        {
+          "after_tick": 0,
+          "through_tick": 300,
+          "fills": 14,
+          "sectors": 28,
+          "optimistic_same_tick_contiguous_fills": 10
+        },
+        {
+          "after_tick": 300,
+          "through_tick": 360,
+          "fills": 5,
+          "sectors": 10,
+          "optimistic_same_tick_contiguous_fills": 1
+        },
+        {
+          "after_tick": 360,
+          "through_tick": 600,
+          "fills": 41,
+          "sectors": 82,
+          "optimistic_same_tick_contiguous_fills": 23
+        },
+        {
+          "after_tick": 600,
+          "through_tick": 1200,
+          "fills": 46,
+          "sectors": 92,
+          "optimistic_same_tick_contiguous_fills": 42
+        }
+      ]
+    },
+    {
+      "block_sectors": 4,
+      "cache_entries": 31,
+      "cache_data_bytes": 253952,
+      "fills": 84,
+      "sectors": 336,
+      "windows": [
+        {
+          "after_tick": -1,
+          "through_tick": 0,
+          "fills": 17,
+          "sectors": 68,
+          "optimistic_same_tick_contiguous_fills": 1
+        },
+        {
+          "after_tick": 0,
+          "through_tick": 300,
+          "fills": 10,
+          "sectors": 40,
+          "optimistic_same_tick_contiguous_fills": 8
+        },
+        {
+          "after_tick": 300,
+          "through_tick": 360,
+          "fills": 3,
+          "sectors": 12,
+          "optimistic_same_tick_contiguous_fills": 1
+        },
+        {
+          "after_tick": 360,
+          "through_tick": 600,
+          "fills": 26,
+          "sectors": 104,
+          "optimistic_same_tick_contiguous_fills": 17
+        },
+        {
+          "after_tick": 600,
+          "through_tick": 1200,
+          "fills": 28,
+          "sectors": 112,
+          "optimistic_same_tick_contiguous_fills": 27
+        }
+      ]
+    },
+    {
+      "block_sectors": 8,
+      "cache_entries": 15,
+      "cache_data_bytes": 245760,
+      "fills": 60,
+      "sectors": 480,
+      "windows": [
+        {
+          "after_tick": -1,
+          "through_tick": 0,
+          "fills": 9,
+          "sectors": 72,
+          "optimistic_same_tick_contiguous_fills": 1
+        },
+        {
+          "after_tick": 0,
+          "through_tick": 300,
+          "fills": 8,
+          "sectors": 64,
+          "optimistic_same_tick_contiguous_fills": 8
+        },
+        {
+          "after_tick": 300,
+          "through_tick": 360,
+          "fills": 2,
+          "sectors": 16,
+          "optimistic_same_tick_contiguous_fills": 1
+        },
+        {
+          "after_tick": 360,
+          "through_tick": 600,
+          "fills": 21,
+          "sectors": 168,
+          "optimistic_same_tick_contiguous_fills": 15
+        },
+        {
+          "after_tick": 600,
+          "through_tick": 1200,
+          "fills": 20,
+          "sectors": 160,
+          "optimistic_same_tick_contiguous_fills": 17
+        }
+      ]
+    },
+    {
+      "block_sectors": 16,
+      "cache_entries": 7,
+      "cache_data_bytes": 229376,
+      "fills": 59,
+      "sectors": 944,
+      "windows": [
+        {
+          "after_tick": -1,
+          "through_tick": 0,
+          "fills": 5,
+          "sectors": 80,
+          "optimistic_same_tick_contiguous_fills": 1
+        },
+        {
+          "after_tick": 0,
+          "through_tick": 300,
+          "fills": 8,
+          "sectors": 128,
+          "optimistic_same_tick_contiguous_fills": 8
+        },
+        {
+          "after_tick": 300,
+          "through_tick": 360,
+          "fills": 2,
+          "sectors": 32,
+          "optimistic_same_tick_contiguous_fills": 1
+        },
+        {
+          "after_tick": 360,
+          "through_tick": 600,
+          "fills": 16,
+          "sectors": 256,
+          "optimistic_same_tick_contiguous_fills": 13
+        },
+        {
+          "after_tick": 600,
+          "through_tick": 1200,
+          "fills": 28,
+          "sectors": 448,
+          "optimistic_same_tick_contiguous_fills": 26
+        }
+      ]
+    },
+    {
+      "block_sectors": 32,
+      "cache_entries": 3,
+      "cache_data_bytes": 196608,
+      "fills": 75,
+      "sectors": 2400,
+      "windows": [
+        {
+          "after_tick": -1,
+          "through_tick": 0,
+          "fills": 3,
+          "sectors": 96,
+          "optimistic_same_tick_contiguous_fills": 1
+        },
+        {
+          "after_tick": 0,
+          "through_tick": 300,
+          "fills": 9,
+          "sectors": 288,
+          "optimistic_same_tick_contiguous_fills": 8
+        },
+        {
+          "after_tick": 300,
+          "through_tick": 360,
+          "fills": 2,
+          "sectors": 64,
+          "optimistic_same_tick_contiguous_fills": 1
+        },
+        {
+          "after_tick": 360,
+          "through_tick": 600,
+          "fills": 13,
+          "sectors": 416,
+          "optimistic_same_tick_contiguous_fills": 12
+        },
+        {
+          "after_tick": 600,
+          "through_tick": 1200,
+          "fills": 48,
+          "sectors": 1536,
+          "optimistic_same_tick_contiguous_fills": 48
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Known-frame coalescing counts are optimistic bounds assuming contiguous cache destination slots.",
+    "Startup tick0 optimistically joins the format header with character reads; the real API must parse the header first.",
+    "Read/fill calls are not hardware seeks. The SDK already continues sequential reads and has its own read-ahead.",
+    "Sector-granular cache tags/ranks need additional metadata within the same reserved memory budget; this is not an implementation.",
+    "The host route begins rendering after board_step. Native startup can also render tick0, so startup timing/order is not reproduced.",
+    "This route does not establish whole-stage or all-input demand coverage; future-page sets are diagnostic only.",
+    "Music, CD latency, IRQ work, DMA stalls, and presentation waits are absent from the host model."
+  ]
+}

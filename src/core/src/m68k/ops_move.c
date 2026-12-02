@@ -34,7 +34,7 @@ void m68k_exec_move(M68kCpu* cpu, u16 opcode) {
         return;
     }
 
-    M68kEA src_ea = m68k_calc_ea(cpu, src_mode, src_reg, size);
+    u32 src_value = m68k_calc_ea_value(cpu, src_mode, src_reg, size);
     u32 pc_after_src = cpu->pc;
 
     /* Destination (An)+ and -(An) commits interact with write faults:
@@ -66,14 +66,14 @@ void m68k_exec_move(M68kCpu* cpu, u16 opcode) {
     }
 
     u16 full_flags = 0;
-    if (size == SIZE_BYTE && (s8)src_ea.value < 0)
+    if (size == SIZE_BYTE && (s8)src_value < 0)
         full_flags |= M68K_SR_N;
-    else if (size == SIZE_WORD && (s16)src_ea.value < 0)
+    else if (size == SIZE_WORD && (s16)src_value < 0)
         full_flags |= M68K_SR_N;
-    else if (size == SIZE_LONG && (s32)src_ea.value < 0)
+    else if (size == SIZE_LONG && (s32)src_value < 0)
         full_flags |= M68K_SR_N;
-    if ((size == SIZE_BYTE && (u8)src_ea.value == 0) ||
-        (size == SIZE_WORD && (u16)src_ea.value == 0) || (size == SIZE_LONG && src_ea.value == 0)) {
+    if ((size == SIZE_BYTE && (u8)src_value == 0) ||
+        (size == SIZE_WORD && (u16)src_value == 0) || (size == SIZE_LONG && src_value == 0)) {
         full_flags |= M68K_SR_Z;
     }
 
@@ -82,10 +82,10 @@ void m68k_exec_move(M68kCpu* cpu, u16 opcode) {
     if (dest_ea.is_reg && !dest_ea.is_addr) {
         u32 mask = (size == SIZE_BYTE) ? 0xFF : (size == SIZE_WORD) ? 0xFFFF : 0xFFFFFFFF;
         u32 current = cpu->d_regs[dest_ea.reg_num].l;
-        cpu->d_regs[dest_ea.reg_num].l = (current & ~mask) | (src_ea.value & mask);
+        cpu->d_regs[dest_ea.reg_num].l = (current & ~mask) | (src_value & mask);
         cpu->sr = (cpu->sr & ~ccr_mask) | full_flags;
     } else if (dest_ea.is_reg && dest_ea.is_addr) {
-        u32 val = src_ea.value;
+        u32 val = src_value;
         if (size == SIZE_WORD) val = (s32)(s16)val;
         cpu->a_regs[dest_ea.reg_num].l = val;
     } else {
@@ -113,13 +113,13 @@ void m68k_exec_move(M68kCpu* cpu, u16 opcode) {
                     fault_flags = old_flags;
                 } else {
                     fault_flags = 0;
-                    if (src_ea.value & 0x8000) fault_flags |= M68K_SR_N;
-                    if ((u16)src_ea.value == 0) fault_flags |= M68K_SR_Z;
+                    if (src_value & 0x8000) fault_flags |= M68K_SR_N;
+                    if ((u16)src_value == 0) fault_flags |= M68K_SR_Z;
                 }
             } else if ((dest_mode == 5 || dest_mode == 6) && src_reg_imm) {
                 fault_flags = old_flags & (M68K_SR_V | M68K_SR_C);
-                if (src_ea.value & 0x80000000u) fault_flags |= M68K_SR_N;
-                if ((src_ea.value >> 16) == 0) fault_flags |= M68K_SR_Z;
+                if (src_value & 0x80000000u) fault_flags |= M68K_SR_N;
+                if ((src_value >> 16) == 0) fault_flags |= M68K_SR_Z;
             }
             cpu->sr = (cpu->sr & ~ccr_mask) | fault_flags;
         } else {
@@ -147,8 +147,8 @@ void m68k_exec_move(M68kCpu* cpu, u16 opcode) {
          * goes low word first, faulting on the higher address. */
         if (dest_mode == 4) {
             if (size == SIZE_LONG) {
-                m68k_write_16(cpu, dest_ea.address + 2, (u16)src_ea.value);
-                m68k_write_16(cpu, dest_ea.address, (u16)(src_ea.value >> 16));
+                m68k_write_16(cpu, dest_ea.address + 2, (u16)src_value);
+                m68k_write_16(cpu, dest_ea.address, (u16)(src_value >> 16));
                 cpu->cycles_remaining -= fault_refund;
                 cpu->a_regs[dest_reg].l = commit_value;
                 cpu->sr = (cpu->sr & ~ccr_mask) | full_flags;
@@ -161,7 +161,7 @@ void m68k_exec_move(M68kCpu* cpu, u16 opcode) {
                 cpu->fault_bus_word_valid = true;
             }
         }
-        m68k_write_size(cpu, dest_ea.address, src_ea.value, size);
+        m68k_write_size(cpu, dest_ea.address, src_value, size);
         cpu->cycles_remaining -= fault_refund;
         cpu->fault_bus_word_valid = false;
         if (commit_after_write) {
@@ -187,16 +187,15 @@ void m68k_exec_lea(M68kCpu* cpu, u16 opcode) {
     int mode = (opcode >> 3) & 0x7;
     int reg = opcode & 0x7;
 
-    M68kEA ea = m68k_calc_ea_ctl(cpu, mode, reg, false);
-    cpu->a_regs[reg_idx].l = ea.address;
+    cpu->a_regs[reg_idx].l = m68k_calc_ea_control_address(cpu, mode, reg, false);
 }
 
 void m68k_exec_pea(M68kCpu* cpu, u16 opcode) {
     int mode = (opcode >> 3) & 0x7;
     int reg = opcode & 0x7;
 
-    M68kEA ea = m68k_calc_ea_ctl(cpu, mode, reg, false);
-    m68k_push_32(cpu, ea.address);
+    u32 address = m68k_calc_ea_control_address(cpu, mode, reg, false);
+    m68k_push_32(cpu, address);
 }
 
 void m68k_exec_link(M68kCpu* cpu, u16 opcode) {
@@ -246,15 +245,13 @@ void m68k_exec_movem(M68kCpu* cpu, u16 opcode) {
     int step = size_long ? 4 : 2;
 
     u32 addr = 0;
-    M68kEA ea;
 
     if ((mode == 4 && !dir_mem_to_reg) || mode == 3) {
         /* The postincrement writeback commits only after the transfer
          * loop, so a faulted first read leaves the register unchanged. */
         addr = cpu->a_regs[reg].l;
     } else {
-        ea = m68k_calc_ea_addr_nocost(cpu, mode, reg, size);
-        addr = ea.address;
+        addr = m68k_calc_ea_address_nocost(cpu, mode, reg, size);
     }
 
     int reg_count = 0;
@@ -384,8 +381,8 @@ void m68k_exec_move_sr(M68kCpu* cpu, u16 opcode) {
             m68k_exception(cpu, 8);
             return;
         }
-        M68kEA ea = m68k_calc_ea(cpu, mode, reg, SIZE_WORD);
-        m68k_set_sr(cpu, ea.value);
+        u32 value = m68k_calc_ea_value(cpu, mode, reg, SIZE_WORD);
+        m68k_set_sr(cpu, value);
         return;
     }
 
@@ -488,8 +485,7 @@ void m68k_exec_move_ccr(M68kCpu* cpu, u16 opcode) {
         m68k_exception(cpu, 4);
         return;
     }
-    M68kEA ea = m68k_calc_ea(cpu, mode, reg, SIZE_WORD);
-    u16 data = ea.value & 0x1F;
+    u16 data = m68k_calc_ea_value(cpu, mode, reg, SIZE_WORD) & 0x1F;
     cpu->sr = (cpu->sr & 0xFF00) | data;
 }
 

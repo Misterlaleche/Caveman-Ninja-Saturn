@@ -42,6 +42,8 @@ typedef struct {
     unsigned int select_ms, demand_ms, resolve_ms, maps_ms, view_ms, sprites_ms, hud_ms;
 } CnVideoPhaseStats;
 extern volatile CnVideoPhaseStats cn_video_phase_stats;
+/* Complete 2048-color conversions; independent of the existing native ABI. */
+extern volatile unsigned int cn_video_palette_rebuilds;
 
 /* Sparse streaming-HUD work, kept separate from the existing native ABI.
    candidates counts visited visible-cell positions before final clipping. */

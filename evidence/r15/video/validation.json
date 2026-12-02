@@ -1,0 +1,55 @@
+{
+  "baseline_commit": "66bf804d99082f262d04080aaefeaf69627a47f9",
+  "focused_tests": {
+    "command": "python -m unittest -v test_graphics_stream test_graphics_video test_graphics_r12 test_graphics_hud_rows test_renderer_comparison",
+    "cwd": "tests",
+    "count": 47,
+    "passed": true,
+    "log": "focused-tests.log"
+  },
+  "renderer_parity": {
+    "passed": true,
+    "ticks": 1200,
+    "display_lag": 2,
+    "bytes_compared": 1331191440,
+    "work": {
+      "baseline": {
+        "asset_requests": 502180,
+        "map_cells_scanned": 593920,
+        "map_cells_written": 40776,
+        "frames_built": 1200
+      },
+      "candidate": {
+        "asset_requests": 168019,
+        "map_cells_scanned": 593920,
+        "map_cells_written": 40776,
+        "frames_built": 1200
+      }
+    },
+    "report": "renderer-parity.json"
+  },
+  "red_checks": {
+    "asset_API_tests_before_implementation": "2 expected failures: reuse API missing",
+    "initial_renderer_harness_issue": "Expected three active views; corrected to four for two-frame display lag with next-main-call retirement",
+    "corrected_renderer_against_unmodified_R14": "Expected failure at CHECK(assets_stats()->requests == requests), C line 381",
+    "corrected_renderer_candidate": "Passes same test; output, lifetime and work assertions retained"
+  },
+  "status": "HOST_VALIDATED_NATIVE_TIMING_PENDING",
+  "native_speed_claim": false,
+  "BIN_CUE_delivery": false,
+  "production_files": [
+    "src/assets.c",
+    "src/assets.h",
+    "src/video.c"
+  ],
+  "additional_bytes": {
+    "view_background_bitmaps": 1024,
+    "view_completion_fields": 16,
+    "renderer_generation_key": 28
+  },
+  "limitations": [
+    "Host command/VRAM equality is not a Saturn timing measurement.",
+    "Only the focused graphics modules were run; this is not a full-suite pass claim.",
+    "Root must gate adoption on paired full-audio native total time, memory and graphics checks."
+  ]
+}

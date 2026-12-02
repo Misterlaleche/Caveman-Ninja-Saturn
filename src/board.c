@@ -59,6 +59,10 @@ unsigned board_native_body_chains,board_native_body_links;
 #if CN_SLICE_EXEC
 static unsigned char slice_exec_enabled;
 static unsigned char rom_bus_enabled;
+#if CN_FAST_POLLS || CN_NATIVE_BLOCKS || CN_NATIVE_ROUTINES
+/* Owned by board_execute_cycles' stack scope, never by the guest context. */
+static unsigned char native_slice_callbacks_trusted;
+#endif
 #endif
 #if CN_NATIVE_BLOCKS
 static unsigned char native_blocks_enabled,native_signature_valid[CN_NATIVE_BLOCK_COUNT];
@@ -184,6 +188,7 @@ static u16 read_word(M68kCpu *unused,u32 address)
     return 0xffff;
 }
 BoardMapGenerations board_map_generations={.epoch=1};
+BoardPaletteGenerations board_palette_generations={.epoch=1};
 
 static void advance_map_epoch(void)
 {
@@ -200,6 +205,18 @@ void board_map_notify(unsigned plane,unsigned changed_bits)
     if(wrapped)advance_map_epoch();
 }
 
+static void advance_palette_epoch(void)
+{
+    /* Sticky zero prevents any old view matching after epoch wrap. */
+    if(board_palette_generations.epoch)++board_palette_generations.epoch;
+}
+
+void board_palette_notify(unsigned changed_bits)
+{
+    if(changed_bits && ++board_palette_generations.word==0)
+        advance_palette_epoch();
+}
+
 static void write_word(u32 address,u16 value,u16 mask)
 {
     address&=0xffffffu;
@@ -213,7 +230,13 @@ static void write_word(u32 address,u16 value,u16 mask)
         return;
     }
     if(address>=0x184000u && address<0x188000u)word=&board.ram[(address&0x3fffu)>>1];
-    if(!word && address>=0x19c000u && address<0x19e000u)word=&board.pal[(address&0x1fffu)>>1];
+    if(!word && address>=0x19c000u && address<0x19e000u){
+        word=&board.pal[(address&0x1fffu)>>1];
+        u16 previous=*word;
+        *word=combine(previous,value,mask);
+        board_palette_notify(previous^*word);
+        return;
+    }
     if(!word && address>=0x1a4000u && address<0x1a4800u)word=&board.sprites[(address&0x7ffu)>>1];
     if(word){*word=combine(*word,value,mask);return;}
     if(address>=0x1bc000u && address<0x1c0000u){protection_write(address-0x1bc000u,value,mask);return;}
@@ -288,15 +311,41 @@ void board_set_rom_bus(int enabled)
 #endif
 }
 #if CN_FAST_POLLS || CN_NATIVE_BLOCKS || CN_NATIVE_ROUTINES
-static int execution_is_unobserved(void)
+static inline int native_cpu_state_is_unobserved(void)
 {
     return cpu.model==M68K_MODEL_68000 && !cpu.stopped && !cpu.trace_pending &&
        !(cpu.sr&0x8000u) && !cpu.nmi_pending &&
-       cpu.irq_level<=(int)((cpu.sr>>8)&7u) &&
+       cpu.irq_level<=(int)((cpu.sr>>8)&7u);
+}
+static int execution_is_unobserved(void)
+{
+    return native_cpu_state_is_unobserved() &&
        !cpu.instr_hook_cb && !cpu.pc_changed_cb && !cpu.fc_cb && !cpu.wait_bus &&
        cpu.read8_cb==read_byte && cpu.read16_cb==read_word && cpu.read32_cb==read_long &&
        cpu.write8_cb==write_byte && cpu.write16_cb==write_short && cpu.write32_cb==write_long;
 }
+static inline int native_execution_is_unobserved(void)
+{
+#if CN_SLICE_EXEC
+    if(native_slice_callbacks_trusted)return native_cpu_state_is_unobserved();
+#endif
+    return execution_is_unobserved();
+}
+#if CN_NATIVE_ROUTINES
+static inline int native_routine_execution_is_unobserved(void)
+{
+    /* Callback identity is immutable only during the trusted board slice.
+     * IRQ/SR/STOP/trace and transient operand/fault state remain live checks. */
+#if CN_SLICE_EXEC
+    if(native_slice_callbacks_trusted)
+        return native_cpu_state_is_unobserved() &&
+            !cpu.operand_program_space && !cpu.fault_bus_word_valid;
+#endif
+    return execution_is_unobserved() && cpu.int_ack==interrupt_ack &&
+        !cpu.reset_cb && !cpu.tas_cb && !cpu.illg_cb &&
+        !cpu.operand_program_space && !cpu.fault_bus_word_valid;
+}
+#endif
 #endif
 #if CN_NATIVE_BLOCKS
 #include "native_sort.inc"
@@ -313,7 +362,7 @@ static CN_FUSION_NOINLINE int fuse_native_iterations(void)
      * No scanline edge can occur within this slice.
      * Sprite data is ordinary RAM, not DMA; record fields may be only word
      * aligned, so each emulated longword is two native 16-bit writes. */
-    if(!native_blocks_enabled || !execution_is_unobserved())return 0;
+    if(!native_blocks_enabled || !native_execution_is_unobserved())return 0;
     if(cpu.pc==0x25d24u)return fuse_native_object_sort();
     if(cpu.pc==0x446u || cpu.pc==0x44eu)return fuse_native_stage();
     if(cpu.pc==0x3294u || cpu.pc==0x32f0u)return fuse_native_sprite_packets();
@@ -361,7 +410,7 @@ static CN_FUSION_NOINLINE int fuse_poll_iterations(void)
      * The IRQ scheduler never advances inside this scanline slice.
      * Ordinary memory callbacks have no observer or MMIO side effect.
      */
-    if(!fast_polls_enabled || !execution_is_unobserved())return 0;
+    if(!fast_polls_enabled || !native_execution_is_unobserved())return 0;
     unsigned cycles,counter;
     if(cpu.pc==0x1148u){
         if(!poll_signature_valid[0] || (board.ram[0xd1c/2]&0x0400u))return 0;
@@ -418,9 +467,11 @@ void board_set_native_bodies(int enabled)
 #endif
 }
 #if CN_FAST_POLLS || CN_NATIVE_BLOCKS || CN_NATIVE_ROUTINES
+#include "native_dispatch.inc"
 static int board_fuse_step(M68kCpu *unused)
 {
     (void)unused;
+    if(!native_dispatch_entry(cpu.pc))return 0;
     /* One small selector rejects ordinary PCs before any kernel guards.
      * R10 completes polls; the existing bulk fusions keep priority over
      * the broader R09 translations and R11 active function bodies. */
@@ -473,20 +524,27 @@ static int slice_callbacks_are_trusted(void)
 #endif
 void board_execute_cycles(int cycles)
 {
+#if CN_SLICE_EXEC && (CN_FAST_POLLS || CN_NATIVE_BLOCKS || CN_NATIVE_ROUTINES)
+    unsigned char previous_trust=native_slice_callbacks_trusted;
+    native_slice_callbacks_trusted=0;
+#endif
 #if CN_SLICE_EXEC
     if(slice_exec_enabled){
         if(slice_callbacks_are_trusted()){
             ++board_slice_executions;
 #if CN_FAST_POLLS || CN_NATIVE_BLOCKS || CN_NATIVE_ROUTINES
             M68kSliceCallback fuse=board_fuse_step;
+            native_slice_callbacks_trusted=1;
 #else
             M68kSliceCallback fuse=0;
 #endif
-            if(rom_bus_enabled)
-                m68k_execute_sliced_rom_bus(&cpu,cycles,fuse,program,CN_PROGRAM_BYTES,
-                                            &board_rom_bus_fetches);
+            if(rom_bus_enabled){
+                const M68kPlainRam ram={board.ram,0x184000u,sizeof(board.ram)};
+                m68k_execute_sliced_mapped_bus(&cpu,cycles,fuse,program,CN_PROGRAM_BYTES,
+                                               &ram,&board_rom_bus_fetches);
+            }
             else m68k_execute_sliced_rom(&cpu,cycles,fuse,program,CN_PROGRAM_BYTES);
-            return;
+            goto finished;
         }
         ++board_slice_fallbacks;
     }
@@ -508,16 +566,24 @@ void board_execute_cycles(int cycles)
             if(board_fuse_step(&cpu))continue;
             m68k_step(&cpu);
         }
-        return;
+        goto finished;
     }
 #endif
     m68k_execute(&cpu,cycles);
+#if CN_SLICE_EXEC || CN_FAST_POLLS || CN_NATIVE_BLOCKS || CN_NATIVE_ROUTINES
+finished:
+#if CN_SLICE_EXEC && (CN_FAST_POLLS || CN_NATIVE_BLOCKS || CN_NATIVE_ROUTINES)
+    native_slice_callbacks_trusted=previous_trust;
+#endif
+    return;
+#endif
 }
 
 void board_reset(unsigned char *rom,unsigned short dip)
 {
     program=rom;memset(&board,0,sizeof(board));board_poll_skipped_iterations=0;
     advance_map_epoch();
+    advance_palette_epoch();board_palette_generations.word=0;
     board_slice_executions=board_slice_fallbacks=0;
     board_rom_bus_fetches=0;
     board_native_routine_instructions=0;
@@ -582,15 +648,71 @@ void board_begin_scanline(unsigned line)
      * line, not a reason to delay the HBlank edge. */
     line_start_cycles=cpu.target_cycles;
 }
+
+#if CN_SLICE_EXEC && CN_NATIVE_ROUTINES
+/* A proved waiting kernel cannot observe the intervening horizontal edges.
+ * Admit only unchanged loop conditions and stop before the next different
+ * board event. The ordinary kernels still execute every original cycle. */
+static unsigned native_idle_scanlines(unsigned line)
+{
+    unsigned which,phase=0;
+    switch(cpu.pc){
+    case 0x1148u:case 0x1150u:which=0;break;
+    case 0x1158u:if(!(cpu.sr&4u))return 1;which=0;break;
+    case 0x115cu:case 0x1164u:which=1;break;
+    case 0x116cu:if(cpu.sr&4u)return 1;which=1;break;
+    case 0x225bau:which=2;break;
+    case 0x225c2u:which=2;phase=20;break;
+    case 0x225cau:which=2;phase=40;break;
+    case 0x225d2u:if(!(cpu.sr&4u))return 1;which=2;phase=60;break;
+    case 0x2264cu:which=2;phase=70;break;
+    case 0x22654u:if(!(cpu.sr&4u))return 1;which=2;phase=90;break;
+    case 0x226aeu:which=2;phase=100;break;
+    default:return 1;
+    }
+    if(which<2u){
+        if(!poll_signature_valid[which])return 1;
+        if(which?(!in_vblank || latch_valid):(board.ram[0xd1c/2]&0x400u))return 1;
+    }else if(!native_title_wait_valid || (board.ram[0xd0a/2]&0x8080u) ||
+             !(cpu.d_regs[7].l&0xffffu))return 1;
+    if(!slice_exec_enabled || !native_routines_enabled || !native_kernels_enabled ||
+       !native_cpu_state_is_unobserved() || !slice_callbacks_are_trusted() ||
+       cpu.operand_program_space || cpu.fault_bus_word_valid ||
+       cpu.cycles_remaining>0 || cpu.cycles_remaining<-(int)CN_CYCLES_PER_LINE)
+        return 1;
+    unsigned end=line<8u?8u:line<248u?248u:CN_LINES;
+    if(!(irq_control&2u) && raster_line>line && raster_line<end &&
+       raster_line>=8u && raster_line<248u)
+        end=raster_line;
+    unsigned span=end-line;
+    if(which==2u){
+        /* A terminating DBF must remain under the original scheduler. End
+         * no later than the last proved taken DBF, including carried debt. */
+        unsigned safe=(cpu.d_regs[7].l&0xffffu)*110u-phase;
+        unsigned lines=(safe+(unsigned)-cpu.cycles_remaining)/CN_CYCLES_PER_LINE;
+        if(span>lines)span=lines;
+    }
+    return span>1u?span:1u;
+}
+#endif
+
 void board_step(unsigned short pad,unsigned short system)
 {
     board.pad=pad;board.system=system;board.sound_count=0;
     /* Keep the signed core timeslice accumulator bounded. Negative residual
      * cycles still carry over: no original instruction or debt is dropped. */
     cpu.target_cycles=0;
-    for(unsigned line=0;line<CN_LINES;line++){
+    for(unsigned line=0;line<CN_LINES;){
         board_begin_scanline(line);
-        board_execute_cycles(CN_CYCLES_PER_LINE);
+        unsigned span=1;
+#if CN_SLICE_EXEC && CN_NATIVE_ROUTINES
+        span=native_idle_scanlines(line);
+#endif
+        board_execute_cycles((int)(span*CN_CYCLES_PER_LINE));
+        /* Skipped boundaries had no event or beam-position access, but the
+         * public device snapshot still names the final physical scanline. */
+        if(span>1u)line_start_cycles=cpu.target_cycles-CN_CYCLES_PER_LINE;
+        line+=span;
     }
     line_active=0;++board.ticks;
 }

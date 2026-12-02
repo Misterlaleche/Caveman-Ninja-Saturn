@@ -95,6 +95,12 @@ class GraphicsVideoTests(unittest.TestCase):
     def test_failed_background_page_recovers_on_unchanged_view(self):
         self.check_harness("graphics_video_failed_page_test")
 
+    def test_stable_background_views_reuse_pins_without_repeating_id_requests(self):
+        self.check_harness("graphics_video_reused_backgrounds_test")
+
+    def test_palette_reuse_preserves_delayed_views_bus_edits_reset_and_wrap(self):
+        self.check_harness("graphics_video_palette_test")
+
     def test_failed_startup_upload_preserves_loading_and_error_screen_registers(self):
         self.check_harness("graphics_video_startup_failure_test")
 

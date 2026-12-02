@@ -8,6 +8,7 @@
 #define assets_require raw_assets_require
 #define assets_view_resolve raw_assets_view_resolve
 #define assets_view_presented raw_assets_view_presented
+#define assets_view_reuse_backgrounds raw_assets_view_reuse_backgrounds
 #include "../src/assets.c"
 #undef assets_init
 #undef assets_stream_init
@@ -16,6 +17,7 @@
 #undef assets_require
 #undef assets_view_resolve
 #undef assets_view_presented
+#undef assets_view_reuse_backgrounds
 
 static unsigned pin_failures;
 static void check_pins(void)
@@ -30,6 +32,12 @@ static void check_pins(void)
     for(unsigned i=0;i<110;++i)
         if(expected[i]!=active_pins[i])++pin_failures;
     if(counts[0]!=pinned_counts[0] || counts[1]!=pinned_counts[1])++pin_failures;
+    for(unsigned view=0;view<CN_ASSETS_VIEW_COUNT;++view)
+        if(cache_views[view].valid)
+            for(unsigned i=0;i<CN_ASSETS_BG_SLOTS;++i)
+                if(!!(cache[i].pins&(1u<<view)) !=
+                   !!(cache_views[view].backgrounds[i>>5]&(UINT32_C(1)<<(i&31))))
+                    ++pin_failures;
 }
 unsigned cn_asset_test_pin_failures(void) {return pin_failures;}
 unsigned cn_asset_test_pin_count(void) {return pinned_counts[0]+pinned_counts[1];}
@@ -52,3 +60,5 @@ bool assets_view_resolve(void)
 {bool ok=raw_assets_view_resolve();check_pins();return ok;}
 bool assets_view_presented(unsigned tag)
 {bool ok=raw_assets_view_presented(tag);check_pins();return ok;}
+bool assets_view_reuse_backgrounds(unsigned tag)
+{bool ok=raw_assets_view_reuse_backgrounds(tag);check_pins();return ok;}

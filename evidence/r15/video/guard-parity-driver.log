@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "ticks": 1200,
+  "display_lag": 2,
+  "bytes_compared": 1331191440,
+  "work": {
+    "baseline": {
+      "asset_requests": 502180,
+      "map_cells_scanned": 593920,
+      "map_cells_written": 40776,
+      "frames_built": 1200
+    },
+    "candidate": {
+      "asset_requests": 168019,
+      "map_cells_scanned": 593920,
+      "map_cells_written": 40776,
+      "frames_built": 1200
+    }
+  }
+}

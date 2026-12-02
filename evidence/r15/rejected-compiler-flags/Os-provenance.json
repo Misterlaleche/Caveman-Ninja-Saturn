@@ -1,0 +1,9 @@
+{
+  "diagnostic_only": true,
+  "source_commit": "801c654",
+  "original_builder_sha256": "b44f606bd00bb606751486e36f72c58581668944aad43c445c852bee515a7a07",
+  "modified_builder_sha256": "6d77191ae40cae43b5d548874459ff2d658d6c69e369bca18c2bee882aa6f466",
+  "compile_optimization": "Os",
+  "SDK_source_modified": false,
+  "original_source_modified": false
+}

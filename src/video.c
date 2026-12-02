@@ -12,6 +12,7 @@
 #include "video.h"
 
 volatile unsigned int cn_video_init_failure;
+volatile unsigned int cn_video_palette_rebuilds;
 
 #define VIEW_COUNT CN_ASSETS_VIEW_COUNT
 #define MAP_BYTES 0x6000u
@@ -28,6 +29,7 @@ typedef struct {
     unsigned short colors[2048];
     unsigned short sy[3], sx[3], scrctl, bgon, sfprmd, priority_a, priority_b;
     unsigned int tag, tick;
+    unsigned int palette_epoch, palette_word;
     volatile unsigned int valid;
 } View;
 
@@ -60,6 +62,9 @@ volatile CnVideoHudStats cn_video_hud_stats;
 volatile CnVideoMapStats cn_video_map_stats;
 volatile CnVideoSpriteStats cn_video_sprite_stats;
 static MapDemand map_demand[3];
+static struct {
+    unsigned int epoch, generation[3], config, tag, valid;
+} previous_backgrounds;
 /* Full streaming glyphs are immutable and use their original ID as the
    physical slot. Two words cover one complete 64-cell HUD row; scrolling
    rotates this occupancy mask instead of visiting transparent cells. */
@@ -355,12 +360,22 @@ static void prepare_view(View *view, unsigned int view_index, const unsigned int
                     columns[entry++] = ((mirror ? 0u - value : value) & 511u) << 16;
                 }
     }
-    for (unsigned int index = 0; index < 2048; ++index)
-        view->colors[index] = original_color(index);
-    /* These CRAM entries are outside CNinja's referenced 0x000..0x5ff range.
-       They are status UI only, never substitutions for missing ROM artwork. */
-    view->colors[STATUS_YELLOW] = 0x03ff;
-    view->colors[STATUS_RED] = 0x001f;
+    unsigned int epoch = board_palette_generations.epoch;
+    unsigned int generation = board_palette_generations.word;
+    if (!epoch || view->palette_epoch != epoch || view->palette_word != generation) {
+        /* This view is available to build; displayed/pending palettes stay
+           in their own views. The board changes only on the main thread.
+           Sticky-zero epochs always take this original conversion path. */
+        for (unsigned int index = 0; index < 2048; ++index)
+            view->colors[index] = original_color(index);
+        /* These CRAM entries are outside CNinja's referenced 0x000..0x5ff
+           range. They are status UI only, never replacement ROM artwork. */
+        view->colors[STATUS_YELLOW] = 0x03ff;
+        view->colors[STATUS_RED] = 0x001f;
+        view->palette_epoch = epoch;
+        view->palette_word = generation;
+        ++cn_video_palette_rebuilds;
+    }
 }
 
 static jo_vdp1_command *command(int depth)
@@ -535,12 +550,43 @@ static const MapDemand *background_ids(unsigned int plane)
     return cached;
 }
 
-static void require_view(const unsigned int planes[3], bool mirror)
+static bool reuse_backgrounds(unsigned int tag)
+{
+    unsigned int config = 0, generation[3];
+    for (unsigned int plane = 1; plane <= 3; ++plane) {
+        bool active = enabled(plane) && !(control(plane, 6) & 0x80u);
+        generation[plane - 1] = active ? board_map_generations.id[plane] : 0;
+        if (active) {
+            config |= 1u << plane;
+            if (plane >= 2 && !(control(plane, 7) & 0xf0u))
+                config |= 1u << (plane + 4);
+        }
+    }
+    bool same = board_map_generations.epoch && previous_backgrounds.valid &&
+                previous_backgrounds.epoch == board_map_generations.epoch &&
+                previous_backgrounds.config == config;
+    for (unsigned int i = 0; i < 3; ++i)
+        if (previous_backgrounds.generation[i] != generation[i])
+            same = false;
+    bool reused = same && assets_view_reuse_backgrounds(previous_backgrounds.tag);
+    previous_backgrounds.epoch = board_map_generations.epoch;
+    previous_backgrounds.config = config;
+    previous_backgrounds.tag = tag;
+    previous_backgrounds.valid = 1;
+    for (unsigned int i = 0; i < 3; ++i)
+        previous_backgrounds.generation[i] = generation[i];
+    return reused;
+}
+
+static void require_view(const unsigned int planes[3], bool mirror, unsigned int tag)
 {
     /* prepare_maps may resolve any of the 2048 cells, including unchanged
        words. The cached list covers every unique ID in that complete map.
-       Pin the list on EVERY new view even when its words did not change;
-       only duplicate lookups and list reconstruction are skipped. */
+       Pin the complete set on EVERY new view. An unchanged set can inherit
+       those exact physical pins from the last fully resolved live view;
+       changed IDs/banks/enables/epoch and any failed resolution use the list.
+       Palette, flip, scroll and plane assignment do not change this union. */
+    bool reused = reuse_backgrounds(tag);
     for (unsigned int slot = 0; slot < 3; ++slot) {
         unsigned int plane = planes[slot];
         if (!enabled(plane) || (control(plane, 6) & 0x80u))
@@ -552,8 +598,9 @@ static void require_view(const unsigned int planes[3], bool mirror)
         cn_video_work_stats.background_ids_required += cached->count;
         /* Palette/flip edits do not change IDs. A bank change still takes
            effect immediately because this offset is never cached. */
-        for (unsigned int i = 0; i < cached->count; ++i)
-            assets_require(kind, cached->ids[i] + bank);
+        if (!reused)
+            for (unsigned int i = 0; i < cached->count; ++i)
+                assets_require(kind, cached->ids[i] + bank);
     }
     /* Uses the exact same chain, flash, wrap and clipping decisions as draw.
        All 4096 HUD chars are immutable, so they need no per-view pin. */
@@ -867,8 +914,10 @@ bool video_init(void)
     cn_video_hud_stats = (CnVideoHudStats){0};
     cn_video_map_stats = (CnVideoMapStats){0};
     cn_video_sprite_stats = (CnVideoSpriteStats){0};
+    cn_video_palette_rebuilds = 0;
     jo_memset(&hud_rows, 0, sizeof(hud_rows));
     jo_memset(map_demand, 0, sizeof(map_demand));
+    jo_memset(&previous_backgrounds, 0, sizeof(previous_backgrounds));
     jo_memset(views, 0, sizeof(views));
     jo_memset(map_config, 0xff, sizeof(map_config));
     jo_memset(char_nonempty, 0, sizeof(char_nonempty));
@@ -988,7 +1037,7 @@ void video_draw(void)
     unsigned int complete_room = emit.room;
     emit.room = emit.room > 2 ? emit.room - 2 : 0;
     if (assets_streaming())
-        require_view(planes, mirror);
+        require_view(planes, mirror, tag);
     start = phase_end(start, &cn_video_phase_stats.demand_ms);
     if (assets_streaming()) {
         /* Missing resources remain explicit fallbacks with diagnostic bits.

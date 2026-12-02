@@ -94,6 +94,53 @@ static void test_map_generations(void)
  w16(bases[2],0xa000);
  EQ("wrapped generation invalidates views",board_map_generations.epoch!=epoch,1);
 }
+static void test_palette_generations(void)
+{
+ reset();
+ BoardPaletteGenerations before=board_palette_generations;
+ w16(0x19c000,0);w8(0x19c000,0);w8(0x19c001,0);
+ cpu.write32_cb(&cpu,0x19c000,0);
+ w16(0x19bffe,0x1234);w16(0x19e000,0x1234);w16(0x184000,0x1234);
+ EQ("unchanged and unrelated writes preserve palette key",
+    memcmp(&before,&board_palette_generations,sizeof(before)),0);
+ w8(0x119c000,0x12);w8(0x119c001,0x34);
+ EQ("palette aliased byte lanes",r16(0x19c000),0x1234);
+ EQ("each effective palette byte write notifies",board_palette_generations.word,before.word+2);
+ before=board_palette_generations;
+ w16(0x119dffe,0x5678);
+ EQ("palette aliased last word",r16(0x19dffe),0x5678);
+ cpu.write32_cb(&cpu,0x119c002,0x89abcdef);
+ EQ("palette aliased long high word",r16(0x19c002),0x89ab);
+ EQ("palette aliased long low word",r16(0x19c004),0xcdef);
+ EQ("palette long notifies both changed words",board_palette_generations.word,before.word+3);
+ before=board_palette_generations;
+ cpu.write32_cb(&cpu,0x19dffe,0x5678aabb);
+ EQ("palette end-crossing long leaves unmapped word unmapped",r16(0x19e000),0xffff);
+ EQ("unchanged last word does not notify",board_palette_generations.word,before.word);
+ Board unchanged=board;
+ board_palette_notify(0);
+ EQ("empty direct palette notification preserves key",
+    memcmp(&before,&board_palette_generations,sizeof(before)),0);
+ board_palette_notify(0x0100);
+ EQ("direct changed batch notifies",board_palette_generations.word,before.word+1);
+ EQ("palette metadata is outside guest state",memcmp(&unchanged,&board,sizeof(board)),0);
+ unsigned epoch=board_palette_generations.epoch;
+ board_palette_generations.word=~0u;
+ w16(0x19c000,0x2345);
+ EQ("palette word counter wraps",board_palette_generations.word,0);
+ EQ("palette word wrap invalidates old views",board_palette_generations.epoch!=epoch,1);
+ epoch=board_palette_generations.epoch;
+ reset();
+ EQ("palette reset invalidates old views",board_palette_generations.epoch!=epoch,1);
+ EQ("palette reset word counter",board_palette_generations.word,0);
+ EQ("palette reset guest contents",r16(0x19c000),0);
+ board_palette_generations.epoch=~0u;
+ board_palette_generations.word=~0u;
+ w16(0x19c000,1);
+ EQ("palette epoch wrap disables key reuse",board_palette_generations.epoch,0);
+ board_palette_notify(1);reset();
+ EQ("uncertain palette epoch remains sticky after writes and reset",board_palette_generations.epoch,0);
+}
 static void test_protection(void)
 {
  reset();board.pad=0xa55a;board.system=0xfff6;board.dip=0x7bdf;
@@ -342,5 +389,6 @@ int main(void)
  test_poll2_differential();
  test_poll_guards();
 #endif
+ test_palette_generations();
  printf("%u checks, %u failures\n",checks,failures);return failures?1:0;
 }

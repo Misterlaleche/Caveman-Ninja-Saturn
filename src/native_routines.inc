@@ -70,8 +70,7 @@ static void prepare_native_routines(void)
 }
 static CN_FUSION_NOINLINE int fuse_native_routines(void)
 {
-    if(!native_routines_enabled || !native_routines_valid || !execution_is_unobserved() ||
-       cpu.int_ack!=interrupt_ack || cpu.reset_cb || cpu.tas_cb || cpu.illg_cb ||
-       cpu.operand_program_space || cpu.fault_bus_word_valid)return 0;
+    if(!native_routines_enabled || !native_routines_valid ||
+       !native_routine_execution_is_unobserved())return 0;
     return native_routines_run();
 }

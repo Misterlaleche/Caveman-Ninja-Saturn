@@ -1,0 +1,46 @@
+diff --git a/src/native_routines.inc b/src/native_routines.inc
+index 8f350d5..fe86841 100644
+--- a/src/native_routines.inc
++++ b/src/native_routines.inc
+@@ -5,7 +5,7 @@
+  */
+ static unsigned char native_routines_enabled,native_routines_valid;
+ 
+-static inline int native_memory_ok(u32 address,unsigned size,int writing)
++static inline __attribute__((always_inline)) int native_memory_ok(u32 address,unsigned size,int writing)
+ {
+     if(size!=1u && size!=2u && size!=4u)return 0;
+     if(size>1u && (address&1u))return 0;
+@@ -13,7 +13,7 @@ static inline int native_memory_ok(u32 address,unsigned size,int writing)
+     if(address-0x184000u<=0x4000u-size)return 1;
+     return address-0x1a4000u<=0x800u-size;
+ }
+-static inline u32 native_read(u32 address,unsigned size)
++static inline __attribute__((always_inline)) u32 native_read(u32 address,unsigned size)
+ {
+     if(address<CN_PROGRAM_BYTES){
+         if(size==1u)return program[address];
+@@ -28,7 +28,7 @@ static inline u32 native_read(u32 address,unsigned size)
+     if(size==2u)return *word;
+     return ((u32)word[0]<<16)|word[1];
+ }
+-static inline void native_write(u32 address,unsigned size,u32 value)
++static inline __attribute__((always_inline)) void native_write(u32 address,unsigned size,u32 value)
+ {
+     u16 *word=address<0x188000u?
+         &board.ram[(address-0x184000u)>>1]:
+@@ -39,12 +39,12 @@ static inline void native_write(u32 address,unsigned size,u32 value)
+     }else if(size==2u)*word=(u16)value;
+     else {word[0]=(u16)(value>>16);word[1]=(u16)value;}
+ }
+-static inline void native_logic_flags(u32 result,u32 mask,u32 sign)
++static inline __attribute__((always_inline)) void native_logic_flags(u32 result,u32 mask,u32 sign)
+ {
+     result&=mask;
+     cpu.sr=(u16)((cpu.sr&~15u)|(result?0u:4u)|((result&sign)?8u:0u));
+ }
+-static inline void native_arithmetic_flags(u32 source,u32 dest,u32 result,
++static inline __attribute__((always_inline)) void native_arithmetic_flags(u32 source,u32 dest,u32 result,
+                                            u32 mask,u32 sign,int sub,int keepx)
+ {
+     source&=mask;dest&=mask;result&=mask;

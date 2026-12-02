@@ -125,6 +125,106 @@ static void present_frame(unsigned int tag)
     video_blank();
 }
 
+static void palette_frame(unsigned int tag)
+{
+    test_tag = board.ticks = tag;
+    video_draw();
+    if (tag >= 2) {
+        test_tag = tag - 2;
+        test_changed = 1;
+        video_blank();
+    }
+}
+
+static unsigned short expected_palette_color(unsigned int index)
+{
+    if (index == STATUS_YELLOW) return 0x03ff;
+    if (index == STATUS_RED) return 0x001f;
+    unsigned int red = (board.pal[index * 2 + 1] & 255u) / 8u;
+    unsigned int green = (board.pal[index * 2 + 1] >> 8) / 8u;
+    unsigned int blue = (board.pal[index * 2] & 255u) / 8u;
+    return (unsigned short)(red + green * 32u + blue * 1024u);
+}
+
+int graphics_video_palette_test(const unsigned char *source, unsigned int bytes)
+{
+#define CHECK(condition) do {if (!(condition)) return __LINE__;} while (0)
+    static unsigned char rom[CN_PROGRAM_BYTES];
+    board_reset(rom, CN_DEFAULT_DIP);
+    test_source = source; test_source_bytes = bytes;
+    CHECK(assets_stream_init(bytes, test_read, 0));
+    CHECK(video_init());
+    for (unsigned int word = 0; word < 4096; ++word)
+        cpu.write16_cb(&cpu, 0x19c000u + word * 2u, (unsigned short)(word * 73u + 19u));
+    for (unsigned int tag = 0; tag < 4; ++tag) {
+        palette_frame(tag);
+        for (unsigned int i = 0; i < 2048; ++i)
+            CHECK(views[tag].colors[i] == expected_palette_color(i));
+    }
+    CHECK(cn_video_palette_rebuilds == 4);
+    for (unsigned int tag = 4; tag < 8; ++tag) {
+        palette_frame(tag);
+        CHECK(cn_video_palette_rebuilds == 4); /* Intended work-removal RED. */
+    }
+    unsigned short old_colors[2048];
+    memcpy(old_colors, views[2].colors, sizeof(old_colors)); /* Pending tag6. */
+    unsigned int old = board.pal[4091];
+    cpu.write8_cb(&cpu, 0x119dff7u, (unsigned char)(old ^ 0xf8u));
+    CHECK(memcmp(old_colors, views[2].colors, sizeof(old_colors)) == 0);
+    for (unsigned int tag = 8; tag < 12; ++tag) {
+        palette_frame(tag);
+        CHECK(cn_video_palette_rebuilds == tag - 3);
+        for (unsigned int i = 0; i < 2048; ++i)
+            CHECK(views[tag & 3u].colors[i] == expected_palette_color(i));
+        if (tag < 10)
+            CHECK(memcmp(old_colors, test_cram, sizeof(old_colors)) == 0);
+        else
+            CHECK(test_cram[2045] == expected_palette_color(2045));
+    }
+    for (unsigned int tag = 12; tag < 16; ++tag) {
+        board.ctrl[0][5] = tag & 1u ? 0x8080 : 0;
+        board.ctrl[1][5] = tag & 1u ? 0x8080 : 0;
+        palette_frame(tag);
+        CHECK(cn_video_palette_rebuilds == 8); /* Plane enable does not dirty colors. */
+    }
+    board_reset(rom, CN_DEFAULT_DIP);
+    for (unsigned int tag = 16; tag < 20; ++tag) {
+        palette_frame(tag);
+        CHECK(cn_video_palette_rebuilds == tag - 7);
+        for (unsigned int i = 0; i < 2048; ++i)
+            CHECK(views[tag & 3u].colors[i] == expected_palette_color(i));
+    }
+    /* The generation returns to the same zero held by every old view.
+       The changed epoch must force conversion of the new color. */
+    unsigned int epoch = board_palette_generations.epoch;
+    board_palette_generations.word = ~0u;
+    cpu.write16_cb(&cpu, 0x19c000u, 0xf8);
+    CHECK(board_palette_generations.word == 0);
+    CHECK(board_palette_generations.epoch != epoch);
+    for (unsigned int tag = 20; tag < 24; ++tag) {
+        palette_frame(tag);
+        CHECK(cn_video_palette_rebuilds == tag - 7);
+        CHECK(views[tag & 3u].colors[0] == 0x7c00);
+    }
+    board_palette_generations.epoch = board_palette_generations.word = ~0u;
+    cpu.write16_cb(&cpu, 0x19c004u, 0xf8);
+    CHECK(board_palette_generations.epoch == 0);
+    for (unsigned int tag = 24; tag < 32; ++tag) {
+        palette_frame(tag);
+        CHECK(cn_video_palette_rebuilds == tag - 7); /* Sticky-zero fallback, even unchanged. */
+        CHECK(views[tag & 3u].colors[1] == 0x7c00);
+    }
+    board_reset(rom, CN_DEFAULT_DIP);
+    CHECK(board_palette_generations.epoch == 0);
+    palette_frame(32);
+    CHECK(cn_video_palette_rebuilds == 25);
+    CHECK(views[0].colors[0] == 0 && views[0].colors[1] == 0);
+    CHECK(video_stats()->stale_views == 0 && video_stats()->missing_resources == 0);
+    CHECK(assets_stream_stats()->lifetime_errors == 0 && test_memory_errors == 0);
+    return 0;
+#undef CHECK
+}
+
 static void test_frame(unsigned int tag, bool enable, unsigned int code, bool fill)
 {
     board.ctrl[0][5] = enable ? 0x8000 : 0;
@@ -211,10 +311,10 @@ int graphics_video_demand_test(const unsigned char *source, unsigned int bytes)
             /* A cold view resolves all maps. Later unrelated slot uploads
                leave this established view intact; only its changed last
                cell needs a new resolution at tag7. Full-map demand remains
-               the exact 12/13 distinct-ID set on every view. */
-            unsigned int unique = tag == 1 ? 12u : 13u;
+               the exact 12/13 distinct-ID set on every view, inherited from
+               the complete live source instead of repeating ID lookups. */
             unsigned int resolved = tag == 1 ? 6144u : 1u;
-            CHECK(assets_stats()->requests - before == resolved + unique + 1u + (tag == 7));
+            CHECK(assets_stats()->requests - before == resolved + 1u + (tag == 7));
         }
         unsigned int *bg = (unsigned int *)(test_vdp2 + (tag & 3u) * MAP_BYTES);
         int bank_slot = assets_slot(CN_ASSET_TILES2, (tag >= 3 ? 4096u : 0u) + 40);
@@ -326,6 +426,60 @@ int graphics_video_failed_page_test(const unsigned char *source, unsigned int by
     CHECK(slot >= 0);
     CHECK((map[2047] & 0x7fffu) == (0x40000u + 128u + (unsigned int)slot * 128u) / 32u);
     CHECK(cn_video_map_stats.fallback_invalidations > 0);
+    return 0;
+#undef CHECK
+}
+
+/* A stable background still needs live pins in every in-flight view. It
+   should not repeat original-ID validation after a complete resident view. */
+int graphics_video_reused_backgrounds_test(const unsigned char *source, unsigned int bytes)
+{
+#define CHECK(condition) do {if (!(condition)) return __LINE__;} while (0)
+    static unsigned char rom[CN_PROGRAM_BYTES], saved_vdp2[sizeof(test_vdp2)];
+    board_reset(rom, CN_DEFAULT_DIP);
+    test_source = source;
+    test_source_bytes = bytes;
+    CHECK(assets_stream_init(bytes, test_read, 0));
+    CHECK(video_init());
+    board.ctrl[0][5] = 0x8000;
+    board.ctrl[1][5] = 0x8080;
+    board.ctrl[1][7] = 0x1111;
+    for (unsigned int i = 0; i < 1024; i += 4)
+        board.display[i] = 0x100;
+    for (unsigned int plane = 1; plane <= 3; ++plane)
+        for (unsigned int cell = 0; cell < 2048; ++cell)
+            test_map_write(plane, cell, (unsigned short)(plane * 100 + cell % 64));
+    for (unsigned int tag = 0; tag < 8; ++tag) {
+        test_tag = board.ticks = tag;
+        video_draw();
+        if (tag >= 2) {
+            test_tag = tag - 2;
+            test_changed = 1;
+            video_blank();
+        }
+    }
+    memcpy(saved_vdp2, test_vdp2, sizeof(saved_vdp2));
+    unsigned int requests = assets_stats()->requests;
+    unsigned int scanned = video_work_stats()->map_cells_scanned;
+    unsigned int uploaded = assets_stream_stats()->tiles_uploaded;
+    for (unsigned int tag = 8; tag < 16; ++tag) {
+        test_tag = board.ticks = tag;
+        video_draw();
+        test_tag = tag - 2;
+        test_changed = 1;
+        video_blank();
+        CHECK(memcmp(saved_vdp2, test_vdp2, sizeof(saved_vdp2)) == 0);
+        CHECK(video_stats()->commands == 0);
+        /* The just-announced display is retired on the next main-thread
+           draw, so two-frame presentation lag temporarily holds four views. */
+        CHECK(assets_stream_stats()->active_views == 4);
+        CHECK(assets_stream_stats()->lifetime_errors == 0);
+        CHECK(assets_stream_stats()->capacity_failures == 0);
+    }
+    CHECK(assets_stream_stats()->tiles_uploaded == uploaded);
+    CHECK(video_work_stats()->map_cells_scanned == scanned);
+    CHECK(assets_stats()->requests == requests);
+    CHECK(test_memory_errors == 0);
     return 0;
 #undef CHECK
 }

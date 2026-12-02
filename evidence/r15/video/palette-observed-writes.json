@@ -1,0 +1,81 @@
+{
+  "scope": "Host observation, original play-v1. Generated copy counts effective palette bus writes; no production mutation, no native timing claim. Four-view generation simulation.",
+  "inputs": {
+    "board_original": "0fa0f556574d2f8653f0726333408a1b2e8e6d7ff4e132aa3ae0e1ae61ab31c3",
+    "board_instrumented": "a166ebcb2022e7286271138bc7b98df0c6dd6d763c038dde6a99219603f8fd0c",
+    "trace": "a5c66148ff686c0717752d660b729f15820352e7b2c232c7eba4b374daf334ec",
+    "probe": "176f396f0566d63c6222b11f0d1877c413c37990fe942b4c7c1e3f123cb3fec8"
+  },
+  "all_renderer_and_disc_counters_and_current_demand_ids_match_original_trace": true,
+  "no_unobserved_final_palette_mutation": true,
+  "compile_command": [
+    "cc",
+    "-O2",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-shared",
+    "-fPIC",
+    "-DCN_NATIVE_BLOCKS=1",
+    "-DCN_FAST_POLLS=1",
+    "-DCN_SLICE_EXEC=1",
+    "-DCN_NATIVE_ROUTINES=1",
+    "-I",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-graphics-demand-trace/stub",
+    "-I",
+    "/workspace/scratch/2e50c771c446/caveman-r14/src",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-graphics-demand-trace/trace.c",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-graphics-demand-trace/palette_board.c",
+    "/workspace/scratch/2e50c771c446/caveman-r14/src/core/src/m68k/m68k.c",
+    "/workspace/scratch/2e50c771c446/caveman-r14/src/core/src/m68k/ops_arith.c",
+    "/workspace/scratch/2e50c771c446/caveman-r14/src/core/src/m68k/ops_bit.c",
+    "/workspace/scratch/2e50c771c446/caveman-r14/src/core/src/m68k/ops_control.c",
+    "/workspace/scratch/2e50c771c446/caveman-r14/src/core/src/m68k/ops_logic.c",
+    "/workspace/scratch/2e50c771c446/caveman-r14/src/core/src/m68k/ops_move.c",
+    "-o",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-graphics-demand-trace/palette.so"
+  ],
+  "windows": [
+    {
+      "after_tick": 0,
+      "through_tick": 300,
+      "updates": 300,
+      "frames_with_effective_palette_writes": 4,
+      "effective_word_writes": 2753,
+      "frames_with_final_palette_change": 4,
+      "view_palette_rebuilds": 12,
+      "view_palette_rebuilds_skipped": 288
+    },
+    {
+      "after_tick": 300,
+      "through_tick": 360,
+      "updates": 60,
+      "frames_with_effective_palette_writes": 0,
+      "effective_word_writes": 0,
+      "frames_with_final_palette_change": 0,
+      "view_palette_rebuilds": 0,
+      "view_palette_rebuilds_skipped": 60
+    },
+    {
+      "after_tick": 360,
+      "through_tick": 600,
+      "updates": 240,
+      "frames_with_effective_palette_writes": 128,
+      "effective_word_writes": 14464,
+      "frames_with_final_palette_change": 128,
+      "view_palette_rebuilds": 146,
+      "view_palette_rebuilds_skipped": 94
+    },
+    {
+      "after_tick": 600,
+      "through_tick": 1200,
+      "updates": 600,
+      "frames_with_effective_palette_writes": 0,
+      "effective_word_writes": 0,
+      "frames_with_final_palette_change": 0,
+      "view_palette_rebuilds": 0,
+      "view_palette_rebuilds_skipped": 600
+    }
+  ]
+}

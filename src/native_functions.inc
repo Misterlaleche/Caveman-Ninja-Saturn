@@ -6,9 +6,7 @@ static unsigned char native_functions_enabled;
 static int native_function_allowed(void)
 {
     return native_functions_enabled && native_routines_enabled &&
-        execution_is_unobserved() && cpu.int_ack==interrupt_ack &&
-        !cpu.reset_cb && !cpu.tas_cb && !cpu.illg_cb &&
-        !cpu.operand_program_space && !cpu.fault_bus_word_valid;
+        native_routine_execution_is_unobserved();
 }
 
 #include "native_movement.inc"

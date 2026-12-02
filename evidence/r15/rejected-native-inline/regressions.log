@@ -1,0 +1,12 @@
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+native routines: 84912 complete-state differential cases; 165/183 sites accelerated; 68294 accelerated cases; 246689 native instructions; guarded-prefix activity odd=1 MMIO=1
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+movement original instruction starts exercised: 390; native continuation activity: 390
+movement capture records: 0
+native movement: 43143 full-state comparisons
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+collision native activity: all 47 phase entries exercised
+native collision: 51847 complete-state checks passed

@@ -1,0 +1,13 @@
+--- a/src/board.c
++++ b/src/board.c
+@@ -484,5 +484,7 @@
+ #endif
+-            if(rom_bus_enabled)
+-                m68k_execute_sliced_rom_bus(&cpu,cycles,fuse,program,CN_PROGRAM_BYTES,
+-                                            &board_rom_bus_fetches);
++            if(rom_bus_enabled){
++                const M68kPlainRam ram={board.ram,0x184000u,sizeof(board.ram)};
++                m68k_execute_sliced_mapped_bus(&cpu,cycles,fuse,program,CN_PROGRAM_BYTES,
++                                               &ram,&board_rom_bus_fetches);
++            }
+             else m68k_execute_sliced_rom(&cpu,cycles,fuse,program,CN_PROGRAM_BYTES);

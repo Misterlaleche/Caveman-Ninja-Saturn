@@ -45,10 +45,10 @@ void m68k_exec_and(M68kCpu* cpu, u16 opcode) {
         return;
     }
 
-    M68kEA ea = m68k_calc_ea(cpu, mode, reg, size);
     u32 src, dest, result;
 
     if (dir_reg_to_ea) {
+        M68kEA ea = m68k_calc_ea(cpu, mode, reg, size);
         src = cpu->d_regs[reg_idx].l;
         dest = ea.value;
         result = dest & src;
@@ -60,7 +60,7 @@ void m68k_exec_and(M68kCpu* cpu, u16 opcode) {
             m68k_write_size(cpu, ea.address, result, size);
         }
     } else {
-        src = ea.value;
+        src = m68k_calc_ea_value(cpu, mode, reg, size);
         dest = cpu->d_regs[reg_idx].l;
         result = dest & src;
 
@@ -116,10 +116,10 @@ void m68k_exec_or(M68kCpu* cpu, u16 opcode) {
         return;
     }
 
-    M68kEA ea = m68k_calc_ea(cpu, mode, reg, size);
     u32 src, dest, result;
 
     if (dir_reg_to_ea) {
+        M68kEA ea = m68k_calc_ea(cpu, mode, reg, size);
         src = cpu->d_regs[reg_idx].l;
         dest = ea.value;
         result = dest | src;
@@ -131,7 +131,7 @@ void m68k_exec_or(M68kCpu* cpu, u16 opcode) {
             m68k_write_size(cpu, ea.address, result, size);
         }
     } else {
-        src = ea.value;
+        src = m68k_calc_ea_value(cpu, mode, reg, size);
         dest = cpu->d_regs[reg_idx].l;
         result = dest | src;
 
@@ -287,8 +287,7 @@ void m68k_exec_tst(M68kCpu* cpu, u16 opcode) {
         return;
     }
 
-    M68kEA ea = m68k_calc_ea(cpu, mode, reg, size);
-    u32 result = ea.value;
+    u32 result = m68k_calc_ea_value(cpu, mode, reg, size);
 
     cpu->sr &= ~(M68K_SR_N | M68K_SR_Z | M68K_SR_V | M68K_SR_C);
 

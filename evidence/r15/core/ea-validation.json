@@ -1,0 +1,350 @@
+{
+  "stage": "scalar effective-address results",
+  "base_commit": "98b3cf362683e64e6b4c496eec7704d63f2ed3b2",
+  "oracle_revision": "3ee4502",
+  "public_CPU_ABI_change": false,
+  "public_execution_API_change": false,
+  "resolver_body_semantics": "unchanged; scalar and aggregate entries inline one shared resolver",
+  "red": "FAIL scalar EA fast API has no activity\nscalar EA: 16128 complete-state cases, 0 scalar calls, 1 failures",
+  "frozen_reference": {
+    "oracle_revision": "3ee4502f5f01e6c414231c8548fe4e6e8e5e9c6e",
+    "oracle_source_sha256": {
+      "src/core/LICENSE": "dc49155c3d9e9284a51a392dbb130a66d873fe2279c870cce3311c16a8b34330",
+      "src/core/include/m68k.h": "5a12b0a1f1c9d616a3271ff5e2228dc6e6d86e334b55d822bc67a3b2e08bafaa",
+      "src/core/src/m68k/m68k.c": "43697755fc008145709c757189e7de1ab9914375bc6112f835c1fe995f789fb2",
+      "src/core/src/m68k/m68k_internal.h": "90be1b52d99224cbbfd16d33645696758198d3fe0c45e3bc6dba1b1365f5ffd8",
+      "src/core/src/m68k/ops_arith.c": "0a331a6e6fc3778be6ad689f822c0d54420663c693989d37afa3d5cb3404e99e",
+      "src/core/src/m68k/ops_bit.c": "7a0cf826822a9f51727ec4c4660b4f68189c5fbe57c0a7a635896eb3103b33ee",
+      "src/core/src/m68k/ops_control.c": "dfc5efb985ef22d0ef07a645660ee9e4518f84e18eb71df7cf89d384379cbff2",
+      "src/core/src/m68k/ops_logic.c": "1912091e26208ae7fd2151dc24934093f8f2af79fc534a09fd3905aafdecc0bd",
+      "src/core/src/m68k/ops_move.c": "e36c29f4051de06154103dc36c4b1b8b07cad060b3a53d8de4c13b38a7be73f0"
+    },
+    "tests": [
+      {
+        "name": "scalar_ea",
+        "result": "scalar EA: 16128 complete-state cases, 16128 scalar calls, 0 failures",
+        "passed": true
+      },
+      {
+        "name": "core_opcodes",
+        "result": "frozen opcode differential: 1572864 complete-state cases, 0 failures",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "scope": "Complete CPU (except jmp_buf), memory, callbacks, direct-word count and cycles."
+  },
+  "existing_scoped_tests": {
+    "native_routines": "native routines: 84912 complete-state differential cases; 165/183 sites accelerated; 68294 accelerated cases; 246689 native instructions; guarded-prefix activity odd=1 MMIO=1",
+    "slice_exec": "slice executor: 99833 checks, 0 failures",
+    "rom_bus": "ROM bus: 11097 checks, 0 failures",
+    "irq_execution": "IRQ execution: 49347 checks, 5205 checkpoints, 0 failures"
+  },
+  "replay": {
+    "passed": true,
+    "files": [
+      {
+        "file": "events.csv",
+        "equal": true,
+        "sha256": "02e29db810ff9669863ec913208764a91fb70ed8ba20b82723ff6a63188b2ae6"
+      },
+      {
+        "file": "snapshots/frame_000000.json",
+        "equal": true,
+        "sha256": "315caa4c0478c459c1a9bb7cf1858fc991bad83429eebeb2bf21b4cb72a8d907"
+      },
+      {
+        "file": "snapshots/frame_000060.json",
+        "equal": true,
+        "sha256": "f4cd54d70e834eb5cc9c0dd3b6020765dce857da51780884e623c2eb8f2bafee"
+      },
+      {
+        "file": "snapshots/frame_000120.json",
+        "equal": true,
+        "sha256": "8f21d31c60e9aca32b6b4a8d591cb1a0d54ff65e07000ab481911b11bad1f316"
+      },
+      {
+        "file": "snapshots/frame_000180.json",
+        "equal": true,
+        "sha256": "a36c33a0e7e589326c16c9e25b3326a2d496a301a717bad8f777b73c7b38ea4f"
+      },
+      {
+        "file": "snapshots/frame_000240.json",
+        "equal": true,
+        "sha256": "e5088657db508f170b715639c1c8e198186b7ecc0b1cb6b03160cd87b4f9fbcb"
+      },
+      {
+        "file": "snapshots/frame_000300.json",
+        "equal": true,
+        "sha256": "a4e0fa842513585a7d54f55db8cc52c8c0a653a2f9e5a679846681e670f3a08e"
+      },
+      {
+        "file": "snapshots/frame_000360.json",
+        "equal": true,
+        "sha256": "9d40b6538dffe7da4b806befc50807255d5f1b891dad0ba97634b112887c491f"
+      },
+      {
+        "file": "snapshots/frame_000420.json",
+        "equal": true,
+        "sha256": "b258ba1e81bfaa0b6245b333a6f924660f5da82583bd5b75e58632d66b59d475"
+      },
+      {
+        "file": "snapshots/frame_000480.json",
+        "equal": true,
+        "sha256": "1fa5bd508a74841e06dfc191d0cd2efdb9ac1594ea5fbe89709087ee6568699d"
+      },
+      {
+        "file": "snapshots/frame_000540.json",
+        "equal": true,
+        "sha256": "aa4f860c85cebd72129cd0b97091c197363ce5bb9048d311d63458a6f41b7707"
+      },
+      {
+        "file": "snapshots/frame_000600.json",
+        "equal": true,
+        "sha256": "a25bd304ad2d72cd08e6331569de5cd19d159221628bb09f23316de4276f696c"
+      },
+      {
+        "file": "snapshots/frame_000660.json",
+        "equal": true,
+        "sha256": "19a3b2692675f069f419d0042bf2965bd5cb9b183769219da9e54aa5a1f275ef"
+      },
+      {
+        "file": "snapshots/frame_000720.json",
+        "equal": true,
+        "sha256": "a3a136cc6df905f0c10728ce769b8382455f6bd5114a85e404fa8c1639cf11e0"
+      },
+      {
+        "file": "snapshots/frame_000780.json",
+        "equal": true,
+        "sha256": "8b9e6adbd8523497acac059fadae619fea0e5410c700b93c4c6c10da2aef2384"
+      },
+      {
+        "file": "snapshots/frame_000840.json",
+        "equal": true,
+        "sha256": "f238a062844270d68f5dacfd8c225d3de9a8fd275696e52f5d9560e9cab93310"
+      },
+      {
+        "file": "snapshots/frame_000900.json",
+        "equal": true,
+        "sha256": "a13fdac602d85f9ce7381202160668032931b649328080b75dd74195c4a4983d"
+      },
+      {
+        "file": "snapshots/frame_000960.json",
+        "equal": true,
+        "sha256": "6d5c104ce750a3a8a2e00f50c5b09fbab08f6748f39addcc8c7dcc50ef66c432"
+      },
+      {
+        "file": "snapshots/frame_001020.json",
+        "equal": true,
+        "sha256": "577882c4e3f7a59386b9eb4c38aba7997df6518a373c06ffd99660364bfe33aa"
+      },
+      {
+        "file": "snapshots/frame_001080.json",
+        "equal": true,
+        "sha256": "ff9ba8921b9a65e24be29d90a5c5a9c7414be432ac535d30cba5cc7f54c6a3de"
+      },
+      {
+        "file": "snapshots/frame_001140.json",
+        "equal": true,
+        "sha256": "0ad718cb5eeb427cd15467d96a060e4cb92425955975532f810401f01fdebed3"
+      },
+      {
+        "file": "snapshots/frame_001200.json",
+        "equal": true,
+        "sha256": "6056f68d9fc9cd7f0f519e3c08ba13c544fca2a64da45dca81cb21e5cac2676b"
+      },
+      {
+        "file": "usage.json",
+        "equal": true,
+        "sha256": "0e67f7318053488b20c5efec1cf848d71d66267a12ad7cac4c599ef67cf1c912"
+      }
+    ],
+    "updates": 1200,
+    "input": "ordinary play-v1 from reset; quiet disables observers",
+    "baseline_commit": "3ee4502"
+  },
+  "native_timing": "pending parent full-audio A/B; no speed claim",
+  "source_sha256": {
+    "src/core/LICENSE": "dc49155c3d9e9284a51a392dbb130a66d873fe2279c870cce3311c16a8b34330",
+    "src/core/include/m68k.h": "5a12b0a1f1c9d616a3271ff5e2228dc6e6d86e334b55d822bc67a3b2e08bafaa",
+    "src/core/src/m68k/m68k_internal.h": "84dd8e0d5c99cb3f4332c9019b74be9568c69580aa2663467e8f6d4d5337bfce",
+    "src/core/src/m68k/ops_move.c": "cdc42759734a60fedb538a453c0ca0ff52e6a75fe6d0606d0c4e5d5bd6d826fa",
+    "src/core/src/m68k/ops_control.c": "d48a75b5aa53a3c4a150ab53ac2b83d51187f255e6dbfe5edab7b70bc186e161",
+    "src/core/src/m68k/ops_bit.c": "b7fb81ee5757f95887b849feff5ba5ab38d3e33af485ad2f7059e6becb271c05",
+    "src/core/src/m68k/ops_arith.c": "54a580fe0fdb522306b746d518a1fe5e4c385c72949f56c2629b1fd80b08663c",
+    "src/core/src/m68k/m68k.c": "499ccfa5aea64225fa8bd17b5f7c2a0b8616b5918194ab5d5d685ad3875617c2",
+    "src/core/src/m68k/ops_logic.c": "df475e89d67dd548331599ae980d61d7e2e147cf866b92cae822a15bf17c6245"
+  },
+  "assembly": {
+    "baseline": {
+      "sections": {
+        "JO_START": {
+          "address": 100679680,
+          "bytes": 88
+        },
+        ".text": {
+          "address": 100679776,
+          "bytes": 253300
+        },
+        ".rodata": {
+          "address": 100933088,
+          "bytes": 23060
+        },
+        ".data": {
+          "address": 100956160,
+          "bytes": 1620
+        },
+        ".bss": {
+          "address": 100957792,
+          "bytes": 273264
+        },
+        "JO_WORK": {
+          "address": 101236736,
+          "bytes": 40396
+        }
+      },
+      "symbols": {
+        "_m68k_calc_ea_ex.constprop.125": {
+          "address": 100686384,
+          "size": 876
+        },
+        "_m68k_calc_ea.constprop.124": {
+          "address": 100687260,
+          "size": 164
+        },
+        "_m68k_calc_ea_addr.constprop.94": {
+          "address": 100687424,
+          "size": 112
+        },
+        "_m68k_calc_ea_ctl.constprop.83": {
+          "address": 100687536,
+          "size": 192
+        },
+        "_m68k_fetch.constprop.129": {
+          "address": 100685716,
+          "size": 668
+        },
+        "_m68k_exec_move.constprop.52": {
+          "address": 100699992,
+          "size": 1372
+        }
+      }
+    },
+    "fetch": {
+      "sections": {
+        "JO_START": {
+          "address": 100679680,
+          "bytes": 88
+        },
+        ".text": {
+          "address": 100679776,
+          "bytes": 253228
+        },
+        ".rodata": {
+          "address": 100933024,
+          "bytes": 23060
+        },
+        ".data": {
+          "address": 100956096,
+          "bytes": 1620
+        },
+        ".bss": {
+          "address": 100957728,
+          "bytes": 273264
+        },
+        "JO_WORK": {
+          "address": 101236736,
+          "bytes": 40396
+        }
+      },
+      "symbols": {
+        "_m68k_calc_ea_ex.constprop.125": {
+          "address": 100686316,
+          "size": 876
+        },
+        "_m68k_calc_ea.constprop.124": {
+          "address": 100687192,
+          "size": 164
+        },
+        "_m68k_calc_ea_addr.constprop.94": {
+          "address": 100687356,
+          "size": 112
+        },
+        "_m68k_calc_ea_ctl.constprop.83": {
+          "address": 100687468,
+          "size": 192
+        },
+        "_m68k_fetch.constprop.129": {
+          "address": 100686172,
+          "size": 144
+        },
+        "_m68k_exec_move.constprop.52": {
+          "address": 100699924,
+          "size": 1372
+        }
+      }
+    },
+    "ea": {
+      "sections": {
+        "JO_START": {
+          "address": 100679680,
+          "bytes": 88
+        },
+        ".text": {
+          "address": 100679776,
+          "bytes": 254532
+        },
+        ".rodata": {
+          "address": 100934336,
+          "bytes": 23060
+        },
+        ".data": {
+          "address": 100957408,
+          "bytes": 1620
+        },
+        ".bss": {
+          "address": 100959040,
+          "bytes": 273236
+        },
+        "JO_WORK": {
+          "address": 101236736,
+          "bytes": 40396
+        }
+      },
+      "symbols": {
+        "_m68k_calc_ea_ex.constprop.126": {
+          "address": 100686400,
+          "size": 752
+        },
+        "_m68k_calc_ea.constprop.125": {
+          "address": 100687152,
+          "size": 164
+        },
+        "_m68k_calc_ea_addr.constprop.94": {
+          "address": 100687316,
+          "size": 112
+        },
+        "_m68k_calc_ea_value.constprop.122": {
+          "address": 100687428,
+          "size": 1044
+        },
+        "_m68k_calc_ea_address_nocost.constprop.84": {
+          "address": 100688472,
+          "size": 436
+        },
+        "_m68k_calc_ea_control_address.constprop.82": {
+          "address": 100688908,
+          "size": 176
+        },
+        "_m68k_fetch.constprop.131": {
+          "address": 100686256,
+          "size": 144
+        },
+        "_m68k_exec_move.constprop.52": {
+          "address": 100701272,
+          "size": 1412
+        }
+      }
+    }
+  }
+}

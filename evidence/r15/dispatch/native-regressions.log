@@ -1,0 +1,24 @@
+python3 tools/native/translate.py --check
+mkdir -p build/tests
+cc -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_polls.c src/board.c src/core/src/m68k/*.c -o build/tests/native_polls
+Traceback (most recent call last):
+  File "/workspace/scratch/2e50c771c446/caveman-r15-dispatch/tools/native/translate.py", line 256, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/2e50c771c446/caveman-r15-dispatch/tools/native/translate.py", line 250, in main
+    if a.output.read_text()!=output or a.manifest.read_text()!=mt:raise ValueError('Generated files are stale')
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/2e50c771c446/caveman-r15-dispatch/evidence/r09/native_routines/translation.json'
+make: *** [Makefile:61: test-r09] Error 1
+make: *** Waiting for unfinished jobs....
+build/tests/native_polls
+R10 polls: 39828 complete-state differential cases; all 6 entries accelerated; 213112 native instructions
+cc -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_kernels.c src/board.c src/core/src/m68k/*.c -o build/tests/native_kernels
+build/tests/native_kernels
+object/tile kernels: 1380 complete-state comparisons, six walker entries and one tile entry accelerated

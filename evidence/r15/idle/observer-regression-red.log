@@ -1,0 +1,4 @@
+case=5509 entry=1148 count=65535 flags=4 debt=0 raster=121 control=0 signal=0 buttons=0 latch=0 guard=23 mask=7 extreme=0
+pc=1150/1150 ppc=1148/1148 ir=679/679 sr=2700/2700 remaining=-24/-24 target=5278/5278 faultpc=1150/1150 valid=1/1 slices=0/0
+first byte difference=54376 (94/ae), Board=512 Devices=53848
+FAIL idle span changed original frame state

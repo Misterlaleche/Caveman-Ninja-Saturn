@@ -1,0 +1,148 @@
+{
+  "scope": "Measured intermediate R15 native dispatch optimization, not original-speed completion",
+  "baseline_source": "3ee4502f5f01e6c414231c8548fe4e6e8e5e9c6e",
+  "production_sha256": {
+    "src/board.c": "7f692914bc2f6b3e8c2005fde319ca730b1726721d8db4bd80c7528fd8fd3004",
+    "src/native_dispatch.inc": "3d5c428dfd771f69d97848594f718e9d8a9db515f4352798416a77191db2102d",
+    "src/native_functions.inc": "e39dc6b80ec7df64b934caabdd64801c8bfb027cde07748df0ac29e603bda71e",
+    "src/native_kernels.inc": "67147cf194fa7ae47d0103fc11a40b9020141cb71bef087744f019c02afa30b5",
+    "src/native_routines.inc": "53bb9b66b1d8ff90aedae17df55e14531c2be3f8a949253410e26aa6cbf5a96c",
+    "tools/native/generate_dispatch.py": "e1cf742c65890dd87fedb025b736ff925e453ee1352f7d354f43100545206474"
+  },
+  "private_benchmark_source_matches": true,
+  "semantic_checks": {
+    "focused_dispatch_checks": 5274,
+    "focused_failures": 0,
+    "red_expected_activity_failures": 10,
+    "red_state_mismatches": 0,
+    "native_routines": 84912,
+    "native_polls": 39828,
+    "native_kernels": 1380,
+    "native_movement": 43143,
+    "native_collision": 51847,
+    "native_sprite_driver": 18423,
+    "native_title_wait": 56071,
+    "native_sprite_clear": 31572,
+    "native_blocks": 224450,
+    "slice_executor": 99833,
+    "existing_checks_total": 651459,
+    "table_build_gate_combinations": 8,
+    "table_address_range_exhausted": "0x00000..0x46fff, plus high aliases",
+    "all_table_tests_passed": true
+  },
+  "native_benchmark": {
+    "environment": "Mednafen SH-2 execution, full original graphics and audio; elapsed emulated clock per completed update",
+    "baseline_report": "/workspace/scratch/2e50c771c446/host_tools/r14-windows-integrated/benchmark_report.json",
+    "candidate_report": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-dispatch/benchmark_report.json",
+    "baseline_exact_elf_sha256": "68fe7ce0ddfea1ead06d302b686b1413e456690c8e4c8fac15ecefbd0644aef2",
+    "candidate_exact_elf_sha256": "b91dabf142042526aa41fdcb6a41ea5c7269f86e12bf8a5351b51cd823eb351c",
+    "baseline_windows": [
+      {
+        "capture_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 3420,
+        "first_tick": 300,
+        "last_tick": 360,
+        "logic_ms": 2086,
+        "mean_logic_ms_per_update": 34.766666666666666,
+        "mean_video_ms_per_update": 16.1,
+        "updates": 60,
+        "updates_per_emulated_second": 17.54385964912281,
+        "video_ms": 966
+      },
+      {
+        "capture_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 42912,
+        "first_tick": 360,
+        "last_tick": 600,
+        "logic_ms": 34425,
+        "mean_logic_ms_per_update": 143.4375,
+        "mean_video_ms_per_update": 23.395833333333332,
+        "updates": 240,
+        "updates_per_emulated_second": 5.592841163310962,
+        "video_ms": 5615
+      },
+      {
+        "capture_overhead_ms_in_elapsed": 22,
+        "elapsed_ms": 90815,
+        "first_tick": 600,
+        "last_tick": 1200,
+        "logic_ms": 75872,
+        "mean_logic_ms_per_update": 126.45333333333333,
+        "mean_video_ms_per_update": 20.41,
+        "updates": 600,
+        "updates_per_emulated_second": 6.60683807741012,
+        "video_ms": 12246
+      }
+    ],
+    "candidate_windows": [
+      {
+        "capture_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 3403,
+        "first_tick": 300,
+        "last_tick": 360,
+        "logic_ms": 2067,
+        "mean_logic_ms_per_update": 34.45,
+        "mean_video_ms_per_update": 16.083333333333332,
+        "updates": 60,
+        "updates_per_emulated_second": 17.63150161622098,
+        "video_ms": 965
+      },
+      {
+        "capture_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 41190,
+        "first_tick": 360,
+        "last_tick": 600,
+        "logic_ms": 32713,
+        "mean_logic_ms_per_update": 136.30416666666667,
+        "mean_video_ms_per_update": 23.408333333333335,
+        "updates": 240,
+        "updates_per_emulated_second": 5.826656955571741,
+        "video_ms": 5618
+      },
+      {
+        "capture_overhead_ms_in_elapsed": 23,
+        "elapsed_ms": 86677,
+        "first_tick": 600,
+        "last_tick": 1200,
+        "logic_ms": 71587,
+        "mean_logic_ms_per_update": 119.31166666666667,
+        "mean_video_ms_per_update": 20.69333333333333,
+        "updates": 600,
+        "updates_per_emulated_second": 6.922251577696505,
+        "video_ms": 12416
+      }
+    ],
+    "candidate_checkpoint_digest_checks": [
+      {
+        "actual": "8dbd1df5",
+        "expected": "8dbd1df5",
+        "matches": true,
+        "tick": 300
+      },
+      {
+        "actual": "9c541f1d",
+        "expected": "9c541f1d",
+        "matches": true,
+        "tick": 360
+      },
+      {
+        "actual": "f04ead09",
+        "expected": "f04ead09",
+        "matches": true,
+        "tick": 600
+      },
+      {
+        "actual": "5f56553d",
+        "expected": "5f56553d",
+        "matches": true,
+        "tick": 1200
+      }
+    ],
+    "all_checks_passed": true,
+    "physical_hardware_tested": false,
+    "original_updates_per_second": 58.23885696536729,
+    "original_speed_goal_met": false
+  },
+  "historical_fixture_gap": "Aggregate make test-r09 stops on missing evidence/r09/native_routines/translation.json. No historical fixture was changed; all affected C tests were compiled and executed directly with full production flags.",
+  "static_review": "Independent review by runtime_recovery found no blocker; source hash reviewed is recorded in the subsequent reviewer artifact."
+}

@@ -1,0 +1,177 @@
+{
+  "artifact_stem": "CNINJA_R14",
+  "assets_sha256": "81c833df8f0e0092b48fa8384a83ed05b12cf39c1a1652d1726b958eb9b214cf",
+  "audio_enabled": true,
+  "benchmark_script": {
+    "path": "/workspace/scratch/2e50c771c446/caveman-r15-routine-blocks/tools/benchmark/fixed_input.py",
+    "sha256": "ebc22accc82049e4c0b86c2e355e52b4365f97be9023b735bccaf555ec72167c"
+  },
+  "checkpoint_digest_checks": [
+    {
+      "actual": "8dbd1df5",
+      "expected": "8dbd1df5",
+      "matches": true,
+      "tick": 300
+    },
+    {
+      "actual": "9c541f1d",
+      "expected": "9c541f1d",
+      "matches": true,
+      "tick": 360
+    },
+    {
+      "actual": "f04ead09",
+      "expected": "f04ead09",
+      "matches": true,
+      "tick": 600
+    },
+    {
+      "actual": "5f56553d",
+      "expected": "5f56553d",
+      "matches": true,
+      "tick": 1200
+    }
+  ],
+  "checkpoints": [
+    {
+      "capture_cost_ms": 21,
+      "cycles_remaining": 4294967290,
+      "elapsed_ms": 10169,
+      "logic_total_ms": 6608,
+      "pad": 65535,
+      "pc": 4460,
+      "state_fnv32": 2377981429,
+      "state_fnv32_hex": "8dbd1df5",
+      "system": 65527,
+      "tick": 300,
+      "valid": 1129202225,
+      "video_total_ms": 3366
+    },
+    {
+      "capture_cost_ms": 21,
+      "cycles_remaining": 0,
+      "elapsed_ms": 12648,
+      "logic_total_ms": 7761,
+      "pad": 65535,
+      "pc": 140738,
+      "state_fnv32": 2622758685,
+      "state_fnv32_hex": "9c541f1d",
+      "system": 65527,
+      "tick": 360,
+      "valid": 1129202225,
+      "video_total_ms": 4315
+    },
+    {
+      "capture_cost_ms": 22,
+      "cycles_remaining": 4294967280,
+      "elapsed_ms": 48034,
+      "logic_total_ms": 34832,
+      "pad": 65527,
+      "pc": 4452,
+      "state_fnv32": 4031687945,
+      "state_fnv32_hex": "f04ead09",
+      "system": 65527,
+      "tick": 600,
+      "valid": 1129202225,
+      "video_total_ms": 9779
+    },
+    {
+      "capture_cost_ms": 24,
+      "cycles_remaining": 0,
+      "elapsed_ms": 122662,
+      "logic_total_ms": 94628,
+      "pad": 65527,
+      "pc": 4444,
+      "state_fnv32": 1599493437,
+      "state_fnv32_hex": "5f56553d",
+      "system": 65527,
+      "tick": 1200,
+      "valid": 1129202225,
+      "video_total_ms": 21365
+    }
+  ],
+  "checks": {
+    "exact_checkpoints_published": true,
+    "matches_host_play_v1_digests": true,
+    "native_acceptance": true,
+    "nondecreasing_timing_counters": true,
+    "positive_window_elapsed_ms": true,
+    "source_unchanged": true
+  },
+  "diagnostic_only": true,
+  "exact_elf_sha256": "4351a125168b092d8767caddc2ed4719ee849e53494709e13d22d0ec65e40140",
+  "exact_raw_sha256": "de324e1ee5010e76cdbf9d37b8c4c9b9b692e4fae92c6c5182be6ab71d37dd67",
+  "expected_host_digests": {
+    "300": "8dbd1df5",
+    "360": "9c541f1d",
+    "600": "f04ead09",
+    "1200": "5f56553d"
+  },
+  "final_state_sha256": "a688b8392c65752ac2c17cce46cf7c6908ca63a81c21a4382e692750bf3a7ed6",
+  "graphics_mode": "stream",
+  "host_events_source": {
+    "path": "/workspace/scratch/2e50c771c446/host_tools/r13a_perf_trace/independent-play-v1/events.csv",
+    "sha256": "02e29db810ff9669863ec913208764a91fb70ed8ba20b82723ff6a63188b2ae6"
+  },
+  "input_schedule": "host_runner play-v1",
+  "native_report": "native_run/report.json",
+  "passed": true,
+  "performance": {
+    "capture_overhead_ms_in_elapsed": 64,
+    "elapsed_ms": 112493,
+    "first_tick": 300,
+    "last_tick": 1200,
+    "logic_ms": 88020,
+    "mean_logic_ms_per_update": 97.8,
+    "mean_video_ms_per_update": 19.99888888888889,
+    "updates": 900,
+    "updates_per_emulated_second": 8.000497808752545,
+    "video_ms": 17999
+  },
+  "requested_checkpoints": [
+    300,
+    360,
+    600,
+    1200
+  ],
+  "state_digest": "fnv1a32-cpu-board-devices-v2",
+  "timing_note": "Logic/video cumulative deltas exclude direct diagnostic checksum work but include interrupt preemption. Elapsed deltas include the separately reported capture costs at the first and intermediate checkpoints, excluding the last endpoint. All times use the emulated Saturn clock, never host throughput.",
+  "windows": [
+    {
+      "capture_overhead_ms_in_elapsed": 21,
+      "elapsed_ms": 2479,
+      "first_tick": 300,
+      "last_tick": 360,
+      "logic_ms": 1153,
+      "mean_logic_ms_per_update": 19.216666666666665,
+      "mean_video_ms_per_update": 15.816666666666666,
+      "updates": 60,
+      "updates_per_emulated_second": 24.20330778539734,
+      "video_ms": 949
+    },
+    {
+      "capture_overhead_ms_in_elapsed": 21,
+      "elapsed_ms": 35386,
+      "first_tick": 360,
+      "last_tick": 600,
+      "logic_ms": 27071,
+      "mean_logic_ms_per_update": 112.79583333333333,
+      "mean_video_ms_per_update": 22.766666666666666,
+      "updates": 240,
+      "updates_per_emulated_second": 6.782343299610015,
+      "video_ms": 5464
+    },
+    {
+      "capture_overhead_ms_in_elapsed": 22,
+      "elapsed_ms": 74628,
+      "first_tick": 600,
+      "last_tick": 1200,
+      "logic_ms": 59796,
+      "mean_logic_ms_per_update": 99.66,
+      "mean_video_ms_per_update": 19.31,
+      "updates": 600,
+      "updates_per_emulated_second": 8.039877793857533,
+      "video_ms": 11586
+    }
+  ]
+}

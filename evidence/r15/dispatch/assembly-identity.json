@@ -1,0 +1,6 @@
+{
+  "input_elf": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-dispatch/build/CNINJA_R14.elf",
+  "input_sha256": "b91dabf142042526aa41fdcb6a41ea5c7269f86e12bf8a5351b51cd823eb351c",
+  "sidecar_sha256": "b91dabf142042526aa41fdcb6a41ea5c7269f86e12bf8a5351b51cd823eb351c",
+  "byte_identical": true
+}

@@ -1,0 +1,14 @@
+{
+  "reviewer": "performance_trace",
+  "source_sha256": "8375efd8ed3c0d213899848beff4baa3256588181bb264eee1b2142a1e992e5a",
+  "scope": "Independent read-only diff/design/test-fixture review; tests and native timing were run by root",
+  "blocking_findings": [],
+  "findings": [
+    "Pure admitted waits cannot inspect HBlank or change IRQ/control state.",
+    "Line8/248, enabled raster and frame endpoints delimit every changed scheduler event.",
+    "Tail CCR and title D7/phase/debt checks prevent a hidden loop exit.",
+    "Debt is range-checked before negation; INT_MIN safely falls back.",
+    "Full callback and live CPU guards preserve external behavior.",
+    "line_start_cycles changes only when span>1, preserving observer end-timeslice semantics."
+  ]
+}

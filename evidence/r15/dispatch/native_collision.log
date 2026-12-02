@@ -1,0 +1,4 @@
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+collision native activity: all 47 phase entries exercised
+native collision: 51847 complete-state checks passed

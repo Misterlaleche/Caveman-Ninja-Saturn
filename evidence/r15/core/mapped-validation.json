@@ -1,0 +1,421 @@
+{
+  "stage": "opt-in mapped ordinary-memory bus",
+  "base_revision": "9b3d3ce9aacdda2ce1d7de5c9da2df43cbfd6f27",
+  "source_sha256": {
+    "src/core/include/m68k.h": "d53b616bd44221f2c118c1eaa4f5b7e2c8d4c331eb54f62c099362192b6d22e7",
+    "src/core/src/m68k/m68k.c": "e5b9d95a842c4ee98ac919fc0a5a90755c56e61f3bc4738b2fd1dc3fedc5e273",
+    "tests/test_mapped_bus.c": "511345ea5ff5e52d54e905e2ecade84cc797a914525028d6aa88353ee3aba08c",
+    "tests/run_core_differential.py": "38e97e8b1d01e9713b62c55e5b67deef501348b98c1fbd95e85a0d8be013f771",
+    "evidence/r15/core/mapped-board-integration.patch": "eb5b0f1191066bc93432e062bdcabd41fe26ec211383dd06577369d1e2accd75"
+  },
+  "public_abi": "M68kCpu layout unchanged; all existing execution and data APIs retain original behavior outside explicit mapping scope.",
+  "design": "evidence/r15/core/DESIGN.md",
+  "red": {
+    "path": "host_tools/r15-core/mapped-bus-red.log",
+    "sha256": "4e90f78570e4b815cb699a6f836195bcff5b81af8cc11d358f9c9ca243cf9fde",
+    "complete_state_cases": 14433,
+    "semantic_failures": 0,
+    "required_bypass_failures": 12,
+    "mapped_entries": 0
+  },
+  "focused_green": {
+    "path": "host_tools/r15-core/mapped-bus-green.log",
+    "checks": 18223,
+    "mapped_entries": 18573,
+    "failures": 0
+  },
+  "frozen_differential": {
+    "oracle_revision": "3ee4502f5f01e6c414231c8548fe4e6e8e5e9c6e",
+    "oracle_source_sha256": {
+      "src/core/LICENSE": "dc49155c3d9e9284a51a392dbb130a66d873fe2279c870cce3311c16a8b34330",
+      "src/core/include/m68k.h": "5a12b0a1f1c9d616a3271ff5e2228dc6e6d86e334b55d822bc67a3b2e08bafaa",
+      "src/core/src/m68k/m68k.c": "43697755fc008145709c757189e7de1ab9914375bc6112f835c1fe995f789fb2",
+      "src/core/src/m68k/m68k_internal.h": "90be1b52d99224cbbfd16d33645696758198d3fe0c45e3bc6dba1b1365f5ffd8",
+      "src/core/src/m68k/ops_arith.c": "0a331a6e6fc3778be6ad689f822c0d54420663c693989d37afa3d5cb3404e99e",
+      "src/core/src/m68k/ops_bit.c": "7a0cf826822a9f51727ec4c4660b4f68189c5fbe57c0a7a635896eb3103b33ee",
+      "src/core/src/m68k/ops_control.c": "dfc5efb985ef22d0ef07a645660ee9e4518f84e18eb71df7cf89d384379cbff2",
+      "src/core/src/m68k/ops_logic.c": "1912091e26208ae7fd2151dc24934093f8f2af79fc534a09fd3905aafdecc0bd",
+      "src/core/src/m68k/ops_move.c": "e36c29f4051de06154103dc36c4b1b8b07cad060b3a53d8de4c13b38a7be73f0"
+    },
+    "tests": [
+      {
+        "name": "scalar_ea",
+        "result": "scalar EA: 16128 complete-state cases, 16128 scalar calls, 0 failures",
+        "passed": true
+      },
+      {
+        "name": "core_opcodes",
+        "result": "frozen opcode differential: 1572864 complete-state cases, 0 failures",
+        "passed": true
+      },
+      {
+        "name": "mapped_bus",
+        "result": "mapped bus: 542511 checks, 542861 mapped entries, 0 failures",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "scope": "Complete CPU (except jmp_buf), memory, callbacks, direct-word count and cycles."
+  },
+  "private_board": {
+    "path": "host_tools/r15-core/mapped-integration/board.c",
+    "sha256": "0b51521a9549d6a1e4603bdc98639557e7ed6544538a2146ae9e134437368e53",
+    "integration_patch": "evidence/r15/core/mapped-board-integration.patch",
+    "production_board_edited": false,
+    "patch_check": {
+      "passed": true,
+      "worktree": "caveman-r15",
+      "head": "1b92082",
+      "read_only": true
+    }
+  },
+  "scoped_gates": {
+    "rom_bus": "ROM bus: 11097 checks, 0 failures",
+    "slice_exec": "slice executor: 99833 checks, 0 failures",
+    "irq_execution": "IRQ execution: 49347 checks, 5205 checkpoints, 0 failures",
+    "native_routines": "native routines: 84912 complete-state differential cases; 165/183 sites accelerated; 68294 accelerated cases; 246689 native instructions; guarded-prefix activity odd=1 MMIO=1"
+  },
+  "replay": {
+    "passed": true,
+    "files": [
+      {
+        "file": "events.csv",
+        "equal": true,
+        "sha256": "02e29db810ff9669863ec913208764a91fb70ed8ba20b82723ff6a63188b2ae6"
+      },
+      {
+        "file": "snapshots/frame_000000.json",
+        "equal": true,
+        "sha256": "315caa4c0478c459c1a9bb7cf1858fc991bad83429eebeb2bf21b4cb72a8d907"
+      },
+      {
+        "file": "snapshots/frame_000060.json",
+        "equal": true,
+        "sha256": "f4cd54d70e834eb5cc9c0dd3b6020765dce857da51780884e623c2eb8f2bafee"
+      },
+      {
+        "file": "snapshots/frame_000120.json",
+        "equal": true,
+        "sha256": "8f21d31c60e9aca32b6b4a8d591cb1a0d54ff65e07000ab481911b11bad1f316"
+      },
+      {
+        "file": "snapshots/frame_000180.json",
+        "equal": true,
+        "sha256": "a36c33a0e7e589326c16c9e25b3326a2d496a301a717bad8f777b73c7b38ea4f"
+      },
+      {
+        "file": "snapshots/frame_000240.json",
+        "equal": true,
+        "sha256": "e5088657db508f170b715639c1c8e198186b7ecc0b1cb6b03160cd87b4f9fbcb"
+      },
+      {
+        "file": "snapshots/frame_000300.json",
+        "equal": true,
+        "sha256": "a4e0fa842513585a7d54f55db8cc52c8c0a653a2f9e5a679846681e670f3a08e"
+      },
+      {
+        "file": "snapshots/frame_000360.json",
+        "equal": true,
+        "sha256": "9d40b6538dffe7da4b806befc50807255d5f1b891dad0ba97634b112887c491f"
+      },
+      {
+        "file": "snapshots/frame_000420.json",
+        "equal": true,
+        "sha256": "b258ba1e81bfaa0b6245b333a6f924660f5da82583bd5b75e58632d66b59d475"
+      },
+      {
+        "file": "snapshots/frame_000480.json",
+        "equal": true,
+        "sha256": "1fa5bd508a74841e06dfc191d0cd2efdb9ac1594ea5fbe89709087ee6568699d"
+      },
+      {
+        "file": "snapshots/frame_000540.json",
+        "equal": true,
+        "sha256": "aa4f860c85cebd72129cd0b97091c197363ce5bb9048d311d63458a6f41b7707"
+      },
+      {
+        "file": "snapshots/frame_000600.json",
+        "equal": true,
+        "sha256": "a25bd304ad2d72cd08e6331569de5cd19d159221628bb09f23316de4276f696c"
+      },
+      {
+        "file": "snapshots/frame_000660.json",
+        "equal": true,
+        "sha256": "19a3b2692675f069f419d0042bf2965bd5cb9b183769219da9e54aa5a1f275ef"
+      },
+      {
+        "file": "snapshots/frame_000720.json",
+        "equal": true,
+        "sha256": "a3a136cc6df905f0c10728ce769b8382455f6bd5114a85e404fa8c1639cf11e0"
+      },
+      {
+        "file": "snapshots/frame_000780.json",
+        "equal": true,
+        "sha256": "8b9e6adbd8523497acac059fadae619fea0e5410c700b93c4c6c10da2aef2384"
+      },
+      {
+        "file": "snapshots/frame_000840.json",
+        "equal": true,
+        "sha256": "f238a062844270d68f5dacfd8c225d3de9a8fd275696e52f5d9560e9cab93310"
+      },
+      {
+        "file": "snapshots/frame_000900.json",
+        "equal": true,
+        "sha256": "a13fdac602d85f9ce7381202160668032931b649328080b75dd74195c4a4983d"
+      },
+      {
+        "file": "snapshots/frame_000960.json",
+        "equal": true,
+        "sha256": "6d5c104ce750a3a8a2e00f50c5b09fbab08f6748f39addcc8c7dcc50ef66c432"
+      },
+      {
+        "file": "snapshots/frame_001020.json",
+        "equal": true,
+        "sha256": "577882c4e3f7a59386b9eb4c38aba7997df6518a373c06ffd99660364bfe33aa"
+      },
+      {
+        "file": "snapshots/frame_001080.json",
+        "equal": true,
+        "sha256": "ff9ba8921b9a65e24be29d90a5c5a9c7414be432ac535d30cba5cc7f54c6a3de"
+      },
+      {
+        "file": "snapshots/frame_001140.json",
+        "equal": true,
+        "sha256": "0ad718cb5eeb427cd15467d96a060e4cb92425955975532f810401f01fdebed3"
+      },
+      {
+        "file": "snapshots/frame_001200.json",
+        "equal": true,
+        "sha256": "6056f68d9fc9cd7f0f519e3c08ba13c544fca2a64da45dca81cb21e5cac2676b"
+      },
+      {
+        "file": "usage.json",
+        "equal": true,
+        "sha256": "0e67f7318053488b20c5efec1cf848d71d66267a12ad7cac4c599ef67cf1c912"
+      }
+    ],
+    "updates": 1200,
+    "input": "ordinary play-v1 from reset, quiet to allow native execution",
+    "private_board_sha256": "0b51521a9549d6a1e4603bdc98639557e7ed6544538a2146ae9e134437368e53",
+    "patch": "evidence/r15/core/mapped-board-integration.patch",
+    "baseline_commit": "3ee4502"
+  },
+  "sh2": {
+    "ea": {
+      "sha256": "153e762a364e59c71d7d6a305c06e3d4f076c0456013c5b9a5c40073668120aa",
+      "sections": {
+        "JO_START": {
+          "address": 100679680,
+          "bytes": 88
+        },
+        ".text": {
+          "address": 100679776,
+          "bytes": 254532
+        },
+        ".rodata": {
+          "address": 100934336,
+          "bytes": 23060
+        },
+        ".data": {
+          "address": 100957408,
+          "bytes": 1620
+        },
+        ".bss": {
+          "address": 100959040,
+          "bytes": 273236
+        },
+        "JO_WORK": {
+          "address": 101236736,
+          "bytes": 40396
+        }
+      },
+      "symbols": {
+        "_m68k_write_32.constprop.145": {
+          "address": 100681992,
+          "size": 604
+        },
+        "_m68k_write_16.constprop.143": {
+          "address": 100682624,
+          "size": 572
+        },
+        "_m68k_write_8.constprop.137": {
+          "address": 100683820,
+          "size": 404
+        },
+        "_m68k_read_16.constprop.135": {
+          "address": 100684272,
+          "size": 576
+        },
+        "_m68k_read_8.constprop.134": {
+          "address": 100684848,
+          "size": 432
+        },
+        "_m68k_read_32.constprop.140": {
+          "address": 100683224,
+          "size": 596
+        },
+        "_m68k_fetch.constprop.131": {
+          "address": 100686256,
+          "size": 144
+        }
+      }
+    },
+    "mapped": {
+      "sha256": "f73111ae8e96a2fd19795aed06462ae781da268ab59db07b7313396b66f24bfc",
+      "sections": {
+        "JO_START": {
+          "address": 100679680,
+          "bytes": 88
+        },
+        ".text": {
+          "address": 100679776,
+          "bytes": 255788
+        },
+        ".rodata": {
+          "address": 100935584,
+          "bytes": 23060
+        },
+        ".data": {
+          "address": 100958656,
+          "bytes": 1620
+        },
+        ".bss": {
+          "address": 100960288,
+          "bytes": 273268
+        },
+        "JO_WORK": {
+          "address": 101236736,
+          "bytes": 40396
+        }
+      },
+      "symbols": {
+        "_m68k_write_32_bus.constprop.153": {
+          "address": 100681992,
+          "size": 604
+        },
+        "_m68k_write_32.constprop.152": {
+          "address": 100682596,
+          "size": 124
+        },
+        "_m68k_write_16_bus.constprop.150": {
+          "address": 100682748,
+          "size": 572
+        },
+        "_m68k_write_16.constprop.149": {
+          "address": 100683320,
+          "size": 116
+        },
+        "_m68k_read_32_bus.constprop.146": {
+          "address": 100683464,
+          "size": 596
+        },
+        "_m68k_write_8_bus.constprop.142": {
+          "address": 100684272,
+          "size": 404
+        },
+        "_m68k_write_8.constprop.141": {
+          "address": 100684676,
+          "size": 140
+        },
+        "_m68k_read_16_bus.constprop.139": {
+          "address": 100684864,
+          "size": 576
+        },
+        "_m68k_read_16.constprop.138": {
+          "address": 100685440,
+          "size": 172
+        },
+        "_m68k_read_8_bus.constprop.137": {
+          "address": 100685612,
+          "size": 432
+        },
+        "_m68k_read_8.constprop.136": {
+          "address": 100686044,
+          "size": 148
+        },
+        "_m68k_fetch.constprop.133": {
+          "address": 100687168,
+          "size": 144
+        },
+        "_m68k_read_32.constprop.145": {
+          "address": 100684060,
+          "size": 212
+        }
+      }
+    },
+    "checked_leaf_paths": {
+      "read_8": {
+        "symbol": "_m68k_read_8.constprop.136",
+        "stack_pushes": 0,
+        "subroutine_calls": 0
+      },
+      "read_16": {
+        "symbol": "_m68k_read_16.constprop.138",
+        "stack_pushes": 0,
+        "subroutine_calls": 0
+      },
+      "read_32": {
+        "symbol": "_m68k_read_32.constprop.145",
+        "stack_pushes": 0,
+        "subroutine_calls": 0
+      },
+      "write_8": {
+        "symbol": "_m68k_write_8.constprop.141",
+        "stack_pushes": 0,
+        "subroutine_calls": 0
+      },
+      "write_16": {
+        "symbol": "_m68k_write_16.constprop.149",
+        "stack_pushes": 0,
+        "subroutine_calls": 0
+      },
+      "write_32": {
+        "symbol": "_m68k_write_32.constprop.152",
+        "stack_pushes": 0,
+        "subroutine_calls": 0
+      },
+      "fetch": {
+        "symbol": "_m68k_fetch.constprop.133",
+        "stack_pushes": 0,
+        "subroutine_calls": 0
+      }
+    },
+    "slow_symbol_sizes_unchanged": true,
+    "comparison_scope": "Exact R14 benchmark flags and unchanged non-core/non-board LTO objects; current fetch+EA+mapped core and minimal private board patch. No CD image."
+  },
+  "data_access_opportunity": {
+    "source": "host_tools/r15-core/data-bus-profile/provenance.json",
+    "window": [
+      600,
+      1200
+    ],
+    "ordinary_accesses": 536659,
+    "all_data_accesses": 570457,
+    "percent": 94.07527648885016,
+    "timing_claim": false
+  },
+  "static_review": {
+    "reviewer": "root",
+    "inspected": "production diff, header contract and focused tests",
+    "result": "no blocker",
+    "scope": "Static source/test review only; no independent execution or native timing.",
+    "notes": "Masked high aliases match original callback addresses after 24-bit masking; rejected accesses retain raw fault address. Root requested this rationale be documented, with no functional change."
+  },
+  "native_acceptance": {
+    "status": "pending parent full-audio A/B on integrated base plus this isolated stage",
+    "speed_claim": false,
+    "original_cadence_restored": false
+  },
+  "reproduce_frozen_gate": [
+    "python3",
+    "tests/run_core_differential.py",
+    "--output",
+    "/tmp/caveman-mapped-oracle"
+  ],
+  "limits": [
+    "Caller must opt in and guarantee ordinary callback semantics within complete mapped accesses.",
+    "No observer eligibility is cached; unknown/changed access behavior falls back.",
+    "Private SH-2 link allocation boundary does not predict the final integrated allocation boundary.",
+    "No BIN/CUE or publication deliverables."
+  ]
+}

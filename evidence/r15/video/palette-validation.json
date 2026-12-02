@@ -1,0 +1,71 @@
+{
+  "scope": "Palette metadata and per-view conversion reuse. Host validation only; native full-audio total-time comparison pending.",
+  "source_sha256": {
+    "src/board.c": "a31880f56c61ea72c5543d550f13019027b06140bc6e7126387966d5e1d549e7",
+    "src/board.h": "6831a4831f657d8e8d613563319f2a4945e3162d4d2d2ebb1b7610e093c6186d",
+    "src/video.c": "8cfb6d23b6635ed6a8c0da6cd210d1622404de0f5d60577ad874aeeddfac2aef",
+    "src/video.h": "ad31c4b5c62dea40f487cf1393a4e5f95e0da2ea84113ea59888dbead58f42be",
+    "tests/test_board.c": "2500fc9dec7edcfa5c4c901e5461b069a7a36ca2c672f0df90d3e71647603d37",
+    "tests/graphics_video_harness.c": "57e13a3b3ffc034e0105864544c4ba5229a4b4431e0fb33e7662a88fe07a1459",
+    "tests/test_graphics_video.py": "42b6de80b0d81ad31219a288448178b10aa53a1f7fd3744318c32280ce18fea8"
+  },
+  "red": {
+    "missing_interface": [
+      "palette-board-red.log",
+      "palette-video-api-red.log"
+    ],
+    "behavioral_red": "palette-video-work-red.log: C line167, first stable reused view incorrectly performs a fifth conversion"
+  },
+  "passed": {
+    "plain_board_checks": 184,
+    "fast_board_checks": 1877300,
+    "focused_graphics_tests": 49,
+    "native_smoke": "Exact guest state,1 native instruction",
+    "native_routines_differential_cases": 84912,
+    "native_routines_accelerated_cases": 68294,
+    "renderer_updates": 1200,
+    "renderer_bytes_compared": 1331191440,
+    "renderer_display_lag": 2,
+    "palette_rebuilds_at_300_360_600_1200": [
+      12,
+      12,
+      158,
+      158
+    ]
+  },
+  "commands": [
+    "cc -std=c11 -O2 -Wall -Wextra -Werror -I src tests/test_board.c src/board.c src/core/src/m68k/*.c -o build/r15-tests/test_board",
+    "build/r15-tests/test_board",
+    "make test-fast test-r09",
+    "python -m unittest -v test_graphics_stream test_graphics_video test_graphics_r12 test_graphics_hud_rows test_renderer_comparison (cwd tests)",
+    "cc -std=c11 -O2 -Wall -Wextra -Werror -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_routines_smoke.c src/board.c src/core/src/m68k/*.c -o build/r15-tests/native_smoke",
+    "build/r15-tests/native_smoke",
+    "cc -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_routines.c src/board.c src/core/src/m68k/*.c -o build/r15-tests/native_routines",
+    "build/r15-tests/native_routines",
+    "python tools/graphics/compare_renderers.py --baseline /workspace/scratch/2e50c771c446/host_tools/r15-palette-parity/baseline_with_shared_notifications --candidate /workspace/scratch/2e50c771c446/caveman-r15-video --program /workspace/scratch/2e50c771c446/recovered/r13-inputs/MAIN.BIN --graph /workspace/scratch/2e50c771c446/recovered/r13-inputs/GRAPH.BIN --out /workspace/scratch/2e50c771c446/host_tools/r15-palette-parity/run --ticks 1200"
+  ],
+  "blocked_aggregate_gate": {
+    "command": "make test-r09",
+    "stage": "python tools/native/translate.py --check",
+    "error": "FileNotFoundError: evidence/r09/native_routines/translation.json",
+    "reproduced_in_immutable_R14": true,
+    "logs": [
+      "palette-board-native-tests.log",
+      "palette-r09-baseline-block.log"
+    ],
+    "two_C_gates_run_directly_afterward": true
+  },
+  "memory": "44 bytes of metadata before linker alignment:8 board,32 across four views,4 conversion counter. No extra palette pixels or SDK/heap allocation.",
+  "audit": {
+    "production_palette_writes": "Only board write_word and board_reset. Native direct paths cover WRAM/sprites/maps/rows, not palette. Byte/word/long callbacks share write_word after24-bit masking.",
+    "production_partial_board_restore": "No such path. Public metadata contract requires notification for future direct writes/partial restores. CPU context restore does not modify board palette.",
+    "wrap": "Word wrap advances epoch; epoch wrap stays zero through later writes/reset and disables reuse.",
+    "inflight": "No view-to-view pixel copy; only free building view can change. Existing VBlank CRAM transfer unchanged."
+  },
+  "review": {
+    "reviewer": "/root",
+    "scope": "Static review of board/header/video diffs and PALETTE_PLAN; not independent execution.",
+    "result": "No blocker found. Effective combine writes and24-bit aliases preserved; per-view colors stay immutable while displayed/pending; reset and sticky-zero wrap handling are conservative.",
+    "production_baseline_for_next_native_run": "Integrated93c0700, controlled by root"
+  }
+}

@@ -1,0 +1,51 @@
+300 360 {"elapsed_ms": {"control": 2985, "sample": 3237, "difference": 252, "relative_percent": 8.442211055276383}, "logic_ms": {"control": 1851, "sample": 2043, "difference": 192, "relative_percent": 10.372771474878451}, "video_ms": {"control": 949, "sample": 1001, "difference": 52, "relative_percent": 5.47945205479452}}
+samples 53699
+   18.12%      9731 _frame
+   12.08%      6488 _m68k_execute_sliced_rom.constprop.37
+   10.92%      5865 _fuse_native_title_wait.lto_priv.187
+   10.44%      5607 [function boundary or uncovered bin]
+    5.74%      3085 _draw_sprites
+    4.68%      2513 _jo_cd_command
+    3.44%      1848 _m68k_exec_move.constprop.55
+    3.29%      1767 _board_fuse_step.lto_priv.169
+    3.21%      1723 _m68k_fetch.constprop.134
+    2.13%      1143 _m68k_calc_ea_value.constprop.125
+    1.83%       981 _read_word.lto_priv.175
+    1.74%       935 _write_word
+    1.64%       879 _sprite_rectangle
+    1.53%       820 _jo_core_run
+    1.14%       614 _assets_require
+360 600 {"elapsed_ms": {"control": 32664, "sample": 35432, "difference": 2768, "relative_percent": 8.474161156012737}, "logic_ms": {"control": 27269, "sample": 29863, "difference": 2594, "relative_percent": 9.512633393230407}, "video_ms": {"control": 5187, "sample": 5347, "difference": 160, "relative_percent": 3.084634663582042}}
+samples 596067
+   18.25%    108779 _m68k_execute_sliced_rom.constprop.37
+    8.86%     52820 _m68k_exec_move.constprop.55
+    7.33%     43672 [function boundary or uncovered bin]
+    6.81%     40567 _jo_cd_command
+    5.89%     35096 _frame
+    5.71%     34031 _fuse_native_routines.lto_priv.183
+    4.14%     24704 _board_fuse_step.lto_priv.169
+    3.82%     22798 _m68k_calc_ea_value.constprop.125
+    3.66%     21844 _m68k_fetch.constprop.134
+    3.02%     17999 _write_word
+    2.85%     16996 _read_word.lto_priv.175
+    2.25%     13414 _fuse_native_iterations.lto_priv.184
+    2.03%     12117 _fuse_native_polls.lto_priv.195
+    2.00%     11944 _m68k_read_8.constprop.137
+    1.89%     11263 _draw_sprites
+600 1200 {"elapsed_ms": {"control": 71257, "sample": 77446, "difference": 6189, "relative_percent": 8.68546248087907}, "logic_ms": {"control": 59960, "sample": 65597, "difference": 5637, "relative_percent": 9.40126751167445}, "video_ms": {"control": 10670, "sample": 11180, "difference": 510, "relative_percent": 4.779756326148088}}
+samples 1301250
+   15.32%    199409 _m68k_execute_sliced_rom.constprop.37
+    8.99%    116964 _fuse_native_routines.lto_priv.183
+    8.34%    108514 _frame
+    7.94%    103294 [function boundary or uncovered bin]
+    5.15%     66973 _board_fuse_step.lto_priv.169
+    4.57%     59500 _m68k_fetch.constprop.134
+    4.03%     52489 _jo_cd_command
+    3.28%     42695 _m68k_exec_move.constprop.55
+    3.28%     42637 _fuse_native_iterations.lto_priv.184
+    2.46%     32065 _m68k_calc_ea_value.constprop.125
+    2.44%     31759 _read_word.lto_priv.175
+    2.14%     27903 _draw_sprites
+    2.03%     26406 _fuse_native_movement.lto_priv.192
+    1.95%     25400 _fuse_native_polls.lto_priv.195
+    1.92%     24966 _m68k_calc_ea_ex.constprop.129

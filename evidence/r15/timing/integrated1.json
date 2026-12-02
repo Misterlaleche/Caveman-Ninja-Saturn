@@ -1,0 +1,207 @@
+{
+  "artifact_stem": "CNINJA_R14",
+  "assets_sha256": "81c833df8f0e0092b48fa8384a83ed05b12cf39c1a1652d1726b958eb9b214cf",
+  "audio_enabled": true,
+  "benchmark_script": {
+    "path": "/workspace/scratch/2e50c771c446/caveman-r15/tools/benchmark/fixed_input.py",
+    "sha256": "ebc22accc82049e4c0b86c2e355e52b4365f97be9023b735bccaf555ec72167c"
+  },
+  "checkpoint_digest_checks": [
+    {
+      "actual": "8dbd1df5",
+      "expected": "8dbd1df5",
+      "matches": true,
+      "tick": 300
+    },
+    {
+      "actual": "9c541f1d",
+      "expected": "9c541f1d",
+      "matches": true,
+      "tick": 360
+    },
+    {
+      "actual": "f04ead09",
+      "expected": "f04ead09",
+      "matches": true,
+      "tick": 600
+    },
+    {
+      "actual": "5f56553d",
+      "expected": "5f56553d",
+      "matches": true,
+      "tick": 1200
+    }
+  ],
+  "checkpoints": [
+    {
+      "capture_cost_ms": 21,
+      "cycles_remaining": 4294967290,
+      "elapsed_ms": 13133,
+      "logic_total_ms": 9600,
+      "pad": 65535,
+      "pc": 4460,
+      "state_fnv32": 2377981429,
+      "state_fnv32_hex": "8dbd1df5",
+      "system": 65527,
+      "tick": 300,
+      "valid": 1129202225,
+      "video_total_ms": 3341
+    },
+    {
+      "capture_cost_ms": 21,
+      "cycles_remaining": 0,
+      "elapsed_ms": 16329,
+      "logic_total_ms": 11461,
+      "pad": 65535,
+      "pc": 140738,
+      "state_fnv32": 2622758685,
+      "state_fnv32_hex": "9c541f1d",
+      "system": 65527,
+      "tick": 360,
+      "valid": 1129202225,
+      "video_total_ms": 4306
+    },
+    {
+      "capture_cost_ms": 23,
+      "cycles_remaining": 4294967280,
+      "elapsed_ms": 54635,
+      "logic_total_ms": 41438,
+      "pad": 65527,
+      "pc": 4452,
+      "state_fnv32": 4031687945,
+      "state_fnv32_hex": "f04ead09",
+      "system": 65527,
+      "tick": 600,
+      "valid": 1129202225,
+      "video_total_ms": 9767
+    },
+    {
+      "capture_cost_ms": 22,
+      "cycles_remaining": 0,
+      "elapsed_ms": 134560,
+      "logic_total_ms": 106435,
+      "pad": 65527,
+      "pc": 4444,
+      "state_fnv32": 1599493437,
+      "state_fnv32_hex": "5f56553d",
+      "system": 65527,
+      "tick": 1200,
+      "valid": 1129202225,
+      "video_total_ms": 21448
+    }
+  ],
+  "checks": {
+    "exact_checkpoints_published": true,
+    "matches_host_play_v1_digests": true,
+    "native_acceptance": true,
+    "nondecreasing_timing_counters": true,
+    "positive_window_elapsed_ms": true,
+    "source_unchanged": true
+  },
+  "diagnostic_only": true,
+  "exact_elf_sha256": "eec402dd9a9d6b5f1685c424b231fdf24ad1d7a0b3480b68e460231d47c2a176",
+  "exact_raw_sha256": "f44234c19f9bf97a78555be7f0f0960f3f87698c82b5c3ea27577840e5b1b272",
+  "expected_host_digests": {
+    "1200": "5f56553d",
+    "300": "8dbd1df5",
+    "360": "9c541f1d",
+    "600": "f04ead09"
+  },
+  "final_state_sha256": "a49e4a7e5dd790375eefba599d781034739769a91570bd6f96482ee7bc817658",
+  "graphics_mode": "stream",
+  "host_events_source": {
+    "path": "/workspace/scratch/2e50c771c446/host_tools/r13a_perf_trace/independent-play-v1/events.csv",
+    "sha256": "02e29db810ff9669863ec913208764a91fb70ed8ba20b82723ff6a63188b2ae6"
+  },
+  "input_schedule": "host_runner play-v1",
+  "memory": {
+    "fragments": 10,
+    "samples": 5,
+    "usage_percent": 75
+  },
+  "native_acceptance": {
+    "checks": {
+      "application_running_without_load_error": true,
+      "assets_without_reported_losses": true,
+      "audio_backend_ready": true,
+      "audio_commands_have_assets": true,
+      "audio_music_and_effects_exercised": true,
+      "audio_transport_without_losses": true,
+      "launched_inputs_unchanged": true,
+      "native_320x240_noninterlaced": true,
+      "process_exited_cleanly": true,
+      "requested_tick_reached": true,
+      "stream_cache_without_failures": true,
+      "stream_disc_without_failures": true,
+      "video_without_reported_losses": true
+    },
+    "passed": true,
+    "qualifications": {
+      "all_audio_controls_implemented": false,
+      "unsupported_audio_controls": 0
+    }
+  },
+  "native_report": "native_run/report.json",
+  "passed": true,
+  "performance": {
+    "capture_overhead_ms_in_elapsed": 65,
+    "elapsed_ms": 121427,
+    "first_tick": 300,
+    "last_tick": 1200,
+    "logic_ms": 96835,
+    "mean_logic_ms_per_update": 107.59444444444445,
+    "mean_video_ms_per_update": 20.11888888888889,
+    "updates": 900,
+    "updates_per_emulated_second": 7.411860624078664,
+    "video_ms": 18107
+  },
+  "physical_saturn_tested": false,
+  "requested_checkpoints": [
+    300,
+    360,
+    600,
+    1200
+  ],
+  "source_commit": "801c654",
+  "speed_goal": "NOT_MET",
+  "state_digest": "fnv1a32-cpu-board-devices-v2",
+  "timing_note": "Logic/video cumulative deltas exclude direct diagnostic checksum work but include interrupt preemption. Elapsed deltas include the separately reported capture costs at the first and intermediate checkpoints, excluding the last endpoint. All times use the emulated Saturn clock, never host throughput.",
+  "windows": [
+    {
+      "capture_overhead_ms_in_elapsed": 21,
+      "elapsed_ms": 3196,
+      "first_tick": 300,
+      "last_tick": 360,
+      "logic_ms": 1861,
+      "mean_logic_ms_per_update": 31.016666666666666,
+      "mean_video_ms_per_update": 16.083333333333332,
+      "updates": 60,
+      "updates_per_emulated_second": 18.773466833541928,
+      "video_ms": 965
+    },
+    {
+      "capture_overhead_ms_in_elapsed": 21,
+      "elapsed_ms": 38306,
+      "first_tick": 360,
+      "last_tick": 600,
+      "logic_ms": 29977,
+      "mean_logic_ms_per_update": 124.90416666666667,
+      "mean_video_ms_per_update": 22.754166666666666,
+      "updates": 240,
+      "updates_per_emulated_second": 6.265337022920691,
+      "video_ms": 5461
+    },
+    {
+      "capture_overhead_ms_in_elapsed": 23,
+      "elapsed_ms": 79925,
+      "first_tick": 600,
+      "last_tick": 1200,
+      "logic_ms": 64997,
+      "mean_logic_ms_per_update": 108.32833333333333,
+      "mean_video_ms_per_update": 19.468333333333334,
+      "updates": 600,
+      "updates_per_emulated_second": 7.507037847982484,
+      "video_ms": 11681
+    }
+  ]
+}

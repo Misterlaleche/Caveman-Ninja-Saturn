@@ -1,0 +1,13 @@
+{
+  "reason": "A rejected assets_require declaration must remain ineligible for inheritance even when a later resolve completes all valid pending IDs.",
+  "red": "rejected-declaration-red.log",
+  "green": "rejected-declaration-green.log",
+  "graphics_stream_tests": 19,
+  "passed": true,
+  "renderer_parity": "guard-renderer-parity.json",
+  "ticks": 1200,
+  "bytes_compared": 1331191440,
+  "code_memory_cost_bytes": 4,
+  "old_assets_view_resolve_return_semantics_preserved": true,
+  "native_timing_of_guard_revision": "not yet measured; parent has the earlier fe4f7ec result"
+}

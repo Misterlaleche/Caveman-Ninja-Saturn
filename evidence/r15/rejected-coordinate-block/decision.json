@@ -1,0 +1,27 @@
+{
+  "decision": "REJECTED",
+  "source_commit": "40a9b05",
+  "baseline_source": "93c0700",
+  "reason": "Correctness passed, but none of the three full-audio total-time windows improved.",
+  "windows": [
+    {
+      "first_tick": 300,
+      "last_tick": 360,
+      "baseline_ms": 2462,
+      "candidate_ms": 2479
+    },
+    {
+      "first_tick": 360,
+      "last_tick": 600,
+      "baseline_ms": 34697,
+      "candidate_ms": 35386
+    },
+    {
+      "first_tick": 600,
+      "last_tick": 1200,
+      "baseline_ms": 74468,
+      "candidate_ms": 74628
+    }
+  ],
+  "review_follow_up": "Added exact effective budgets 84\u2013100 and explicit final Z with/without borrow, plus positive result with borrow. Final focused test:12942 complete states,3195 block executions; production source unchanged after static review."
+}

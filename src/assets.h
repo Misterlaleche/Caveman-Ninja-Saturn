@@ -79,6 +79,13 @@ bool assets_stream_upload(CnAssetUpload upload, void *context);
    confirmed this tag; the displayed view itself remains pinned. */
 bool assets_view_presented(unsigned int tag);
 bool assets_view_begin(unsigned int tag);
+/* Optional main-thread declaration: inherit the complete background set of
+   a still-live, fully resolved view with no rejected declarations. Adds
+   current-view pins, never releases
+   source pins or copies pixels. False changes no pins and is not an error:
+   declare the backgrounds normally instead. Sprite demand is always separate.
+   The caller must prove its current original-ID set/banks are unchanged. */
+bool assets_view_reuse_backgrounds(unsigned int tag);
 /* Declare the complete view before resolve, including unchanged map cells.
    This pins existing slots before any eviction can take place. */
 bool assets_require(unsigned int kind, unsigned int code);

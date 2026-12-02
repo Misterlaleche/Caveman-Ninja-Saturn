@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/2e50c771c446/caveman-r14/tools/native/translate.py", line 256, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/2e50c771c446/caveman-r14/tools/native/translate.py", line 250, in main
+    if a.output.read_text()!=output or a.manifest.read_text()!=mt:raise ValueError('Generated files are stale')
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/2e50c771c446/caveman-r14/evidence/r09/native_routines/translation.json'
