@@ -1,0 +1,350 @@
+{
+  "source": "/workspace/scratch/2e50c771c446/caveman-r15-prefilter-integrated",
+  "source_revision": "c092bf1b217a02d9d76cf89316d42d7b5070eb31",
+  "baseline_elf": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-prefilter-integrated/build/CNINJA_R14.elf",
+  "baseline_elf_sha256": "d42681ae328cffc278cdc82fa8786d8ce9810f17569d02f9dc5649e105b19733",
+  "read_only_existing_states": true,
+  "states": [
+    {
+      "state": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-prefilter-integrated/native_run/checkpoints/010.mc0",
+      "sha256": "291927623548d730a4de10387e4df165fad720adf045d6b2c45eb0092a32e475",
+      "tick": 656,
+      "zones": [
+        {
+          "begin": "0x608420c",
+          "high": "0x60869b0",
+          "end": "0x608820c",
+          "bytes": 16384,
+          "unallocated_tail_bytes": 6236,
+          "live_bytes": 10148,
+          "blocks": [
+            {
+              "address": "0x608420c",
+              "bytes": 20,
+              "zone": 0,
+              "free": false
+            },
+            {
+              "address": "0x6084220",
+              "bytes": 20,
+              "zone": 0,
+              "free": false
+            },
+            {
+              "address": "0x6084234",
+              "bytes": 20,
+              "zone": 0,
+              "free": false
+            },
+            {
+              "address": "0x6084248",
+              "bytes": 10088,
+              "zone": 0,
+              "free": false
+            }
+          ]
+        },
+        {
+          "begin": "0x608de30",
+          "high": "0x608de30",
+          "end": "0x6090000",
+          "bytes": 8656,
+          "unallocated_tail_bytes": 8656,
+          "live_bytes": 0,
+          "blocks": []
+        },
+        {
+          "begin": "0x6099dd0",
+          "high": "0x60e5e88",
+          "end": "0x60fbc00",
+          "bytes": 400944,
+          "unallocated_tail_bytes": 89464,
+          "live_bytes": 278704,
+          "blocks": [
+            {
+              "address": "0x6099dd0",
+              "bytes": 262152,
+              "zone": 2,
+              "free": false
+            },
+            {
+              "address": "0x60d9dd8",
+              "bytes": 32776,
+              "zone": -1,
+              "free": true
+            },
+            {
+              "address": "0x60e1de0",
+              "bytes": 16552,
+              "zone": 2,
+              "free": false
+            }
+          ]
+        }
+      ],
+      "memory": {
+        "usage_percent": 61,
+        "fragments": 4,
+        "samples": 3
+      },
+      "sound": {
+        "ready": 1,
+        "error": 0,
+        "load_failures": 0,
+        "underruns_total": 0,
+        "enabled": 1
+      },
+      "fx_cache": {
+        "magic": 1128683587,
+        "version": 1,
+        "capacity_bytes": 131072,
+        "current_bytes": 26640,
+        "peak_bytes": 26640,
+        "payload_bytes": 26624,
+        "peak_payload_bytes": 26624,
+        "allocator_bytes": 16,
+        "peak_allocator_bytes": 16,
+        "cached_assets": 2,
+        "peak_cached_assets": 2,
+        "hits": 41,
+        "misses": 3,
+        "evictions": 1,
+        "loads": 3,
+        "failures": 0,
+        "read_bytes": 43120,
+        "max_asset_bytes": 105288,
+        "music_ring_primed": 1,
+        "prime_failures": 0
+      }
+    },
+    {
+      "state": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-prefilter-integrated/native_run/checkpoints/020.mc0",
+      "sha256": "ae3b844ecca455882a5807fcc990d86ab270b9f41d415bb63e3e6d76bb1e73c5",
+      "tick": 1214,
+      "zones": [
+        {
+          "begin": "0x608420c",
+          "high": "0x60869b0",
+          "end": "0x608820c",
+          "bytes": 16384,
+          "unallocated_tail_bytes": 6236,
+          "live_bytes": 10148,
+          "blocks": [
+            {
+              "address": "0x608420c",
+              "bytes": 20,
+              "zone": 0,
+              "free": false
+            },
+            {
+              "address": "0x6084220",
+              "bytes": 20,
+              "zone": 0,
+              "free": false
+            },
+            {
+              "address": "0x6084234",
+              "bytes": 20,
+              "zone": 0,
+              "free": false
+            },
+            {
+              "address": "0x6084248",
+              "bytes": 10088,
+              "zone": 0,
+              "free": false
+            }
+          ]
+        },
+        {
+          "begin": "0x608de30",
+          "high": "0x608de30",
+          "end": "0x6090000",
+          "bytes": 8656,
+          "unallocated_tail_bytes": 8656,
+          "live_bytes": 0,
+          "blocks": []
+        },
+        {
+          "begin": "0x6099dd0",
+          "high": "0x60f8178",
+          "end": "0x60fbc00",
+          "bytes": 400944,
+          "unallocated_tail_bytes": 14984,
+          "live_bytes": 341536,
+          "blocks": [
+            {
+              "address": "0x6099dd0",
+              "bytes": 262152,
+              "zone": 2,
+              "free": false
+            },
+            {
+              "address": "0x60d9dd8",
+              "bytes": 32776,
+              "zone": -1,
+              "free": true
+            },
+            {
+              "address": "0x60e1de0",
+              "bytes": 18664,
+              "zone": 2,
+              "free": false
+            },
+            {
+              "address": "0x60e66c8",
+              "bytes": 11648,
+              "zone": -1,
+              "free": true
+            },
+            {
+              "address": "0x60e9448",
+              "bytes": 11368,
+              "zone": 2,
+              "free": false
+            },
+            {
+              "address": "0x60ec0b0",
+              "bytes": 49352,
+              "zone": 2,
+              "free": false
+            }
+          ]
+        }
+      ],
+      "memory": {
+        "usage_percent": 74,
+        "fragments": 9,
+        "samples": 5
+      },
+      "sound": {
+        "ready": 1,
+        "error": 0,
+        "load_failures": 0,
+        "underruns_total": 0,
+        "enabled": 1
+      },
+      "fx_cache": {
+        "magic": 1128683587,
+        "version": 1,
+        "capacity_bytes": 131072,
+        "current_bytes": 89472,
+        "peak_bytes": 128568,
+        "payload_bytes": 89440,
+        "peak_payload_bytes": 128512,
+        "allocator_bytes": 32,
+        "peak_allocator_bytes": 56,
+        "cached_assets": 4,
+        "peak_cached_assets": 7,
+        "hits": 76,
+        "misses": 14,
+        "evictions": 10,
+        "loads": 14,
+        "failures": 0,
+        "read_bytes": 291576,
+        "max_asset_bytes": 105288,
+        "music_ring_primed": 1,
+        "prime_failures": 0
+      }
+    }
+  ],
+  "skipped_boot_states": [
+    {
+      "state": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-prefilter-integrated/native_run/checkpoints/000.mc0",
+      "reason": "application/allocator not initialized",
+      "zone_count": 4865
+    }
+  ],
+  "coarse_proposal": {
+    "histogram_bins": 4096,
+    "bin_bytes": 128,
+    "counter_bytes": 4,
+    "histogram_bytes": 16384,
+    "histogram_guards_bytes": 32,
+    "application_bss_cap_bytes": 17408,
+    "old_histogram_bytes_with_guards": 81952,
+    "largest_allocator_zone_before": 400944,
+    "music_block_bytes_including_header": 262152,
+    "largest_fx_block_bytes_including_alignment_and_header": 105320,
+    "simple_two_block_headroom_before": 33472,
+    "simple_two_block_headroom_after17KiB": 16064,
+    "qualification": "Arithmetic is a necessary lower-bound feasibility check, not proof of contiguous runtime availability. Linker padding, standard SDK profiler support, existing live blocks and transient file buffers must be measured in the candidate ELF/control run. Cache capacity and music buffer remain unchanged."
+  },
+  "sdk_hashes": {
+    "jo_engine/profile.c": "b6e6882044ee18eb0a3b39068a5ce2151cd148c0ff60f921765090b136b8c74e",
+    "jo_engine/jo/profile.h": "aec10b70b464ba916f6a0fcfacbed09d36a018c105e3ec3359ff0ff4b009373d",
+    "jo_engine/core.c": "17ec9c3b9c35c17a21fbdce9a9b1e535972e8a0913371c4e390a618dae8a961f",
+    "jo_engine/internal/core.h": "012b115135bd370ebdd8b1013215ecb5bbfafaaada8176e741d8f141e08dbcdf",
+    "jo_engine/jo/sega_saturn.h": "a7b3c7ada91e85fe96b2c438e5ad59dbbc70fcc5f84d84e0b5158916178f6156",
+    "jo_engine/malloc.c": "8642d97aca73a37ce735eab92834d07f639f9779c8e7a903169e2c3e352aee68",
+    "jo_engine/audio.c": "d34d288ca996806fca2d4c0a45e222438557181da56890500877297a9718c192"
+  },
+  "revised_capacity_gate": {
+    "active_music_block": 262152,
+    "largest_fx_block": 105320,
+    "reader_block": 32776,
+    "concurrent_bytes": 400248,
+    "baseline_zone_bytes": 400944,
+    "baseline_headroom_bytes": 696,
+    "first_16k_link": {
+      "buffer_address": "0x604b910",
+      "buffer_bytes": 16416,
+      "record_address": "0x604f930",
+      "record_bytes": 308,
+      "application_diagnostic_bss_bytes": 16728,
+      "application_cap_bytes": 17408,
+      "text_end": "0x6044e14",
+      "coverage_end_exclusive": "0x6083f80",
+      "all_text_covered": true,
+      "bss_end": "0x6092cf4",
+      "work_start": "0x6094000",
+      "work_end": "0x609ddcc",
+      "heap_begin": "0x609ddd0",
+      "heap_after_work_bytes": 384560,
+      "stack_bottom": "0x60fbc00",
+      "required_music_block_bytes": 262152,
+      "required_largest_fx_block_bytes": 105320,
+      "required_reader_block_bytes": 32776,
+      "minimum_capacity_headroom_bytes": -15688,
+      "capacity_gate_passed": false,
+      "runtime_heap_audio_gate_pending": true
+    },
+    "ring_lifetime": "Jo audio_stop_music frees ring; active music keeps its allocation live. Priming leaves a reusable free block.",
+    "reader_lifetime": "backend_load opens 16-sector reader before FX payload allocation and closes it after payload read.",
+    "canonical_largest_fx_1f_observed": false,
+    "required_application_bss_bytes": 4444,
+    "uint16_saturation_invalidates_profile": true,
+    "bucket_bytes": 256,
+    "counters": 2048,
+    "frt_interval": 512,
+    "effective_8k_shape": "Not built: subtracting8192B from observed16KiB BSS end still lies above0x06090000 and shifts JO_WORK by16384B.",
+    "final_link": {
+      "buffer_address": "0x604b910",
+      "buffer_bytes": 4128,
+      "record_address": "0x604c930",
+      "record_bytes": 308,
+      "application_diagnostic_bss_bytes": 4444,
+      "application_cap_bytes": 5120,
+      "text_end": "0x6044e3c",
+      "histogram_counter_bytes": 2,
+      "histogram_bins": 2048,
+      "bucket_bytes": 256,
+      "overflow_address": "0x604b908",
+      "sampling_interval_frt_ticks": 512,
+      "coverage_end_exclusive": "0x6083f00",
+      "all_text_covered": true,
+      "bss_end": "0x608fcf4",
+      "work_start": "0x6090000",
+      "work_end": "0x6099dcc",
+      "heap_begin": "0x6099dd0",
+      "heap_after_work_bytes": 400944,
+      "stack_bottom": "0x60fbc00",
+      "required_music_block_bytes": 262152,
+      "required_largest_fx_block_bytes": 105320,
+      "required_reader_block_bytes": 32776,
+      "minimum_capacity_headroom_bytes": 696,
+      "capacity_gate_passed": true,
+      "runtime_heap_audio_gate_pending": true
+    }
+  }
+}

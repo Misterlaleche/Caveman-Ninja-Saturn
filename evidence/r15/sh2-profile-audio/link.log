@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/2e50c771c446/host_tools/r15-sh2-profile-audio/run_profile.py", line 179, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ^^^^^^
+  File "/workspace/scratch/2e50c771c446/host_tools/r15-sh2-profile-audio/run_profile.py", line 159, in main
+    return builder.main()
+           ^^^^^^^^^^^^^^
+  File "/workspace/scratch/2e50c771c446/host_tools/r15-sh2-profile-audio/source_snapshot/tools/build_saturn.py", line 278, in main
+    receipt["coarse_profile_layout"] = CN_PROFILE_LINK_GATE(elf)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2e50c771c446/host_tools/r15-sh2-profile-audio/run_profile.py", line 105, in validate_layout
+    raise ValueError('Contiguous main heap fails music+largestFX+32KiB reader capacity gate')
+ValueError: Contiguous main heap fails music+largestFX+32KiB reader capacity gate

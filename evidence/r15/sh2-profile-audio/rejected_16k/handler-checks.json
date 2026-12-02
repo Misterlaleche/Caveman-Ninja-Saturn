@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "context_and_index_cases": 8232,
+  "mutations_detected": {
+    "stock16byte_width": 8194,
+    "wrong_stacked_pc": 8200,
+    "outside_bin_off_by_one": 25,
+    "missing_r2_restore": 8232
+  },
+  "scope": "Instruction semantics, exact R0-R15/PC/SR restoration, allowed writes, bin/guard bounds and FRC48 wrap; not a timing model or independent C installer execution."
+}

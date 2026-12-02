@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-sh2-profile-audio/source_snapshot/tools/run_mednafen.py",
+    "--runtime",
+    "/workspace/scratch/2e50c771c446/host_tools/mednafen_appimage/AppDir",
+    "--bios",
+    "/workspace/scratch/2e50c771c446/project_sources/02-mpr-17933-1-.bin",
+    "--cue",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-sh2-profile-audio/control/build/CNINJA_R14.cue",
+    "--elf",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-sh2-profile-audio/control/build/CNINJA_R14.elf",
+    "--output",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-sh2-profile-audio/control/native_run",
+    "--seconds",
+    "360.0",
+    "--fast-forward",
+    "8",
+    "--stop-tick",
+    "1201",
+    "--retain-every",
+    "10",
+    "--require-clean-video",
+    "--require-clean-audio",
+    "--record-audio"
+  ],
+  "game_key_injection": false,
+  "stop_reason": "Tick 1201 ensures the exact tick-1200 record is fully published"
+}

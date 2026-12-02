@@ -1,0 +1,107 @@
+{
+  "production_source": "c092bf1",
+  "production_endpoints_not_directly_instrumented": true,
+  "evidence_files": {
+    "host_tools/r15-windows-prefilter-integrated/native_run/observations.json": "647a3c35f76da90ad2facf61d05fdda4c81704f0442d40ce3b96bccdc418b997",
+    "host_tools/r13a_perf_trace/independent-play-v1/events.csv": "02e29db810ff9669863ec913208764a91fb70ed8ba20b82723ff6a63188b2ae6"
+  },
+  "production_retained_observations": {
+    "1174": {
+      "commands": 89,
+      "effects": 84,
+      "fx_cache": {
+        "magic": 1128683587,
+        "version": 1,
+        "capacity_bytes": 131072,
+        "current_bytes": 122904,
+        "peak_bytes": 128568,
+        "payload_bytes": 122848,
+        "peak_payload_bytes": 128512,
+        "allocator_bytes": 56,
+        "peak_allocator_bytes": 56,
+        "cached_assets": 7,
+        "peak_cached_assets": 7,
+        "hits": 72,
+        "misses": 12,
+        "evictions": 5,
+        "loads": 12,
+        "failures": 0,
+        "read_bytes": 223610,
+        "max_asset_bytes": 105288,
+        "music_ring_primed": 1,
+        "prime_failures": 0
+      }
+    },
+    "1214": {
+      "commands": 95,
+      "effects": 90,
+      "fx_cache": {
+        "magic": 1128683587,
+        "version": 1,
+        "capacity_bytes": 131072,
+        "current_bytes": 89472,
+        "peak_bytes": 128568,
+        "payload_bytes": 89440,
+        "peak_payload_bytes": 128512,
+        "allocator_bytes": 32,
+        "peak_allocator_bytes": 56,
+        "cached_assets": 4,
+        "peak_cached_assets": 7,
+        "hits": 76,
+        "misses": 14,
+        "evictions": 10,
+        "loads": 14,
+        "failures": 0,
+        "read_bytes": 291576,
+        "max_asset_bytes": 105288,
+        "music_ring_primed": 1,
+        "prime_failures": 0
+      }
+    }
+  },
+  "canonical_commands_1175_1200": [
+    [
+      1186,
+      "14"
+    ],
+    [
+      1189,
+      "2d"
+    ],
+    [
+      1190,
+      "61"
+    ]
+  ],
+  "native_recent_commands_1201_1214": [
+    "14",
+    "2a",
+    "61"
+  ],
+  "inference": "Exactly2 successful loads and67,966 payload bytes occur over these6 FX commands. Among their catalogue sizes (10,060;18,626;11,360;49,340), only2d+2a sum to67,966. The2d command occurs before1200 and2a afterward. Thus exact1200 successful loads/misses=13, hits=87effects-13=74 and read_bytes=223610+18626=242236. Evictions/current allocation at1200 are not inferred.",
+  "derived_production_1200": {
+    "cache_hits": 74,
+    "cache_misses": 13,
+    "cache_loads": 13,
+    "cache_read_bytes": 242236
+  },
+  "direct_control_1200": {
+    "cache_hits": 72,
+    "cache_misses": 15,
+    "cache_loads": 15,
+    "cache_evictions": 9,
+    "cache_read_bytes": 254226,
+    "cache_current_bytes": 100368
+  },
+  "control_minus_derived_production": {
+    "cache_hits": -2,
+    "cache_misses": 2,
+    "cache_loads": 2,
+    "cache_read_bytes": 11990
+  },
+  "qualifications": [
+    "Derived production counters are explicitly inferred from retained native counters and the original command timeline, not a new native rerun.",
+    "Logical PCM payload read bytes do not quantify physical CD transfers or inclusive audio CPU cost.",
+    "Profile is allowed only as a broad ranking of this instrumented full-audio configuration."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "diagnostic_only": true,
+  "mode": "sample",
+  "template_sha256": "6bc5d87a9df5b2a1a5911dacd688dad770d3d1dbc7a40d357f5a3df9f32f18a5",
+  "generated_main_sha256": "8e399d6c257938742bfa97efebdcc37f69dcd2f3b24dc6894afe0afe83b4a0c0",
+  "SDK_modified": false,
+  "audio_enabled": true,
+  "original_music_work_bytes": 262144,
+  "original_fx_cache_capacity_bytes": 131072,
+  "profile_ticks": [
+    600,
+    1200
+  ],
+  "bucket_bytes": 256,
+  "counter_bytes": 2,
+  "counter_count": 2048,
+  "sampling_interval_frt_ticks": 512,
+  "overflow_invalidates_profile": true,
+  "state_loads": false
+}

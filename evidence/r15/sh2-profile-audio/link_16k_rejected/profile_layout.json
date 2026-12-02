@@ -1,0 +1,23 @@
+{
+  "buffer_address": "0x604b910",
+  "buffer_bytes": 16416,
+  "record_address": "0x604f930",
+  "record_bytes": 308,
+  "application_diagnostic_bss_bytes": 16728,
+  "application_cap_bytes": 17408,
+  "text_end": "0x6044e14",
+  "coverage_end_exclusive": "0x6083f80",
+  "all_text_covered": true,
+  "bss_end": "0x6092cf4",
+  "work_start": "0x6094000",
+  "work_end": "0x609ddcc",
+  "heap_begin": "0x609ddd0",
+  "heap_after_work_bytes": 384560,
+  "stack_bottom": "0x60fbc00",
+  "required_music_block_bytes": 262152,
+  "required_largest_fx_block_bytes": 105320,
+  "required_reader_block_bytes": 32776,
+  "minimum_capacity_headroom_bytes": -15688,
+  "capacity_gate_passed": false,
+  "runtime_heap_audio_gate_pending": true
+}

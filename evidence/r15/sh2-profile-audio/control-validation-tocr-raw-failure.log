@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/2e50c771c446/host_tools/r15-sh2-profile-audio/analyze_before_tocr_readback_fix.py", line 249, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/2e50c771c446/host_tools/r15-sh2-profile-audio/analyze_before_tocr_readback_fix.py", line 191, in main
+    control,_,control_elf=read_run('control')
+                          ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2e50c771c446/host_tools/r15-sh2-profile-audio/analyze_before_tocr_readback_fix.py", line 122, in read_run
+    require(value==record['old_'+key],'Live timer differs from restored '+key)
+  File "/workspace/scratch/2e50c771c446/host_tools/r15-sh2-profile-audio/analyze_before_tocr_readback_fix.py", line 45, in require
+    if not value:raise ValueError(message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Live timer differs from restored tocr

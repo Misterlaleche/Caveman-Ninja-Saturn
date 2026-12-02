@@ -1,0 +1,15 @@
+{
+  "initial_failure_preserved": "control-validation-tocr-raw-failure.log",
+  "reproduction": "Read-only rerun of the original raw-serialization equality check; no native rerun or state mutation.",
+  "raw_serialized_tocr": 0,
+  "cpu_read_before": 224,
+  "cpu_read_after": 224,
+  "proven_fixed_one_bits_mask": "0xe0",
+  "contract_file": "/workspace/scratch/2e50c771c446/host_tools/sdk/joengine-2026.3/jo_engine/jo/sega_saturn.h",
+  "contract_sha256": "a7b3c7ada91e85fe96b2c438e5ad59dbbc70fcc5f84d84e0b5158916178f6156",
+  "contract": "TOCR: output compare register A selected (bits 7 to 5 are always 1)",
+  "normalized_readback": 224,
+  "lower_five_bits_equality_checked": 32,
+  "production_or_sampler_changed": false,
+  "sampler_cpu_readback_restoration_already_exact": true
+}

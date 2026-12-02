@@ -1,0 +1,17 @@
+{
+  "validation_sha256": "5df323bacf3420e8aaad80006b43327e5f35bf3acbfe385e2e5120414802e24c",
+  "removed_reproducible_only": [
+    {
+      "path": "host_tools/r15-sh2-profile-audio/control/build/CNINJA_R14.iso",
+      "bytes": 37423104,
+      "sha256": "500db5f593f8b9d66fcda744a675aac08a7d2738bbf82ab49290d7066fece8b5"
+    },
+    {
+      "path": "host_tools/r15-sh2-profile-audio/control/build/cd",
+      "bytes": 36985141,
+      "files": 78,
+      "individually_hashed_in_build_receipt": true
+    }
+  ],
+  "executed_bin_elf_raw_states_wav_receipts_retained": true
+}

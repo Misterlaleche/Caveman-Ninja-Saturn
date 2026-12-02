@@ -149,5 +149,24 @@ sólo reduce una llamada en el modelo optimista. No se precargan identificadores
 específicos del recorrido de prueba ni se comparte el flujo de música sin un
 protocolo de propiedad.
 
+La candidata de caché de 16 KiB pasa la paridad completa y las verificaciones
+nativas. En una pareja de mediciones, título y transición empeoran 0,98 % y
+0,46 %, mientras partida mejora 0,78 % y el total 0,39 %. Permanece aislada,
+pendiente de confirmación o recorrido más amplio: necesita más sectores y
+reduce el número de bloques independientes. La versión vigente mantiene la
+caché anterior. Véase `evidence/r15/timing/cache16k-candidate.json`.
+
+El nuevo perfil con audio completo se vincula a `c092bf1`, antes de ordenación
+y copia de paleta. Conserva los cuatro digests, audio y configuración de la
+máquina; recoge 95.912 muestras con 1,451 % de sobrecoste entre control y muestra.
+El ejecutor de instrucciones comunes ocupa entre 19,138 % y 20,447 % de las
+muestras observables; el intérprete y auxiliares, entre 16,391 % y 17,782 %.
+Estos son límites del perfil instrumentado, no porcentajes exactos del tiempo
+de producción. Las interrupciones de igual/mayor prioridad no se observan y
+la instrumentación produce dos cargas extra de efectos respecto a producción.
+Los límites, la inferencia y las fuentes están en
+`evidence/r15/sh2-profile-audio/`. Se investigan tanto el ejecutor común como
+las vueltas repetidas por el selector en la preparación nativa de sprites.
+
 La evidencia detallada está en `evidence/r15/`. El criterio de entrega completo
 permanece en `docs/superpowers/specs/2026-12-02-cadence-release-gate.md`.

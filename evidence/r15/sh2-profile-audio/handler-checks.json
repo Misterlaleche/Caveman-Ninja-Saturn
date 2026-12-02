@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "context_and_index_cases": 4216,
+  "mutations_detected": {
+    "stock16byte_width": 4108,
+    "wrong_stacked_pc": 4124,
+    "outside_bin_off_by_one": 75,
+    "missing_r2_restore": 4216,
+    "missing_saturation_branch": 40,
+    "wrong_interval": 4216
+  },
+  "scope": "Instruction semantics, exact R0-R15/PC/SR restoration, allowed writes, bin/guard bounds, uint16 saturation invalidation and FRC512 wrap; not a timing model or independent C installer execution."
+}

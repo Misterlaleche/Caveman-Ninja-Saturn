@@ -1,0 +1,15 @@
+{
+  "source_revision": "c092bf1b217a02d9d76cf89316d42d7b5070eb31",
+  "scope": "Independent static review of2048xuint16 sampler ABI, bounds/saturation, exact executable identity, memory budget and report interpretations; tests executed by runtime_recovery.",
+  "findings": [
+    "R0/R1/R2 and SR/PC restoration follows inspected SDK ABI; no unpreserved general registers used.",
+    "Unsigned bucket clamping,16-bit saturation invalidation,512-tick compare scheduling and guard extents are explicit.",
+    "4,444-byte diagnostic fits before aligned JO_WORK; same400,944-byte main heap and696-byte necessary capacity margin.",
+    "Production FX cache differs by two inferred loads; pair is identical. Retain qualified instrumented-code ranking only.",
+    "256-byte function/category bounds stay separate from DWARF midpoint estimates; interval upper bounds overlap and are not additive."
+  ],
+  "profile_passed": true,
+  "files_copied": 48,
+  "bytes_copied": 2025058,
+  "disc_delivery_permitted": false
+}

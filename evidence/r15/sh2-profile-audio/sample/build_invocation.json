@@ -1,0 +1,28 @@
+{
+  "ROOT_override": "/workspace/scratch/2e50c771c446/host_tools/r15-sh2-profile-audio/sample/generated_source",
+  "argv": [
+    "build_saturn.py",
+    "--sdk",
+    "/workspace/scratch/2e50c771c446/host_tools/sdk/joengine-2026.3",
+    "--sdk-zip",
+    "/workspace/scratch/2f839389de56/project_sources/02-joengine-2026.3.zip",
+    "--stream-assets",
+    "/workspace/scratch/2e50c771c446/recovered/r13-inputs/GRAPH.BIN",
+    "--program",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-sh2-profile-audio/source_snapshot/data/regions/maincpu.bin",
+    "--output",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-sh2-profile-audio/sample/build",
+    "--fast-polls",
+    "--disc",
+    "--iso-tool",
+    "/workspace/scratch/2e50c771c446/host_tools/genisoimage/usr/bin/genisoimage",
+    "--native-blocks",
+    "--native-routines",
+    "--slice-exec",
+    "--jobs=2",
+    "--revision=R14",
+    "--audio-dir",
+    "/workspace/scratch/2e50c771c446/recovered/r13-inputs/audio"
+  ],
+  "module": "/workspace/scratch/2e50c771c446/host_tools/r15-sh2-profile-audio/source_snapshot/tools/build_saturn.py"
+}
