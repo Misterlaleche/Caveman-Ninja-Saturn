@@ -1,0 +1,17 @@
+{
+  "reviewer": "performance_trace",
+  "scope": "Independent static review of native_hot_control.inc diff against current HEAD 0ec4a7e ancestry. No test or native timing rerun.",
+  "source": "/workspace/scratch/2e50c771c446/caveman-r15-hot-rom/src/native_hot_control.inc",
+  "source_sha256": "224db21d51ded1f396a8669e8126edc01d38a7b3a6ce80ca86a20027ae8bf7b5",
+  "blockers": [],
+  "findings": [
+    "The new word-load helper is reachable only from the guarded hot runner. The outer first fetch remains the safe m68k_rom_word implementation.",
+    "Each extension and continuation fetch retains its existing complete two/four/six-byte guest-ROM bound and even-address check before the new helper call. The second half of long accesses is covered by the original four/six-byte span proof.",
+    "ROM data reads remain behind native_hot_data_ok with size one/two/four, and only the two/four-byte cases call the aligned helper. Byte accesses retain byte loads.",
+    "The one-time host-base-even check runs before any guest register, memory, flag, cycle, metadata or activity mutation. Thus base-even plus even guest offset proves two-byte host alignment for each new load.",
+    "GNU big-endian u16 with may_alias matches the guest byte order and avoids effective-type alias assumptions; the bytewise implementation remains for other compilers/endian targets.",
+    "No admitted runner opcode calls an observer/device callback or writes host callback/program-pointer ownership; trust is scoped to the current caller-owned board slice. Reentry and caller mutations occur after returning, so the guard is checked again.",
+    "The production diff changes no operand fetch order, fault latch arithmetic, commit boundary, guest cycles, native priority or successful retirement counter."
+  ],
+  "qualification": "This is a source and guard-contract review, not a substitute for the agent-owned frozen-oracle, odd-host-buffer, emitted-code and native A/B gates."
+}

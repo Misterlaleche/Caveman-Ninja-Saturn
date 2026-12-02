@@ -1,0 +1,2150 @@
+{
+  "source_head": "0ec4a7e3737d38773a3ca2909affbdda1f439bc5",
+  "source_sha256": "224db21d51ded1f396a8669e8126edc01d38a7b3a6ce80ca86a20027ae8bf7b5",
+  "baseline": {
+    "elf": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-sprite-pins-integrated/build/CNINJA_R14.elf",
+    "elf_sha256": "b3738bbe6b5970b920d18ee32fcf81c55cd1a7d2c7d0fabec50ce2f9d94d61c9",
+    "sections": {
+      ".text": {
+        "address": 100679776,
+        "bytes": 268612
+      },
+      ".rodata": {
+        "address": 100948416,
+        "bytes": 25408
+      },
+      ".data": {
+        "address": 100973824,
+        "bytes": 1628
+      },
+      ".bss": {
+        "address": 100975456,
+        "bytes": 274396
+      },
+      "JO_WORK": {
+        "address": 101253120,
+        "bytes": 40396
+      }
+    },
+    "runner_bytes": 3908,
+    "runner_address": 100760272,
+    "saved_registers": [
+      "r8",
+      "r9",
+      "r10",
+      "r11",
+      "r12",
+      "r13",
+      "r14",
+      "pr"
+    ],
+    "local_stack_bytes": 48,
+    "selector_bytes": 1068,
+    "jo_work_start": 101253120,
+    "jo_work_end": 101293516,
+    "bss_end": 101249852,
+    "generic_alignment_source_sites": 31,
+    "scoped_alignment_source_sites": 0,
+    "scoped_alignment_emitted_guard_sequences": [],
+    "bss_symbols": [
+      {
+        "name": "___callbacks",
+        "bytes": 20
+      },
+      {
+        "name": "___jo_a0_segments",
+        "bytes": 96
+      },
+      {
+        "name": "___jo_audio_cache",
+        "bytes": 768
+      },
+      {
+        "name": "___jo_audio_cache_next",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_audio_channels",
+        "bytes": 336
+      },
+      {
+        "name": "___jo_audio_effect_mix",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_audio_ima_table",
+        "bytes": 5696
+      },
+      {
+        "name": "___jo_audio_music_block",
+        "bytes": 4096
+      },
+      {
+        "name": "___jo_audio_music_sector",
+        "bytes": 2048
+      },
+      {
+        "name": "___jo_audio_music_sound_ram",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_audio_music_stage",
+        "bytes": 1024
+      },
+      {
+        "name": "___jo_audio_pending_count",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_audio_pending_regs",
+        "bytes": 48
+      },
+      {
+        "name": "___jo_audio_pending_slot",
+        "bytes": 2
+      },
+      {
+        "name": "___jo_b0_segments",
+        "bytes": 96
+      },
+      {
+        "name": "___jo_b1_segments",
+        "bytes": 192
+      },
+      {
+        "name": "___jo_cd_initialized",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_cd_play_end_fad",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_cd_play_next_fad",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_cd_sector_buffer",
+        "bytes": 2048
+      },
+      {
+        "name": "___jo_cd_stream_owner",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_core_cd_disc_seen",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_core_cd_tray_reported",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_core_fps_frames",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_core_fps_vblank",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_core_last_synch_vblank",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_core_late_frames",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_core_music_update",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_core_music_vblank",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_core_reset_keys_frames",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_core_vblank_count",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_fs_background_job_count",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_fs_background_jobs",
+        "bytes": 56
+      },
+      {
+        "name": "___jo_fs_data_end_fad",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_fs_dir",
+        "bytes": 5120
+      },
+      {
+        "name": "___jo_fs_dir_count",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_fs_handles",
+        "bytes": 40
+      },
+      {
+        "name": "___jo_fs_stat_bytes",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_fs_stat_files",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_fs_stat_vblanks",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_fs_stream_service",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_fs_stream_service_running",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_memory_zone_index.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_smpc_gun_found",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_smpc_gun_latch_port",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_smpc_gun_ports",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_smpc_intback_buffer",
+        "bytes": 512
+      },
+      {
+        "name": "___jo_smpc_intback_busy",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_smpc_intback_gun_ports",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_smpc_intback_length",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_smpc_peripherals",
+        "bytes": 720
+      },
+      {
+        "name": "___jo_smpc_previous_pressed",
+        "bytes": 60
+      },
+      {
+        "name": "___jo_smpc_status",
+        "bytes": 20
+      },
+      {
+        "name": "___jo_sprintf_buf",
+        "bytes": 64
+      },
+      {
+        "name": "___jo_sprite_def",
+        "bytes": 128
+      },
+      {
+        "name": "___jo_sprite_end_codes",
+        "bytes": 16
+      },
+      {
+        "name": "___jo_time_microseconds",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_time_previous",
+        "bytes": 2
+      },
+      {
+        "name": "___jo_time_ticks",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_building_tag",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_current_window",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_drawing",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_vdp1_erase_lines",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_erase_measure",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_vdp1_erase_measure_field",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_flip_field",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_frame_field",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_next_shown_field",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_next_shown_tag",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_next_table",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_pending_clear",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_pending_clear_full",
+        "bytes": 2
+      },
+      {
+        "name": "___jo_vdp1_pending_clear_top",
+        "bytes": 2
+      },
+      {
+        "name": "___jo_vdp1_pending_table",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_pending_tag",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_shown_field",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_shown_tag",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_taken_clear",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_taken_clear_full",
+        "bytes": 2
+      },
+      {
+        "name": "___jo_vdp1_taken_tag",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_vblank_erase_on",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_vdp1_vblank_fields",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_windows",
+        "bytes": 72
+      },
+      {
+        "name": "___jo_vdp2_dirty",
+        "bytes": 20
+      },
+      {
+        "name": "___jo_vdp2_displayed_screens",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp2_hidden_fields",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp2_printf_palette",
+        "bytes": 2
+      },
+      {
+        "name": "___jo_vdp2_rparams",
+        "bytes": 256
+      },
+      {
+        "name": "___jo_vdp2_rparams_dirty",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_vdp2_screens",
+        "bytes": 220
+      },
+      {
+        "name": "___jo_vdp2_shadow",
+        "bytes": 288
+      },
+      {
+        "name": "___jo_vdp2_tvmd",
+        "bytes": 2
+      },
+      {
+        "name": "___vblank_callbacks",
+        "bytes": 20
+      },
+      {
+        "name": "_active_pins.lto_priv",
+        "bytes": 440
+      },
+      {
+        "name": "_back_color",
+        "bytes": 4
+      },
+      {
+        "name": "_block_rank.lto_priv",
+        "bytes": 31
+      },
+      {
+        "name": "_block_tags.lto_priv",
+        "bytes": 124
+      },
+      {
+        "name": "_board",
+        "bytes": 53336
+      },
+      {
+        "name": "_board_native_body_chains",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_body_links",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_function_entries",
+        "bytes": 8
+      },
+      {
+        "name": "_board_native_function_instructions",
+        "bytes": 8
+      },
+      {
+        "name": "_board_native_hot_control_instructions",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_iterations",
+        "bytes": 32
+      },
+      {
+        "name": "_board_native_kernel_instructions",
+        "bytes": 12
+      },
+      {
+        "name": "_board_native_maps_dispatches",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_maps_entries",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_maps_instructions",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_objects_dispatches",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_objects_entries",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_objects_instructions",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_routine_instructions",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_sprite_driver_instructions",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_velocity_dispatches",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_velocity_entries",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_velocity_instructions",
+        "bytes": 4
+      },
+      {
+        "name": "_board_poll_skipped_iterations",
+        "bytes": 4
+      },
+      {
+        "name": "_board_rom_bus_fetches",
+        "bytes": 4
+      },
+      {
+        "name": "_board_slice_executions",
+        "bytes": 4
+      },
+      {
+        "name": "_board_slice_fallbacks",
+        "bytes": 4
+      },
+      {
+        "name": "_cache.lto_priv",
+        "bytes": 14076
+      },
+      {
+        "name": "_cache_clock",
+        "bytes": 8
+      },
+      {
+        "name": "_cache_count",
+        "bytes": 4
+      },
+      {
+        "name": "_cache_order",
+        "bytes": 288
+      },
+      {
+        "name": "_cache_views.lto_priv",
+        "bytes": 1072
+      },
+      {
+        "name": "_cached_sounds",
+        "bytes": 2016
+      },
+      {
+        "name": "_cadence",
+        "bytes": 8
+      },
+      {
+        "name": "_char_nonempty",
+        "bytes": 512
+      },
+      {
+        "name": "_chars_uploaded",
+        "bytes": 4
+      },
+      {
+        "name": "_cn_asset_missing_ids",
+        "bytes": 4096
+      },
+      {
+        "name": "_cn_asset_stats.lto_priv",
+        "bytes": 28
+      },
+      {
+        "name": "_cn_asset_stream_stats.lto_priv",
+        "bytes": 60
+      },
+      {
+        "name": "_cn_audio_timing",
+        "bytes": 8
+      },
+      {
+        "name": "_cn_benchmark_records",
+        "bytes": 176
+      },
+      {
+        "name": "_cn_disc_cache_stats",
+        "bytes": 8
+      },
+      {
+        "name": "_cn_disc_io_stats",
+        "bytes": 12
+      },
+      {
+        "name": "_cn_disc_memory_stats",
+        "bytes": 40
+      },
+      {
+        "name": "_cn_disc_recovery_stats",
+        "bytes": 28
+      },
+      {
+        "name": "_cn_disc_stats",
+        "bytes": 32
+      },
+      {
+        "name": "_cn_memory_stats",
+        "bytes": 12
+      },
+      {
+        "name": "_cn_sound_boot_latch_overwrites",
+        "bytes": 4
+      },
+      {
+        "name": "_cn_video_hud_stats",
+        "bytes": 16
+      },
+      {
+        "name": "_cn_video_init_failure",
+        "bytes": 4
+      },
+      {
+        "name": "_cn_video_map_stats",
+        "bytes": 16
+      },
+      {
+        "name": "_cn_video_palette_rebuilds",
+        "bytes": 4
+      },
+      {
+        "name": "_cn_video_phase_stats",
+        "bytes": 28
+      },
+      {
+        "name": "_cn_video_sprite_stats",
+        "bytes": 16
+      },
+      {
+        "name": "_cn_video_stats",
+        "bytes": 52
+      },
+      {
+        "name": "_cn_video_work_stats",
+        "bytes": 28
+      },
+      {
+        "name": "_cpu",
+        "bytes": 320
+      },
+      {
+        "name": "_current_demands_valid.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_current_valid.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_current_view.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_demand.lto_priv",
+        "bytes": 4096
+      },
+      {
+        "name": "_displayed_tag",
+        "bytes": 4
+      },
+      {
+        "name": "_displayed_valid",
+        "bytes": 4
+      },
+      {
+        "name": "_emit",
+        "bytes": 24
+      },
+      {
+        "name": "_fast_polls_enabled.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_global_memory.3321",
+        "bytes": 16384
+      },
+      {
+        "name": "_graphics_handle.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_have_tick",
+        "bytes": 4
+      },
+      {
+        "name": "_hud_rows",
+        "bytes": 264
+      },
+      {
+        "name": "_in_vblank.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_irq_control.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_jo_input_gun_pending",
+        "bytes": 12
+      },
+      {
+        "name": "_jo_input_pull",
+        "bytes": 24
+      },
+      {
+        "name": "_jo_input_push",
+        "bytes": 24
+      },
+      {
+        "name": "_jo_input_reported_pull",
+        "bytes": 24
+      },
+      {
+        "name": "_jo_input_reported_push",
+        "bytes": 24
+      },
+      {
+        "name": "_jo_inputs",
+        "bytes": 288
+      },
+      {
+        "name": "_last_board_epoch",
+        "bytes": 4
+      },
+      {
+        "name": "_latch_address.lto_priv",
+        "bytes": 2
+      },
+      {
+        "name": "_latch_data.lto_priv",
+        "bytes": 2
+      },
+      {
+        "name": "_latch_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_line_active.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_line_start_cycles.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_map_config",
+        "bytes": 48
+      },
+      {
+        "name": "_map_demand",
+        "bytes": 12324
+      },
+      {
+        "name": "_map_residency",
+        "bytes": 3084
+      },
+      {
+        "name": "_map_shadow",
+        "bytes": 49152
+      },
+      {
+        "name": "_map_word_generation",
+        "bytes": 48
+      },
+      {
+        "name": "_memory_zones.lto_priv",
+        "bytes": 144
+      },
+      {
+        "name": "_music_fm_level",
+        "bytes": 4
+      },
+      {
+        "name": "_nand_value.lto_priv",
+        "bytes": 2
+      },
+      {
+        "name": "_native_blocks_enabled.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_bodies_enabled.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_collision_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_functions_enabled.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_kernels_enabled.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_maps_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_movement_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_objects_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_palette_copy_iterations.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_native_palette_copy_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_routines_enabled.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_routines_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_signature_valid.lto_priv",
+        "bytes": 8
+      },
+      {
+        "name": "_native_slice_callbacks_trusted.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_sort_tail_instructions.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_native_sprite_driver_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_tile_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_title_wait_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_velocity_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_next_sector.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_object_walk_valid.lto_priv",
+        "bytes": 6
+      },
+      {
+        "name": "_page.lto_priv",
+        "bytes": 2048
+      },
+      {
+        "name": "_page_offset",
+        "bytes": 4
+      },
+      {
+        "name": "_page_valid.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_pending_demands.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_pinned_counts.lto_priv",
+        "bytes": 8
+      },
+      {
+        "name": "_poll_signature_valid.lto_priv",
+        "bytes": 2
+      },
+      {
+        "name": "_presented_tag",
+        "bytes": 4
+      },
+      {
+        "name": "_presented_valid",
+        "bytes": 4
+      },
+      {
+        "name": "_previous_backgrounds",
+        "bytes": 28
+      },
+      {
+        "name": "_previous_ms",
+        "bytes": 4
+      },
+      {
+        "name": "_program.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_protection_bank.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_protection_ram.lto_priv",
+        "bytes": 512
+      },
+      {
+        "name": "_raster_line.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_raster_pending.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_regions",
+        "bytes": 64
+      },
+      {
+        "name": "_reported_underruns",
+        "bytes": 4
+      },
+      {
+        "name": "_rom_bus_enabled",
+        "bytes": 1
+      },
+      {
+        "name": "_screen_flags",
+        "bytes": 4
+      },
+      {
+        "name": "_slice_exec_enabled",
+        "bytes": 1
+      },
+      {
+        "name": "_slots.lto_priv",
+        "bytes": 65536
+      },
+      {
+        "name": "_source_offsets",
+        "bytes": 16
+      },
+      {
+        "name": "_sprite_nonempty",
+        "bytes": 2048
+      },
+      {
+        "name": "_start_ms",
+        "bytes": 4
+      },
+      {
+        "name": "_stream_read.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_stream_read_context.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_stream_upload",
+        "bytes": 4
+      },
+      {
+        "name": "_stream_upload_context",
+        "bytes": 4
+      },
+      {
+        "name": "_vblank_pending.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_vdp1_base",
+        "bytes": 16
+      },
+      {
+        "name": "_vdp2_base",
+        "bytes": 16
+      },
+      {
+        "name": "_views",
+        "bytes": 16560
+      },
+      {
+        "name": "_voice_mask",
+        "bytes": 16
+      },
+      {
+        "name": "_xor_value.lto_priv",
+        "bytes": 2
+      }
+    ],
+    "runner_assembly_sha256": "0763bd3ab4a7841c7d144df99a118b93132ff4c675fd34b25d2e3ff4bea3e136",
+    "runner_prologue": [
+      "mov.l\tr8,@-r15",
+      "mov.l\tr9,@-r15",
+      "mov.l\tr10,@-r15",
+      "mov.l\tr11,@-r15",
+      "mov.l\tr12,@-r15",
+      "mov\tr4,r12",
+      "mov.l\t.L448,r9",
+      "mov.l\tr13,@-r15",
+      "mov.l\t@(52,r9),r8",
+      "mov.l\tr14,@-r15",
+      "cmp/pl\tr8",
+      "sts.l\tpr,@-r15",
+      "mov.l\t.L449,r10",
+      "bf.s\t.L18",
+      "add\t#-48,r15",
+      "mov.l\t.L450,r1",
+      "mov.b\t@r1,r1",
+      "tst\tr1,r1",
+      "bf\t.L400",
+      "mov.l\t.L451,r0",
+      "jsr\t@r0",
+      "mov.l\tr5,@r15",
+      "tst\tr0,r0",
+      "bt.s\t.L18",
+      "mov.l\t@r15,r5",
+      "mov.l\t@(60,r9),r2",
+      "mov.l\t.L452,r1",
+      "cmp/eq\tr1,r2",
+      "bf.s\t.L760",
+      "mov\t#0,r0",
+      "bra\t.L401",
+      "nop",
+      "mov\t#0,r0",
+      "add\t#48,r15",
+      "lds.l\t@r15+,pr",
+      "mov.l\t@r15+,r14",
+      "mov.l\t@r15+,r13",
+      "mov.l\t@r15+,r12",
+      "mov.l\t@r15+,r11",
+      "mov.l\t@r15+,r10",
+      "mov.l\t@r15+,r9",
+      "rts",
+      "mov.l\t@r15+,r8",
+      "mov.l\t@(32,r9),r1",
+      "tst\tr1,r1",
+      "bf.s\t.L760",
+      "mov\t#0,r0",
+      "mov\tr10,r2",
+      "add\t#96,r2",
+      "mov.b\t@(4,r2),r0",
+      "tst\tr0,r0",
+      "bf.s\t.L760",
+      "mov\t#0,r0",
+      "mov.b\t@(5,r2),r0",
+      "tst\tr0,r0"
+    ]
+  },
+  "candidate": {
+    "elf": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-rom-scope/assembly/scope.elf",
+    "elf_sha256": "09219f9c85f4f3f88361474a1531edc4ad4fcf10aa350c049340d41fac5229ee",
+    "sections": {
+      ".text": {
+        "address": 100679776,
+        "bytes": 268260
+      },
+      ".rodata": {
+        "address": 100948064,
+        "bytes": 25408
+      },
+      ".data": {
+        "address": 100973472,
+        "bytes": 1628
+      },
+      ".bss": {
+        "address": 100975104,
+        "bytes": 274364
+      },
+      "JO_WORK": {
+        "address": 101253120,
+        "bytes": 40396
+      }
+    },
+    "runner_bytes": 3552,
+    "runner_address": 100760272,
+    "saved_registers": [
+      "r8",
+      "r9",
+      "r10",
+      "r11",
+      "r12",
+      "r13",
+      "r14",
+      "pr"
+    ],
+    "local_stack_bytes": 48,
+    "selector_bytes": 1068,
+    "jo_work_start": 101253120,
+    "jo_work_end": 101293516,
+    "bss_end": 101249468,
+    "generic_alignment_source_sites": 0,
+    "scoped_alignment_source_sites": 2,
+    "scoped_alignment_emitted_guard_sequences": [
+      [
+        "mov.l\t@r1,r6",
+        "mov\tr6,r0",
+        "tst\t#1,r0",
+        "bf.s\t.L18",
+        "mov\t#0,r4"
+      ]
+    ],
+    "bss_symbols": [
+      {
+        "name": "___callbacks",
+        "bytes": 20
+      },
+      {
+        "name": "___jo_a0_segments",
+        "bytes": 96
+      },
+      {
+        "name": "___jo_audio_cache",
+        "bytes": 768
+      },
+      {
+        "name": "___jo_audio_cache_next",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_audio_channels",
+        "bytes": 336
+      },
+      {
+        "name": "___jo_audio_effect_mix",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_audio_ima_table",
+        "bytes": 5696
+      },
+      {
+        "name": "___jo_audio_music_block",
+        "bytes": 4096
+      },
+      {
+        "name": "___jo_audio_music_sector",
+        "bytes": 2048
+      },
+      {
+        "name": "___jo_audio_music_sound_ram",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_audio_music_stage",
+        "bytes": 1024
+      },
+      {
+        "name": "___jo_audio_pending_count",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_audio_pending_regs",
+        "bytes": 48
+      },
+      {
+        "name": "___jo_audio_pending_slot",
+        "bytes": 2
+      },
+      {
+        "name": "___jo_b0_segments",
+        "bytes": 96
+      },
+      {
+        "name": "___jo_b1_segments",
+        "bytes": 192
+      },
+      {
+        "name": "___jo_cd_initialized",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_cd_play_end_fad",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_cd_play_next_fad",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_cd_sector_buffer",
+        "bytes": 2048
+      },
+      {
+        "name": "___jo_cd_stream_owner",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_core_cd_disc_seen",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_core_cd_tray_reported",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_core_fps_frames",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_core_fps_vblank",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_core_last_synch_vblank",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_core_late_frames",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_core_music_update",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_core_music_vblank",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_core_reset_keys_frames",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_core_vblank_count",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_fs_background_job_count",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_fs_background_jobs",
+        "bytes": 56
+      },
+      {
+        "name": "___jo_fs_data_end_fad",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_fs_dir",
+        "bytes": 5120
+      },
+      {
+        "name": "___jo_fs_dir_count",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_fs_handles",
+        "bytes": 40
+      },
+      {
+        "name": "___jo_fs_stat_bytes",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_fs_stat_files",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_fs_stat_vblanks",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_fs_stream_service",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_fs_stream_service_running",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_memory_zone_index.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_smpc_gun_found",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_smpc_gun_latch_port",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_smpc_gun_ports",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_smpc_intback_buffer",
+        "bytes": 512
+      },
+      {
+        "name": "___jo_smpc_intback_busy",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_smpc_intback_gun_ports",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_smpc_intback_length",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_smpc_peripherals",
+        "bytes": 720
+      },
+      {
+        "name": "___jo_smpc_previous_pressed",
+        "bytes": 60
+      },
+      {
+        "name": "___jo_smpc_status",
+        "bytes": 20
+      },
+      {
+        "name": "___jo_sprintf_buf",
+        "bytes": 64
+      },
+      {
+        "name": "___jo_sprite_def",
+        "bytes": 128
+      },
+      {
+        "name": "___jo_sprite_end_codes",
+        "bytes": 16
+      },
+      {
+        "name": "___jo_time_microseconds",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_time_previous",
+        "bytes": 2
+      },
+      {
+        "name": "___jo_time_ticks",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_building_tag",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_current_window",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_drawing",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_vdp1_erase_lines",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_erase_measure",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_vdp1_erase_measure_field",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_flip_field",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_frame_field",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_next_shown_field",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_next_shown_tag",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_next_table",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_pending_clear",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_pending_clear_full",
+        "bytes": 2
+      },
+      {
+        "name": "___jo_vdp1_pending_clear_top",
+        "bytes": 2
+      },
+      {
+        "name": "___jo_vdp1_pending_table",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_pending_tag",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_shown_field",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_shown_tag",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_taken_clear",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_taken_clear_full",
+        "bytes": 2
+      },
+      {
+        "name": "___jo_vdp1_taken_tag",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_vblank_erase_on",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_vdp1_vblank_fields",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp1_windows",
+        "bytes": 72
+      },
+      {
+        "name": "___jo_vdp2_dirty",
+        "bytes": 20
+      },
+      {
+        "name": "___jo_vdp2_displayed_screens",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp2_hidden_fields",
+        "bytes": 4
+      },
+      {
+        "name": "___jo_vdp2_printf_palette",
+        "bytes": 2
+      },
+      {
+        "name": "___jo_vdp2_rparams",
+        "bytes": 256
+      },
+      {
+        "name": "___jo_vdp2_rparams_dirty",
+        "bytes": 1
+      },
+      {
+        "name": "___jo_vdp2_screens",
+        "bytes": 220
+      },
+      {
+        "name": "___jo_vdp2_shadow",
+        "bytes": 288
+      },
+      {
+        "name": "___jo_vdp2_tvmd",
+        "bytes": 2
+      },
+      {
+        "name": "___vblank_callbacks",
+        "bytes": 20
+      },
+      {
+        "name": "_active_pins.lto_priv",
+        "bytes": 440
+      },
+      {
+        "name": "_back_color",
+        "bytes": 4
+      },
+      {
+        "name": "_block_rank.lto_priv",
+        "bytes": 31
+      },
+      {
+        "name": "_block_tags.lto_priv",
+        "bytes": 124
+      },
+      {
+        "name": "_board",
+        "bytes": 53336
+      },
+      {
+        "name": "_board_native_body_chains",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_body_links",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_function_entries",
+        "bytes": 8
+      },
+      {
+        "name": "_board_native_function_instructions",
+        "bytes": 8
+      },
+      {
+        "name": "_board_native_hot_control_instructions",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_iterations",
+        "bytes": 32
+      },
+      {
+        "name": "_board_native_kernel_instructions",
+        "bytes": 12
+      },
+      {
+        "name": "_board_native_maps_dispatches",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_maps_entries",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_maps_instructions",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_objects_dispatches",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_objects_entries",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_objects_instructions",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_routine_instructions",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_sprite_driver_instructions",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_velocity_dispatches",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_velocity_entries",
+        "bytes": 4
+      },
+      {
+        "name": "_board_native_velocity_instructions",
+        "bytes": 4
+      },
+      {
+        "name": "_board_poll_skipped_iterations",
+        "bytes": 4
+      },
+      {
+        "name": "_board_rom_bus_fetches",
+        "bytes": 4
+      },
+      {
+        "name": "_board_slice_executions",
+        "bytes": 4
+      },
+      {
+        "name": "_board_slice_fallbacks",
+        "bytes": 4
+      },
+      {
+        "name": "_cache.lto_priv",
+        "bytes": 14076
+      },
+      {
+        "name": "_cache_clock",
+        "bytes": 8
+      },
+      {
+        "name": "_cache_count",
+        "bytes": 4
+      },
+      {
+        "name": "_cache_order",
+        "bytes": 288
+      },
+      {
+        "name": "_cache_views.lto_priv",
+        "bytes": 1072
+      },
+      {
+        "name": "_cached_sounds",
+        "bytes": 2016
+      },
+      {
+        "name": "_cadence",
+        "bytes": 8
+      },
+      {
+        "name": "_char_nonempty",
+        "bytes": 512
+      },
+      {
+        "name": "_chars_uploaded",
+        "bytes": 4
+      },
+      {
+        "name": "_cn_asset_missing_ids",
+        "bytes": 4096
+      },
+      {
+        "name": "_cn_asset_stats.lto_priv",
+        "bytes": 28
+      },
+      {
+        "name": "_cn_asset_stream_stats.lto_priv",
+        "bytes": 60
+      },
+      {
+        "name": "_cn_audio_timing",
+        "bytes": 8
+      },
+      {
+        "name": "_cn_benchmark_records",
+        "bytes": 176
+      },
+      {
+        "name": "_cn_disc_cache_stats",
+        "bytes": 8
+      },
+      {
+        "name": "_cn_disc_io_stats",
+        "bytes": 12
+      },
+      {
+        "name": "_cn_disc_memory_stats",
+        "bytes": 40
+      },
+      {
+        "name": "_cn_disc_recovery_stats",
+        "bytes": 28
+      },
+      {
+        "name": "_cn_disc_stats",
+        "bytes": 32
+      },
+      {
+        "name": "_cn_memory_stats",
+        "bytes": 12
+      },
+      {
+        "name": "_cn_sound_boot_latch_overwrites",
+        "bytes": 4
+      },
+      {
+        "name": "_cn_video_hud_stats",
+        "bytes": 16
+      },
+      {
+        "name": "_cn_video_init_failure",
+        "bytes": 4
+      },
+      {
+        "name": "_cn_video_map_stats",
+        "bytes": 16
+      },
+      {
+        "name": "_cn_video_palette_rebuilds",
+        "bytes": 4
+      },
+      {
+        "name": "_cn_video_phase_stats",
+        "bytes": 28
+      },
+      {
+        "name": "_cn_video_sprite_stats",
+        "bytes": 16
+      },
+      {
+        "name": "_cn_video_stats",
+        "bytes": 52
+      },
+      {
+        "name": "_cn_video_work_stats",
+        "bytes": 28
+      },
+      {
+        "name": "_cpu",
+        "bytes": 320
+      },
+      {
+        "name": "_current_demands_valid.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_current_valid.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_current_view.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_demand.lto_priv",
+        "bytes": 4096
+      },
+      {
+        "name": "_displayed_tag",
+        "bytes": 4
+      },
+      {
+        "name": "_displayed_valid",
+        "bytes": 4
+      },
+      {
+        "name": "_emit",
+        "bytes": 24
+      },
+      {
+        "name": "_fast_polls_enabled.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_global_memory.3321",
+        "bytes": 16384
+      },
+      {
+        "name": "_graphics_handle.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_have_tick",
+        "bytes": 4
+      },
+      {
+        "name": "_hud_rows",
+        "bytes": 264
+      },
+      {
+        "name": "_in_vblank.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_irq_control.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_jo_input_gun_pending",
+        "bytes": 12
+      },
+      {
+        "name": "_jo_input_pull",
+        "bytes": 24
+      },
+      {
+        "name": "_jo_input_push",
+        "bytes": 24
+      },
+      {
+        "name": "_jo_input_reported_pull",
+        "bytes": 24
+      },
+      {
+        "name": "_jo_input_reported_push",
+        "bytes": 24
+      },
+      {
+        "name": "_jo_inputs",
+        "bytes": 288
+      },
+      {
+        "name": "_last_board_epoch",
+        "bytes": 4
+      },
+      {
+        "name": "_latch_address.lto_priv",
+        "bytes": 2
+      },
+      {
+        "name": "_latch_data.lto_priv",
+        "bytes": 2
+      },
+      {
+        "name": "_latch_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_line_active.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_line_start_cycles.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_map_config",
+        "bytes": 48
+      },
+      {
+        "name": "_map_demand",
+        "bytes": 12324
+      },
+      {
+        "name": "_map_residency",
+        "bytes": 3084
+      },
+      {
+        "name": "_map_shadow",
+        "bytes": 49152
+      },
+      {
+        "name": "_map_word_generation",
+        "bytes": 48
+      },
+      {
+        "name": "_memory_zones.lto_priv",
+        "bytes": 144
+      },
+      {
+        "name": "_music_fm_level",
+        "bytes": 4
+      },
+      {
+        "name": "_nand_value.lto_priv",
+        "bytes": 2
+      },
+      {
+        "name": "_native_blocks_enabled.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_bodies_enabled.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_collision_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_functions_enabled.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_kernels_enabled.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_maps_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_movement_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_objects_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_palette_copy_iterations.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_native_palette_copy_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_routines_enabled.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_routines_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_signature_valid.lto_priv",
+        "bytes": 8
+      },
+      {
+        "name": "_native_slice_callbacks_trusted.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_sort_tail_instructions.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_native_sprite_driver_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_tile_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_title_wait_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_native_velocity_valid.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_next_sector.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_object_walk_valid.lto_priv",
+        "bytes": 6
+      },
+      {
+        "name": "_page.lto_priv",
+        "bytes": 2048
+      },
+      {
+        "name": "_page_offset",
+        "bytes": 4
+      },
+      {
+        "name": "_page_valid.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_pending_demands.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_pinned_counts.lto_priv",
+        "bytes": 8
+      },
+      {
+        "name": "_poll_signature_valid.lto_priv",
+        "bytes": 2
+      },
+      {
+        "name": "_presented_tag",
+        "bytes": 4
+      },
+      {
+        "name": "_presented_valid",
+        "bytes": 4
+      },
+      {
+        "name": "_previous_backgrounds",
+        "bytes": 28
+      },
+      {
+        "name": "_previous_ms",
+        "bytes": 4
+      },
+      {
+        "name": "_program.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_protection_bank.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_protection_ram.lto_priv",
+        "bytes": 512
+      },
+      {
+        "name": "_raster_line.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_raster_pending.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_regions",
+        "bytes": 64
+      },
+      {
+        "name": "_reported_underruns",
+        "bytes": 4
+      },
+      {
+        "name": "_rom_bus_enabled",
+        "bytes": 1
+      },
+      {
+        "name": "_screen_flags",
+        "bytes": 4
+      },
+      {
+        "name": "_slice_exec_enabled",
+        "bytes": 1
+      },
+      {
+        "name": "_slots.lto_priv",
+        "bytes": 65536
+      },
+      {
+        "name": "_source_offsets",
+        "bytes": 16
+      },
+      {
+        "name": "_sprite_nonempty",
+        "bytes": 2048
+      },
+      {
+        "name": "_start_ms",
+        "bytes": 4
+      },
+      {
+        "name": "_stream_read.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_stream_read_context.lto_priv",
+        "bytes": 4
+      },
+      {
+        "name": "_stream_upload",
+        "bytes": 4
+      },
+      {
+        "name": "_stream_upload_context",
+        "bytes": 4
+      },
+      {
+        "name": "_vblank_pending.lto_priv",
+        "bytes": 1
+      },
+      {
+        "name": "_vdp1_base",
+        "bytes": 16
+      },
+      {
+        "name": "_vdp2_base",
+        "bytes": 16
+      },
+      {
+        "name": "_views",
+        "bytes": 16560
+      },
+      {
+        "name": "_voice_mask",
+        "bytes": 16
+      },
+      {
+        "name": "_xor_value.lto_priv",
+        "bytes": 2
+      }
+    ],
+    "runner_assembly_sha256": "d6edebce94900da4b204be14087c05c24d077034d9cdd9d0707f64611ded4d26",
+    "runner_prologue": [
+      "mov.l\tr8,@-r15",
+      "mov.l\tr9,@-r15",
+      "mov.l\tr10,@-r15",
+      "mov.l\tr11,@-r15",
+      "mov.l\tr12,@-r15",
+      "mov.l\t.L411,r9",
+      "mov.l\tr13,@-r15",
+      "mov\tr4,r13",
+      "mov.l\tr14,@-r15",
+      "mov.l\t@(52,r9),r8",
+      "sts.l\tpr,@-r15",
+      "cmp/pl\tr8",
+      "mov.l\t.L412,r11",
+      "bf.s\t.L18",
+      "add\t#-48,r15",
+      "mov.l\t.L413,r1",
+      "mov.b\t@r1,r1",
+      "tst\tr1,r1",
+      "bf\t.L376",
+      "mov.l\t.L414,r0",
+      "jsr\t@r0",
+      "mov.l\tr5,@r15",
+      "tst\tr0,r0",
+      "bt.s\t.L18",
+      "mov.l\t@r15,r5",
+      "mov.l\t@(60,r9),r2",
+      "mov.l\t.L415,r1",
+      "cmp/eq\tr1,r2",
+      "bf.s\t.L679",
+      "mov\t#0,r0",
+      "bra\t.L377",
+      "nop",
+      "mov\t#0,r0",
+      "add\t#48,r15",
+      "lds.l\t@r15+,pr",
+      "mov.l\t@r15+,r14",
+      "mov.l\t@r15+,r13",
+      "mov.l\t@r15+,r12",
+      "mov.l\t@r15+,r11",
+      "mov.l\t@r15+,r10",
+      "mov.l\t@r15+,r9",
+      "rts",
+      "mov.l\t@r15+,r8",
+      "mov.l\t@(32,r9),r1",
+      "tst\tr1,r1",
+      "bf.s\t.L679",
+      "mov\t#0,r0",
+      "mov\tr11,r2",
+      "add\t#96,r2",
+      "mov.b\t@(4,r2),r0",
+      "tst\tr0,r0",
+      "bf.s\t.L679",
+      "mov\t#0,r0",
+      "mov.b\t@(5,r2),r0",
+      "tst\tr0,r0"
+    ]
+  },
+  "checks": {
+    "runner_no_growth": true,
+    "frame_no_growth": true,
+    "saves_no_growth": true,
+    "text_rodata_no_growth": true,
+    "jo_work_unchanged": true,
+    "bss_allocations_unchanged": true,
+    "generic_word_alignment_branches_removed": true,
+    "single_scoped_alignment_guard": true
+  },
+  "passed": true,
+  "native_timing_claim": false,
+  "object_reuse": "Only board.c was recompiled; every other object is the exact executed combined baseline.",
+  "sdk_changed": false
+}

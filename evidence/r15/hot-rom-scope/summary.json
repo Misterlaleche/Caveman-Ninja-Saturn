@@ -1,0 +1,40 @@
+{
+  "stage": "A: host ROM alignment scoped to one trusted hot burst",
+  "baseline": "0ec4a7e3737d38773a3ca2909affbdda1f439bc5",
+  "source_sha256": "224db21d51ded1f396a8669e8126edc01d38a7b3a6ce80ca86a20027ae8bf7b5",
+  "source_frozen": true,
+  "tests": {
+    "scope": 2018,
+    "data": 609561,
+    "control": 85181,
+    "total_complete_state_cases": 696760,
+    "odd_no_mutation_checks": 272,
+    "aligned_positive_controls": 41,
+    "all_green": true
+  },
+  "red": {
+    "complete_states_correct": 2018,
+    "decline_failures": 119,
+    "activity_failures": 824
+  },
+  "canonical_files_per_run": 23,
+  "all_family_counters_identical": true,
+  "emitted_checks": {
+    "runner_no_growth": true,
+    "frame_no_growth": true,
+    "saves_no_growth": true,
+    "text_rodata_no_growth": true,
+    "jo_work_unchanged": true,
+    "bss_allocations_unchanged": true,
+    "generic_word_alignment_branches_removed": true,
+    "single_scoped_alignment_guard": true
+  },
+  "static_reviews": {
+    "performance_trace": "Independent static review only; receipt retained.",
+    "root": "Independent read of full diff found no blocker; no independent test or native rerun claimed."
+  },
+  "native_measured": false,
+  "native_speed_claim": false,
+  "sdk_modified": false,
+  "disc_artifacts_in_package": false
+}

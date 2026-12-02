@@ -39,12 +39,24 @@ static inline int native_hot_data_ok(u32 address,unsigned size,int writing)
     return (size==1u || !(address&1u)) &&
         ((!writing && address<=CN_PROGRAM_BYTES-size) || address-0x184000u<=0x4000u-size);
 }
+static inline u16 native_hot_rom_word(const u8 *p)
+{
+    /* Only the guarded runner calls this helper. Its host ROM base is even;
+     * each caller has also checked the complete guest access and even offset.
+     * No callback or admitted write can replace that base within the burst. */
+#if defined(__GNUC__) && defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+    typedef u16 NativeHotRomWord __attribute__((__may_alias__));
+    return *(const NativeHotRomWord *)p;
+#else
+    return (u16)(((u16)p[0]<<8)|p[1]);
+#endif
+}
 static inline u32 native_hot_data_read(u32 address,unsigned size)
 {
     if(address<CN_PROGRAM_BYTES){
         if(size==1u)return program[address];
-        u32 high=m68k_rom_word(program+address);
-        return size==2u?high:(high<<16)|m68k_rom_word(program+address+2u);
+        u32 high=native_hot_rom_word(program+address);
+        return size==2u?high:(high<<16)|native_hot_rom_word(program+address+2u);
     }
     const u16 *word=&board.ram[(address-0x184000u)>>1];
     if(size==1u)return address&1u?word[0]&255u:word[0]>>8;
@@ -85,7 +97,8 @@ static inline unsigned native_hot_condition(unsigned condition)
 
 static CN_FUSION_NOINLINE int native_hot_run(u16 opcode,unsigned kind)
 {
-    if(cpu.cycles_remaining<=0 || !native_routine_execution_is_unobserved())return 0;
+    if(cpu.cycles_remaining<=0 || !native_routine_execution_is_unobserved() ||
+       ((uintptr_t)program&1u))return 0;
     u32 pc=cpu.pc,last=cpu.ppc,fault=cpu.fault_pc;
     u16 last_ir=cpu.ir;
     unsigned retired=0,last_valid=cpu.fault_pc_valid;
@@ -113,14 +126,14 @@ static CN_FUSION_NOINLINE int native_hot_run(u16 opcode,unsigned kind)
                     if(opcode&0x100u){source=cpu.d_regs[(opcode>>9)&7u].l;cost=mode==0u?6:4;}
                     else{
                         if(!native_hot_rom(next,2))break;
-                        source=m68k_rom_word(program+next)&255u;next+=2u;cost=mode==0u?10:8;
+                        source=native_hot_rom_word(program+next)&255u;next+=2u;cost=mode==0u?10:8;
                     }
                 }else{
                     unsigned bits=(opcode>>6)&3u;size=bits==0u?1u:bits==1u?2u:4u;
                     unsigned bytes=size==4u?4u:2u;
                     if(!native_hot_rom(next,bytes))break;
-                    source=m68k_rom_word(program+next);
-                    if(size==4u)source=(source<<16)|m68k_rom_word(program+next+2u);
+                    source=native_hot_rom_word(program+next);
+                    if(size==4u)source=(source<<16)|native_hot_rom_word(program+next+2u);
                     next+=bytes;cost=(size==4u?8:4)+(size==4u && mode==0u?6:4);
                 }
             }
@@ -129,8 +142,8 @@ static CN_FUSION_NOINLINE int native_hot_run(u16 opcode,unsigned kind)
             else if(mode==7u && reg==4u){
                 unsigned bytes=size==4u?4u:2u;
                 if(!native_hot_rom(next,bytes))break;
-                value=m68k_rom_word(program+next);
-                if(size==4u)value=(value<<16)|m68k_rom_word(program+next+2u);
+                value=native_hot_rom_word(program+next);
+                if(size==4u)value=(value<<16)|native_hot_rom_word(program+next+2u);
                 next+=bytes;cost+=size==4u?8:4;
             }else{
                 u32 address;
@@ -138,7 +151,7 @@ static CN_FUSION_NOINLINE int native_hot_run(u16 opcode,unsigned kind)
                 if(mode==2u){address=cpu.a_regs[reg].l;cost+=4;}
                 else if(mode==5u || mode==6u){
                     if(!native_hot_rom(next,2))break;
-                    u16 ext=m68k_rom_word(program+next);next+=2u;
+                    u16 ext=native_hot_rom_word(program+next);next+=2u;
                     address=cpu.a_regs[reg].l;
                     if(mode==5u){address+=(u32)(s32)(s16)ext;cost+=8;}
                     else{
@@ -149,7 +162,7 @@ static CN_FUSION_NOINLINE int native_hot_run(u16 opcode,unsigned kind)
                     }
                 }else if(mode==7u && reg==1u){
                     if(!native_hot_rom(next,4))break;
-                    address=((u32)m68k_rom_word(program+next)<<16)|m68k_rom_word(program+next+2u);
+                    address=((u32)native_hot_rom_word(program+next)<<16)|native_hot_rom_word(program+next+2u);
                     next+=4u;next_fault+=4u;cost+=12;
                 }else break;
                 if(size==4u)cost+=4;
@@ -169,11 +182,11 @@ static CN_FUSION_NOINLINE int native_hot_run(u16 opcode,unsigned kind)
                     if(dmode==2u){address=cpu.a_regs[dreg].l;cost+=4;}
                     else if(dmode==5u){
                         if(!native_hot_rom(next,2))break;
-                        address=cpu.a_regs[dreg].l+(u32)(s32)(s16)m68k_rom_word(program+next);
+                        address=cpu.a_regs[dreg].l+(u32)(s32)(s16)native_hot_rom_word(program+next);
                         next+=2u;cost+=8;
                     }else{
                         if(!native_hot_rom(next,4))break;
-                        address=((u32)m68k_rom_word(program+next)<<16)|m68k_rom_word(program+next+2u);
+                        address=((u32)native_hot_rom_word(program+next)<<16)|native_hot_rom_word(program+next+2u);
                         next+=4u;cost+=12;
                     }
                     if(size==4u)cost+=4;
@@ -213,7 +226,7 @@ static CN_FUSION_NOINLINE int native_hot_run(u16 opcode,unsigned kind)
             s32 displacement=(s8)opcode;
             if(wide){
                 if(!native_hot_rom(pc,4))break;
-                displacement=(s16)m68k_rom_word(program+pc+2u);next=pc+4u;
+                displacement=(s16)native_hot_rom_word(program+pc+2u);next=pc+4u;
             }
             if(kind==HOT_DBCC){
                 if(native_hot_condition(condition))cost=12;
@@ -248,12 +261,12 @@ static CN_FUSION_NOINLINE int native_hot_run(u16 opcode,unsigned kind)
                 if((mode!=5u && mode!=6u && mode!=7u) || (mode==7u && reg>3u))break;
                 unsigned bytes=mode==7u && reg==1u?6u:4u;
                 if(!native_hot_rom(pc,bytes))break;
-                u16 ext=m68k_rom_word(program+pc+2u);
+                u16 ext=native_hot_rom_word(program+pc+2u);
                 next=pc+bytes;
                 if(mode==5u){address=cpu.a_regs[reg].l+(u32)(s32)(s16)ext;index=1;}
                 else if(mode==7u && reg==0u){address=(u32)(s32)(s16)ext;index=3;}
                 else if(mode==7u && reg==1u){
-                    address=((u32)ext<<16)|m68k_rom_word(program+pc+4u);index=4;
+                    address=((u32)ext<<16)|native_hot_rom_word(program+pc+4u);index=4;
                 }else if(mode==7u && reg==2u){address=pc+2u+(u32)(s32)(s16)ext;index=5;}
                 else{
                     unsigned xr=(ext>>12)&7u;
@@ -288,7 +301,7 @@ static CN_FUSION_NOINLINE int native_hot_run(u16 opcode,unsigned kind)
         /* Native routines retain first refusal at every subsequent entry.
          * An overshooting final instruction is retired exactly once. */
         if(remaining<=0 || native_dispatch_entry(pc) || !native_hot_rom(pc,2))break;
-        opcode=m68k_rom_word(program+pc);kind=native_hot_kind(opcode);
+        opcode=native_hot_rom_word(program+pc);kind=native_hot_kind(opcode);
         if(!kind)break;
     }
     if(!retired)return 0;

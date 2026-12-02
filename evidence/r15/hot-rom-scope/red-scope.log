@@ -1,0 +1,17 @@
+FAIL odd host must decline unchanged op4e71 handled1 retired1
+FAIL host activity offset1 op4e71 budget1 retired1
+FAIL odd host must decline unchanged op70a5 handled1 retired1
+FAIL host activity offset1 op70a5 budget1 retired1
+FAIL odd host must decline unchanged op6002 handled1 retired1
+FAIL host activity offset1 op6002 budget1 retired1
+FAIL odd host must decline unchanged op6000 handled1 retired1
+FAIL host activity offset1 op6000 budget1 retired1
+FAIL odd host must decline unchanged op51c8 handled1 retired1
+FAIL host activity offset1 op51c8 budget1 retired1
+FAIL odd host must decline unchanged op4e75 handled1 retired1
+FAIL host activity offset1 op4e75 budget1 retired1
+FAIL odd host must decline unchanged op4eb9 handled1 retired1
+FAIL host activity offset1 op4eb9 budget1 retired1
+FAIL odd host must decline unchanged op41f9 handled1 retired1
+FAIL host activity offset1 op41f9 budget1 retired1
+Hot ROM scope: 2018 complete frozen-state cases; 272 odd no-mutation checks; 41 aligned positive controls; 119 decline failures; 824 activity failures

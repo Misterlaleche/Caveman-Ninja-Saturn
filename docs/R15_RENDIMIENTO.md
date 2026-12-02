@@ -30,16 +30,24 @@ Saturn física.
 | Copia de paleta integrada, `2f1e6b3` | 29,426 | 9,527 |
 | Agrupación de sprites aislada, `3c3cb3b` | 29,542 | 9,685 |
 | Pins de fondos completos aislados, `6d4c6a8` | 29,571 | 9,613 |
-| Agrupación de sprites y pins combinados, `0ec4a7e` | **29,600** | **9,752** |
+| Agrupación de sprites y pins combinados, `0ec4a7e` | 29,600 | 9,752 |
+| Alineación de ROM comprobada por ráfaga, `d8ebb807` | **29,880** | **9,868** |
 
-Las dos candidatas aisladas parten de `2f1e6b3`. La combinación vigente se ha
+La versión vigente comprueba una vez por ráfaga la alineación del buffer de ROM
+y conserva las pruebas de dirección y extensión de cada acceso. La partida
+pasa de 61.523 a 60.802 ms (−1,17 %), el título a 2.008 ms y la transición a
+24.339 ms. El total 300–1200 baja de 88.026 a 87.149 ms. Los contadores de vídeo
+del título y la transición suben 2 y 68 ms, respectivamente; la mejora indicada
+corresponde al tiempo total con audio. Véase `evidence/r15/timing/hot-rom-scope.json`.
+
+Las dos candidatas aisladas anteriores parten de `2f1e6b3`. Su combinación se ha
 medido de nuevo con audio: título 2.027 ms, transición 24.476 ms y partida
 61.523 ms para las mismas ventanas. Frente a esa base, el total 300–1200 baja
 de 90.041 a 88.026 ms (−2,24 %) y la partida de 62.981 a 61.523 ms (−2,31 %).
 El vídeo del título sube de 688 a 693 ms aunque su tiempo total mejora 12 ms.
 Las ganancias aisladas no se suman para construir estos resultados.
 
-La lógica vigente tarda 83,307 ms y el vídeo 13,435 ms por actualización de
+La lógica vigente tarda 82,397 ms y el vídeo 13,398 ms por actualización de
 partida; ambos incluyen las interrupciones que puedan ocurrir en su intervalo.
 El presupuesto total del original es aproximadamente 17,171 ms: aún falta mucho.
 Son mediciones de un recorrido canónico, sin prueba en una Saturn física.
@@ -72,6 +80,9 @@ mejora en todas las ventanas.
 
 ## Cambios incorporados
 
+- Comprobación de la alineación del buffer de programa al entrar en cada ráfaga
+  del ejecutor común, conservando los límites y la alineación de cada dirección
+  emulada. Los buffers de host impares siguen por la ruta genérica sin mutación.
 - Agrupación de los mismos auxiliares de sprites dentro del presupuesto de
   CPU disponible, conservando prioridades, guardas, pila real, ciclos y contadores.
 - Reutilización de las mismas referencias de fondos mediante recorrido directo
@@ -121,6 +132,12 @@ las instrucciones ni los contadores originales. El recorrido de pins pasa
 integración conserva exactamente ambos cambios y pasa los cuatro resúmenes
 de estado y la aceptación nativa de vídeo/audio; no se atribuye a la integración
 otra repetición de la comparación gráfica completa.
+
+La comprobación de ROM por ráfaga pasa 696.760 casos de estado completo y los
+23 archivos del recorrido, con contadores nativos idénticos en los puntos
+0/300/360/600/1200. El ejecutor SH-2 baja de 3.908 a 3.552 bytes, con los mismos
+48 bytes locales. Todas las secciones asignadas del ELF medido coinciden con
+el enlace revisado; JO_WORK y la capacidad del heap se mantienen.
 
 Cada medición nativa adoptada conserva los cuatro resúmenes independientes
 de estado: `8dbd1df5`, `9c541f1d`, `f04ead09` y `5f56553d`. Las verificaciones de
