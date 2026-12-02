@@ -1,0 +1,13 @@
+{
+  "rebuilt_raw": "/workspace/scratch/2e50c771c446/host_tools/r13a-retail-rebuild/CNINJA_R13A.raw",
+  "rebuilt_raw_sha256": "0b5e87ec1747f71af16bde5ca4c4d7d1041c24cbc90f336d577d7eb51f879082",
+  "original_0_bin": "/workspace/scratch/2e50c771c446/recovered/r13a-original/disc/0.BIN",
+  "original_0_bin_sha256": "0b5e87ec1747f71af16bde5ca4c4d7d1041c24cbc90f336d577d7eb51f879082",
+  "expected_sha256": "0b5e87ec1747f71af16bde5ca4c4d7d1041c24cbc90f336d577d7eb51f879082",
+  "byte_identical": true,
+  "sizes": {
+    "rebuilt": 272900,
+    "original": 272900
+  },
+  "matches_expected": true
+}

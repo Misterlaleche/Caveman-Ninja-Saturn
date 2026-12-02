@@ -1,0 +1,1 @@
+PASS 4,097 exact native instruction counts, 8 multi-slice/input/SR cases, 752 next-scanline IRQ/stack cases; unrelated body counters unchanged

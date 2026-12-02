@@ -56,6 +56,8 @@ extern unsigned board_native_iterations[CN_NATIVE_BLOCK_COUNT];
 #define CN_NATIVE_ROUTINES_API 1
 void board_set_native_routines(int enabled);
 extern unsigned board_native_routine_instructions;
+/* Exact sprite-driver MOVEM/JSR/RTS instructions; excludes all callee bodies. */
+extern unsigned board_native_sprite_driver_instructions;
 /* Compact R10 operations share the native-routines build gate but retain an
  * independent runtime control for exact R09 comparisons. */
 #define CN_NATIVE_KERNELS_API 1

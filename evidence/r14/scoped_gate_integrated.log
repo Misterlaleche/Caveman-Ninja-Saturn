@@ -1,0 +1,49 @@
+mkdir -p build/tests
+cc -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_polls.c src/board.c src/core/src/m68k/*.c -o build/tests/native_polls
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+build/tests/native_polls
+R10 polls: 39828 complete-state differential cases; all 6 entries accelerated; 213112 native instructions
+cc -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_kernels.c src/board.c src/core/src/m68k/*.c -o build/tests/native_kernels
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+build/tests/native_kernels
+object/tile kernels: 1380 complete-state comparisons, six walker entries and one tile entry accelerated
+mkdir -p build/tests
+cc -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_sprite_driver.c src/board.c src/core/src/m68k/*.c -o build/tests/native_sprite_driver
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+build/tests/native_sprite_driver
+Sprite driver: 18423 complete-state differential cases; all 10 entries accelerated; 38840 native wrapper instructions
+mkdir -p build/r14-tests
+cc -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_title_wait.c src/board.c src/core/src/m68k/*.c -o build/r14-tests/native_title_wait
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+build/r14-tests/native_title_wait
+R14 title wait: 56071 complete-state differential cases; all 7 entries accelerated; 302123 native instructions
+cc -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_sprite_clear.c src/board.c src/core/src/m68k/*.c -o build/r14-tests/native_sprite_clear
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+build/r14-tests/native_sprite_clear
+R14 sprite clear: 31572 complete-state differential cases; all 4 entries accelerated; 61091 native iterations
+cc -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_blocks.c src/board.c src/core/src/m68k/*.c -o build/r14-tests/native_blocks
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+build/r14-tests/native_blocks
+native blocks: 224450 checks, 0 failures
+python3 -m unittest discover -s tests -p 'test_benchmark_windows.py' -v
+test_checkpoint_parser_accepts_only_bounded_increasing_uint32_ticks (test_benchmark_windows.BenchmarkWindowTests.test_checkpoint_parser_accepts_only_bounded_increasing_uint32_ticks) ... ok
+test_consecutive_windows_use_actual_tick_deltas_and_capture_costs (test_benchmark_windows.BenchmarkWindowTests.test_consecutive_windows_use_actual_tick_deltas_and_capture_costs) ... ok
+test_default_pair_retains_existing_performance_values (test_benchmark_windows.BenchmarkWindowTests.test_default_pair_retains_existing_performance_values) ... ok
+test_every_requested_checkpoint_requires_its_host_digest (test_benchmark_windows.BenchmarkWindowTests.test_every_requested_checkpoint_requires_its_host_digest) ... ok
+test_generated_c_captures_requested_ticks_once_and_keeps_source_unchanged (test_benchmark_windows.BenchmarkWindowTests.test_generated_c_captures_requested_ticks_once_and_keeps_source_unchanged) ... ok
+test_invalid_cli_rejects_before_creating_output (test_benchmark_windows.BenchmarkWindowTests.test_invalid_cli_rejects_before_creating_output) ... ok
+test_record_reader_checks_extent_and_memory_bounds (test_benchmark_windows.BenchmarkWindowTests.test_record_reader_checks_extent_and_memory_bounds) ... ok
+test_reversed_logic_counter_fails_measurement_check (test_benchmark_windows.BenchmarkWindowTests.test_reversed_logic_counter_fails_measurement_check) ... ok
+test_unpublished_or_wrong_tick_never_becomes_a_window (test_benchmark_windows.BenchmarkWindowTests.test_unpublished_or_wrong_tick_never_becomes_a_window) ... ok
+test_zero_and_reversed_elapsed_are_not_accepted_rates (test_benchmark_windows.BenchmarkWindowTests.test_zero_and_reversed_elapsed_are_not_accepted_rates) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.240s
+
+OK

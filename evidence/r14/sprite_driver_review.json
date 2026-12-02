@@ -1,0 +1,36 @@
+{
+  "review_type": "Independent static review",
+  "reviewed_source": {
+    "path": "/workspace/scratch/2e50c771c446/caveman-sprite-driver/src/native_sprite_driver.inc",
+    "sha256": "a25390e3e84663723aee2a190881a926243826661dc7ed33ad7fb817388b8402"
+  },
+  "result": "No correctness blockers found in the inspected implementation.",
+  "blockers": [],
+  "checks": [
+    "MOVEM register mask, predecrement register and word order, live stack restoration, and 24/28-cycle costs agree with the original interpreter.",
+    "JSR signatures bind fixed even ROM targets; complete stack-write preflight precedes SP mutation.",
+    "RTS reads the actual RAM return address and rejects unexpected, odd, aliased, or other-caller targets before SP mutation.",
+    "Each invocation completes one guest instruction and preserves negative cycle debt; existing kernel guards retain IRQ, tracing, observer, and callback behavior."
+  ],
+  "tests_inspected": [
+    {
+      "path": "/workspace/scratch/2e50c771c446/caveman-sprite-driver/tests/test_native_sprite_driver.c",
+      "method": "Static inspection; this reviewer did not execute the suite.",
+      "coverage_observed": "All ten entries, budgets 0 through 752, prior cycle debt, CCR values, stack edges and aliases, unexpected return targets, observer and IRQ guards, ROM signature mutations, and disabled modes."
+    }
+  ],
+  "reference_files_inspected": [
+    "/workspace/scratch/2e50c771c446/caveman-sprite-driver/src/core/src/m68k/ops_move.c",
+    "/workspace/scratch/2e50c771c446/caveman-sprite-driver/src/core/src/m68k/ops_control.c",
+    "/workspace/scratch/2e50c771c446/caveman-sprite-driver/src/core/src/m68k/m68k.c",
+    "/workspace/scratch/2e50c771c446/caveman-sprite-driver/src/native_kernels.inc",
+    "/workspace/scratch/2e50c771c446/caveman-sprite-driver/src/board.c",
+    "/workspace/scratch/2e50c771c446/caveman-sprite-driver/src/board.h"
+  ],
+  "nonblocking_coverage_qualification": {
+    "finding_at_review_time": "Case.target equal to zero selected the expected return address, so an explicit zero RTS target was not expressible in the inspected test version.",
+    "author_notified": true,
+    "follow_up_scope": "The author was adding next-scanline IRQ coverage. Subsequent test edits are outside this saved static-review result."
+  },
+  "limitations": "This report makes no hardware, native-speed, or executed-test claim. Source files were not edited during review."
+}

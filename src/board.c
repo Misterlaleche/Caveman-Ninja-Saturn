@@ -16,6 +16,7 @@ M68kCpu cpu;
 unsigned board_poll_skipped_iterations;
 unsigned board_native_iterations[CN_NATIVE_BLOCK_COUNT];
 unsigned board_native_routine_instructions;
+unsigned board_native_sprite_driver_instructions;
 unsigned board_native_kernel_instructions[CN_KERNEL_COUNT];
 unsigned board_native_function_instructions[CN_FUNCTION_COUNT];
 unsigned board_native_function_entries[CN_FUNCTION_COUNT];
@@ -299,6 +300,7 @@ static int execution_is_unobserved(void)
 #endif
 #if CN_NATIVE_BLOCKS
 #include "native_sort.inc"
+#include "native_sprite_clear.inc"
 #include "native_stage.inc"
 #include "native_sprite.inc"
 #include "native_object_scan.inc"
@@ -307,7 +309,7 @@ static CN_FUSION_NOINLINE int fuse_native_iterations(void)
     /* Original World ver4 loops, independently decoded with Ghidra and
      * instruction-profiled with Rocket68. Sort and sprite-packet kernels
      * publish the exact flags, last instruction and access/fault metadata,
-     * including the final branch. Other loops retain an interpreted tail.
+     * including the final branch. The strided/stage loops retain a tail.
      * No scanline edge can occur within this slice.
      * Sprite data is ordinary RAM, not DMA; record fields may be only word
      * aligned, so each emulated longword is two native 16-bit writes. */
@@ -316,25 +318,8 @@ static CN_FUSION_NOINLINE int fuse_native_iterations(void)
     if(cpu.pc==0x446u || cpu.pc==0x44eu)return fuse_native_stage();
     if(cpu.pc==0x3294u || cpu.pc==0x32f0u)return fuse_native_sprite_packets();
     if(cpu.pc==0x315au)return fuse_native_object_scan();
-    if(cpu.pc==0x484u){
-        /* MOVE.L #01800000,(A1); ADDA.L #8,A1; CMPA.L #1a4800,A1;
-         * BNE: 20+16+14+10=60 guest cycles per interior iteration. */
-        unsigned address=cpu.a_regs[1].l;
-        if(!native_signature_valid[CN_NATIVE_SPRITE_CLEAR] ||
-           (address&7u) || address<0x1a4000u || address>=0x1a47f8u ||
-           cpu.cycles_remaining<=120)return 0;
-        unsigned iterations=(unsigned)(cpu.cycles_remaining-1)/60u-1u;
-        unsigned until_last=(0x1a4800u-address)/8u-1u;
-        if(iterations>until_last)iterations=until_last;
-        unsigned index=(address-0x1a4000u)/2u;
-        for(unsigned i=0;i<iterations;i++,index+=4u){
-            board.sprites[index]=0x0180;board.sprites[index+1]=0;
-        }
-        cpu.a_regs[1].l=address+iterations*8u;
-        cpu.cycles_remaining-=(int)(iterations*60u);
-        board_native_iterations[CN_NATIVE_SPRITE_CLEAR]+=iterations;
-        return 1;
-    }
+    if(cpu.pc==0x484u || cpu.pc==0x48au || cpu.pc==0x490u || cpu.pc==0x496u)
+        return fuse_native_sprite_clear();
     if(cpu.pc==0x11e14u){
         /* MOVE.L D6,(A6); LEA 128(A6),A6; DBF D7: 12+8+10=30.
          * A zero low counter terminates after the current original store;
@@ -396,6 +381,8 @@ static CN_FUSION_NOINLINE int fuse_poll_iterations(void)
 #if CN_NATIVE_ROUTINES
 #include "native_routines.inc"
 #include "native_kernels.inc"
+#include "native_title_wait.inc"
+#include "native_sprite_driver.inc"
 #include "native_functions.inc"
 #endif
 void board_set_native_routines(int enabled)
@@ -441,16 +428,23 @@ static int board_fuse_step(M68kCpu *unused)
         [0x48]=1,[0x50]=1,[0x58]=1,[0x5c]=1,[0x64]=1,[0x6c]=1,
         [0x4a]=1,[0x9a]=1,[0xe2]=1,[0x24]=1,[0x44]=1,[0x5a]=1,
         [0x84]=1,[0x14]=1,[0x46]=1,[0x4e]=1,[0x94]=1,[0xf0]=1,
+        [0xba]=1,[0xc2]=1,[0xca]=1,[0xd2]=1,[0x4c]=1,[0x54]=1,[0xae]=1,
+        [0x8a]=1,[0x90]=1,[0x96]=1,
+        [0x72]=1,[0x76]=1,[0x7a]=1,[0x80]=1,[0x86]=1,[0x8c]=1,
+        [0x3c]=1,[0x68]=1,[0xee]=1,
     };
     if(entry_low_byte[cpu.pc&255u]){
 #if CN_NATIVE_ROUTINES
     if(fuse_native_kernels())return 1;
+    if(cpu.pc-0x225bau<0xf8u && fuse_native_title_wait())return 1;
+    if(cpu.pc-0x313cu<0x246u && fuse_native_sprite_driver())return 1;
 #endif
 #if CN_FAST_POLLS
     if(cpu.pc==0x1148u || cpu.pc==0x115cu)return fuse_poll_iterations();
 #endif
 #if CN_NATIVE_BLOCKS
-    if(cpu.pc==0x484u || cpu.pc==0x11e14u || cpu.pc==0x25d24u ||
+    if(cpu.pc==0x484u || cpu.pc==0x48au || cpu.pc==0x490u || cpu.pc==0x496u ||
+       cpu.pc==0x11e14u || cpu.pc==0x25d24u ||
        (cpu.pc&~8u)==0x446u || cpu.pc==0x3294u || cpu.pc==0x32f0u ||
        cpu.pc==0x315au)
        if(fuse_native_iterations())return 1;
@@ -527,6 +521,7 @@ void board_reset(unsigned char *rom,unsigned short dip)
     board_slice_executions=board_slice_fallbacks=0;
     board_rom_bus_fetches=0;
     board_native_routine_instructions=0;
+    board_native_sprite_driver_instructions=0;
     memset(board_native_kernel_instructions,0,sizeof(board_native_kernel_instructions));
     memset(board_native_function_instructions,0,sizeof(board_native_function_instructions));
     memset(board_native_function_entries,0,sizeof(board_native_function_entries));
@@ -555,6 +550,8 @@ void board_reset(unsigned char *rom,unsigned short dip)
 #endif
 #if CN_NATIVE_ROUTINES
     prepare_native_routines();native_routines_enabled=1;prepare_native_kernels();
+    prepare_native_title_wait();
+    prepare_native_sprite_driver();
     prepare_native_functions();
 #endif
 #if CN_NATIVE_BLOCKS

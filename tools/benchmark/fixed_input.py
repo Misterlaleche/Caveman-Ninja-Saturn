@@ -15,11 +15,90 @@ import importlib.util
 import json
 from pathlib import Path
 import re
+import struct
 import subprocess
 import sys
 
 FIELDS = "valid tick logic_total_ms video_total_ms elapsed_ms state_fnv32 pc cycles_remaining pad system capture_cost_ms".split()
 MAGIC = 0x434E4231
+DEFAULT_CHECKPOINTS = (600, 1200)
+MAX_CHECKPOINTS = 16
+
+
+def parse_checkpoints(value):
+    """Reject unsafe or ambiguous tick selections before creating any output."""
+    parts = value.split(",")
+    if not 2 <= len(parts) <= MAX_CHECKPOINTS:
+        raise argparse.ArgumentTypeError(f"checkpoints require 2 to {MAX_CHECKPOINTS} comma-separated ticks")
+    if any(re.fullmatch(r"[0-9]+", part.strip()) is None for part in parts):
+        raise argparse.ArgumentTypeError("checkpoints must be positive decimal integers")
+    ticks = tuple(int(part) for part in parts)
+    if any(not 1 <= tick <= 0xFFFFFFFE for tick in ticks):
+        raise argparse.ArgumentTypeError("checkpoint ticks must be from 1 through 4294967294")
+    if any(first >= last for first, last in zip(ticks, ticks[1:])):
+        raise argparse.ArgumentTypeError("checkpoint ticks must be strictly increasing and unique")
+    return ticks
+
+
+def read_records(memory, address, checkpoints, extent):
+    """Read only the selected record array, with its exact ELF size checked."""
+    record_bytes = len(FIELDS) * 4
+    expected_extent = len(checkpoints) * record_bytes
+    if extent != expected_extent:
+        raise ValueError("Benchmark checkpoint array extent differs from requested checkpoints")
+    if address < 0 or address + expected_extent > len(memory):
+        raise ValueError("Benchmark checkpoint array outside high RAM")
+    records = []
+    for slot in range(len(checkpoints)):
+        values = struct.unpack_from(">" + "I" * len(FIELDS), memory, address + slot * record_bytes)
+        record = dict(zip(FIELDS, values))
+        record["state_fnv32_hex"] = f"{record['state_fnv32']:08x}"
+        records.append(record)
+    return records
+
+
+def analyze_records(records, checkpoints, expected=None):
+    """Compute consecutive windows and their overall span from completed ticks."""
+    checkpoints = parse_checkpoints(",".join(str(tick) for tick in checkpoints))
+    exact = len(records) == len(checkpoints) and all(
+        r["valid"] == MAGIC and r["tick"] == tick for r, tick in zip(records, checkpoints))
+    checks = {"exact_checkpoints_published": exact}
+    digest_checks = []
+    if expected is not None:
+        digest_checks = [{"tick": tick, "expected": expected.get(tick),
+                          "actual": records[i]["state_fnv32_hex"] if i < len(records) else None,
+                          "matches": i < len(records) and records[i]["valid"] == MAGIC
+                          and records[i]["tick"] == tick
+                          and expected.get(tick) == records[i]["state_fnv32_hex"]}
+                         for i, tick in enumerate(checkpoints)]
+        checks["matches_host_play_v1_digests"] = exact and all(c["matches"] for c in digest_checks)
+    result = {"checks": checks, "checkpoint_digest_checks": digest_checks,
+              "performance": None, "windows": []}
+    if not exact:
+        return result
+
+    def window(selected):
+        first, last = selected[0], selected[-1]
+        updates = last["tick"] - first["tick"]
+        elapsed = last["elapsed_ms"] - first["elapsed_ms"]
+        logic = last["logic_total_ms"] - first["logic_total_ms"]
+        video = last["video_total_ms"] - first["video_total_ms"]
+        return {"first_tick": first["tick"], "last_tick": last["tick"], "updates": updates,
+                "logic_ms": logic, "video_ms": video, "elapsed_ms": elapsed,
+                "mean_logic_ms_per_update": logic / updates,
+                "mean_video_ms_per_update": video / updates,
+                "updates_per_emulated_second": updates * 1000 / elapsed if elapsed > 0 else None,
+                # The last record takes its elapsed snapshot before its own capture.
+                "capture_overhead_ms_in_elapsed": sum(r["capture_cost_ms"] for r in selected[:-1])}
+
+    result["windows"] = [window(records[i:i + 2]) for i in range(len(records) - 1)]
+    result["performance"] = window(records)
+    if checkpoints == DEFAULT_CHECKPOINTS:
+        result["performance"]["checkpoint_600_digest_overhead_ms_in_elapsed"] = records[0]["capture_cost_ms"]
+    checks["positive_window_elapsed_ms"] = all(w["elapsed_ms"] > 0 for w in result["windows"])
+    checks["nondecreasing_timing_counters"] = all(
+        w["logic_ms"] >= 0 and w["video_ms"] >= 0 for w in result["windows"])
+    return result
 
 
 def sha(path):
@@ -47,7 +126,8 @@ def source_hashes(source):
     return result
 
 
-def prepare(source, out, assets, graphics_mode="selected_bank"):
+def prepare(source, out, assets, graphics_mode="selected_bank", checkpoints=DEFAULT_CHECKPOINTS):
+    checkpoints = parse_checkpoints(",".join(str(tick) for tick in checkpoints))
     original = (source / "src/main.c").read_text()
     host = (source / "tools/host_runner.c").read_text()
     digest = re.search(r"^static unsigned digest\(void\)\n\{.*?^\}", host, re.M | re.S)
@@ -56,19 +136,19 @@ def prepare(source, out, assets, graphics_mode="selected_bank"):
         raise ValueError("Expected host_runner digest and play-v1 input functions")
     helpers = (digest.group().replace("digest(void)", "cn_benchmark_digest(void)", 1)
                + "\n" + inputs.group().replace("inputs(", "cn_benchmark_inputs(", 1))
+    selection = "\n".join(f"    {'if' if slot == 0 else 'else if'} (board.ticks == {tick}u) slot = {slot};"
+                          for slot, tick in enumerate(checkpoints))
     declarations = """
 /* DIAGNOSTIC ONLY: immutable completed-tick timing and state checkpoints. */
 typedef struct {
     uint32_t valid, tick, logic_total_ms, video_total_ms, elapsed_ms;
     uint32_t state_fnv32, pc, cycles_remaining, pad, system, capture_cost_ms;
 } CnBenchmarkRecord;
-volatile CnBenchmarkRecord cn_benchmark_records[2];
-""" + helpers + """
+""" + f"volatile CnBenchmarkRecord cn_benchmark_records[{len(checkpoints)}];\n" + helpers + """
 static void cn_benchmark_capture(void)
 {
     unsigned slot;
-    if (board.ticks == 600u) slot = 0;
-    else if (board.ticks == 1200u) slot = 1;
+""" + selection + """
     else return;
     volatile CnBenchmarkRecord *record = &cn_benchmark_records[slot];
     if (record->valid) return;
@@ -124,6 +204,7 @@ static void cn_benchmark_capture(void)
         "rom_sha256": sha(source / "data/regions/maincpu.bin"),
         "assets_path": str(assets), "assets_sha256": sha(assets),
         "graphics_mode": graphics_mode,
+        "checkpoints": checkpoints,
         "benchmark_script_sha256": sha(__file__),
     })
     return tree
@@ -139,6 +220,8 @@ def main():
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--bios", type=Path, required=True)
     parser.add_argument("--host-events", type=Path, help="Independent play-v1 events.csv for checkpoint digest checks")
+    parser.add_argument("--checkpoints", type=parse_checkpoints, default=DEFAULT_CHECKPOINTS,
+                        help="2 to 16 increasing completed ticks, comma-separated (default: 600,1200)")
     graphics = parser.add_mutually_exclusive_group()
     graphics.add_argument("--assets", type=Path, help="Use this identical bank in both sides of an A/B comparison")
     graphics.add_argument("--stream-assets", type=Path, help="Measure the complete streaming renderer")
@@ -154,7 +237,7 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     before_hashes = source_hashes(source)
     write(out / "source_sha256.json", before_hashes)
-    tree = prepare(source, out, assets, graphics_mode)
+    tree = prepare(source, out, assets, graphics_mode, args.checkpoints)
     sys.path.insert(0, str(source / "tools"))
     builder = load_module("benchmark_build", source / "tools/build_saturn.py")
     builder.ROOT = tree
@@ -186,7 +269,7 @@ def main():
         "--runtime", str(args.runtime.resolve()), "--bios", str(args.bios.resolve()),
         "--cue", str(cue), "--elf", str(elf),
         "--output", str(out / "native_run"), "--seconds", str(args.seconds),
-        "--fast-forward", str(args.fast_forward), "--stop-tick", "1201",
+        "--fast-forward", str(args.fast_forward), "--stop-tick", str(args.checkpoints[-1] + 1),
         "--retain-every", "10", "--require-clean-video"]
     if args.audio_dir:
         command += ["--require-clean-audio"]
@@ -195,7 +278,7 @@ def main():
     if args.record_audio:
         command += ["--record-audio"]
     write(out / "native_command.json", {"command": command, "game_key_injection": False,
-        "stop_reason": "Tick 1201 ensures the exact tick-1200 record is fully published"})
+        "stop_reason": f"Tick {args.checkpoints[-1] + 1} ensures the exact tick-{args.checkpoints[-1]} record is fully published"})
     with (out / "native_driver.log").open("w") as log:
         proc = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         for line in proc.stdout:
@@ -211,37 +294,25 @@ def main():
     symbols = reader.symbols(elf)
     memory = reader.high_memory(native_report["latest"]["file"])
     address = symbols["cn_benchmark_records"] - 0x06000000
-    records = []
-    for slot in range(2):
-        offset = address + slot * len(FIELDS) * 4
-        values = [int.from_bytes(memory[offset + i*4:offset + (i+1)*4], "big") for i in range(len(FIELDS))]
-        record = dict(zip(FIELDS, values))
-        record["state_fnv32_hex"] = f"{record['state_fnv32']:08x}"
-        records.append(record)
+    records = read_records(memory, address, args.checkpoints,
+                           symbols.sizes.get("cn_benchmark_records"))
     checks = {"native_acceptance": run_status == 0 and native_report["acceptance"]["passed"],
-        "exact_checkpoints_published": all(r["valid"] == MAGIC and r["tick"] == tick
-                                           for r, tick in zip(records, (600, 1200))),
         "source_unchanged": before_hashes == source_hashes(source)}
     expected = {}
     if args.host_events:
         with args.host_events.open() as stream:
             expected = {int(row["frame"]): row["state_fnv32"] for row in csv.DictReader(stream)
-                        if int(row["frame"]) in (600, 1200)}
-        checks["matches_host_play_v1_digests"] = all(
-            expected.get(r["tick"]) == r["state_fnv32_hex"] for r in records)
-    first, last = records
-    elapsed = last["elapsed_ms"] - first["elapsed_ms"]
-    logic = last["logic_total_ms"] - first["logic_total_ms"]
-    video = last["video_total_ms"] - first["video_total_ms"]
+                        if int(row["frame"]) in args.checkpoints}
+    analysis = analyze_records(records, args.checkpoints, expected if args.host_events else None)
+    checks.update(analysis["checks"])
     report = {"diagnostic_only": True, "passed": all(checks.values()), "checks": checks,
         "input_schedule": "host_runner play-v1", "state_digest": "fnv1a32-cpu-board-devices-v2",
         "checkpoints": records, "expected_host_digests": expected,
-        "performance": {"first_tick": 600, "last_tick": 1200, "updates": 600,
-            "logic_ms": logic, "video_ms": video, "elapsed_ms": elapsed,
-            "mean_logic_ms_per_update": logic / 600, "mean_video_ms_per_update": video / 600,
-            "updates_per_emulated_second": 600000 / elapsed if elapsed > 0 else None,
-            "checkpoint_600_digest_overhead_ms_in_elapsed": first["capture_cost_ms"]},
-        "timing_note": "Logic/video cumulative deltas exclude diagnostic checksum work. Elapsed delta includes the separately reported tick-600 checkpoint cost. All times use the emulated Saturn clock, never host throughput.",
+        "performance": analysis["performance"], "windows": analysis["windows"],
+        "requested_checkpoints": args.checkpoints,
+        "checkpoint_digest_checks": analysis["checkpoint_digest_checks"],
+        "timing_note": "Logic/video cumulative deltas exclude direct diagnostic checksum work but include interrupt preemption. Elapsed deltas include the separately reported capture costs at the first and intermediate checkpoints, excluding the last endpoint. All times use the emulated Saturn clock, never host throughput.",
+        "benchmark_script": {"path": str(Path(__file__).resolve()), "sha256": sha(__file__)},
         "native_report": "native_run/report.json", "exact_elf_sha256": sha(elf),
         "exact_raw_sha256": sha(raw), "artifact_stem": stem,
         "assets_sha256": sha(assets),

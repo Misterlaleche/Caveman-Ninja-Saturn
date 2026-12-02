@@ -93,6 +93,12 @@ test-r12:
 	$(PYTHON) -m unittest discover -s tests -p 'test_renderer_comparison.py' -v
 
 .PHONY: test-r13a
+.PHONY: test-sprite-driver
+test-sprite-driver:
+	mkdir -p $(BUILD)/tests
+	$(CC) -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_sprite_driver.c src/board.c src/core/src/m68k/*.c -o $(BUILD)/tests/native_sprite_driver
+	$(BUILD)/tests/native_sprite_driver
+
 test-r13a:
 	mkdir -p $(BUILD)/r13a-tests
 	$(CC) -std=c11 -O2 -Wall -Wextra -Werror -I tests/disc_stub -I src tests/test_disc.c src/disc.c -o $(BUILD)/r13a-tests/test_disc
@@ -102,6 +108,17 @@ test-r13a:
 	$(PYTHON) -m unittest discover -s tests -p 'test_graphics_stream.py' -v
 	$(PYTHON) -m unittest discover -s tests -p 'test_graphics_video.py' -v
 	$(PYTHON) -m unittest discover -s tests -p 'test_graphics_r12.py' -v
+
+.PHONY: test-r14
+test-r14: test-r10 test-sprite-driver
+	mkdir -p $(BUILD)/r14-tests
+	$(CC) -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_title_wait.c src/board.c src/core/src/m68k/*.c -o $(BUILD)/r14-tests/native_title_wait
+	$(BUILD)/r14-tests/native_title_wait
+	$(CC) -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_sprite_clear.c src/board.c src/core/src/m68k/*.c -o $(BUILD)/r14-tests/native_sprite_clear
+	$(BUILD)/r14-tests/native_sprite_clear
+	$(CC) -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_blocks.c src/board.c src/core/src/m68k/*.c -o $(BUILD)/r14-tests/native_blocks
+	$(BUILD)/r14-tests/native_blocks
+	$(PYTHON) -m unittest discover -s tests -p 'test_benchmark_windows.py' -v
 
 host:
 	mkdir -p $(BUILD)/host

@@ -1,0 +1,2 @@
+case=1 pc=3172 budget=1 sp=187f00 native=0 expected_activity=1
+FAIL complete interpreter state matches, but native wrapper activity is missing or forbidden

@@ -1,0 +1,159 @@
+{
+  "scope": "Emulated Saturn; full graphics, music and FX; exact play-v1 windows; diagnostic builds only",
+  "checks": {
+    "baseline": {
+      "exact_checkpoints_published": true,
+      "matches_host_play_v1_digests": true,
+      "native_acceptance": true,
+      "nondecreasing_timing_counters": true,
+      "positive_window_elapsed_ms": true,
+      "source_unchanged": true
+    },
+    "title": {
+      "exact_checkpoints_published": true,
+      "matches_host_play_v1_digests": true,
+      "native_acceptance": true,
+      "nondecreasing_timing_counters": true,
+      "positive_window_elapsed_ms": true,
+      "source_unchanged": true
+    },
+    "title_clear": {
+      "exact_checkpoints_published": true,
+      "matches_host_play_v1_digests": true,
+      "native_acceptance": true,
+      "nondecreasing_timing_counters": true,
+      "positive_window_elapsed_ms": true,
+      "source_unchanged": true
+    }
+  },
+  "windows": [
+    {
+      "first_tick": 300,
+      "last_tick": 360,
+      "baseline": {
+        "capture_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 36888,
+        "first_tick": 300,
+        "last_tick": 360,
+        "logic_ms": 35558,
+        "mean_logic_ms_per_update": 592.6333333333333,
+        "mean_video_ms_per_update": 16.066666666666666,
+        "updates": 60,
+        "updates_per_emulated_second": 1.6265452179570592,
+        "video_ms": 964
+      },
+      "title": {
+        "capture_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 3363,
+        "first_tick": 300,
+        "last_tick": 360,
+        "logic_ms": 2026,
+        "mean_logic_ms_per_update": 33.766666666666666,
+        "mean_video_ms_per_update": 16.133333333333333,
+        "updates": 60,
+        "updates_per_emulated_second": 17.84121320249777,
+        "video_ms": 968
+      },
+      "title_clear": {
+        "capture_overhead_ms_in_elapsed": 22,
+        "elapsed_ms": 3376,
+        "first_tick": 300,
+        "last_tick": 360,
+        "logic_ms": 2040,
+        "mean_logic_ms_per_update": 34.0,
+        "mean_video_ms_per_update": 16.083333333333332,
+        "updates": 60,
+        "updates_per_emulated_second": 17.77251184834123,
+        "video_ms": 965
+      },
+      "clear_vs_title_elapsed_reduction_percent": -0.38655961938744987,
+      "clear_vs_baseline_elapsed_reduction_percent": 90.84797224029495
+    },
+    {
+      "first_tick": 360,
+      "last_tick": 600,
+      "baseline": {
+        "capture_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 45023,
+        "first_tick": 360,
+        "last_tick": 600,
+        "logic_ms": 36492,
+        "mean_logic_ms_per_update": 152.05,
+        "mean_video_ms_per_update": 23.404166666666665,
+        "updates": 240,
+        "updates_per_emulated_second": 5.330608799946694,
+        "video_ms": 5617
+      },
+      "title": {
+        "capture_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 43844,
+        "first_tick": 360,
+        "last_tick": 600,
+        "logic_ms": 35318,
+        "mean_logic_ms_per_update": 147.15833333333333,
+        "mean_video_ms_per_update": 23.425,
+        "updates": 240,
+        "updates_per_emulated_second": 5.473953106468388,
+        "video_ms": 5622
+      },
+      "title_clear": {
+        "capture_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 43514,
+        "first_tick": 360,
+        "last_tick": 600,
+        "logic_ms": 34978,
+        "mean_logic_ms_per_update": 145.74166666666667,
+        "mean_video_ms_per_update": 23.541666666666668,
+        "updates": 240,
+        "updates_per_emulated_second": 5.515466286712322,
+        "video_ms": 5650
+      },
+      "clear_vs_title_elapsed_reduction_percent": 0.7526685521394016,
+      "clear_vs_baseline_elapsed_reduction_percent": 3.351620282966483
+    },
+    {
+      "first_tick": 600,
+      "last_tick": 1200,
+      "baseline": {
+        "capture_overhead_ms_in_elapsed": 23,
+        "elapsed_ms": 97466,
+        "first_tick": 600,
+        "last_tick": 1200,
+        "logic_ms": 82512,
+        "mean_logic_ms_per_update": 137.52,
+        "mean_video_ms_per_update": 20.415,
+        "updates": 600,
+        "updates_per_emulated_second": 6.1559928590482835,
+        "video_ms": 12249
+      },
+      "title": {
+        "capture_overhead_ms_in_elapsed": 25,
+        "elapsed_ms": 97924,
+        "first_tick": 600,
+        "last_tick": 1200,
+        "logic_ms": 82965,
+        "mean_logic_ms_per_update": 138.275,
+        "mean_video_ms_per_update": 20.458333333333332,
+        "updates": 600,
+        "updates_per_emulated_second": 6.127200686246477,
+        "video_ms": 12275
+      },
+      "title_clear": {
+        "capture_overhead_ms_in_elapsed": 22,
+        "elapsed_ms": 92868,
+        "first_tick": 600,
+        "last_tick": 1200,
+        "logic_ms": 77892,
+        "mean_logic_ms_per_update": 129.82,
+        "mean_video_ms_per_update": 20.458333333333332,
+        "updates": 600,
+        "updates_per_emulated_second": 6.460783046905285,
+        "video_ms": 12275
+      },
+      "clear_vs_title_elapsed_reduction_percent": 5.163187778277035,
+      "clear_vs_baseline_elapsed_reduction_percent": 4.717542527650664
+    }
+  ],
+  "global_cadence": "NOT_PROVEN",
+  "hardware_tested": false
+}

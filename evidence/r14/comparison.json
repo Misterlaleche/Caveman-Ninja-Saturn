@@ -1,0 +1,112 @@
+{
+  "schema": "cninja-r14-cadence-v1",
+  "diagnostic_only": true,
+  "physical_saturn_tested": false,
+  "global_cadence": "NOT_PROVEN",
+  "baseline_source_commit": "15b189c4a0c4b285552165ed59ea01b372c7e0ee",
+  "candidate_source_commit": "dde331b",
+  "matched_checkpoints": [
+    300,
+    360,
+    600,
+    1200
+  ],
+  "same_benchmark_script": true,
+  "full_audio_both": true,
+  "windows": [
+    {
+      "first_tick": 300,
+      "last_tick": 360,
+      "baseline": {
+        "capture_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 36888,
+        "first_tick": 300,
+        "last_tick": 360,
+        "logic_ms": 35558,
+        "mean_logic_ms_per_update": 592.6333333333333,
+        "mean_video_ms_per_update": 16.066666666666666,
+        "updates": 60,
+        "updates_per_emulated_second": 1.6265452179570592,
+        "video_ms": 964
+      },
+      "candidate": {
+        "capture_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 3420,
+        "first_tick": 300,
+        "last_tick": 360,
+        "logic_ms": 2086,
+        "mean_logic_ms_per_update": 34.766666666666666,
+        "mean_video_ms_per_update": 16.1,
+        "updates": 60,
+        "updates_per_emulated_second": 17.54385964912281,
+        "video_ms": 966
+      },
+      "speed_ratio": 10.785964912280702,
+      "update_rate_improvement_percent": 978.5964912280702,
+      "elapsed_reduction_percent": 90.72869225764477
+    },
+    {
+      "first_tick": 360,
+      "last_tick": 600,
+      "baseline": {
+        "capture_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 45023,
+        "first_tick": 360,
+        "last_tick": 600,
+        "logic_ms": 36492,
+        "mean_logic_ms_per_update": 152.05,
+        "mean_video_ms_per_update": 23.404166666666665,
+        "updates": 240,
+        "updates_per_emulated_second": 5.330608799946694,
+        "video_ms": 5617
+      },
+      "candidate": {
+        "capture_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 42912,
+        "first_tick": 360,
+        "last_tick": 600,
+        "logic_ms": 34425,
+        "mean_logic_ms_per_update": 143.4375,
+        "mean_video_ms_per_update": 23.395833333333332,
+        "updates": 240,
+        "updates_per_emulated_second": 5.592841163310962,
+        "video_ms": 5615
+      },
+      "speed_ratio": 1.0491936987322894,
+      "update_rate_improvement_percent": 4.91936987322894,
+      "elapsed_reduction_percent": 4.688714656953108
+    },
+    {
+      "first_tick": 600,
+      "last_tick": 1200,
+      "baseline": {
+        "capture_overhead_ms_in_elapsed": 23,
+        "elapsed_ms": 97466,
+        "first_tick": 600,
+        "last_tick": 1200,
+        "logic_ms": 82512,
+        "mean_logic_ms_per_update": 137.52,
+        "mean_video_ms_per_update": 20.415,
+        "updates": 600,
+        "updates_per_emulated_second": 6.1559928590482835,
+        "video_ms": 12249
+      },
+      "candidate": {
+        "capture_overhead_ms_in_elapsed": 22,
+        "elapsed_ms": 90815,
+        "first_tick": 600,
+        "last_tick": 1200,
+        "logic_ms": 75872,
+        "mean_logic_ms_per_update": 126.45333333333333,
+        "mean_video_ms_per_update": 20.41,
+        "updates": 600,
+        "updates_per_emulated_second": 6.60683807741012,
+        "video_ms": 12246
+      },
+      "speed_ratio": 1.0732368000880912,
+      "update_rate_improvement_percent": 7.323680008809119,
+      "elapsed_reduction_percent": 6.823918084255021
+    }
+  ],
+  "qualification": "Fixed-input instrumented Mednafen 1.32.1 runs, full SH-2 caches, graphics/music/FX enabled. Emulated clock, not host throughput. Logic/video timers include IRQ preemption. Diagnostic images are not the delivered retail image."
+}

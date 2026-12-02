@@ -1,0 +1,96 @@
+{
+  "scope": "Read-only review of the merged title-wait, sprite-clear and sprite-wrapper integration: entry table, initialization, dispatch ordering and actual build flags. No source edits or additional tests during integration review.",
+  "reviewed_commit": "dde331b71faab75e0f05e5dda72aa92223e344ff",
+  "reviewed_worktree": "/workspace/scratch/2e50c771c446/caveman-r14",
+  "result": "No integration blockers found",
+  "reviewed_inputs_sha256": {
+    "src/board.c": "0fa0f556574d2f8653f0726333408a1b2e8e6d7ff4e132aa3ae0e1ae61ab31c3",
+    "src/board.h": "3093a2d0a1acef589be943140b09c1be451ff55e715f791f3c3ed580dad26a44",
+    "src/native_title_wait.inc": "abec61b7abb4a00828220f2215a98e55ba8613f10fe81b506d3d86e2d23692f0",
+    "src/native_sprite_clear.inc": "0cf894c448d7b2689bfeba6ea1c7e67234507ca34c9ca281d6bd8ecf0a64cc05",
+    "src/native_sprite_driver.inc": "a25390e3e84663723aee2a190881a926243826661dc7ed33ad7fb817388b8402",
+    "tools/build_saturn.py": "b44f606bd00bb606751486e36f72c58581668944aad43c445c852bee515a7a07",
+    "Makefile": "a112dc25467742e609a7bae8fca723b741c6781b003a2638c637da35bf90fc3b"
+  },
+  "build_binding": {
+    "receipt": "/workspace/scratch/2e50c771c446/host_tools/r14-windows-integrated/build/build_receipt.json",
+    "receipt_sha256": "58bc3f634ec2ba50b1cf42754e427b7834e8789df103fb13934ec031c8321a26",
+    "invocation": "/workspace/scratch/2e50c771c446/host_tools/r14-windows-integrated/build_invocation.json",
+    "invocation_sha256": "cc252aca5b6237f62aeea249ef12de5a5d30d86b8523fe220824c727144a6ed8",
+    "source_hashes_match_compiled_receipt": {
+      "src/board.c": true,
+      "src/board.h": true,
+      "src/native_title_wait.inc": true,
+      "src/native_sprite_clear.inc": true,
+      "src/native_sprite_driver.inc": true,
+      "tools/build_saturn.py": true
+    },
+    "all_available_source_bindings_match": true
+  },
+  "configuration": {
+    "status": "compiled_and_disc_verified",
+    "revision": "R14",
+    "fast_polls": true,
+    "native_blocks": true,
+    "native_routines": true,
+    "slice_exec": true,
+    "stream_assets": true,
+    "audio": true,
+    "music_work_buffer_bytes": 262144
+  },
+  "checks": {
+    "all_title_entry_sites_retained": 7,
+    "all_sprite_clear_entry_sites_retained": 4,
+    "all_wrapper_entry_sites_retained": 10,
+    "dispatch_order": [
+      "existing native kernels",
+      "title wait",
+      "sprite wrapper",
+      "legacy polls and blocks",
+      "broader native routines and functions"
+    ],
+    "selected_pc_ranges_do_not_shadow_one_another": true,
+    "new_signatures_initialized_and_wrapper_counter_reset": true,
+    "sprite_clear_original_signature_guard_retained": true,
+    "frozen_wrapper_source_matches": {
+      "src/native_sprite_driver.inc": true,
+      "tests/test_native_sprite_driver.c": true,
+      "src/board.h": true
+    },
+    "integrated_test_r14_gate_includes_wrapper_title_clear_blocks_and_windows": true
+  },
+  "prior_semantic_evidence": {
+    "wrapper_complete_state_cases": 18423,
+    "native_routine_regression_cases": 84912,
+    "ordinary_play_v1_frames": 1200,
+    "identical_periodic_snapshots": 21,
+    "wrapper_instructions_replaced_ticks_600_1200": 51760,
+    "validation": "/workspace/scratch/2e50c771c446/host_tools/r14-sprite-driver/validation.json"
+  },
+  "native_adoption": {
+    "source": "Root-reported completed native four-window comparison; no rerun performed for this record.",
+    "all_four_exact_digests_match": true,
+    "audio_video_acceptance_passed": true,
+    "interval": [
+      600,
+      1200
+    ],
+    "title_plus_clear": {
+      "updates_per_emulated_second": 6.460783,
+      "elapsed_ms": 92868
+    },
+    "integrated_with_wrapper": {
+      "updates_per_emulated_second": 6.606838,
+      "elapsed_ms": 90815
+    },
+    "r13a_baseline": {
+      "updates_per_emulated_second": 6.155993,
+      "elapsed_ms": 97466
+    },
+    "wrapper_adopted_by_root": true
+  },
+  "limits": [
+    "This integration review does not assert physical Saturn acceptance.",
+    "Retail build and final release acceptance are owned by root."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "Host correctness and fallback instruction counts; native Saturn speed acceptance belongs to the root A/B run. Title change is absent from this isolated baseline15b branch.",
+  "base_commit": "15b189c4a0c4b285552165ed59ea01b372c7e0ee",
+  "checks": {
+    "all_1200_perframe_event_rows_identical": true,
+    "all_21_normalized_complete_snapshots_identical": true,
+    "independent_checkpoint_600": "f04ead09",
+    "independent_checkpoint_1200": "5f56553d",
+    "sprite_clear_differential_cases": 31572,
+    "native_block_checks": 224450,
+    "native_block_failures": 0
+  },
+  "profile_600_1200": {
+    "baseline_fallback_instructions": 955112,
+    "candidate_fallback_instructions": 868604,
+    "eliminated_interpreted_instructions": 86508,
+    "fallback_reduction_fraction": 0.090573670941209,
+    "baseline_extension_fetches": 1091629,
+    "candidate_extension_fetches": 961867,
+    "baseline_native_clear_iterations": 109888,
+    "candidate_native_clear_iterations": 131515,
+    "remaining_interpreted_clear_instruction_count": 0
+  },
+  "production_source_sha256": {
+    "src/board.c": "24e77e2fd7d96c848cd20b80e1dc5827adfe480d7b2e5a9e3bb750d49fc5d644",
+    "src/native_sprite_clear.inc": "0cf894c448d7b2689bfeba6ea1c7e67234507ca34c9ca281d6bd8ecf0a64cc05",
+    "tests/test_native_sprite_clear.c": "5b31a0ffff84716f6bf84c16ada6d9584aab973ae4be62c889c25abdcf018f0d"
+  },
+  "events_sha256": "02e29db810ff9669863ec913208764a91fb70ed8ba20b82723ff6a63188b2ae6"
+}

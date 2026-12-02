@@ -1,0 +1,6 @@
+mkdir -p /workspace/scratch/2e50c771c446/host_tools/r14-sprite-driver/build/tests
+cc -std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1 -I src tests/test_native_sprite_driver.c src/board.c src/core/src/m68k/*.c -o /workspace/scratch/2e50c771c446/host_tools/r14-sprite-driver/build/tests/native_sprite_driver
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+/workspace/scratch/2e50c771c446/host_tools/r14-sprite-driver/build/tests/native_sprite_driver
+Sprite driver: 18423 complete-state differential cases; all 10 entries accelerated; 38840 native wrapper instructions

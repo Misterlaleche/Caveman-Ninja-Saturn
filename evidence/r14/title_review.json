@@ -1,0 +1,47 @@
+{
+  "scope": "Independent read-only review of title-wait kernel; secondary read-only sprite-wrapper assessment",
+  "base_commit": "15b189c4a0c4b285552165ed59ea01b372c7e0ee",
+  "result": "No correctness blockers found",
+  "project_code_edits_by_reviewer": false,
+  "reviewed_inputs_sha256": {
+    "src/native_title_wait.inc": "abec61b7abb4a00828220f2215a98e55ba8613f10fe81b506d3d86e2d23692f0",
+    "src/board.c": "37199e307beaa74f821e6f4875a2cf2cf699874f3aef0cd419d1c09deb011cfd",
+    "tests/test_native_title_wait.c": "c2196b40eaca84fd45469e42011a69bd7daed047341e5d93daf09959c5ed7172"
+  },
+  "verification": {
+    "compiler_flags": "-std=c11 -O2 -flto -Wall -Wextra -Werror -Wclobbered -DCN_NATIVE_ROUTINES=1 -DCN_NATIVE_BLOCKS=1 -DCN_FAST_POLLS=1 -DCN_SLICE_EXEC=1",
+    "provided_suite": "R14 title wait: 56071 complete-state differential cases; all 7 entries accelerated; 302123 native instructions",
+    "independent_checks": "PASS 4,097 exact native instruction counts, 8 multi-slice/input/SR cases, 752 next-scanline IRQ/stack cases; unrelated body counters unchanged"
+  },
+  "findings": [
+    "All 44 bytes of replaced instructions and their branch displacements are signature-checked before enabling the kernel.",
+    "Bulk iteration is seven real guest instructions / 110 cycles; terminating DBF remains an exact tail / 114 total iteration cycles.",
+    "Each of seven instruction entries preserves PC, PPC, IR, fault metadata, CCR, D7 high bits and cycle debt.",
+    "A fused batch cannot exceed the remaining scanline budget; eligible pending IRQ/trace/observer cases return to the interpreter.",
+    "Plain RAM addresses and byte lanes match the original MOVE.B/BTST operands; no device access is skipped.",
+    "Only the poll instruction counter changes for title work; no unrelated native-body counters are incremented.",
+    "Guest stack is unchanged by the title loop itself, and next-scanline IRQ stack frames match the interpreter."
+  ],
+  "sprite_wrapper": {
+    "implemented": false,
+    "save": "0x3172 MOVEM.L D4/A3,-(A7)",
+    "calls": {
+      "0x3176": "0x3118",
+      "0x317a": "0x3350",
+      "0x3180": "0x3206",
+      "0x3186": "0x326a"
+    },
+    "restore": "0x318c MOVEM.L (A7)+,D4/A3",
+    "returns": [
+      "0x313c",
+      "0x3380",
+      "0x3268",
+      "0x32ee"
+    ],
+    "opportunity": "Guarded native stack/call/return operations can avoid interpreter dispatch and callbacks while preserving real guest stack memory. Benefit requires measured A/B validation.",
+    "per_visit_dispatches": 10,
+    "per_visit_memory_callbacks": 14,
+    "critical_requirement": "Read restored registers and return targets from real guest RAM; never silently elide stack operations or complete bodies across a budget/IRQ boundary."
+  },
+  "limits": "Host semantic verification only; SH-2 runtime performance and physical Saturn behavior require separate validation."
+}

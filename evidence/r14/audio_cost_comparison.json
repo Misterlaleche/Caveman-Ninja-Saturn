@@ -1,0 +1,129 @@
+{
+  "diagnostic_only": true,
+  "fixed_input_schedule": "host_runner play-v1",
+  "retail_source_changed": false,
+  "comparison_scope": "Full CN_AUDIO-enabled build versus CN_AUDIO-disabled build. No-audio also changes linked code and memory layout; these are observed overall effects, not isolated IRQ profiling.",
+  "title_note": "Observation endpoints differ by 2 ticks; both lie strictly within the same pre-start title-poll window 300\u2013360. No baseline music has started in this window.",
+  "runs": {
+    "r14-baseline-fixed": {
+      "benchmark_report": "/workspace/scratch/2e50c771c446/host_tools/r14-baseline-fixed/benchmark_report.json",
+      "checks": {
+        "exact_checkpoints_published": true,
+        "matches_host_play_v1_digests": true,
+        "native_acceptance": true,
+        "source_unchanged": true
+      },
+      "passed": true,
+      "audio_enabled": true,
+      "title_window": {
+        "first_tick": 310,
+        "last_tick": 353,
+        "updates": 43,
+        "mean_logic_ms_per_update": 653.4883720930233,
+        "mean_video_ms_per_update": 12.534883720930232,
+        "mean_elapsed_ms_per_update": 668.9302325581396,
+        "updates_per_emulated_second": 1.4949242108190794,
+        "sound_active_music": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "audio_main_thread_total_ms": [
+          199,
+          199,
+          199,
+          199,
+          199,
+          199
+        ]
+      },
+      "gameplay_600_1200": {
+        "checkpoint_600_digest_overhead_ms_in_elapsed": 23,
+        "elapsed_ms": 96830,
+        "first_tick": 600,
+        "last_tick": 1200,
+        "logic_ms": 81842,
+        "mean_logic_ms_per_update": 136.40333333333334,
+        "mean_video_ms_per_update": 20.488333333333333,
+        "updates": 600,
+        "updates_per_emulated_second": 6.19642672725395,
+        "video_ms": 12293,
+        "mean_elapsed_ms_per_update": 161.38333333333333,
+        "mean_other_ms_per_update": 4.491666666666666
+      },
+      "checkpoint_digests": {
+        "600": "f04ead09",
+        "1200": "5f56553d"
+      }
+    },
+    "r14-baseline-noaudio": {
+      "benchmark_report": "/workspace/scratch/2e50c771c446/host_tools/r14-baseline-noaudio/benchmark_report.json",
+      "checks": {
+        "exact_checkpoints_published": true,
+        "matches_host_play_v1_digests": true,
+        "native_acceptance": true,
+        "source_unchanged": true
+      },
+      "passed": true,
+      "audio_enabled": false,
+      "title_window": {
+        "first_tick": 312,
+        "last_tick": 355,
+        "updates": 43,
+        "mean_logic_ms_per_update": 676.1162790697674,
+        "mean_video_ms_per_update": 12.511627906976743,
+        "mean_elapsed_ms_per_update": 691.4651162790698,
+        "updates_per_emulated_second": 1.4462045538627115,
+        "sound_active_music": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "audio_main_thread_total_ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplay_600_1200": {
+        "checkpoint_600_digest_overhead_ms_in_elapsed": 21,
+        "elapsed_ms": 86674,
+        "first_tick": 600,
+        "last_tick": 1200,
+        "logic_ms": 74650,
+        "mean_logic_ms_per_update": 124.41666666666667,
+        "mean_video_ms_per_update": 19.058333333333334,
+        "updates": 600,
+        "updates_per_emulated_second": 6.922491173823754,
+        "video_ms": 11435,
+        "mean_elapsed_ms_per_update": 144.45666666666668,
+        "mean_other_ms_per_update": 0.9816666666666667
+      },
+      "checkpoint_digests": {
+        "600": "f04ead09",
+        "1200": "5f56553d"
+      }
+    }
+  },
+  "noaudio_change_percent": {
+    "title_window": {
+      "mean_logic_ms_per_update": 3.4626334519572977,
+      "mean_video_ms_per_update": -0.18552875695733162,
+      "updates_per_emulated_second": -3.2590051457976
+    },
+    "gameplay_600_1200": {
+      "mean_logic_ms_per_update": -8.787664035580756,
+      "mean_video_ms_per_update": -6.979581875864316,
+      "updates_per_emulated_second": 11.717470060225676
+    }
+  }
+}

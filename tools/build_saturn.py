@@ -136,7 +136,7 @@ def main():
     p.add_argument("--native-blocks", action="store_true", help="Use verified native original-ROM sprite/record loops")
     p.add_argument("--native-routines", action="store_true", help="Use verified native display, movement and collision functions")
     p.add_argument("--slice-exec", action="store_true", help="Use differentially verified per-slice CPU fault recovery")
-    p.add_argument("--revision", choices=("R01", "R03", "R04", "R05", "R06", "R10", "R11", "R12", "R13", "R13A"), default="R01",
+    p.add_argument("--revision", choices=("R01", "R03", "R04", "R05", "R06", "R10", "R11", "R12", "R13", "R13A", "R14"), default="R01",
                    help="Disc metadata and artifact names; R01 preserves the baseline naming")
     p.add_argument("--jobs", type=int, default=4)
     args = p.parse_args()
@@ -291,8 +291,8 @@ def main():
             template[offset:offset + size] = encoded.ljust(size, b" ")
         field(0x10, 16, "JO-ENGINE")
         field(0x20, 10, "CN-SATR13A" if args.revision == "R13A" else "CN-SAT-" + args.revision)
-        field(0x2a, 6, {"R01": "V0.010", "R03": "V0.030", "R04": "V0.040", "R05": "V0.050", "R06": "V0.060", "R10": "V0.100", "R11": "V0.110", "R12": "V0.120", "R13": "V0.130", "R13A": "V0.131"}[args.revision])
-        field(0x30, 8, {"R01": "20261127", "R03": "20261128", "R04": "20261129", "R05": "20261129", "R06": "20261129", "R10": "20261129", "R11": "20261129", "R12": "20261130", "R13": "20261130", "R13A": "20261201"}[args.revision])
+        field(0x2a, 6, {"R01": "V0.010", "R03": "V0.030", "R04": "V0.040", "R05": "V0.050", "R06": "V0.060", "R10": "V0.100", "R11": "V0.110", "R12": "V0.120", "R13": "V0.130", "R13A": "V0.131", "R14": "V0.140"}[args.revision])
+        field(0x30, 8, {"R01": "20261127", "R03": "20261128", "R04": "20261129", "R05": "20261129", "R06": "20261129", "R10": "20261129", "R11": "20261129", "R12": "20261130", "R13": "20261130", "R13A": "20261201", "R14": "20261202"}[args.revision])
         field(0x50, 16, "J")
         field(0x60, 112, "CAVEMAN NINJA SATURN " + args.revision)
         boot = out / "game.ip.bin"

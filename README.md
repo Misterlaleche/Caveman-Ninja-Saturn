@@ -1,8 +1,22 @@
-# Caveman Ninja para Sega Saturn — R13A
+# Caveman Ninja para Sega Saturn — R14
 
-Port en desarrollo de **Caveman Ninja / Joe & Mac, World ver. 4**, a **320 × 240 NTSC**, con Jo Engine **2026.3**. Esta rama conserva las fuentes de producción de R13 y añade una corrección de recuperación de lecturas y un diagnóstico preciso del arranque.
+Port en desarrollo de **Caveman Ninja / Joe & Mac, World ver. 4**, a **320 × 240 NTSC**, con Jo Engine **2026.3**. R14 acelera el bucle de espera del título y dos rutas de sprites, conservando la recuperación y el diagnóstico de arranque de R13A.
 
-## R13A: error 7 al inicializar vídeo
+## R14: lentitud desde el título
+
+El usuario comunica aproximadamente un fotograma por segundo, ya desde el título. En el recorrido fijo de Saturn emulada, R13A completa el tramo 300–360 a **1,63 actualizaciones/s**. Un bucle contado de consulta de entradas concentra el **96,77 %** de las instrucciones interpretadas de ese tramo. R14 lo ejecuta mediante una rutina nativa con los mismos registros, memoria, ciclos e interrupciones. También completa la limpieza de sprites y sus llamadas y operaciones de pila originales.
+
+| Tramo fijo, con gráficos, música y efectos | R13A | R14 |
+|---|---:|---:|
+| Título/crédito, ticks 300–360 | 1,63 actualizaciones/s | **17,54 actualizaciones/s** |
+| Transición, ticks 360–600 | 5,33 actualizaciones/s | **5,59 actualizaciones/s** |
+| Partida, ticks 600–1200 | 6,16 actualizaciones/s | **6,61 actualizaciones/s** |
+
+Son medidas con el reloj de **Saturn emulada en Mednafen 1.32.1**, en compilaciones con la misma instrumentación, cachés completas, sin cartucho y con el audio activado. **La partida sigue demasiado lenta para jugar con normalidad; no se ha probado R14 en la consola física.** El aumento de unas 10,79 veces corresponde al tramo del título, no a toda la partida.
+
+**[Guía de R14: diagnóstico, cambios, medición y construcción](docs/R14_RENDIMIENTO.md)**. Prueba reproducible: `make test-r14`. [Comparación exacta](evidence/r14/comparison.json), [pruebas de integración](evidence/r14/scoped_gate_integrated.log) y [verificación del disco normal](evidence/r14/verification.json).
+
+## Antecedente R13A: error 7 al inicializar vídeo
 
 El usuario comunica `LOAD ERROR 7 / VIDEO INITIALIZATION` en Saturn física. El adaptador gráfico cerraba el archivo al primer fallo de lectura; ahora permite un intento inicial y diez reintentos, volviendo al inicio del mismo bloque. Una lectura incompleta no publica gráficos en la caché. Los fallos de protección de memoria siguen siendo terminales.
 
@@ -10,7 +24,7 @@ La pantalla de error distingue la etapa y muestra el error de recursos, el resul
 
 La reconstrucción de R13 previa a la corrección coincidió byte por byte con el ejecutable del disco entregado. Sus 101 entradas de producción se recuperaron del paquete de pruebas porque el commit original no estaba disponible en el remoto. La rama `recovery/r13-production` conserva esa recuperación, con una nueva identidad Git. [Manifiesto de recuperación](docs/recovery/R13_PRODUCTION_RECOVERY.json).
 
-**[Guía vigente de R13A: construcción, diagnóstico y validación](docs/R13A_ARRANQUE.md)**. La prueba reproducible del área modificada es `make test-r13a`; los resultados y hashes están en [evidence/r13a/verification.json](evidence/r13a/verification.json). Los tests y el Makefile posteriores a R09 se recuperaron del paquete R12; R13A añade su propia puerta de validación.
+**[Guía del arranque de R13A](docs/R13A_ARRANQUE.md)**. La prueba reproducible de aquella área es `make test-r13a`; los resultados y hashes están en [evidence/r13a/verification.json](evidence/r13a/verification.json). Los tests y el Makefile posteriores a R09 se recuperaron del paquete R12.
 
 La lógica y los recursos de audio de R13 se conservan. El rendimiento global sigue siendo insuficiente para igualar al arcade. No requiere cartucho de expansión.
 
@@ -38,7 +52,7 @@ La salida tiene **320 × 240 píxeles**. La ventana arcade ocupa los 256 × 240 
 
 ## Construcción histórica R06–R08
 
-El repositorio contiene fuentes, catálogos, manifiestos y herramientas. Los archivos del juego, las capturas de audio, la BIOS, el SDK y las imágenes de disco se aportan por separado. Para la revisión actual usa la [guía R13A](docs/R13A_ARRANQUE.md). La [guía anterior](docs/BUILD.md) se conserva como referencia histórica.
+El repositorio contiene fuentes, catálogos, manifiestos y herramientas. Los archivos del juego, las capturas de audio, la BIOS, el SDK y las imágenes de disco se aportan por separado. Para la revisión actual usa la [guía R14](docs/R14_RENDIMIENTO.md). La [guía anterior](docs/BUILD.md) se conserva como referencia histórica.
 
 El programa combina la ejecución del código arcade mediante un intérprete MC68000 con rutinas verificadas que se ejecutan en SH-2. Los gráficos se cargan bajo demanda; VDP1/VDP2 dibujan la escena y el SCSP reproduce PCM y música preparada. Todavía hay trabajo de optimización antes de alcanzar una cadencia adecuada.
 
