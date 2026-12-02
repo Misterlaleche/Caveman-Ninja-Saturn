@@ -1,0 +1,433 @@
+{
+  "path": "From after one instruction's cost subtraction through the next NOP's cost subtraction, with one retirement increment in the cyclic path.",
+  "preconditions": "Positive remaining budget, next PC canonical even ROM below 0x46038, native entry bit clear, aligned program host pointer, next opcode 0x4e71.",
+  "baseline": {
+    "assembly": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-rom-scope/assembly/native_hot_run.s",
+    "assembly_sha256": "2438543e009f0162a96b2ac1ba5a529f1eceadcd8330418f04cdbc34dc48bac4",
+    "instructions_executed": 85,
+    "stack_accesses": [
+      "mov.l\tr12,@(4,r15)",
+      "mov.l\tr13,@(16,r15)",
+      "mov.l\tr0,@(12,r15)"
+    ],
+    "segments": [
+      {
+        "from": ".L690",
+        "until": ".L121",
+        "skip_instructions": 0,
+        "take_instructions": null,
+        "instructions_executed": 26,
+        "instructions": [
+          "cmp/pl\tr8",
+          "bf.s\t.L177",
+          "add\t#1,r4",
+          "mov.l\t.L425,r2",
+          "cmp/hi\tr2,r14",
+          "bt\t.L121",
+          "mov.l\t.L426,r2",
+          "mov\tr14,r0",
+          "shlr8\tr0",
+          "mov.b\t@(r0,r2),r2",
+          "mov\tr14,r0",
+          "extu.b\tr2,r3",
+          "mov.l\t.L427,r2",
+          "shlr2\tr0",
+          "shll2\tr3",
+          "shll2\tr3",
+          "shlr2\tr0",
+          "and\t#15,r0",
+          "add\tr3,r2",
+          "mov.b\t@(r0,r2),r3",
+          "mov\tr14,r0",
+          "mov.l\t.L428,r2",
+          "and\t#15,r0",
+          "mov.b\t@(r0,r2),r2",
+          "tst\tr2,r3",
+          "bf\t.L177"
+        ]
+      },
+      {
+        "from": ".L121",
+        "until": ".L177",
+        "skip_instructions": 0,
+        "take_instructions": null,
+        "instructions_executed": 8,
+        "instructions": [
+          "mov.l\t.L429,r2",
+          "cmp/hs\tr14,r2",
+          "bf.s\t.L177",
+          "mov\tr14,r2",
+          "shlr\tr2",
+          "bt\t.L177",
+          "bra\t.L386",
+          "mov\tr14,r0"
+        ]
+      },
+      {
+        "from": ".L386",
+        "until": ".L124",
+        "skip_instructions": 0,
+        "take_instructions": null,
+        "instructions_executed": 13,
+        "instructions": [
+          "mov.w\t@(r0,r10),r2",
+          "mov\t#7,r7",
+          "extu.w\tr2,r2",
+          "mov\tr2,r3",
+          "shlr8\tr3",
+          "shlr2\tr3",
+          "shlr2\tr3",
+          "cmp/hi\tr7,r3",
+          "bt\t.L548",
+          "mova\t.L123,r0",
+          "mov.b\t@(r0,r3),r3",
+          "braf\tr3",
+          "nop"
+        ]
+      },
+      {
+        "from": ".L126",
+        "until": ".L652",
+        "skip_instructions": 0,
+        "take_instructions": 3,
+        "instructions_executed": 3,
+        "instructions": [
+          "mov.w\t.L437,r3",
+          "cmp/eq\tr3,r2",
+          "bf\t.L652"
+        ]
+      },
+      {
+        "from": ".L652",
+        "until": ".L651",
+        "skip_instructions": 0,
+        "take_instructions": null,
+        "instructions_executed": 5,
+        "instructions": [
+          "add\t#-4,r3",
+          "cmp/eq\tr3,r2",
+          "bf\t.L651",
+          "bra\t.L180",
+          "mov\t#4,r5"
+        ]
+      },
+      {
+        "from": ".L180",
+        "until": ".L398",
+        "skip_instructions": 0,
+        "take_instructions": null,
+        "instructions_executed": 2,
+        "instructions": [
+          "bra\t.L694",
+          "mov.l\tr12,@(4,r15)"
+        ]
+      },
+      {
+        "from": ".L694",
+        "until": ".L125",
+        "skip_instructions": 0,
+        "take_instructions": null,
+        "instructions_executed": 4,
+        "instructions": [
+          "mov\tr14,r12",
+          "mov.l\tr13,@(16,r15)",
+          "bra\t.L21",
+          "mov\tr2,r13"
+        ]
+      },
+      {
+        "from": ".L21",
+        "until": ".L676",
+        "skip_instructions": 0,
+        "take_instructions": null,
+        "instructions_executed": 7,
+        "instructions": [
+          "mov\t#6,r2",
+          "mov\tr12,r14",
+          "cmp/hi\tr2,r5",
+          "bt.s\t.L676",
+          "add\t#2,r14",
+          "bra\t.L23",
+          "mov\tr5,r0"
+        ]
+      },
+      {
+        "from": ".L23",
+        "until": ".L658",
+        "skip_instructions": 0,
+        "take_instructions": 5,
+        "instructions_executed": 5,
+        "instructions": [
+          "cmp/eq\t#2,r0",
+          "bt.s\t.L387",
+          "cmp/eq\t#3,r0",
+          "bf.s\t.L658",
+          "cmp/eq\t#1,r0"
+        ]
+      },
+      {
+        "from": ".L658",
+        "until": ".L544",
+        "skip_instructions": 0,
+        "take_instructions": null,
+        "instructions_executed": 4,
+        "instructions": [
+          "bt.s\t.L544",
+          "cmp/eq\t#6,r0",
+          "bf.s\t.L657",
+          "cmp/eq\t#5,r0"
+        ]
+      },
+      {
+        "from": ".L657",
+        "until": ".L656",
+        "skip_instructions": 0,
+        "take_instructions": 2,
+        "instructions_executed": 2,
+        "instructions": [
+          "bf.s\t.L656",
+          "cmp/eq\t#4,r0"
+        ]
+      },
+      {
+        "from": ".L656",
+        "until": ".L30",
+        "skip_instructions": 0,
+        "take_instructions": null,
+        "instructions_executed": 5,
+        "instructions": [
+          "bf.s\t.L371",
+          "mov\t#0,r0",
+          "mov.l\tr0,@(12,r15)",
+          "bra\t.L72",
+          "mov\t#4,r6"
+        ]
+      },
+      {
+        "from": ".L72",
+        "until": ".L690",
+        "skip_instructions": 0,
+        "take_instructions": null,
+        "instructions_executed": 1,
+        "instructions": [
+          "sub\tr6,r8"
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "assembly": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-dispatch/assembly/native_hot_run.s",
+    "assembly_sha256": "22982a0daeb3292a95db541b85f826361130c12ce881242db5b2b32218d8a266",
+    "instructions_executed": 72,
+    "stack_accesses": [
+      "mov.l\tr7,@(4,r15)",
+      "mov.l\tr14,@(8,r15)",
+      "mov.l\tr12,@(16,r15)",
+      "mov.l\tr2,@(24,r15)",
+      "mov.l\t@(4,r15),r7",
+      "mov.l\t@(24,r15),r2"
+    ],
+    "segments": [
+      {
+        "from": ".L2569",
+        "until": ".L2329",
+        "skip_instructions": 3,
+        "take_instructions": null,
+        "instructions_executed": 20,
+        "instructions": [
+          "cmp/pl\tr10",
+          "bf.s\t.L2079",
+          "mov.l\tr7,@(4,r15)",
+          "mov.l\t.L2343,r1",
+          "cmp/hi\tr1,r13",
+          "bt\t.L2039",
+          "mov.l\t.L2344,r1",
+          "mov\tr13,r0",
+          "shlr8\tr0",
+          "mov.b\t@(r0,r1),r1",
+          "mov\tr13,r0",
+          "extu.b\tr1,r2",
+          "mov.l\t.L2345,r1",
+          "shlr2\tr0",
+          "shll2\tr2",
+          "shll2\tr2",
+          "shlr2\tr0",
+          "and\t#15,r0",
+          "bra\t.L2328",
+          "add\tr2,r1"
+        ]
+      },
+      {
+        "from": ".L2328",
+        "until": ".L2039",
+        "skip_instructions": 0,
+        "take_instructions": null,
+        "instructions_executed": 7,
+        "instructions": [
+          "mov.b\t@(r0,r1),r2",
+          "mov\tr13,r0",
+          "mov.l\t.L2347,r1",
+          "and\t#15,r0",
+          "mov.b\t@(r0,r1),r1",
+          "tst\tr1,r2",
+          "bf\t.L2079"
+        ]
+      },
+      {
+        "from": ".L2039",
+        "until": ".L2079",
+        "skip_instructions": 0,
+        "take_instructions": null,
+        "instructions_executed": 8,
+        "instructions": [
+          "mov.l\t.L2348,r1",
+          "cmp/hi\tr1,r13",
+          "bt\t.L2079",
+          "mov\tr13,r1",
+          "shlr\tr1",
+          "bt\t.L2079",
+          "bra\t.L2293",
+          "mov.l\t@r3,r1"
+        ]
+      },
+      {
+        "from": ".L2293",
+        "until": ".L1948",
+        "skip_instructions": 0,
+        "take_instructions": null,
+        "instructions_executed": 7,
+        "instructions": [
+          "mov\tr13,r0",
+          "mov.l\tr14,@(8,r15)",
+          "mov\tr13,r14",
+          "mov.w\t@(r0,r1),r1",
+          "mov.l\tr12,@(16,r15)",
+          "bra\t.L2040",
+          "extu.w\tr1,r12"
+        ]
+      },
+      {
+        "from": ".L2040",
+        "until": ".L1940",
+        "skip_instructions": 0,
+        "take_instructions": null,
+        "instructions_executed": 15,
+        "instructions": [
+          "mov\tr12,r1",
+          "shlr8\tr1",
+          "shlr2\tr1",
+          "shlr2\tr1",
+          "mov\t#7,r2",
+          "mov\tr14,r13",
+          "cmp/hi\tr2,r1",
+          "bt.s\t.L1937",
+          "add\t#2,r13",
+          "mov\tr1,r6",
+          "mova\t.L1939,r0",
+          "add\tr6,r6",
+          "mov.w\t@(r0,r6),r2",
+          "braf\tr2",
+          "nop"
+        ]
+      },
+      {
+        "from": ".L1942",
+        "until": ".L2550",
+        "skip_instructions": 0,
+        "take_instructions": 3,
+        "instructions_executed": 3,
+        "instructions": [
+          "mov.w\t.L2329,r1",
+          "cmp/eq\tr1,r12",
+          "bf\t.L2550"
+        ]
+      },
+      {
+        "from": ".L2550",
+        "until": ".L2549",
+        "skip_instructions": 0,
+        "take_instructions": null,
+        "instructions_executed": 5,
+        "instructions": [
+          "mov.w\t.L2330,r1",
+          "cmp/eq\tr1,r12",
+          "bf\t.L2549",
+          "bra\t.L2063",
+          "mov\t#4,r2"
+        ]
+      },
+      {
+        "from": ".L2063",
+        "until": ".L2306",
+        "skip_instructions": 0,
+        "take_instructions": null,
+        "instructions_executed": 3,
+        "instructions": [
+          "mov\t#0,r5",
+          "bra\t.L1950",
+          "mov.l\tr2,@(24,r15)"
+        ]
+      },
+      {
+        "from": ".L1950",
+        "until": ".L2569",
+        "skip_instructions": 0,
+        "take_instructions": null,
+        "instructions_executed": 1,
+        "instructions": [
+          "mov.l\t@(4,r15),r7"
+        ]
+      },
+      {
+        "from": ".L2569",
+        "until": null,
+        "skip_instructions": 0,
+        "take_instructions": 3,
+        "instructions_executed": 3,
+        "instructions": [
+          "mov.l\t@(24,r15),r2",
+          "add\t#1,r7",
+          "sub\tr2,r10"
+        ]
+      }
+    ]
+  },
+  "instruction_change": -13,
+  "extra_frame_slot": {
+    "offset": 48,
+    "bytes": 4,
+    "meaning": "MOVE destination mode, computed once and retained across destination preflight/write/final flag selection.",
+    "accesses": [
+      {
+        "source": "                unsigned dmode=(opcode>>6)&7u,dreg=(opcode>>9)&7u;",
+        "instruction": "mov.l\tr0,@(48,r15)\t!, %sfp"
+      },
+      {
+        "source": "                if(dmode==0u)cpu.d_regs[dreg].l=(cpu.d_regs[dreg].l&~mask)|value;",
+        "instruction": "mov.l\t@(48,r15),r0\t! %sfp,"
+      },
+      {
+        "source": "                    next_fault=next+2u+(dmode==7u && mode<=1u?2u:0u);valid=1;",
+        "instruction": "mov.l\t@(48,r15),r0\t! %sfp, tmp1488"
+      },
+      {
+        "source": "                    next_fault=next+2u+(dmode==7u && mode<=1u?2u:0u);valid=1;",
+        "instruction": "mov.l\t@(48,r15),r0\t! %sfp,"
+      },
+      {
+        "source": "                if(dmode!=1u)cpu.sr=(u16)((cpu.sr&~15u)|(value?0u:4u)|((value&sign)?8u:0u));",
+        "instruction": "mov.l\t@(48,r15),r0\t! %sfp,"
+      },
+      {
+        "source": "                    else if(dmode==5u){",
+        "instruction": "mov.l\t@(48,r15),r0\t! %sfp,"
+      }
+    ]
+  },
+  "other_allocation_changes": [
+    "Candidate cost uses SP+24, and retired count uses SP+4; the old path retained those in registers.",
+    "Candidate continuation reloads program through its retained global-address register; the old path retains the host base itself in a register."
+  ],
+  "not_a_cycle_or_native_speed_estimate": true,
+  "frame_gate_still_failed": true
+}

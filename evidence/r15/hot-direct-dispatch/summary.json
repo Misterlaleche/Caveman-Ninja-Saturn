@@ -1,0 +1,54 @@
+{
+  "recorded_utc": "2026-12-02T23:00:05.900265+00:00",
+  "baseline_commit": "d8ebb80753c54b376a55ee90ee3434c55aadc6d7",
+  "source_sha256": "2f34402cfdf84c56dacddaaf5ec96e29ec44b27fe687709455a5e27b2675e5b3",
+  "fixture_sha256": "b40defef19fa69ab451b59cb1e147ad17ce2573db4a7a8344cb1aea89b44e5d2",
+  "production_files": [
+    "src/native_hot_control.inc"
+  ],
+  "full_state_cases": 762302,
+  "full_state_suites": {
+    "dispatch": {
+      "passed": true,
+      "output": "Hot direct dispatch: 65542 complete frozen-state prefix cases; 6 positive controls; 0 internal-classifier failures; activity matrix covers every opcode",
+      "receipt_sha256": "1b9c1818c8df940df53cf82f2374124eb25aaf96ae69063f218259ee66a46970"
+    },
+    "data": {
+      "passed": true,
+      "output": "Hot data: 609561 frozen-state cases; 114061 active; 118918 retired; 0 activity failures",
+      "receipt_sha256": "01d33b33d64c1b546f3c86e4e6792c5bd73731da44e799f93771ff7052e598af"
+    },
+    "control": {
+      "passed": true,
+      "output": "Hot control: 85181 frozen-core complete-state cases; 20956 active; 70347 retired instructions",
+      "receipt_sha256": "9276bb4c61d3df36f14b5824b3f30bb580729f57a32fd1b7e4103756ca2b29b9"
+    },
+    "scope": {
+      "passed": true,
+      "output": "Hot ROM scope: 2018 complete frozen-state cases; 272 odd no-mutation checks; 41 aligned positive controls; 0 decline failures; 0 activity failures",
+      "receipt_sha256": "5f66a944c4ab39d59212ff99acc869ab5cb9819bfd7a9d7efb8dc10bfbd25e9d"
+    }
+  },
+  "red_meaningful": {
+    "full_states_correct": 65542,
+    "internal_classifier_failures_expected": 65542,
+    "native_activity_matrix_unchanged": true
+  },
+  "replay": {
+    "passed": true,
+    "canonical_files_per_run": 23,
+    "same_all_family_counters": true,
+    "hot_retirement_600_1200": 651116,
+    "reset_and_input_only": true,
+    "guest_observers": false
+  },
+  "original_emitted_gate_passed": false,
+  "approved_exception_receipt": "frame-exception.json",
+  "approved_for_native_ab": true,
+  "native_timing": "pending",
+  "native_speed_claim": false,
+  "candidate_elf_sha256": "614360c01f6fad33634d033fdadfe1816d70baf69cf1153ebfdf38d875c1328c",
+  "unchanged_whitelist": true,
+  "sdk_changes": false,
+  "disc_deliverables": false
+}

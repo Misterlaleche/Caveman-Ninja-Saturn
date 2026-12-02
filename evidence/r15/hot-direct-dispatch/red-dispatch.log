@@ -1,0 +1,9 @@
+FAIL continuation op0000 calls numeric classifier 1 times inside runner
+FAIL continuation op0001 calls numeric classifier 1 times inside runner
+FAIL continuation op0002 calls numeric classifier 1 times inside runner
+FAIL continuation op0003 calls numeric classifier 1 times inside runner
+FAIL continuation op0004 calls numeric classifier 1 times inside runner
+FAIL continuation op0005 calls numeric classifier 1 times inside runner
+FAIL continuation op0006 calls numeric classifier 1 times inside runner
+FAIL continuation op0007 calls numeric classifier 1 times inside runner
+Hot direct dispatch: 65542 complete frozen-state prefix cases; 6 positive controls; 65542 internal-classifier failures; activity matrix covers every opcode

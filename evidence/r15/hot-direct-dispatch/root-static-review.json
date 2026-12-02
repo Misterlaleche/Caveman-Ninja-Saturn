@@ -1,0 +1,13 @@
+{
+  "reviewer": "/root",
+  "review_type": "static source review only",
+  "source_sha256": "2f34402cfdf84c56dacddaaf5ec96e29ec44b27fe687709455a5e27b2675e5b3",
+  "blockers": [],
+  "findings": [
+    "Direct opcode predicates preserve the existing whitelist.",
+    "Every rejecting break-to-hot_done transition retains the last completed prefix and does not commit tentative state.",
+    "The local data kind is initialized on every shared-data edge.",
+    "Original native-priority and budget ordering are retained."
+  ],
+  "qualification": "Root did not independently rerun the scoped C suites as part of this review; frame exception and native timing are separate decisions."
+}

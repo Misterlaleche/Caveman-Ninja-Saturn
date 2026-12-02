@@ -1,0 +1,158 @@
+{
+  "recorded_utc": "2026-12-02T23:19:06.764088+00:00",
+  "source_commit": "403861845c3fd69d345e1203ebffc0304c3af2b6",
+  "source_sha256": "2f34402cfdf84c56dacddaaf5ec96e29ec44b27fe687709455a5e27b2675e5b3",
+  "baseline_commit": "d8ebb80753c54b376a55ee90ee3434c55aadc6d7",
+  "preflight_elf": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-dispatch/assembly/dispatch.elf",
+  "preflight_elf_sha256": "614360c01f6fad33634d033fdadfe1816d70baf69cf1153ebfdf38d875c1328c",
+  "actual_elf": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-hot-dispatch-retry/build/CNINJA_R14.elf",
+  "actual_elf_sha256": "9db7ae98d4d1fe49bc62579456c98ada27cda9e0c3e5975955b2decbbb2d19de",
+  "all_allocated_sections_identical": true,
+  "allocated_sections": {
+    "JO_START": {
+      "type": 1,
+      "flags": 6,
+      "address": 100679680,
+      "bytes": 88,
+      "payload_sha256": "ebc174770d321435c54ba6d62f67783816ffe0b5a68b25aa4e5995aa6e83a380"
+    },
+    ".text": {
+      "type": 1,
+      "flags": 6,
+      "address": 100679776,
+      "bytes": 268188,
+      "payload_sha256": "7e2dec90efe9940650081bd09eee032b7d11a555d9df3c98b4bf60f54e8c6150"
+    },
+    ".rodata": {
+      "type": 1,
+      "flags": 2,
+      "address": 100947968,
+      "bytes": 25408,
+      "payload_sha256": "b58724ed9eea1511615e6101fd61addf4d36d949a467e8cb0224e46b8401bd83"
+    },
+    ".data": {
+      "type": 1,
+      "flags": 3,
+      "address": 100973376,
+      "bytes": 1628,
+      "payload_sha256": "cca4f8675e1c81105c78ede48d77de6bfc536e94aa72f1e18f79634be04b18a5"
+    },
+    ".bss": {
+      "type": 8,
+      "flags": 3,
+      "address": 100975008,
+      "bytes": 274396,
+      "payload_sha256": null
+    },
+    "JO_WORK": {
+      "type": 8,
+      "flags": 3,
+      "address": 101253120,
+      "bytes": 40396,
+      "payload_sha256": null
+    }
+  },
+  "raw_sha256": "f5898d44eb38e20eb62530dc272c5362ee5e151230123d072b636a7c8734db79",
+  "raw_identical": true,
+  "shape_receipt_sha256": "14976ea3641e79b0f3a661e711141b2f372d1903687106bcd2afdf295dde5213",
+  "original_frame_gate_passed": false,
+  "scoped_root_frame_exception_record": "caveman-r15-hot-dispatch/evidence/r15/hot-direct-dispatch/frame-exception.json",
+  "native_report_sha256": "8ddd2482fb0ff908019e632cddfd69e569d3696d02b0d81aae030e4fef9f2304",
+  "native_checks": {
+    "exact_checkpoints_published": true,
+    "matches_host_play_v1_digests": true,
+    "native_acceptance": true,
+    "nondecreasing_timing_counters": true,
+    "positive_window_elapsed_ms": true,
+    "source_unchanged": true
+  },
+  "checkpoint_digest_checks": [
+    {
+      "actual": "8dbd1df5",
+      "expected": "8dbd1df5",
+      "matches": true,
+      "tick": 300
+    },
+    {
+      "actual": "9c541f1d",
+      "expected": "9c541f1d",
+      "matches": true,
+      "tick": 360
+    },
+    {
+      "actual": "f04ead09",
+      "expected": "f04ead09",
+      "matches": true,
+      "tick": 600
+    },
+    {
+      "actual": "5f56553d",
+      "expected": "5f56553d",
+      "matches": true,
+      "tick": 1200
+    }
+  ],
+  "audio_enabled": true,
+  "windows": [
+    {
+      "ticks": [
+        300,
+        360
+      ],
+      "baseline_elapsed_ms": 2008,
+      "candidate_elapsed_ms": 2013,
+      "elapsed_difference_ms": 5,
+      "elapsed_difference_percent": 0.2490039840637559,
+      "baseline_logic_ms": 945,
+      "candidate_logic_ms": 943,
+      "baseline_video_ms": 695,
+      "candidate_video_ms": 701,
+      "candidate_updates_per_second": 29.806259314456035
+    },
+    {
+      "ticks": [
+        360,
+        600
+      ],
+      "baseline_elapsed_ms": 24339,
+      "candidate_elapsed_ms": 24360,
+      "elapsed_difference_ms": 21,
+      "elapsed_difference_percent": 0.08628127696290733,
+      "baseline_logic_ms": 16986,
+      "candidate_logic_ms": 17048,
+      "baseline_video_ms": 4532,
+      "candidate_video_ms": 4491,
+      "candidate_updates_per_second": 9.852216748768473
+    },
+    {
+      "ticks": [
+        600,
+        1200
+      ],
+      "baseline_elapsed_ms": 60802,
+      "candidate_elapsed_ms": 60496,
+      "elapsed_difference_ms": -306,
+      "elapsed_difference_percent": -0.5032729186539964,
+      "baseline_logic_ms": 49438,
+      "candidate_logic_ms": 49236,
+      "baseline_video_ms": 8039,
+      "candidate_video_ms": 8047,
+      "candidate_updates_per_second": 9.918011108172442
+    }
+  ],
+  "disposition": "Ready for root adoption: small total gameplay win with visible title/transition regressions; original cadence remains unmet.",
+  "first_attempt": {
+    "path": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-hot-dispatch",
+    "classification": "Parent reported ENOSPC during build, exit120 before any benchmark report; preserved as infrastructure failure, not runtime rejection."
+  },
+  "test_or_native_execution_by_this_binding_step": false,
+  "measurement_owner": "/root",
+  "no_disc_delivery": true,
+  "root_decision": {
+    "status": "ADOPTED",
+    "basis": "Smaller exact executable and modest measured total improvement with explicit title/transition regressions; existing +4B scalar-frame exception remains recorded.",
+    "speed_goal_met": false,
+    "disc_delivery_permitted": false,
+    "physical_saturn_tested": false
+  }
+}

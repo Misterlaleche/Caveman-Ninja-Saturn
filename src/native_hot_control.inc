@@ -95,7 +95,7 @@ static inline unsigned native_hot_condition(unsigned condition)
     return truth[condition][cpu.sr&15u];
 }
 
-static CN_FUSION_NOINLINE int native_hot_run(u16 opcode,unsigned kind)
+static CN_FUSION_NOINLINE int native_hot_run(u16 opcode)
 {
     if(cpu.cycles_remaining<=0 || !native_routine_execution_is_unobserved() ||
        ((uintptr_t)program&1u))return 0;
@@ -107,7 +107,121 @@ static CN_FUSION_NOINLINE int native_hot_run(u16 opcode,unsigned kind)
         u32 next=pc+2u,next_fault=fault;
         unsigned valid=0;
         int cost=4;
-        if(kind>=HOT_MOVE){
+        unsigned kind;
+        /* Decode the actual opcode directly to its handler. Only the shared
+         * data body needs a local discriminator; no kind survives a commit. */
+        switch(opcode>>12){
+        case 1:case 2:case 3:
+            kind=HOT_MOVE;goto hot_data;
+        case 0:
+            if((opcode&0xffc0u)==0x0800u || (opcode&0xf1c0u)==0x0100u)kind=HOT_BTST;
+            else if((opcode&0xff00u)==0x0c00u && (opcode&0xc0u)!=0xc0u)kind=HOT_CMPI;
+            else goto hot_done;
+            goto hot_data;
+        case 7:
+            if(opcode&0x100u)goto hot_done;
+            u32 value=(u32)(s32)(s8)opcode;
+            cpu.d_regs[(opcode>>9)&7u].l=value;
+            native_logic_flags(value,0xffffffffu,0x80000000u);
+            break;
+        case 4:
+            if(opcode==0x4e75u){
+                u32 sp=cpu.a_regs[7].l;
+                if(!native_hot_stack(sp))goto hot_done;
+                const u16 *word=&board.ram[(sp-0x184000u)>>1];
+                next=((u32)word[0]<<16)|word[1];
+                if(!native_hot_rom(next,2))goto hot_done;
+                cpu.a_regs[7].l=sp+4u;cost=16;
+                break;
+            }
+            if(opcode==0x4e71u)break;
+            if((opcode&0xffc0u)!=0x4e80u && (opcode&0xffc0u)!=0x4ec0u &&
+               (opcode&0xf1c0u)!=0x41c0u)goto hot_done;
+            {
+                unsigned mode=(opcode>>3)&7u,reg=opcode&7u;
+                unsigned lea=(opcode&0xf1c0u)==0x41c0u;
+                unsigned call=(opcode&0xffc0u)==0x4e80u,index;
+                u32 address;
+                if(mode==2u){address=cpu.a_regs[reg].l;index=0;}
+                else{
+                    if((mode!=5u && mode!=6u && mode!=7u) || (mode==7u && reg>3u))goto hot_done;
+                    unsigned bytes=mode==7u && reg==1u?6u:4u;
+                    if(!native_hot_rom(pc,bytes))goto hot_done;
+                    u16 ext=native_hot_rom_word(program+pc+2u);
+                    next=pc+bytes;
+                    if(mode==5u){address=cpu.a_regs[reg].l+(u32)(s32)(s16)ext;index=1;}
+                    else if(mode==7u && reg==0u){address=(u32)(s32)(s16)ext;index=3;}
+                    else if(mode==7u && reg==1u){
+                        address=((u32)ext<<16)|native_hot_rom_word(program+pc+4u);index=4;
+                    }else if(mode==7u && reg==2u){address=pc+2u+(u32)(s32)(s16)ext;index=5;}
+                    else{
+                        unsigned xr=(ext>>12)&7u;
+                        u32 value=ext&0x8000u?cpu.a_regs[xr].l:cpu.d_regs[xr].l;
+                        if(!(ext&0x800u))value=(u32)(s32)(s16)value;
+                        address=(mode==6u?cpu.a_regs[reg].l:pc+2u)+value+(u32)(s32)(s8)ext;
+                        index=mode==6u?2u:6u;
+                    }
+                }
+                static const u8 lea_cost[7]={4,8,12,8,12,8,12};
+                static const u8 jump_cost[7]={8,10,14,10,12,10,14};
+                if(!lea){
+                    if(!native_hot_rom(address,2))goto hot_done;
+                    if(call){
+                        u32 sp=cpu.a_regs[7].l-4u;
+                        if(!native_hot_stack(sp))goto hot_done;
+                        u16 *word=&board.ram[(sp-0x184000u)>>1];
+                        cpu.a_regs[7].l=sp;word[0]=(u16)(next>>16);word[1]=(u16)next;
+                    }
+                }
+                /* LEA merely computes an address: odd/high/MMIO values remain
+                 * legal results. They are never dereferenced by this operation. */
+                if(lea)cpu.a_regs[(opcode>>9)&7u].l=address;
+                else next=address;
+                cost=lea?lea_cost[index]:jump_cost[index]+(call?8:0);
+                next_fault=pc+2u+(mode==7u?(reg==0u?2u:reg==1u?4u:0u):0u);
+                valid=1;
+            }
+            break;
+        case 5:case 6:{
+            unsigned dbcc=(opcode>>12)==5u;
+            if(dbcc && (opcode&0xf0f8u)!=0x50c8u)goto hot_done;
+            unsigned condition=(opcode>>8)&15u;
+            unsigned wide=dbcc || !(opcode&255u);
+            s32 displacement=(s8)opcode;
+            if(wide){
+                if(!native_hot_rom(pc,4))goto hot_done;
+                displacement=(s16)native_hot_rom_word(program+pc+2u);next=pc+4u;
+            }
+            if(dbcc){
+                if(native_hot_condition(condition))cost=12;
+                else{
+                    unsigned reg=opcode&7u;
+                    u16 count=(u16)(cpu.d_regs[reg].w-1u);
+                    if(count!=0xffffu){
+                        next=pc+2u+(u32)displacement;
+                        if(!native_hot_rom(next,2))goto hot_done;
+                        cost=10;
+                    }else cost=14;
+                    cpu.d_regs[reg].w=count;
+                }
+            }else if(condition==1u){
+                u32 target=pc+2u+(u32)displacement,sp=cpu.a_regs[7].l-4u;
+                if(!native_hot_rom(target,2) || !native_hot_stack(sp))goto hot_done;
+                u16 *word=&board.ram[(sp-0x184000u)>>1];
+                cpu.a_regs[7].l=sp;word[0]=(u16)(next>>16);word[1]=(u16)next;
+                next=target;cost=18;
+            }else if(native_hot_condition(condition)){
+                next=pc+2u+(u32)displacement;
+                if(!native_hot_rom(next,2))goto hot_done;
+                cost=10;
+            }else cost=wide?12:8;
+            break;
+        }
+        default:goto hot_done;
+        }
+        goto hot_commit;
+hot_data:
+        {
             unsigned mode=(opcode>>3)&7u,reg=opcode&7u,size;
             u32 source=0,value;
             if(kind==HOT_MOVE){
@@ -118,20 +232,20 @@ static CN_FUSION_NOINLINE int native_hot_run(u16 opcode,unsigned kind)
                  * address while the complete operation is being preflighted. */
                 if((dmode!=0u && dmode!=1u && dmode!=2u && dmode!=5u &&
                     !(dmode==7u && ((opcode>>9)&7u)==1u)) ||
-                   (size==1u && (dmode==1u || mode==1u)))break;
+                   (size==1u && (dmode==1u || mode==1u)))goto hot_done;
             }else{
-                if(mode==1u || (mode==7u && reg!=1u))break;
+                if(mode==1u || (mode==7u && reg!=1u))goto hot_done;
                 if(kind==HOT_BTST){
                     size=mode==0u?4u:1u;
                     if(opcode&0x100u){source=cpu.d_regs[(opcode>>9)&7u].l;cost=mode==0u?6:4;}
                     else{
-                        if(!native_hot_rom(next,2))break;
+                        if(!native_hot_rom(next,2))goto hot_done;
                         source=native_hot_rom_word(program+next)&255u;next+=2u;cost=mode==0u?10:8;
                     }
                 }else{
                     unsigned bits=(opcode>>6)&3u;size=bits==0u?1u:bits==1u?2u:4u;
                     unsigned bytes=size==4u?4u:2u;
-                    if(!native_hot_rom(next,bytes))break;
+                    if(!native_hot_rom(next,bytes))goto hot_done;
                     source=native_hot_rom_word(program+next);
                     if(size==4u)source=(source<<16)|native_hot_rom_word(program+next+2u);
                     next+=bytes;cost=(size==4u?8:4)+(size==4u && mode==0u?6:4);
@@ -141,7 +255,7 @@ static CN_FUSION_NOINLINE int native_hot_run(u16 opcode,unsigned kind)
             else if(mode==1u)value=cpu.a_regs[reg].l;
             else if(mode==7u && reg==4u){
                 unsigned bytes=size==4u?4u:2u;
-                if(!native_hot_rom(next,bytes))break;
+                if(!native_hot_rom(next,bytes))goto hot_done;
                 value=native_hot_rom_word(program+next);
                 if(size==4u)value=(value<<16)|native_hot_rom_word(program+next+2u);
                 next+=bytes;cost+=size==4u?8:4;
@@ -150,7 +264,7 @@ static CN_FUSION_NOINLINE int native_hot_run(u16 opcode,unsigned kind)
                 next_fault=next;valid=1;
                 if(mode==2u){address=cpu.a_regs[reg].l;cost+=4;}
                 else if(mode==5u || mode==6u){
-                    if(!native_hot_rom(next,2))break;
+                    if(!native_hot_rom(next,2))goto hot_done;
                     u16 ext=native_hot_rom_word(program+next);next+=2u;
                     address=cpu.a_regs[reg].l;
                     if(mode==5u){address+=(u32)(s32)(s16)ext;cost+=8;}
@@ -161,12 +275,12 @@ static CN_FUSION_NOINLINE int native_hot_run(u16 opcode,unsigned kind)
                         address+=index+(u32)(s32)(s8)ext;cost+=10;
                     }
                 }else if(mode==7u && reg==1u){
-                    if(!native_hot_rom(next,4))break;
+                    if(!native_hot_rom(next,4))goto hot_done;
                     address=((u32)native_hot_rom_word(program+next)<<16)|native_hot_rom_word(program+next+2u);
                     next+=4u;next_fault+=4u;cost+=12;
-                }else break;
+                }else goto hot_done;
                 if(size==4u)cost+=4;
-                if(!native_hot_data_ok(address,size,0))break;
+                if(!native_hot_data_ok(address,size,0))goto hot_done;
                 value=native_hot_data_read(address,size);
             }
             u32 mask=size==1u?0xffu:size==2u?0xffffu:0xffffffffu;
@@ -181,16 +295,16 @@ static CN_FUSION_NOINLINE int native_hot_run(u16 opcode,unsigned kind)
                     next_fault=next+2u+(dmode==7u && mode<=1u?2u:0u);valid=1;
                     if(dmode==2u){address=cpu.a_regs[dreg].l;cost+=4;}
                     else if(dmode==5u){
-                        if(!native_hot_rom(next,2))break;
+                        if(!native_hot_rom(next,2))goto hot_done;
                         address=cpu.a_regs[dreg].l+(u32)(s32)(s16)native_hot_rom_word(program+next);
                         next+=2u;cost+=8;
                     }else{
-                        if(!native_hot_rom(next,4))break;
+                        if(!native_hot_rom(next,4))goto hot_done;
                         address=((u32)native_hot_rom_word(program+next)<<16)|native_hot_rom_word(program+next+2u);
                         next+=4u;cost+=12;
                     }
                     if(size==4u)cost+=4;
-                    if(!native_hot_data_ok(address,size,1))break;
+                    if(!native_hot_data_ok(address,size,1))goto hot_done;
                     native_hot_data_write(address,size,value);
                 }
                 if(dmode!=1u)cpu.sr=(u16)((cpu.sr&~15u)|(value?0u:4u)|((value&sign)?8u:0u));
@@ -209,101 +323,17 @@ static CN_FUSION_NOINLINE int native_hot_run(u16 opcode,unsigned kind)
                     (result?0u:4u)|((result&sign)?8u:0u);
                 cpu.sr=(u16)((cpu.sr&~15u)|flags);
             }
-        }else if(kind==HOT_MOVEQ){
-            u32 value=(u32)(s32)(s8)opcode;
-            cpu.d_regs[(opcode>>9)&7u].l=value;
-            native_logic_flags(value,0xffffffffu,0x80000000u);
-        }else if(kind==HOT_RTS){
-            u32 sp=cpu.a_regs[7].l;
-            if(!native_hot_stack(sp))break;
-            const u16 *word=&board.ram[(sp-0x184000u)>>1];
-            next=((u32)word[0]<<16)|word[1];
-            if(!native_hot_rom(next,2))break;
-            cpu.a_regs[7].l=sp+4u;cost=16;
-        }else if(kind==HOT_BRANCH || kind==HOT_DBCC){
-            unsigned condition=(opcode>>8)&15u;
-            unsigned wide=kind==HOT_DBCC || !(opcode&255u);
-            s32 displacement=(s8)opcode;
-            if(wide){
-                if(!native_hot_rom(pc,4))break;
-                displacement=(s16)native_hot_rom_word(program+pc+2u);next=pc+4u;
-            }
-            if(kind==HOT_DBCC){
-                if(native_hot_condition(condition))cost=12;
-                else{
-                    unsigned reg=opcode&7u;
-                    u16 count=(u16)(cpu.d_regs[reg].w-1u);
-                    if(count!=0xffffu){
-                        next=pc+2u+(u32)displacement;
-                        if(!native_hot_rom(next,2))break;
-                        cost=10;
-                    }else cost=14;
-                    cpu.d_regs[reg].w=count;
-                }
-            }else if(condition==1u){
-                u32 target=pc+2u+(u32)displacement,sp=cpu.a_regs[7].l-4u;
-                if(!native_hot_rom(target,2) || !native_hot_stack(sp))break;
-                u16 *word=&board.ram[(sp-0x184000u)>>1];
-                cpu.a_regs[7].l=sp;word[0]=(u16)(next>>16);word[1]=(u16)next;
-                next=target;cost=18;
-            }else if(native_hot_condition(condition)){
-                next=pc+2u+(u32)displacement;
-                if(!native_hot_rom(next,2))break;
-                cost=10;
-            }else cost=wide?12:8;
-        }else if(kind==HOT_CONTROL){
-            unsigned mode=(opcode>>3)&7u,reg=opcode&7u;
-            unsigned lea=(opcode&0xf1c0u)==0x41c0u;
-            unsigned call=(opcode&0xffc0u)==0x4e80u,index;
-            u32 address;
-            if(mode==2u){address=cpu.a_regs[reg].l;index=0;}
-            else{
-                if((mode!=5u && mode!=6u && mode!=7u) || (mode==7u && reg>3u))break;
-                unsigned bytes=mode==7u && reg==1u?6u:4u;
-                if(!native_hot_rom(pc,bytes))break;
-                u16 ext=native_hot_rom_word(program+pc+2u);
-                next=pc+bytes;
-                if(mode==5u){address=cpu.a_regs[reg].l+(u32)(s32)(s16)ext;index=1;}
-                else if(mode==7u && reg==0u){address=(u32)(s32)(s16)ext;index=3;}
-                else if(mode==7u && reg==1u){
-                    address=((u32)ext<<16)|native_hot_rom_word(program+pc+4u);index=4;
-                }else if(mode==7u && reg==2u){address=pc+2u+(u32)(s32)(s16)ext;index=5;}
-                else{
-                    unsigned xr=(ext>>12)&7u;
-                    u32 value=ext&0x8000u?cpu.a_regs[xr].l:cpu.d_regs[xr].l;
-                    if(!(ext&0x800u))value=(u32)(s32)(s16)value;
-                    address=(mode==6u?cpu.a_regs[reg].l:pc+2u)+value+(u32)(s32)(s8)ext;
-                    index=mode==6u?2u:6u;
-                }
-            }
-            static const u8 lea_cost[7]={4,8,12,8,12,8,12};
-            static const u8 jump_cost[7]={8,10,14,10,12,10,14};
-            if(!lea){
-                if(!native_hot_rom(address,2))break;
-                if(call){
-                    u32 sp=cpu.a_regs[7].l-4u;
-                    if(!native_hot_stack(sp))break;
-                    u16 *word=&board.ram[(sp-0x184000u)>>1];
-                    cpu.a_regs[7].l=sp;word[0]=(u16)(next>>16);word[1]=(u16)next;
-                }
-            }
-            /* LEA merely computes an address: odd/high/MMIO values remain
-             * legal results. They are never dereferenced by this operation. */
-            if(lea)cpu.a_regs[(opcode>>9)&7u].l=address;
-            else next=address;
-            cost=lea?lea_cost[index]:jump_cost[index]+(call?8:0);
-            next_fault=pc+2u+(mode==7u?(reg==0u?2u:reg==1u?4u:0u):0u);
-            valid=1;
-        }else if(kind!=HOT_NOP)break;
+        }
+hot_commit:
 
         last=pc;last_ir=opcode;last_valid=valid;fault=next_fault;
         pc=next;remaining-=cost;++retired;
         /* Native routines retain first refusal at every subsequent entry.
          * An overshooting final instruction is retired exactly once. */
         if(remaining<=0 || native_dispatch_entry(pc) || !native_hot_rom(pc,2))break;
-        opcode=native_hot_rom_word(program+pc);kind=native_hot_kind(opcode);
-        if(!kind)break;
+        opcode=native_hot_rom_word(program+pc);
     }
+hot_done:
     if(!retired)return 0;
     native_kernel_finish(pc,last,last_ir,fault,(int)last_valid,remaining);
     board_native_hot_control_instructions+=retired;
@@ -316,5 +346,5 @@ static inline int fuse_native_hot_control(void)
        !native_hot_rom(cpu.pc,2))return 0;
     u16 opcode=m68k_rom_word(program+cpu.pc);
     unsigned kind=native_hot_kind(opcode);
-    return kind?native_hot_run(opcode,kind):0;
+    return kind?native_hot_run(opcode):0;
 }

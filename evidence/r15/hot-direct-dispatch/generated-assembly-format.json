@@ -1,0 +1,11 @@
+{
+  "generated_evidence_only": true,
+  "paths": [
+    "assembly/baseline-native_hot_run.s",
+    "assembly/native_hot_run.s"
+  ],
+  "reason": "Exact compiler-emitted assembly is preserved byte-for-byte for recorded hashes; four original rts lines contain trailing tab whitespace. No production/test source formatting issue was reported.",
+  "raw_diff_check_exit": 2,
+  "excluded_only_from_whitespace_check": true,
+  "assembly_bytes_unchanged": true
+}

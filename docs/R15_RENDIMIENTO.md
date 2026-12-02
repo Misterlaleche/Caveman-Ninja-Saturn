@@ -31,9 +31,17 @@ Saturn física.
 | Agrupación de sprites aislada, `3c3cb3b` | 29,542 | 9,685 |
 | Pins de fondos completos aislados, `6d4c6a8` | 29,571 | 9,613 |
 | Agrupación de sprites y pins combinados, `0ec4a7e` | 29,600 | 9,752 |
-| Alineación de ROM comprobada por ráfaga, `d8ebb807` | **29,880** | **9,868** |
+| Alineación de ROM comprobada por ráfaga, `d8ebb807` | 29,880 | 9,868 |
+| Despacho directo de continuaciones, `4038618` | **29,806** | **9,918** |
 
-La versión vigente comprueba una vez por ráfaga la alineación del buffer de ROM
+La versión vigente elimina la segunda clasificación de cada instrucción dentro
+del ejecutor común. La partida pasa de 60.802 a 60.496 ms (−0,50 %); el título
+empeora de 2.008 a 2.013 ms y la transición de 24.339 a 24.360 ms. El total
+300–1200 baja de 87.149 a 86.869 ms. Son mejoras pequeñas con regresiones
+explícitas, no una recuperación de la velocidad original. El recibo está en
+`evidence/r15/timing/hot-direct-dispatch.json`.
+
+La etapa anterior comprueba una vez por ráfaga la alineación del buffer de ROM
 y conserva las pruebas de dirección y extensión de cada acceso. La partida
 pasa de 61.523 a 60.802 ms (−1,17 %), el título a 2.008 ms y la transición a
 24.339 ms. El total 300–1200 baja de 88.026 a 87.149 ms. Los contadores de vídeo
@@ -47,7 +55,7 @@ de 90.041 a 88.026 ms (−2,24 %) y la partida de 62.981 a 61.523 ms (−2,31 %)
 El vídeo del título sube de 688 a 693 ms aunque su tiempo total mejora 12 ms.
 Las ganancias aisladas no se suman para construir estos resultados.
 
-La lógica vigente tarda 82,397 ms y el vídeo 13,398 ms por actualización de
+La lógica vigente tarda 82,060 ms y el vídeo 13,412 ms por actualización de
 partida; ambos incluyen las interrupciones que puedan ocurrir en su intervalo.
 El presupuesto total del original es aproximadamente 17,171 ms: aún falta mucho.
 Son mediciones de un recorrido canónico, sin prueba en una Saturn física.
@@ -138,6 +146,15 @@ La comprobación de ROM por ráfaga pasa 696.760 casos de estado completo y los
 0/300/360/600/1200. El ejecutor SH-2 baja de 3.908 a 3.552 bytes, con los mismos
 48 bytes locales. Todas las secciones asignadas del ELF medido coinciden con
 el enlace revisado; JO_WORK y la capacidad del heap se mantienen.
+
+El despacho directo pasa 762.302 comparaciones de estado completo, conserva
+la matriz de actividad de los 65.536 opcodes y los 23 archivos canónicos.
+El texto baja 72 bytes; el ejecutor pasa de 3.552 a 3.512 bytes y el selector
+de 1.068 a 1.036. El marco local crece de 48 a 52 bytes: el gate original
+sigue en FAIL y la aceptación técnica de ese escalar adicional está registrada.
+Las secciones asignadas y el RAW ejecutado coinciden con el enlace revisado.
+El primer intento de construcción agotó el disco antes de ejecutar el juego;
+el resultado procede del intento posterior completo, sin cambiar las fuentes.
 
 Cada medición nativa adoptada conserva los cuatro resúmenes independientes
 de estado: `8dbd1df5`, `9c541f1d`, `f04ead09` y `5f56553d`. Las verificaciones de

@@ -1,0 +1,47 @@
+{
+  "recorded_utc": "2026-12-02T23:00:05.900265+00:00",
+  "source_sha256": "2f34402cfdf84c56dacddaaf5ec96e29ec44b27fe687709455a5e27b2675e5b3",
+  "baseline_commit": "d8ebb80753c54b376a55ee90ee3434c55aadc6d7",
+  "decision_by": "/root",
+  "decision_source": "Internal project review message to /root/runtime_recovery",
+  "decision": "Accept a scoped +4-byte local-frame exception for decisive native A/B measurement only.",
+  "original_gate": {
+    "receipt": "assembly/shape.json",
+    "sha256": "14976ea3641e79b0f3a661e711141b2f372d1903687106bcd2afdf295dde5213",
+    "frame_no_growth": false,
+    "passed": false,
+    "unchanged": true
+  },
+  "bounded_exception": {
+    "baseline_local_bytes": 48,
+    "candidate_local_bytes": 52,
+    "extra_bytes": 4,
+    "scalar_slot": "SP+48: MOVE destination mode",
+    "saved_registers_unchanged": true,
+    "allocated_bss_unchanged": true,
+    "jo_work_unchanged": true,
+    "sdk_stack_reserve_bytes": 16384,
+    "new_buffers": false,
+    "recursive_depth_increase": false
+  },
+  "emitted_tradeoffs": {
+    "runner_bytes_delta": -40,
+    "selector_bytes_delta": -32,
+    "total_text_bytes_delta": -72,
+    "selected_nop_path_instructions": [
+      85,
+      72
+    ],
+    "selected_nop_path_stack_accesses": [
+      3,
+      6
+    ],
+    "is_cycle_or_speed_measurement": false
+  },
+  "conditions": [
+    "Keep the original failing shape gate visible; do not change its threshold.",
+    "Measure the exact frozen candidate with full audio against adopted Stage A d8ebb807.",
+    "Adoption remains conditional on actual elapsed time, exact state digests and audio/graphics acceptance."
+  ],
+  "native_result": "pending; parent owns and serializes execution"
+}
