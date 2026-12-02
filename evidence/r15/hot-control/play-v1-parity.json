@@ -1,0 +1,88 @@
+{
+  "oracle": "/workspace/scratch/2e50c771c446/host_tools/r13a_perf_trace/independent-play-v1",
+  "candidate": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-control/play-v1",
+  "passed": true,
+  "events": 1200,
+  "snapshots": 21,
+  "files": [
+    "snapshots/frame_000000.json",
+    "snapshots/frame_000060.json",
+    "snapshots/frame_000120.json",
+    "snapshots/frame_000180.json",
+    "snapshots/frame_000240.json",
+    "snapshots/frame_000300.json",
+    "snapshots/frame_000360.json",
+    "snapshots/frame_000420.json",
+    "snapshots/frame_000480.json",
+    "snapshots/frame_000540.json",
+    "snapshots/frame_000600.json",
+    "snapshots/frame_000660.json",
+    "snapshots/frame_000720.json",
+    "snapshots/frame_000780.json",
+    "snapshots/frame_000840.json",
+    "snapshots/frame_000900.json",
+    "snapshots/frame_000960.json",
+    "snapshots/frame_001020.json",
+    "snapshots/frame_001080.json",
+    "snapshots/frame_001140.json",
+    "snapshots/frame_001200.json",
+    "events.csv",
+    "usage.json"
+  ],
+  "removed_snapshot_fields": [
+    "cpu.instrumented",
+    "cpu.instructions",
+    "cpu.exception_counts"
+  ],
+  "events_sha256": "02e29db810ff9669863ec913208764a91fb70ed8ba20b82723ff6a63188b2ae6",
+  "checkpoint_rows": [
+    {
+      "frame": "300",
+      "pad": "ffff",
+      "system": "fff7",
+      "pc": "00116c",
+      "sr": "2500",
+      "cycles_remaining": "-6",
+      "irq": "5",
+      "dmas": "108",
+      "sound_commands": "",
+      "state_fnv32": "8dbd1df5"
+    },
+    {
+      "frame": "360",
+      "pad": "ffff",
+      "system": "fff7",
+      "pc": "0225c2",
+      "sr": "2204",
+      "cycles_remaining": "0",
+      "irq": "0",
+      "dmas": "112",
+      "sound_commands": "",
+      "state_fnv32": "9c541f1d"
+    },
+    {
+      "frame": "600",
+      "pad": "fff7",
+      "system": "fff7",
+      "pc": "001164",
+      "sr": "2508",
+      "cycles_remaining": "-16",
+      "irq": "5",
+      "dmas": "318",
+      "sound_commands": "",
+      "state_fnv32": "f04ead09"
+    },
+    {
+      "frame": "1200",
+      "pad": "fff7",
+      "system": "fff7",
+      "pc": "00115c",
+      "sr": "2500",
+      "cycles_remaining": "0",
+      "irq": "5",
+      "dmas": "918",
+      "sound_commands": "",
+      "state_fnv32": "5f56553d"
+    }
+  ]
+}

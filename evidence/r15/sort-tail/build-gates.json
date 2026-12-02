@@ -1,0 +1,82 @@
+[
+  {
+    "build": "B0-R0-S0-P0",
+    "exit_code": 0,
+    "output": "Sort resumes: 240 frozen-core complete-state cases, 0/30 active entries, 0 retired instructions\n"
+  },
+  {
+    "build": "B0-R0-S0-P1",
+    "exit_code": 0,
+    "output": "Sort resumes: 240 frozen-core complete-state cases, 0/30 active entries, 0 retired instructions\n"
+  },
+  {
+    "build": "B0-R0-S1-P0",
+    "exit_code": 0,
+    "output": "Sort resumes: 240 frozen-core complete-state cases, 0/30 active entries, 0 retired instructions\n"
+  },
+  {
+    "build": "B0-R0-S1-P1",
+    "exit_code": 0,
+    "output": "Sort resumes: 240 frozen-core complete-state cases, 0/30 active entries, 0 retired instructions\n"
+  },
+  {
+    "build": "B0-R1-S0-P0",
+    "exit_code": 0,
+    "output": "Sort resumes: 240 frozen-core complete-state cases, 0/30 active entries, 0 retired instructions\n"
+  },
+  {
+    "build": "B0-R1-S0-P1",
+    "exit_code": 0,
+    "output": "Sort resumes: 240 frozen-core complete-state cases, 0/30 active entries, 0 retired instructions\n"
+  },
+  {
+    "build": "B0-R1-S1-P0",
+    "exit_code": 0,
+    "output": "Sort resumes: 240 frozen-core complete-state cases, 0/30 active entries, 0 retired instructions\n"
+  },
+  {
+    "build": "B0-R1-S1-P1",
+    "exit_code": 0,
+    "output": "Sort resumes: 240 frozen-core complete-state cases, 0/30 active entries, 0 retired instructions\n"
+  },
+  {
+    "build": "B1-R0-S0-P0",
+    "exit_code": 0,
+    "output": "Sort resumes: 240 frozen-core complete-state cases, 30/30 active entries, 210 retired instructions\n"
+  },
+  {
+    "build": "B1-R0-S0-P1",
+    "exit_code": 0,
+    "output": "Sort resumes: 240 frozen-core complete-state cases, 30/30 active entries, 210 retired instructions\n"
+  },
+  {
+    "build": "B1-R0-S1-P0",
+    "exit_code": 0,
+    "output": "Sort resumes: 240 frozen-core complete-state cases, 30/30 active entries, 210 retired instructions\n"
+  },
+  {
+    "build": "B1-R0-S1-P1",
+    "exit_code": 0,
+    "output": "Sort resumes: 240 frozen-core complete-state cases, 30/30 active entries, 210 retired instructions\n"
+  },
+  {
+    "build": "B1-R1-S0-P0",
+    "exit_code": 0,
+    "output": "Sort resumes: 240 frozen-core complete-state cases, 30/30 active entries, 210 retired instructions\n"
+  },
+  {
+    "build": "B1-R1-S0-P1",
+    "exit_code": 0,
+    "output": "Sort resumes: 240 frozen-core complete-state cases, 30/30 active entries, 210 retired instructions\n"
+  },
+  {
+    "build": "B1-R1-S1-P0",
+    "exit_code": 0,
+    "output": "Sort resumes: 240 frozen-core complete-state cases, 30/30 active entries, 210 retired instructions\n"
+  },
+  {
+    "build": "B1-R1-S1-P1",
+    "exit_code": 0,
+    "output": "Sort resumes: 240 frozen-core complete-state cases, 30/30 active entries, 210 retired instructions\n"
+  }
+]

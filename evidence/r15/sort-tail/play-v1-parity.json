@@ -1,0 +1,156 @@
+{
+  "events_equal": true,
+  "usage_equal": true,
+  "snapshots": [
+    {
+      "name": "frame_000000.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000060.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000120.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000180.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000240.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000300.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000360.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000420.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000480.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000540.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000600.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000660.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000720.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000780.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000840.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000900.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000960.json",
+      "equal": true
+    },
+    {
+      "name": "frame_001020.json",
+      "equal": true
+    },
+    {
+      "name": "frame_001080.json",
+      "equal": true
+    },
+    {
+      "name": "frame_001140.json",
+      "equal": true
+    },
+    {
+      "name": "frame_001200.json",
+      "equal": true
+    }
+  ],
+  "rows": 1200,
+  "event_sha256": "02e29db810ff9669863ec913208764a91fb70ed8ba20b82723ff6a63188b2ae6",
+  "checkpoints": [
+    {
+      "frame": "300",
+      "pad": "ffff",
+      "system": "fff7",
+      "pc": "00116c",
+      "sr": "2500",
+      "cycles_remaining": "-6",
+      "irq": "5",
+      "dmas": "108",
+      "sound_commands": "",
+      "state_fnv32": "8dbd1df5"
+    },
+    {
+      "frame": "360",
+      "pad": "ffff",
+      "system": "fff7",
+      "pc": "0225c2",
+      "sr": "2204",
+      "cycles_remaining": "0",
+      "irq": "0",
+      "dmas": "112",
+      "sound_commands": "",
+      "state_fnv32": "9c541f1d"
+    },
+    {
+      "frame": "600",
+      "pad": "fff7",
+      "system": "fff7",
+      "pc": "001164",
+      "sr": "2508",
+      "cycles_remaining": "-16",
+      "irq": "5",
+      "dmas": "318",
+      "sound_commands": "",
+      "state_fnv32": "f04ead09"
+    },
+    {
+      "frame": "1200",
+      "pad": "fff7",
+      "system": "fff7",
+      "pc": "00115c",
+      "sr": "2500",
+      "cycles_remaining": "0",
+      "irq": "5",
+      "dmas": "918",
+      "sound_commands": "",
+      "state_fnv32": "5f56553d"
+    }
+  ],
+  "gameplay_600_1200": {
+    "new_sort_tail_instructions": 407155,
+    "old_bulk_sort_iterations": 30647,
+    "generated_routine_instructions": 534155,
+    "prior_generated_routine_instructions": 941310,
+    "generated_instructions_removed": 407155,
+    "old_bulk_counter_unchanged": true
+  },
+  "qualification": "No guest instruction/PC observer was installed. This host replay and activity count prove state and coverage, not SH-2 speed.",
+  "source_sha256": {
+    "src/board.c": "f8150c1fb69b41aca644819933ee2f6979b1b8cf0fe5987d90016bdcb646f18a",
+    "src/native_sort.inc": "9820bc778b05c0eb1c1c21e2868f78fff9eac4f61fe4d0f0d5c458a768071da6",
+    "tests/test_native_sort_resume.c": "8dcbdf8cf44abbe4e3e7bc1ffe7336b52d5174530f2569d669bc46b4f39a23d5"
+  }
+}

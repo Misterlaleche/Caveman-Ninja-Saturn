@@ -1,0 +1,166 @@
+{
+  "source_commit": "e5e272b1e5ee9bedaf9383242cb93abb38d2d99d",
+  "read_only_instrumentation": true,
+  "window": [
+    600,
+    1200
+  ],
+  "observer_callbacks_added": false,
+  "full_replay_files": [
+    {
+      "file": "events.csv",
+      "equal": true,
+      "sha256": "02e29db810ff9669863ec913208764a91fb70ed8ba20b82723ff6a63188b2ae6"
+    },
+    {
+      "file": "usage.json",
+      "equal": true,
+      "sha256": "0e67f7318053488b20c5efec1cf848d71d66267a12ad7cac4c599ef67cf1c912"
+    },
+    {
+      "file": "snapshots/frame_000000.json",
+      "equal": true,
+      "sha256": "315caa4c0478c459c1a9bb7cf1858fc991bad83429eebeb2bf21b4cb72a8d907"
+    },
+    {
+      "file": "snapshots/frame_000060.json",
+      "equal": true,
+      "sha256": "f4cd54d70e834eb5cc9c0dd3b6020765dce857da51780884e623c2eb8f2bafee"
+    },
+    {
+      "file": "snapshots/frame_000120.json",
+      "equal": true,
+      "sha256": "8f21d31c60e9aca32b6b4a8d591cb1a0d54ff65e07000ab481911b11bad1f316"
+    },
+    {
+      "file": "snapshots/frame_000180.json",
+      "equal": true,
+      "sha256": "a36c33a0e7e589326c16c9e25b3326a2d496a301a717bad8f777b73c7b38ea4f"
+    },
+    {
+      "file": "snapshots/frame_000240.json",
+      "equal": true,
+      "sha256": "e5088657db508f170b715639c1c8e198186b7ecc0b1cb6b03160cd87b4f9fbcb"
+    },
+    {
+      "file": "snapshots/frame_000300.json",
+      "equal": true,
+      "sha256": "a4e0fa842513585a7d54f55db8cc52c8c0a653a2f9e5a679846681e670f3a08e"
+    },
+    {
+      "file": "snapshots/frame_000360.json",
+      "equal": true,
+      "sha256": "9d40b6538dffe7da4b806befc50807255d5f1b891dad0ba97634b112887c491f"
+    },
+    {
+      "file": "snapshots/frame_000420.json",
+      "equal": true,
+      "sha256": "b258ba1e81bfaa0b6245b333a6f924660f5da82583bd5b75e58632d66b59d475"
+    },
+    {
+      "file": "snapshots/frame_000480.json",
+      "equal": true,
+      "sha256": "1fa5bd508a74841e06dfc191d0cd2efdb9ac1594ea5fbe89709087ee6568699d"
+    },
+    {
+      "file": "snapshots/frame_000540.json",
+      "equal": true,
+      "sha256": "aa4f860c85cebd72129cd0b97091c197363ce5bb9048d311d63458a6f41b7707"
+    },
+    {
+      "file": "snapshots/frame_000600.json",
+      "equal": true,
+      "sha256": "a25bd304ad2d72cd08e6331569de5cd19d159221628bb09f23316de4276f696c"
+    },
+    {
+      "file": "snapshots/frame_000660.json",
+      "equal": true,
+      "sha256": "19a3b2692675f069f419d0042bf2965bd5cb9b183769219da9e54aa5a1f275ef"
+    },
+    {
+      "file": "snapshots/frame_000720.json",
+      "equal": true,
+      "sha256": "a3a136cc6df905f0c10728ce769b8382455f6bd5114a85e404fa8c1639cf11e0"
+    },
+    {
+      "file": "snapshots/frame_000780.json",
+      "equal": true,
+      "sha256": "8b9e6adbd8523497acac059fadae619fea0e5410c700b93c4c6c10da2aef2384"
+    },
+    {
+      "file": "snapshots/frame_000840.json",
+      "equal": true,
+      "sha256": "f238a062844270d68f5dacfd8c225d3de9a8fd275696e52f5d9560e9cab93310"
+    },
+    {
+      "file": "snapshots/frame_000900.json",
+      "equal": true,
+      "sha256": "a13fdac602d85f9ce7381202160668032931b649328080b75dd74195c4a4983d"
+    },
+    {
+      "file": "snapshots/frame_000960.json",
+      "equal": true,
+      "sha256": "6d5c104ce750a3a8a2e00f50c5b09fbab08f6748f39addcc8c7dcc50ef66c432"
+    },
+    {
+      "file": "snapshots/frame_001020.json",
+      "equal": true,
+      "sha256": "577882c4e3f7a59386b9eb4c38aba7997df6518a373c06ffd99660364bfe33aa"
+    },
+    {
+      "file": "snapshots/frame_001080.json",
+      "equal": true,
+      "sha256": "ff9ba8921b9a65e24be29d90a5c5a9c7414be432ac535d30cba5cc7f54c6a3de"
+    },
+    {
+      "file": "snapshots/frame_001140.json",
+      "equal": true,
+      "sha256": "0ad718cb5eeb427cd15467d96a060e4cb92425955975532f810401f01fdebed3"
+    },
+    {
+      "file": "snapshots/frame_001200.json",
+      "equal": true,
+      "sha256": "6056f68d9fc9cd7f0f519e3c08ba13c544fca2a64da45dca81cb21e5cac2676b"
+    }
+  ],
+  "passed": true,
+  "commands": [
+    [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-flto",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=1",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-core/src",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-core/src/core/src/m68k",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-data/host.profile.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-core/src/board.c",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-data/m68k.profile.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-core/src/core/src/m68k/ops_arith.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-core/src/core/src/m68k/ops_bit.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-core/src/core/src/m68k/ops_control.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-core/src/core/src/m68k/ops_logic.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-core/src/core/src/m68k/ops_move.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-data/profile"
+    ],
+    [
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-data/profile",
+      "/workspace/scratch/2e50c771c446/recovered/r13-inputs/MAIN.BIN",
+      "1200",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-data/play-v1",
+      "play",
+      "quiet"
+    ]
+  ],
+  "trace_record_format": "24 little-endian u32: PPC, opcode, SR, remaining, target, A[8], D[8], native stamp, stack long, guard-rejection bits"
+}

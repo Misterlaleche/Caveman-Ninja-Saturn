@@ -1,0 +1,19 @@
+{
+  "source_sha256": "6c4042cb286a9fb4765d614531d1453f7ab7ba43f1bd8f2892da864b3fc92b9c",
+  "test_sha256": "fb650432ebf29d6580035851d3224535382a1a826ac1808a72bfe0e490838938",
+  "reviews": [
+    {
+      "reviewer": "root",
+      "kind": "static review only",
+      "result": "No blocker. Unsigned extraction0..7 then subtraction3<=1 selects exactly modes3/4, which the unchanged handler already rejects before any mutable read. Encounter after a prefix reaches the same shared finish and interpreter fallback.",
+      "independent_execution": false
+    },
+    {
+      "reviewer": "performance_trace",
+      "kind": "static source and test review only",
+      "result": "No production blocker. The mode predicate selects exactly MOVE destinations3/4 before any operand decode/guest mutation. Shared-finish prefix metadata/native priority remain unchanged. Inspected function-entry probe and admitted-MOVE positive control.",
+      "independent_execution": false
+    }
+  ],
+  "native_speed_claim": false
+}

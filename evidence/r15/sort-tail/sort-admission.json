@@ -1,0 +1,19 @@
+{
+  "source_revision": "40a9b05d519212f642ca58d704fb4a746488b700",
+  "window": [
+    600,
+    1200
+  ],
+  "attempts": 45600,
+  "early_budget_rejections": 8387,
+  "operand_rejections": 0,
+  "path_budget_rejections": 5104,
+  "prefix_successes": 1462,
+  "complete_iterations": 30647,
+  "inspected_primary_comparisons": {
+    "less": 1857,
+    "greater": 530,
+    "equal": 34826
+  },
+  "measurement": "Private no-observer host trace; canonical state verified; not a speed measurement."
+}

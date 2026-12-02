@@ -24,16 +24,28 @@ Saturn física.
 | Esperas y acceso directo a memoria, `93c0700` | 24,370 | 8,057 |
 | Reutilización de paleta, `23017e8` | 25,608 | 8,199 |
 | Descarte temprano de sprites invisibles, `7526cd6` | 26,774 | 8,344 |
-| Limpieza alineada del mapa de demanda, `20a89d6` | **27,310** | **8,390** |
+| Limpieza alineada del mapa de demanda, `20a89d6` | 27,310 | 8,390 |
+| Instrucciones comunes y filtro previo, `c092bf1` | 28,024 | 9,430 |
+| Continuaciones de ordenación integradas, `6e7cad5` | 27,946 | 9,641 |
+| Copia de paleta integrada, `2f1e6b3` | **29,426** | **9,527** |
 
-La última fila añade una limpieza de 1.024 palabras alineadas en lugar de
-4.096 bytes, sobre el descarte de sprites ya adoptado. Sus 600 actualizaciones
-de partida tardan 71.515 ms, frente a 71.909 ms. El tiempo medio de lógica es
-99,493 ms y el de vídeo 14,347 ms por actualización; ambos incluyen la
-interrupción que pueda ocurrir durante su intervalo. El presupuesto total del
-original es aproximadamente 17,171 ms, por lo que la mejora sigue siendo
-insuficiente. También mejoran el título (2.241 a 2.197 ms) y la transición
-(34.336 a 34.198 ms).
+La última fila incorpora una iteración compacta de la copia de paleta original,
+con ocho escrituras de byte y sus notificaciones conservadas. La transición
+360–600 baja de 34.292 a 25.021 ms (−27,04 %) y el título de 2.147 a 2.039 ms.
+El intervalo completo 300–1200 mejora de 98.676 a 90.041 ms (−8,75 %).
+
+La partida pasa de 62.237 a 62.981 ms para 600 actualizaciones (+1,20 %), una
+regresión explícita de esta adopción. El nuevo bloque tiene cero actividad
+registrada en esa ventana; la causa de la diferencia de tiempo no está
+establecida. La lógica tarda 85,418 ms y el vídeo 14,068 ms por actualización;
+ambos incluyen interrupciones que puedan ocurrir durante su intervalo. El
+presupuesto total del original es aproximadamente 17,171 ms: aún falta mucho.
+
+Las continuaciones de ordenación habían mejorado la partida de 63.624 a
+62.237 ms y la transición de 34.632 a 34.292 ms, con 6 ms más en el título.
+El ejecutor de datos y su filtro habían reducido antes la partida de 71.515
+a 63.624 ms, con una regresión de transición de 1,27 %. Estos límites se
+conservan en cada recibo histórico, sin convertirlos en mejoras generales.
 
 El descarte temprano de sprites mejoró previamente la partida de 73.179 a
 71.909 ms. Sólo evita preparar geometría cuando una cadena completa es
@@ -46,6 +58,13 @@ mejora en todas las ventanas.
 
 ## Cambios incorporados
 
+- Copia acotada de la paleta original, conservando cada lectura, escritura,
+  notificación, registro, flag y ciclo, con fallback antes de cualquier cambio.
+- Continuaciones acotadas de la ordenación original, con prioridad del bloque
+  previo, límites de presupuesto y metadatos de cada instrucción conservados.
+- Ejecutor acotado de instrucciones comunes, con ROM/RAM ordinaria y pila
+  real, prioridad de cuerpos nativos, fallback previo a mutación y filtro
+  estático de las formas MOVE que ya estaban excluidas.
 - Selección precisa de entradas nativas y confianza en callbacks limitada a
   la invocación que la acredita.
 - Separación del acceso genérico de instrucciones y resultados escalares de
@@ -78,7 +97,7 @@ dirección del buffer, con datos y BSS idénticos.
 Cada medición nativa adoptada conserva los cuatro resúmenes independientes
 de estado: `8dbd1df5`, `9c541f1d`, `f04ead09` y `5f56553d`. Las verificaciones de
 arranque, recursos, audio y resolución pasan. El último dato observado de
-ocupación es 73 % con nueve fragmentos; es una muestra final, no una afirmación
+ocupación es 86 % con once fragmentos; es una muestra final, no una afirmación
 sobre el máximo de todo el recorrido.
 
 ## Experimentos rechazados y trabajo pendiente
@@ -89,16 +108,40 @@ coordenadas también conservó el estado pero resultó ligeramente más lento,
 por lo que no está en producción. Su revisión añadió pruebas explícitas de
 los límites de presupuesto y de los flags de cero y préstamo.
 
-Un ejecutor acotado de instrucciones comunes de control está en evaluación
-aislada. Su primera versión y la variante con una única salida común pasaron
-las pruebas de estado, pero empeoraron el tiempo nativo. No se han incorporado.
-Se investiga una ampliación que pueda amortizar su coste de entrada durante
-secuencias más largas, con un límite explícito de código y comparación contra
-la integración anterior, además de contra la propia variante de control.
+Las variantes iniciales del ejecutor de control no mejoraron por sí solas el
+tiempo nativo. La ampliación de datos sí mejora la partida, y el filtro previo
+elimina 150.976 entradas vacías durante la transición sin alterar ninguna
+retirada ni las secuencias de actividad positiva. Ese conjunto forma parte de
+la versión vigente; las mediciones de los pasos intermedios se conservan como
+candidatos históricos, no como la velocidad actual.
 
-Se estudia continuar las comparaciones parciales de ordenación en un ejecutor
-más pequeño y se analiza el coste restante de vídeo. Ningún recuento de trabajo
-evitado sustituye a medir el tiempo total con audio activo.
+La combinación inicial pasa 609.561 casos de datos, 85.181 de control, las
+regresiones afectadas y los 23 archivos del recorrido canónico. Su excepción
+técnica de tamaño es explícita: el selector mide 1.036 bytes frente al umbral de
+1.024. Ese check sigue registrado como FAIL, sin ocultarlo ni modificarlo. Se
+aceptan esos 12 bytes porque se conservan R8+PR y la salida común, el texto total
+baja 40 bytes frente al candidato de datos, el ejecutor baja 66 bytes y su marco
+local baja de 52 a 48. Los 235 objetos BSS conservan tamaño y el final de BSS,
+JO_WORK y heap no cambian; el delta de sección procede de relleno inicial.
+La aceptación se apoya además en la mejora nativa medida.
+
+Con ordenación y copia de paleta integradas, el selector del ejecutable medido
+mide 1.076 bytes y mantiene únicamente R8+PR al entrar y la salida común.
+Su gate histórico sigue en FAIL. La revisión acepta esos 40 bytes adicionales
+por las entradas comprobadas y el ahorro total medido, con las regresiones de
+cada ventana explícitas. El enlazado de inspección es idéntico byte a byte al
+ELF ejecutado; véase `evidence/r15/timing/selector-integrated/`. Esta excepción
+no cambia el criterio de velocidad necesario para entregar una imagen.
+
+La continuación compacta de comparaciones parciales de ordenación pasa
+100.561 casos y mejora de forma aislada la partida de 73.179 a 72.655 ms. Su
+integración está adoptada tras mejorar la partida a 62.237 ms y superar los
+100.561 casos con bloques activados, tanto con rutinas como sin ellas.
+La copia compacta de paleta está integrada tras 29.230 casos de estado completo
+y el recorrido canónico idéntico; su ganancia y regresión se detallan arriba.
+La medición de lecturas y preparación de gráficos identifica por separado
+sus costes. Ningún recuento de trabajo evitado sustituye a medir el tiempo
+total con audio activo.
 
 El análisis de CD no justifica una reescritura especulativa de la caché: en la
 partida, 26 de 28 cargas son primeras lecturas y agrupar la demanda ya conocida

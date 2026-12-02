@@ -1,0 +1,6 @@
+tick 300 PC 00116c SR 2500 DMA 108 instructions 0
+tick 600 PC 001164 SR 2508 DMA 318 instructions 0
+tick 900 PC 001164 SR 2508 DMA 618 instructions 0
+tick 1200 PC 00115c SR 2500 DMA 918 instructions 0
+completed 1200 ticks; PC 00115c SR 2500 DMA 918; fault monitor disabled, first fault 0; 0.201 seconds on host
+Private no-observer gameplay activity 600-1200: sort_tail=407155 bulk_sort=30647 generated=534155

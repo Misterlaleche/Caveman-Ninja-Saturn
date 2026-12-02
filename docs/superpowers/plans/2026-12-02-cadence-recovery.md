@@ -129,3 +129,15 @@ Measured candidate `7526cd6` against the adopted palette source: title2,241ms, t
 ### Adopted aligned demand clear
 
 Measured `20a89d6` adds only the aligned word clear to adopted sprite-cull. Title2,197ms, transition34,198ms, gameplay71,515ms (27.310 / 8.390 updates/s); all checkpoint digests and full-audio native acceptance pass. Same4096-byte buffer, no extraRAM;1,024 word stores replace4,096 byte stores. Root static review found no alias/extent/lifetime blocker. Original cadence remains NOT_MET; no disc delivery. See `evidence/r15/timing/word-clear.json`.
+
+### Adopted bounded hot data with static MOVE prefilter
+
+Measured combinedsource `c092bf1`, byte-matching root `624b216` src/tools: title2141ms, transition34632ms, gameplay63624ms (28.024 / 9.430 updates/s). Allnativechecks/digests/fullaudio pass. Compared with adopted20a89d6, overall300–1200 improves107910→100397ms; transition remains+1.27%, preserved explicitly. Historical selector-size check FAIL1036>1024 has a bounded technicalexception, with text/frame reductions and unchanged allocationextent; see timing/prefilter-integrated.json. OriginalcadenceNOT_MET; no discdelivery.
+
+### Adopted bounded sort resumptions
+
+Integrated source `6e7cad5` on the adopted hot-data/prefilter: title 2147 ms, transition 34292 ms, gameplay 62237 ms (27.946 / 9.641 updates/s). Relative to c092bf1, gameplay improves 1387 ms, transition 340 ms, while title regresses 6 ms (+0.28%), explicitly retained. Overall 300–1200 improves 100397→98676 ms. Four digests and all native acceptance checks pass with full audio. The resolved exact-entry integration passes 100561 full-state cases in both B1/R1 and B1/R0 modes. Original cadence NOT_MET; no disc delivery. See evidence/r15/timing/sort-integrated.json.
+
+### Adopted bounded original palette copy
+
+Integrated source `2f1e6b3`: title2039 ms, transition25021 ms, gameplay62981 ms (29.426 / 9.527 updates/s). Transition improves27.04% and overall300–1200 improves98676→90041 ms (−8.75%). Gameplay regresses744 ms (+1.20%), explicitly accepted as a total-time tradeoff; the new kernel is inactive there, and no causal attribution is claimed. All29230 integrated full-state cases, four independent native digests and complete audio/graphics acceptance pass. Last memory sample86%/11 fragments, not a peak assertion. Original cadence remains NOT_MET; no disc delivery. See evidence/r15/timing/palette-copy-integrated.json.

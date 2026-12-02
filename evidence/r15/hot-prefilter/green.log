@@ -1,0 +1,4 @@
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+Hot data: 71 frozen-state cases; 71 active; 71 retired; 0 activity failures
+Hot prefilter: 3140 excluded complete-state cases; 0 heavy-entry failures; admitted probe entered once; 3212 total frozen cases

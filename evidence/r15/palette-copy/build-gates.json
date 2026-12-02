@@ -1,0 +1,22 @@
+[
+  {
+    "build": "B1-R0-S0-P0",
+    "exit_code": 0,
+    "result": "Palette copy: 29230 frozen complete-state cases; 23713 active; 46555 native iterations; 0 activity failures\n"
+  },
+  {
+    "build": "B1-R0-S1-P1",
+    "exit_code": 0,
+    "result": "Palette copy: 29230 frozen complete-state cases; 23713 active; 46555 native iterations; 0 activity failures\n"
+  },
+  {
+    "build": "B0-R1-S1-P1",
+    "exit_code": 0,
+    "result": "Palette copy: 29230 frozen complete-state cases; 0 active; 0 native iterations; 0 activity failures\n"
+  },
+  {
+    "build": "B0-R0-S0-P0",
+    "exit_code": 0,
+    "result": "Palette copy: 29230 frozen complete-state cases; 0 active; 0 native iterations; 0 activity failures\n"
+  }
+]

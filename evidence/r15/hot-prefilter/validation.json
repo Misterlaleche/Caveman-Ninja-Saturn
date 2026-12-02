@@ -1,0 +1,65 @@
+{
+  "status": "frozen candidate for native timing; correctness pass, historical selector budget exception explicit",
+  "created_utc": "2026-12-02T21:29:43.026155+00:00",
+  "base_revision": "975e5c9e3381490a9a1cdbb299c228d701512397",
+  "production_files": [
+    "src/native_hot_control.inc"
+  ],
+  "production_sha256": "6c4042cb286a9fb4765d614531d1453f7ab7ba43f1bd8f2892da864b3fc92b9c",
+  "test_sha256": "fb650432ebf29d6580035851d3224535382a1a826ac1808a72bfe0e490838938",
+  "scope": "Reject statically excluded MOVE destination modes3/4 in native_hot_kind. No new admitted form, PC/tick filtering, dynamic operand predicate, board/core/audio/video/SDK/ROM change.",
+  "red": {
+    "frozen_state_cases": 3212,
+    "state_failures": 0,
+    "excluded_cases": 3140,
+    "heavy_entry_failures": 3123,
+    "admitted_probe_entries": 1
+  },
+  "green": {
+    "frozen_state_cases": 3212,
+    "state_failures": 0,
+    "excluded_cases": 3140,
+    "heavy_entry_failures": 0,
+    "admitted_probe_entries": 1
+  },
+  "existing_data_cases": 609561,
+  "existing_data_activity_failures": 0,
+  "existing_control_cases": 85181,
+  "affected_regression_binaries_passed": 12,
+  "build_flag_cases_passed": 16,
+  "build_flag_qualification": "These were already launched before root advised that repeating16flagcombinations was unnecessary; no additional suite was started.",
+  "replay": {
+    "events": 1200,
+    "snapshots": 21,
+    "compared_files": 23,
+    "all_bytes_equal": true
+  },
+  "counter_comparison": "counter-comparison.json",
+  "reviews": "static-review.json",
+  "exact_sh2_candidate_sha256": "26ad8629f8396990d84d39ff4438747418435cd33487aecd9447043b996f54e1",
+  "text_delta_bytes": -40,
+  "rodata_delta_bytes": 0,
+  "data_delta_bytes": 0,
+  "bss_section_delta_bytes": 32,
+  "bss_object_count": 235,
+  "bss_objects_and_sizes_identical": true,
+  "bss_end_identical": true,
+  "jo_work_and_heap_extent_identical": true,
+  "runner_bytes": [
+    3974,
+    3908
+  ],
+  "runner_local_frame_bytes": [
+    52,
+    48
+  ],
+  "selector_bytes": [
+    1008,
+    1036
+  ],
+  "historical_selector_check_passed": false,
+  "selector_exception": "selector-budget-exception.json",
+  "native_timing_pending": true,
+  "speed_claim": false,
+  "image_delivery": false
+}

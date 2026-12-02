@@ -1,0 +1,40 @@
+{
+  "window": [
+    600,
+    1200
+  ],
+  "baseline_commit": "49a98b4a2247e1a3bd976ca655174655be2372aa",
+  "generic_instructions_before": 816844,
+  "generic_instructions_after": 393174,
+  "hot_instructions": 423670,
+  "existing_native_counters_identical": true,
+  "non_native_counter_changes": {
+    "board_rom_bus_fetches": [
+      930811,
+      665137
+    ]
+  },
+  "native_timing_measured": false,
+  "source_sha256": {
+    "src/board.c": "b00c883c6b6d41cf2217fbbfd45793e6716923f5252bf96205950ea6c6699849",
+    "src/native_hot_control.inc": "1265b50f1029490116d856f92f5d848346f507aca59ae29b5a96880f71ec4d7d",
+    "tests/test_native_hot_control.c": "b242fba793032ffd35507cd41c07d7bc904ef3c6b3c2e6b06f5a34d861bd29db"
+  },
+  "frozen_oracle_cases": 85181,
+  "active_cases": 19174,
+  "retired_instructions_in_test": 67842,
+  "regression_cases": 651459,
+  "dispatch_checks": 5274,
+  "compile_gate_combinations": 16,
+  "play_v1": {
+    "rows": 1200,
+    "snapshots": 21,
+    "usage_equal": true,
+    "events_sha256": "02e29db810ff9669863ec913208764a91fb70ed8ba20b82723ff6a63188b2ae6"
+  },
+  "remaining_gates": [
+    "Final SH-2 text growth <= 8192 bytes",
+    "Identical full-audio native benchmark",
+    "Root adoption decision"
+  ]
+}

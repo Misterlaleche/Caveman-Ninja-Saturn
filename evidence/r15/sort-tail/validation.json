@@ -1,0 +1,41 @@
+{
+  "baseline": "7ac876d7448277229de918514d61638804241f08",
+  "red": {
+    "complete_states_equal": 22590,
+    "active_entries": 0,
+    "expected_failure": "Missing required new-tail activity"
+  },
+  "green": {
+    "complete_state_cases": 100561,
+    "active_entries": 30,
+    "retired_in_fixtures": 1927373,
+    "frozen_oracle_revision": "3ee4502f5f01e6c414231c8548fe4e6e8e5e9c6e",
+    "fresh_oracle_rebuilt": true
+  },
+  "legacy": {
+    "sort_checks": 363695,
+    "sort_tail_checks": 10240,
+    "generated_complete_states": 84912,
+    "prefix_checks": 1900,
+    "failures": 0
+  },
+  "build_gates": {
+    "combinations": 16,
+    "cases_per_build": 240,
+    "passed": true
+  },
+  "replay": {
+    "events": 1200,
+    "snapshots": 21,
+    "usage_equal": true,
+    "all_equal": true
+  },
+  "source_sha256": {
+    "src/board.c": "f8150c1fb69b41aca644819933ee2f6979b1b8cf0fe5987d90016bdcb646f18a",
+    "src/native_sort.inc": "9820bc778b05c0eb1c1c21e2868f78fff9eac4f61fe4d0f0d5c458a768071da6",
+    "tests/test_native_sort_resume.c": "dea0fed1e22f0395f32969ea1beac179e334f81aa0498ea5cabc9242e685f2f4",
+    "tests/test_sort_prefix.c": "fa809059521f3d18eab555f5ef46fb01a9ca31ddc1cffbf967f7f111cd81d747",
+    "tests/run_native_sort_resume.py": "e25eb55df01ad478468d8b54b536988c056b7a17dd56b3b4231474d2ee9ecc7e"
+  },
+  "native_timing_status": "Root full-audio A/B passed: gameplay 73179 -> 72655 ms (0.716% elapsed reduction); overall 110416 -> 109896 ms (0.471% reduction). Integration still pending."
+}

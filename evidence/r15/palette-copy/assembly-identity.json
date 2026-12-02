@@ -1,0 +1,13 @@
+[
+  {
+    "stage": "candidate",
+    "elf_sha256": "5212ed694d7389641dacf2e56f514687214d3e1422d76a816f40f5bf1bb7a774",
+    "baseline_receipt": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-word-clear/build/build_receipt.json",
+    "byte_identical_to_executed_baseline": false,
+    "source_sha256": {
+      "src/board.c": "a1fe27efb63f7375e741726b7cc5e75afb592732534f8c7a5d00acc5094332a5",
+      "src/native_palette_copy.inc": "9cc801f2dcc3e1b0a9affb2ec702c390dd8bf3b6d7869c6041bcc8157571269b",
+      "src/native_dispatch.inc": "ad589769e42db6fc228b5df9cd1e64bdaa37e95ffa9ad0668109cdc8f66d4cab"
+    }
+  }
+]

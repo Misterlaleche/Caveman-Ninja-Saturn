@@ -1,0 +1,148 @@
+{
+  "baseline": {
+    "path": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-hot-data/build/CNINJA_R14.elf",
+    "sha256": "0449ea552e2aecd2745b457d1b53afb1c02417e97461733ff52fedace75e1866",
+    "sections": {
+      "": 0,
+      "JO_START": 88,
+      ".text": 263124,
+      ".rodata": 25368,
+      ".data": 1620,
+      ".bss": 274316,
+      "JO_WORK": 40396,
+      ".debug_info": 10866,
+      ".debug_abbrev": 2875,
+      ".debug_loc": 7755,
+      ".debug_aranges": 184,
+      ".debug_line": 3612,
+      ".debug_str": 2585,
+      ".debug_frame": 32,
+      ".debug_ranges": 680,
+      ".symtab": 12176,
+      ".strtab": 16083,
+      ".shstrtab": 171
+    },
+    "symbols": {
+      "_native_hot_run": {
+        "value": 100760044,
+        "size": 3974
+      },
+      "_board_fuse_step.lto_priv.172": {
+        "value": 100780084,
+        "size": 1008
+      }
+    }
+  },
+  "candidate": {
+    "path": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/assembly/data.elf",
+    "sha256": "26ad8629f8396990d84d39ff4438747418435cd33487aecd9447043b996f54e1",
+    "sections": {
+      "": 0,
+      "JO_START": 88,
+      ".text": 263084,
+      ".rodata": 25368,
+      ".data": 1620,
+      ".bss": 274348,
+      "JO_WORK": 40396,
+      ".debug_info": 10866,
+      ".debug_abbrev": 2875,
+      ".debug_loc": 7755,
+      ".debug_aranges": 184,
+      ".debug_line": 3612,
+      ".debug_str": 2585,
+      ".debug_frame": 32,
+      ".debug_ranges": 680,
+      ".symtab": 12176,
+      ".strtab": 16083,
+      ".shstrtab": 171
+    },
+    "symbols": {
+      "_native_hot_run": {
+        "value": 100760044,
+        "size": 3908
+      },
+      "_board_fuse_step.lto_priv.172": {
+        "value": 100780016,
+        "size": 1036
+      }
+    }
+  },
+  "section_deltas": {
+    ".text": -40,
+    ".rodata": 0,
+    ".data": 0,
+    ".bss": 32,
+    "JO_WORK": 0
+  },
+  "shapes": {
+    "_native_hot_run": {
+      "symbol": "_native_hot_run",
+      "bytes": 3908,
+      "entry_saves": [
+        "r8",
+        "r9",
+        "r10",
+        "r11",
+        "r12",
+        "r13",
+        "r14",
+        "pr"
+      ],
+      "stack_allocations": [
+        "\tadd\t#-48,r15\t!,"
+      ],
+      "entry": [
+        "\tmov.l\tr8,@-r15\t!,",
+        "\tmov.l\tr9,@-r15\t!,",
+        "\tmov.l\tr10,@-r15\t!,",
+        "\tmov.l\tr11,@-r15\t!,",
+        "\tmov.l\tr12,@-r15\t!,",
+        "\tmov\tr4,r12\t! opcode, opcode",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/native_hot_control.inc:88:     if(cpu.cycles_remaining<=0 || !native_routine_execution_is_unobserved())return 0;",
+        "\tmov.l\t.L448,r9\t!, tmp1662",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/native_hot_control.inc:87: {",
+        "\tmov.l\tr13,@-r15\t!,",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/native_hot_control.inc:88:     if(cpu.cycles_remaining<=0 || !native_routine_execution_is_unobserved())return 0;",
+        "\tmov.l\t@(52,r9),r8\t! cpu.cycles_remaining, remaining",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/native_hot_control.inc:87: {",
+        "\tmov.l\tr14,@-r15\t!,",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/native_hot_control.inc:88:     if(cpu.cycles_remaining<=0 || !native_routine_execution_is_unobserved())return 0;",
+        "\tcmp/pl\tr8\t! remaining",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/native_hot_control.inc:87: {",
+        "\tsts.l\tpr,@-r15\t!,",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/native_hot_control.inc:88:     if(cpu.cycles_remaining<=0 || !native_routine_execution_is_unobserved())return 0;",
+        "\tmov.l\t.L449,r10\t!, tmp1658",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/native_hot_control.inc:88:     if(cpu.cycles_remaining<=0 || !native_routine_execution_is_unobserved())return 0;",
+        "\tbf.s\t.L18\t\t!",
+        "\tadd\t#-48,r15\t!,"
+      ]
+    },
+    "_board_fuse_step": {
+      "symbol": "_board_fuse_step.lto_priv.172",
+      "bytes": 1036,
+      "entry_saves": [
+        "r8",
+        "pr"
+      ],
+      "stack_allocations": [],
+      "entry": [
+        "\tmov.l\tr8,@-r15\t!,",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/board.c:460:     if(!native_dispatch_entry(cpu.pc))goto hot_fallback;",
+        "\tmov.l\t.L3282,r8\t!, tmp501",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/native_dispatch.inc:208:     if(pc>=0x46038u)return 0;",
+        "\tmov.l\t.L3283,r1\t!, tmp262",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/board.c:460:     if(!native_dispatch_entry(cpu.pc))goto hot_fallback;",
+        "\tmov.l\t@(0,r8),r7\t! cpu.pc, _1",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/native_dispatch.inc:208:     if(pc>=0x46038u)return 0;",
+        "\tcmp/hi\tr1,r7\t! tmp262, _1",
+        "\tbt.s\t.L3195\t\t!",
+        "\tsts.l\tpr,@-r15\t!,"
+      ]
+    }
+  },
+  "native_timing_pending": true,
+  "memory_layout_receipt": "memory-layout.json",
+  "historical_selector_gate": "historical-selector-gate.log",
+  "bounded_exception": "selector-budget-exception.json",
+  "assembly_text_normalization": "Retained function assembly has trailing whitespace removed; exact ELF hash and original complete LTO files remain at the recorded private paths."
+}

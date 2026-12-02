@@ -1,0 +1,2 @@
+trusted slice trust_checks=1 repeated_slow_guards=0
+R15 native dispatch: 5274 checks, 0 failures

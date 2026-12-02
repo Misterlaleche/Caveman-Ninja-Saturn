@@ -1,0 +1,41 @@
+{
+  "baseline": "7a3c86bcf04ce8d3c02e47b1942a3f97ca665834",
+  "oracle_revision": "3ee4502f5f01e6c414231c8548fe4e6e8e5e9c6e",
+  "red": {
+    "equal_complete_states": 15060,
+    "active_cases": 0,
+    "missing_activity_failures": 13120
+  },
+  "green": {
+    "complete_states": 29230,
+    "active_cases": 23713,
+    "native_iterations": 46555,
+    "activity_failures": 0
+  },
+  "alternate_builds": [
+    "B1-R0-S0-P0",
+    "B1-R0-S1-P1",
+    "B0-R1-S1-P1",
+    "B0-R0-S0-P0"
+  ],
+  "alternate_build_cases_each": 29230,
+  "dispatch_tests": {
+    "passed": 3,
+    "compile_gates": 8,
+    "scope": "Every PC below 0x47000 and high aliases compared to source-derived exact entries"
+  },
+  "palette_generation_subtest_result": "Palette board generations: 19 checks, 0 failures",
+  "replay": {
+    "events": 1200,
+    "snapshots": 21,
+    "usage_equal": true,
+    "passed": true
+  },
+  "qualification": "An initial broad board test used an unsuitable R1 configuration and failed only its legacy poll-activity assertions; the focused palette-generation subtest passed. No production correction was needed. Native timing remains pending root-owned combined A/B.",
+  "source_sha256": {
+    "src/board.c": "a1fe27efb63f7375e741726b7cc5e75afb592732534f8c7a5d00acc5094332a5",
+    "src/native_palette_copy.inc": "9cc801f2dcc3e1b0a9affb2ec702c390dd8bf3b6d7869c6041bcc8157571269b",
+    "src/native_dispatch.inc": "ad589769e42db6fc228b5df9cd1e64bdaa37e95ffa9ad0668109cdc8f66d4cab",
+    "tests/test_native_palette_copy.c": "6b4b50a0970c868a4fea8506cb59a44d9fbc17b82b4b0c2997512ac47380df51"
+  }
+}

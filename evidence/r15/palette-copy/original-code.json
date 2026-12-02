@@ -1,0 +1,289 @@
+{
+  "program_sha256": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+  "signature_hex": "10d110d910d910d910d110d910d910d951c8ffee4e75",
+  "instruction_starts": [
+    1434,
+    1436,
+    1438,
+    1440,
+    1442,
+    1444,
+    1446,
+    1448,
+    1450,
+    1454
+  ],
+  "decoded": [
+    {
+      "pc": 1434,
+      "opcode": 4305,
+      "op": "move",
+      "size": 1,
+      "len": 2,
+      "cond": 0,
+      "target": 0,
+      "data": 0,
+      "shift_reg": 0,
+      "src": {
+        "mode": 3,
+        "reg": 1,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      },
+      "dst": {
+        "mode": 4,
+        "reg": 0,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      }
+    },
+    {
+      "pc": 1436,
+      "opcode": 4313,
+      "op": "move",
+      "size": 1,
+      "len": 2,
+      "cond": 0,
+      "target": 0,
+      "data": 0,
+      "shift_reg": 0,
+      "src": {
+        "mode": 4,
+        "reg": 1,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      },
+      "dst": {
+        "mode": 4,
+        "reg": 0,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      }
+    },
+    {
+      "pc": 1438,
+      "opcode": 4313,
+      "op": "move",
+      "size": 1,
+      "len": 2,
+      "cond": 0,
+      "target": 0,
+      "data": 0,
+      "shift_reg": 0,
+      "src": {
+        "mode": 4,
+        "reg": 1,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      },
+      "dst": {
+        "mode": 4,
+        "reg": 0,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      }
+    },
+    {
+      "pc": 1440,
+      "opcode": 4313,
+      "op": "move",
+      "size": 1,
+      "len": 2,
+      "cond": 0,
+      "target": 0,
+      "data": 0,
+      "shift_reg": 0,
+      "src": {
+        "mode": 4,
+        "reg": 1,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      },
+      "dst": {
+        "mode": 4,
+        "reg": 0,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      }
+    },
+    {
+      "pc": 1442,
+      "opcode": 4305,
+      "op": "move",
+      "size": 1,
+      "len": 2,
+      "cond": 0,
+      "target": 0,
+      "data": 0,
+      "shift_reg": 0,
+      "src": {
+        "mode": 3,
+        "reg": 1,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      },
+      "dst": {
+        "mode": 4,
+        "reg": 0,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      }
+    },
+    {
+      "pc": 1444,
+      "opcode": 4313,
+      "op": "move",
+      "size": 1,
+      "len": 2,
+      "cond": 0,
+      "target": 0,
+      "data": 0,
+      "shift_reg": 0,
+      "src": {
+        "mode": 4,
+        "reg": 1,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      },
+      "dst": {
+        "mode": 4,
+        "reg": 0,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      }
+    },
+    {
+      "pc": 1446,
+      "opcode": 4313,
+      "op": "move",
+      "size": 1,
+      "len": 2,
+      "cond": 0,
+      "target": 0,
+      "data": 0,
+      "shift_reg": 0,
+      "src": {
+        "mode": 4,
+        "reg": 1,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      },
+      "dst": {
+        "mode": 4,
+        "reg": 0,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      }
+    },
+    {
+      "pc": 1448,
+      "opcode": 4313,
+      "op": "move",
+      "size": 1,
+      "len": 2,
+      "cond": 0,
+      "target": 0,
+      "data": 0,
+      "shift_reg": 0,
+      "src": {
+        "mode": 4,
+        "reg": 1,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      },
+      "dst": {
+        "mode": 4,
+        "reg": 0,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      }
+    },
+    {
+      "pc": 1450,
+      "opcode": 20936,
+      "op": "dbcc",
+      "size": 0,
+      "len": 4,
+      "cond": 1,
+      "target": 1434,
+      "data": 0,
+      "shift_reg": 0,
+      "src": {
+        "mode": 0,
+        "reg": 0,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      },
+      "dst": {
+        "mode": 1,
+        "reg": 0,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      }
+    },
+    {
+      "pc": 1454,
+      "opcode": 20085,
+      "op": "rts",
+      "size": 0,
+      "len": 2,
+      "cond": 0,
+      "target": 0,
+      "data": 0,
+      "shift_reg": 0,
+      "src": {
+        "mode": 0,
+        "reg": 0,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      },
+      "dst": {
+        "mode": 0,
+        "reg": 0,
+        "disp": 0,
+        "xreg": 0,
+        "xlong": 0,
+        "value": 0
+      }
+    }
+  ],
+  "note": "Selected the actual sequential instruction starts; 0x5ac is the DBF extension, not an entry."
+}

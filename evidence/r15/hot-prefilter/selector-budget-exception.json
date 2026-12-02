@@ -1,0 +1,23 @@
+{
+  "historical_check": "tests/check_native_hot_selector_shape.py",
+  "historical_limit_bytes": 1024,
+  "candidate_bytes": 1036,
+  "historical_check_result": "FAIL;12bytes above its stage-specific threshold",
+  "no_gate_code_changed": true,
+  "root_authorized_design_exception": true,
+  "condition": "Adoption still requires full-audio native total-time benefit. Do not alter source solely for12bytes.",
+  "evidence": {
+    "same_selector_entry_saves": [
+      "r8",
+      "pr"
+    ],
+    "same_shared_hot_fallback": true,
+    "additional_board_c_changes": false,
+    "total_text_delta_bytes": -40,
+    "runner_delta_bytes": -66,
+    "runner_local_frame_delta_bytes": -4,
+    "bss_objects_added_or_enlarged": 0,
+    "heap_extent_change_bytes": 0
+  },
+  "qualification": "This is an exception to our design threshold, not a user requirement or a blanket performance pass."
+}

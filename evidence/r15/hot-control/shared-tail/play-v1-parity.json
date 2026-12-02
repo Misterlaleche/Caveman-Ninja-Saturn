@@ -1,0 +1,64 @@
+{
+  "oracle": "/workspace/scratch/2e50c771c446/host_tools/r13a_perf_trace/independent-play-v1",
+  "candidate": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-control/shared-tail-play-v1",
+  "events_equal": true,
+  "usage_equal": true,
+  "snapshots_compared": 21,
+  "observer_only_fields_excluded": [
+    "cpu.instrumented",
+    "cpu.instructions",
+    "cpu.exception_counts"
+  ],
+  "events_sha256": "02e29db810ff9669863ec913208764a91fb70ed8ba20b82723ff6a63188b2ae6",
+  "rows": 1200,
+  "checkpoints": [
+    {
+      "frame": "300",
+      "pad": "ffff",
+      "system": "fff7",
+      "pc": "00116c",
+      "sr": "2500",
+      "cycles_remaining": "-6",
+      "irq": "5",
+      "dmas": "108",
+      "sound_commands": "",
+      "state_fnv32": "8dbd1df5"
+    },
+    {
+      "frame": "360",
+      "pad": "ffff",
+      "system": "fff7",
+      "pc": "0225c2",
+      "sr": "2204",
+      "cycles_remaining": "0",
+      "irq": "0",
+      "dmas": "112",
+      "sound_commands": "",
+      "state_fnv32": "9c541f1d"
+    },
+    {
+      "frame": "600",
+      "pad": "fff7",
+      "system": "fff7",
+      "pc": "001164",
+      "sr": "2508",
+      "cycles_remaining": "-16",
+      "irq": "5",
+      "dmas": "318",
+      "sound_commands": "",
+      "state_fnv32": "f04ead09"
+    },
+    {
+      "frame": "1200",
+      "pad": "fff7",
+      "system": "fff7",
+      "pc": "00115c",
+      "sr": "2500",
+      "cycles_remaining": "0",
+      "irq": "5",
+      "dmas": "918",
+      "sound_commands": "",
+      "state_fnv32": "5f56553d"
+    }
+  ]
+}

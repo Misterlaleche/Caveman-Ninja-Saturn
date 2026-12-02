@@ -1,0 +1,94 @@
+{
+  "scope": "Routing-only shared hot fallback; instruction runner byte-for-byte unchanged",
+  "production_source_sha256": {
+    "src/board.c": "8fd17f5b107ffd5ae7dccd3a98f9cd75ffa4908b192d6fb0fa5d0d3a54c5f17b",
+    "src/native_hot_control.inc": "1265b50f1029490116d856f92f5d848346f507aca59ae29b5a96880f71ec4d7d"
+  },
+  "structural_gate": {
+    "selector_bytes_before": 1428,
+    "selector_bytes_after": 944,
+    "limit_bytes": 1024,
+    "entry_saves_before": [
+      "r8",
+      "r9",
+      "pr"
+    ],
+    "entry_saves_after": [
+      "r8",
+      "pr"
+    ],
+    "passed": true
+  },
+  "final_link": {
+    "rejected": {
+      "elf": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-hot-control/build/CNINJA_R14.elf",
+      "sha256": "0d59ac78919a16b917a0ba5f702f33557c080876666891382c6e4732aab2979c",
+      "sections": {
+        "JO_START": {
+          "address": 100679680,
+          "bytes": 88
+        },
+        ".text": {
+          "address": 100679776,
+          "bytes": 261348
+        },
+        ".rodata": {
+          "address": 100941152,
+          "bytes": 25240
+        },
+        ".data": {
+          "address": 100966400,
+          "bytes": 1620
+        },
+        ".bss": {
+          "address": 100968032,
+          "bytes": 274348
+        },
+        "JO_WORK": {
+          "address": 101253120,
+          "bytes": 40396
+        }
+      }
+    },
+    "shared_tail": {
+      "elf": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-control/assembly-shared-tail/final.elf",
+      "sha256": "b4124dc0d574a159371344555f73fe516f8ea7733d77de3b072401cad256ce92",
+      "sections": {
+        "JO_START": {
+          "address": 100679680,
+          "bytes": 88
+        },
+        ".text": {
+          "address": 100679776,
+          "bytes": 260868
+        },
+        ".rodata": {
+          "address": 100940672,
+          "bytes": 25240
+        },
+        ".data": {
+          "address": 100965920,
+          "bytes": 1620
+        },
+        ".bss": {
+          "address": 100967552,
+          "bytes": 274316
+        },
+        "JO_WORK": {
+          "address": 101253120,
+          "bytes": 40396
+        }
+      }
+    }
+  },
+  "text_delta": -480,
+  "semantic_checks": {
+    "frozen_R14_complete_states": 85181,
+    "dispatch_checks": 5274,
+    "play_v1_rows": 1200,
+    "play_v1_snapshots": 21,
+    "usage_equal": true,
+    "all_passed": true
+  },
+  "native_timing": "Pending; rejected standalone reference is retained unchanged. No speed claim from structural code improvements."
+}

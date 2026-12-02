@@ -1,0 +1,3 @@
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+native routines: 84912 complete-state differential cases; 165/183 sites accelerated; 68294 accelerated cases; 246689 native instructions; guarded-prefix activity odd=1 MMIO=1

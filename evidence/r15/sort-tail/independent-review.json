@@ -1,0 +1,17 @@
+{
+  "kind": "Independent static source review by root",
+  "source_sha256": {
+    "src/board.c": "f8150c1fb69b41aca644819933ee2f6979b1b8cf0fe5987d90016bdcb646f18a",
+    "src/native_sort.inc": "9820bc778b05c0eb1c1c21e2868f78fff9eac4f61fe4d0f0d5c458a768071da6"
+  },
+  "tests_reexecuted_by_reviewer": false,
+  "verdict": "No blocker reported.",
+  "scope": [
+    "Exact guard and callback trust boundary",
+    "Original bulk priority and independent runtime/build gates",
+    "Group start budgets and final-instruction overshoot",
+    "Alias and byte-write ordering, live D-register lanes, X/N/Z/C/V",
+    "Final instruction and numeric fault-PC latch"
+  ],
+  "qualification": "Static review only; no hardware or native speed claim. The separate exact SH-2 link audit confirms the private counter remains present as four BSS bytes."
+}

@@ -1,0 +1,27 @@
+{
+  "reviewer": "runtime_recovery",
+  "base_revision": "49a98b4a2247e1a3bd976ca655174655be2372aa",
+  "source_sha256": {
+    "src/native_hot_control.inc": "1265b50f1029490116d856f92f5d848346f507aca59ae29b5a96880f71ec4d7d",
+    "src/board.c": "b00c883c6b6d41cf2217fbbfd45793e6716923f5252bf96205950ea6c6699849",
+    "tests/test_native_hot_control.c": "b242fba793032ffd35507cd41c07d7bc904ef3c6b3c2e6b06f5a34d861bd29db"
+  },
+  "result": "qualified static pass; no correctness blocker found",
+  "scope": [
+    "Exact opcode whitelist and all seven legal control EA forms; invalid forms decline before mutation.",
+    "Original dispatcher order retained; each subsequent known native entry terminates a burst, and original decline reaches the checked control fallback.",
+    "JSR/BSR target and complete canonical WRAM stack preflight before mutation; RTS reads its live real stack word and leaves rejected operations wholly to the interpreter.",
+    "Local PC/PPC/IR/fault-PC/valid-bit publication matches success paths; rejected faulting operations retain original fault ordering through fallback.",
+    "Per-opcode cost and one-instruction signed-budget overshoot; no continuation survives the call.",
+    "Live model/trace/STOP/IRQ/NMI/operand/fault eligibility at entry; admitted instructions cannot change interrupt masks or invoke callbacks within a board slice.",
+    "Endian-aware register low-word alias is valid on host and big-endian SH-2."
+  ],
+  "independent_check": {
+    "condition_table_entries": 256,
+    "differences": 0,
+    "method": "Parsed emitted 16x16 source table and compared every entry with Boolean condition definitions."
+  },
+  "execution_qualification": "Reviewed the fixture structure and implementer-reported 85,181 complete-state results; did not independently rerun that C suite or native timing.",
+  "performance_claim": false,
+  "edits_requested": false
+}

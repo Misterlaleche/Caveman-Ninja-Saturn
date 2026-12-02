@@ -1,0 +1,12 @@
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+FAIL excluded MOVE 10c0 entered heavy runner 1 times
+FAIL excluded MOVE 12c0 entered heavy runner 1 times
+FAIL excluded MOVE 14c0 entered heavy runner 1 times
+FAIL excluded MOVE 16c0 entered heavy runner 1 times
+FAIL excluded MOVE 18c0 entered heavy runner 1 times
+FAIL excluded MOVE 1ac0 entered heavy runner 1 times
+FAIL excluded MOVE 1cc0 entered heavy runner 1 times
+FAIL excluded MOVE 1ec0 entered heavy runner 1 times
+Hot data: 71 frozen-state cases; 71 active; 71 retired; 0 activity failures
+Hot prefilter: 3140 excluded complete-state cases; 3123 heavy-entry failures; admitted probe entered once; 3212 total frozen cases

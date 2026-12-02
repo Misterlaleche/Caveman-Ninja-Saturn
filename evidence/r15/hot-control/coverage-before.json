@@ -1,0 +1,61 @@
+{
+  "source_commit": "49a98b4a2247e1a3bd976ca655174655be2372aa",
+  "window": [
+    600,
+    1200
+  ],
+  "read_only_observation": true,
+  "interpreter_instructions": 816844,
+  "candidate_classes": {
+    "rts": 75463,
+    "nop": 53740,
+    "bcc": 139604,
+    "jsr": 76442,
+    "moveq": 23783,
+    "lea": 37511,
+    "jmp": 2260,
+    "bra": 6779,
+    "dbcc": 4488,
+    "bsr": 3600
+  },
+  "eligible": {
+    "rts": 75463,
+    "nop": 53740,
+    "bcc": 139604,
+    "jsr": 76442,
+    "moveq": 23783,
+    "lea": 37511,
+    "jmp": 2260,
+    "bra": 6779,
+    "dbcc": 4488,
+    "bsr": 3600
+  },
+  "eligible_total": 423670,
+  "eligible_fraction": 0.5186669670096126,
+  "rejected": {},
+  "eligible_at_existing_native_entry": 4492,
+  "strict_native_priority_bursts": 219074,
+  "average_burst_length": 1.9339127418132687,
+  "max_burst_length": 11,
+  "burst_length_histogram": {
+    "1": 119715,
+    "2": 44355,
+    "3": 31623,
+    "4": 13019,
+    "5": 3287,
+    "6": 2278,
+    "7": 2112,
+    "8": 1347,
+    "9": 1031,
+    "10": 19,
+    "11": 288
+  },
+  "burst_boundary_counts": {
+    "slice": 9787,
+    "native_progress": 6428,
+    "native_entry": 1309
+  },
+  "potential_removed_between_instruction_dispatches": 204596,
+  "prediction_mismatch_samples": [],
+  "scope_note": "Coverage and chains measure the existing interpreter trace, not candidate execution speed. Only aligned original-ROM fetches/targets and complete canonical WRAM stacks are counted; existing native entries break subsequent chaining. Timing and actual implementation size are not measured."
+}

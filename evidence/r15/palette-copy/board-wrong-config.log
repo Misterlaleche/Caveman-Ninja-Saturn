@@ -1,0 +1,5 @@
+FAIL poll fusion exercised: got 0x0 want 0x1
+FAIL poll2 fusion exercised: got 0x0 want 0x1
+poll differential: 721920 cases, 0 actually accelerated
+poll2 differential: 1155072 cases, 0 actually accelerated
+1877300 checks, 2 failures

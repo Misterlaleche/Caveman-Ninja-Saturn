@@ -1,0 +1,2 @@
+Final SH2 selector: 1036 bytes; entry saves ['r8', 'pr']
+FAIL selector size 1036 exceeds single-tail budget 1024

@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "baseline_revision": "975e5c9e3381490a9a1cdbb299c228d701512397",
+  "candidate_source_sha256": "6c4042cb286a9fb4765d614531d1453f7ab7ba43f1bd8f2892da864b3fc92b9c",
+  "all23canonical_files_equal": true,
+  "all_host_report_fields_except_wall_time_identical": true,
+  "windows": [
+    {
+      "first_tick": 300,
+      "last_tick": 360,
+      "entries": [
+        9323,
+        5906
+      ],
+      "zero_retire": [
+        5423,
+        2006
+      ],
+      "eliminated_heavy_entries": 3417,
+      "previous_zero_retire_form_rejections": 3415,
+      "previous_zero_retire_dynamic_guard_rejections_for_same_forms": 2,
+      "retired_identical": 14465,
+      "successful_bursts_identical": 3900,
+      "positive_burst_distribution_identical": true
+    },
+    {
+      "first_tick": 360,
+      "last_tick": 600,
+      "entries": [
+        237716,
+        86740
+      ],
+      "zero_retire": [
+        161984,
+        11008
+      ],
+      "eliminated_heavy_entries": 150976,
+      "previous_zero_retire_form_rejections": 150970,
+      "previous_zero_retire_dynamic_guard_rejections_for_same_forms": 6,
+      "retired_identical": 207329,
+      "successful_bursts_identical": 75732,
+      "positive_burst_distribution_identical": true
+    },
+    {
+      "first_tick": 600,
+      "last_tick": 1200,
+      "entries": [
+        193564,
+        191294
+      ],
+      "zero_retire": [
+        35852,
+        33582
+      ],
+      "eliminated_heavy_entries": 2270,
+      "previous_zero_retire_form_rejections": 2254,
+      "previous_zero_retire_dynamic_guard_rejections_for_same_forms": 16,
+      "retired_identical": 651116,
+      "successful_bursts_identical": 157712,
+      "positive_burst_distribution_identical": true
+    }
+  ],
+  "qualification": "Initial prediction counted only the destination-form rejection reason. The exact entry-opcode predicate additionally removes2/6/16 zero-retire entries previously rejected by the earlier dynamic guard; every removed entry had zero retirement in the baseline. No extra admitted opcode was removed.",
+  "host_timing_claim": false
+}

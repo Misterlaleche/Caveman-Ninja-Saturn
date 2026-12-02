@@ -1,0 +1,269 @@
+{
+  "baseline": {
+    "path": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-hot-control-v2/build/CNINJA_R14.elf",
+    "sha256": "9f54b45e84d7d1b51e03817ebd1809e296ff4e68898a2f9d1ab4c7f69c8c1e5c",
+    "sections": {
+      "": 0,
+      "JO_START": 88,
+      ".text": 260868,
+      ".rodata": 25240,
+      ".data": 1620,
+      ".bss": 274316,
+      "JO_WORK": 40396,
+      ".debug_info": 10866,
+      ".debug_abbrev": 2875,
+      ".debug_loc": 7755,
+      ".debug_aranges": 184,
+      ".debug_line": 3612,
+      ".debug_str": 2585,
+      ".debug_frame": 32,
+      ".debug_ranges": 680,
+      ".symtab": 12160,
+      ".strtab": 16065,
+      ".shstrtab": 171
+    },
+    "symbols": {
+      "_native_hot_run": {
+        "value": 100760044,
+        "size": 1804
+      },
+      "_board_fuse_step.lto_priv.172": {
+        "value": 100777912,
+        "size": 944
+      }
+    }
+  },
+  "candidate": {
+    "path": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-data/assembly-data/data.elf",
+    "sha256": "8daa28b0ed4d50e1568afc96863d439313e96185973713a369667cc8f62a2776",
+    "sections": {
+      "": 0,
+      "JO_START": 88,
+      ".text": 263124,
+      ".rodata": 25368,
+      ".data": 1620,
+      ".bss": 274316,
+      "JO_WORK": 40396,
+      ".debug_info": 10866,
+      ".debug_abbrev": 2875,
+      ".debug_loc": 7755,
+      ".debug_aranges": 184,
+      ".debug_line": 3612,
+      ".debug_str": 2585,
+      ".debug_frame": 32,
+      ".debug_ranges": 680,
+      ".symtab": 12176,
+      ".strtab": 16089,
+      ".shstrtab": 171
+    },
+    "symbols": {
+      "_native_hot_run": {
+        "value": 100760044,
+        "size": 3974
+      },
+      "_board_fuse_step.lto_priv.172": {
+        "value": 100780084,
+        "size": 1008
+      }
+    }
+  },
+  "section_deltas": {
+    ".text": 2256,
+    ".rodata": 128,
+    ".data": 0,
+    ".bss": 0,
+    "JO_WORK": 0
+  },
+  "shapes": {
+    "_native_hot_run": {
+      "symbol": "_native_hot_run",
+      "size": 3974,
+      "entry_first35": [
+        "_native_hot_run:",
+        "\tmov.l\tr8,@-r15\t!,",
+        "\tmov.l\tr9,@-r15\t!,",
+        "\tmov.l\tr10,@-r15\t!,",
+        "\tmov.l\tr11,@-r15\t!,",
+        "\tmov.l\tr12,@-r15\t!,",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_hot_control.inc:85:     if(cpu.cycles_remaining<=0 || !native_routine_execution_is_unobserved())return 0;",
+        "\tmov.l\t.L450,r9\t!, tmp1648",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_hot_control.inc:84: {",
+        "\tmov.l\tr13,@-r15\t!,",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_hot_control.inc:85:     if(cpu.cycles_remaining<=0 || !native_routine_execution_is_unobserved())return 0;",
+        "\tmov.l\t@(52,r9),r8\t! cpu.cycles_remaining, remaining",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_hot_control.inc:84: {",
+        "\tmov.l\tr14,@-r15\t!,",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_hot_control.inc:85:     if(cpu.cycles_remaining<=0 || !native_routine_execution_is_unobserved())return 0;",
+        "\tcmp/pl\tr8\t! remaining",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_hot_control.inc:84: {",
+        "\tsts.l\tpr,@-r15\t!,",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_hot_control.inc:85:     if(cpu.cycles_remaining<=0 || !native_routine_execution_is_unobserved())return 0;",
+        "\tmov.l\t.L451,r12\t!, tmp1649",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_hot_control.inc:85:     if(cpu.cycles_remaining<=0 || !native_routine_execution_is_unobserved())return 0;",
+        "\tbf.s\t.L18\t\t!",
+        "\tadd\t#-52,r15\t!,",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/board.c:321:     if(native_slice_callbacks_trusted)",
+        "\tmov.l\t.L452,r1\t!, tmp731",
+        "\tmov.b\t@r1,r1\t! native_slice_callbacks_trusted, native_slice_callbacks_trusted",
+        "\ttst\tr1,r1\t! native_slice_callbacks_trusted",
+        "\tbf\t.L400\t\t!",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/board.c:325:     return execution_is_unobserved() && cpu.int_ack==interrupt_ack &&",
+        "\tmov.l\t.L453,r0\t!, tmp768",
+        "\tmov.l\tr4,@(4,r15)\t!,",
+        "\tjsr\t@r0\t! tmp768",
+        "\tmov.l\tr5,@r15\t!,",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/board.c:327:         !cpu.operand_program_space && !cpu.fault_bus_word_valid;",
+        "\ttst\tr0,r0\t! _592"
+      ],
+      "all_literal_calls": [
+        "_bit.6600",
+        "_bits.6689",
+        "_board",
+        "_board_native_hot_control_instructions",
+        "_cpu",
+        "_cpu+126",
+        "_cpu+128",
+        "_cpu+188",
+        "_cpu+252",
+        "_cpu+64",
+        "_execution_is_unobserved.lto_priv.227",
+        "_interrupt_ack.lto_priv.183",
+        "_jump_cost.6714",
+        "_lea_cost.6713",
+        "_native_dispatch_entries",
+        "_native_dispatch_pages",
+        "_native_slice_callbacks_trusted.lto_priv.215",
+        "_program.lto_priv.219",
+        "_truth.6653"
+      ]
+    },
+    "_board_fuse_step": {
+      "symbol": "_board_fuse_step.lto_priv.172",
+      "size": 1008,
+      "entry_first35": [
+        "_board_fuse_step.lto_priv.172:",
+        "\tmov.l\tr8,@-r15\t!,",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/board.c:460:     if(!native_dispatch_entry(cpu.pc))goto hot_fallback;",
+        "\tmov.l\t.L3281,r8\t!, tmp491",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_dispatch.inc:208:     if(pc>=0x46038u)return 0;",
+        "\tmov.l\t.L3282,r1\t!, tmp258",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/board.c:460:     if(!native_dispatch_entry(cpu.pc))goto hot_fallback;",
+        "\tmov.l\t@(0,r8),r7\t! cpu.pc, _1",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_dispatch.inc:208:     if(pc>=0x46038u)return 0;",
+        "\tcmp/hi\tr1,r7\t! tmp258, _1",
+        "\tbt.s\t.L3195\t\t!",
+        "\tsts.l\tpr,@-r15\t!,",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_dispatch.inc:209:     unsigned page=native_dispatch_pages[pc>>8];",
+        "\tmov.l\t.L3283,r2\t!, tmp263",
+        "\tmov\tr7,r1\t! _1, tmp264",
+        "\tshlr8\tr1\t!, tmp264",
+        "\tmov\tr1,r0\t! tmp264,",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_dispatch.inc:210:     return native_dispatch_entries[page][(pc>>4)&15u]&bit[pc&15u];",
+        "\tmov\tr7,r1\t! _1, tmp267",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_dispatch.inc:209:     unsigned page=native_dispatch_pages[pc>>8];",
+        "\tmov.b\t@(r0,r2),r2\t! native_dispatch_pages,",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_dispatch.inc:210:     return native_dispatch_entries[page][(pc>>4)&15u]&bit[pc&15u];",
+        "\tshlr2\tr1\t!, tmp267",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_dispatch.inc:210:     return native_dispatch_entries[page][(pc>>4)&15u]&bit[pc&15u];",
+        "\tmov\t#15,r3\t!,",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_dispatch.inc:210:     return native_dispatch_entries[page][(pc>>4)&15u]&bit[pc&15u];",
+        "\tshlr2\tr1\t!, tmp267",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_dispatch.inc:210:     return native_dispatch_entries[page][(pc>>4)&15u]&bit[pc&15u];",
+        "\tand\tr3,r1\t!, tmp268",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_dispatch.inc:210:     return native_dispatch_entries[page][(pc>>4)&15u]&bit[pc&15u];",
+        "\textu.b\tr2,r3\t!, tmp269",
+        "\tmov.l\t.L3284,r2\t!, tmp262",
+        "\tshll2\tr3\t!, tmp269",
+        "\tshll2\tr3\t!, tmp269",
+        "! /workspace/scratch/2e50c771c446/caveman-r15-data/src/native_dispatch.inc:210:     return native_dispatch_entries[page][(pc>>4)&15u]&bit[pc&15u];"
+      ],
+      "all_literal_calls": [
+        "_bit.6600",
+        "_cpu+64",
+        "_entry_low_byte.6727",
+        "_fuse_native_bodies",
+        "_fuse_native_collision.lto_priv.233",
+        "_fuse_native_iterations.lto_priv.229",
+        "_fuse_native_movement.lto_priv.234",
+        "_fuse_native_object_walk.lto_priv.236",
+        "_fuse_native_polls.lto_priv.237",
+        "_fuse_native_routines.lto_priv.228",
+        "_fuse_native_sprite_driver.lto_priv.231",
+        "_fuse_native_tile_query.lto_priv.235",
+        "_fuse_native_title_wait.lto_priv.232",
+        "_fuse_poll_iterations.lto_priv.230",
+        "_native_bodies_enabled.lto_priv.218",
+        "_native_dispatch_entries",
+        "_native_dispatch_pages",
+        "_native_functions_enabled.lto_priv.217",
+        "_native_hot_run",
+        "_native_routines_enabled.lto_priv.216",
+        "_native_slice_callbacks_trusted.lto_priv.215",
+        "_pages.4328",
+        "_program.lto_priv.219"
+      ]
+    }
+  },
+  "limits": {
+    "text_growth_max": 4096,
+    "rodata_growth_max": 256,
+    "bss_growth_max": 0
+  },
+  "native_timing_pending": true,
+  "size_gate_pass": true,
+  "runner_frame": {
+    "saved_registers_before": [
+      "r8",
+      "r9",
+      "r10",
+      "r11",
+      "r12",
+      "r13",
+      "r14",
+      "pr"
+    ],
+    "saved_registers_after": [
+      "r8",
+      "r9",
+      "r10",
+      "r11",
+      "r12",
+      "r13",
+      "r14",
+      "pr"
+    ],
+    "local_bytes_before": 52,
+    "local_bytes_after": 52,
+    "additional_frame_bytes": 0,
+    "candidate_stack_allocations": [
+      "add #-52,r15"
+    ],
+    "candidate_call_sites": 1,
+    "candidate_call_target": "execution_is_unobserved (cold non-trusted guard branch)",
+    "data_or_loop_helper_calls": 0,
+    "new_ea_aggregate": false
+  },
+  "selector_gate": {
+    "passed": true,
+    "size_before": 944,
+    "size_after": 1008,
+    "limit": 1024,
+    "entry_saves_before": [
+      "r8",
+      "pr"
+    ],
+    "entry_saves_after": [
+      "r8",
+      "pr"
+    ],
+    "command": [
+      "python3",
+      "tests/check_native_hot_selector_shape.py",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-data/assembly-data/data.elf",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-data/assembly-data/all-ltrans.s"
+    ]
+  },
+  "diagnostic_link_scope": "Exact executed control-v2 receipt flags and original LTO objects; only board.o rebuilt from this worktree. Baseline generated board.c is byte-identical to this unchanged board.c. No CD staging/image produced.",
+  "unchanged_board_sha256": "0ef7ec24bd646c772d17032702055c476bdb2087d045b679ed8f767ed2b03ed1",
+  "retained_assembly": "Extracted final LTO function bodies, with trailing whitespace normalized; exact ELF and unnormalized full LTO files remain at the recorded private paths."
+}

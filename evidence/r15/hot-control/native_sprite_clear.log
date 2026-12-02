@@ -1,0 +1,3 @@
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+R14 sprite clear: 31572 complete-state differential cases; all 4 entries accelerated; 61091 native iterations

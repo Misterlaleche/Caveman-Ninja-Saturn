@@ -1,0 +1,74 @@
+=== native_routines ===
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+native routines: 84912 complete-state differential cases; 165/183 sites accelerated; 68294 accelerated cases; 246689 native instructions; guarded-prefix activity odd=1 MMIO=1
+
+
+=== native_movement ===
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+movement original instruction starts exercised: 390; native continuation activity: 390
+movement capture records: 0
+native movement: 43143 full-state comparisons
+
+
+=== native_collision ===
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+collision native activity: all 47 phase entries exercised
+native collision: 51847 complete-state checks passed
+
+
+=== native_sprite_driver ===
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+Sprite driver: 18423 complete-state differential cases; all 10 entries accelerated; 38840 native wrapper instructions
+
+
+=== native_title_wait ===
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+R14 title wait: 56071 complete-state differential cases; all 7 entries accelerated; 302123 native instructions
+
+
+=== native_sprite_clear ===
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+R14 sprite clear: 31572 complete-state differential cases; all 4 entries accelerated; 61091 native iterations
+
+
+=== native_blocks ===
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+native blocks: 224450 checks, 0 failures
+
+
+=== slice_exec ===
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+slice executor: 99833 checks, 0 failures
+
+
+=== native_polls ===
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+R10 polls: 39828 complete-state differential cases; all 6 entries accelerated; 213112 native instructions
+
+
+=== native_kernels ===
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+object/tile kernels: 1380 complete-state comparisons, six walker entries and one tile entry accelerated
+
+
+=== native_hot_control ===
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+Hot control: 85181 frozen-core complete-state cases; 20956 active; 70347 retired instructions
+
+
+=== native_dispatch ===
+lto-wrapper: warning: using serial compilation of 6 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+trusted slice trust_checks=1 repeated_slow_guards=0
+R15 native dispatch: 5274 checks, 0 failures

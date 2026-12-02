@@ -1,0 +1,1781 @@
+{
+  "core_source": "e5e272b1e5ee9bedaf9383242cb93abb38d2d99d",
+  "retained_trace_source": "3ee4502f5f01e6c414231c8548fe4e6e8e5e9c6e",
+  "window": [
+    600,
+    1200
+  ],
+  "read_only_dynamic_profile": true,
+  "residual_instruction_count": 816844,
+  "retained_pc_histogram_matches_exactly": true,
+  "family_counts": {
+    "cmpi": 28710,
+    "move": 145083,
+    "movea": 17625,
+    "btst": 70680
+  },
+  "data_total": 262098,
+  "data_fraction": 0.3208666526288985,
+  "guard_bits_histogram": {
+    "0": 816844
+  },
+  "size_counts": {
+    "cmpi.1": 14256,
+    "move.2": 85227,
+    "move.1": 21715,
+    "movea.4": 17625,
+    "btst.1": 63358,
+    "move.4": 38141,
+    "btst.4": 7322,
+    "cmpi.2": 13165,
+    "cmpi.4": 1289
+  },
+  "mode_counts": [
+    {
+      "family": "move",
+      "role": "dst",
+      "mode": "Dn",
+      "count": 79753
+    },
+    {
+      "family": "btst",
+      "role": "src",
+      "mode": "#imm",
+      "count": 70080
+    },
+    {
+      "family": "move",
+      "role": "src",
+      "mode": "abs.L",
+      "count": 60647
+    },
+    {
+      "family": "move",
+      "role": "dst",
+      "mode": "abs.L",
+      "count": 45898
+    },
+    {
+      "family": "btst",
+      "role": "dst",
+      "mode": "abs.L",
+      "count": 45501
+    },
+    {
+      "family": "move",
+      "role": "src",
+      "mode": "Dn",
+      "count": 30257
+    },
+    {
+      "family": "move",
+      "role": "src",
+      "mode": "d16(An)",
+      "count": 29562
+    },
+    {
+      "family": "cmpi",
+      "role": "src",
+      "mode": "#imm",
+      "count": 28710
+    },
+    {
+      "family": "movea",
+      "role": "dst",
+      "mode": "An",
+      "count": 17625
+    },
+    {
+      "family": "move",
+      "role": "dst",
+      "mode": "d16(An)",
+      "count": 12806
+    },
+    {
+      "family": "move",
+      "role": "src",
+      "mode": "#imm",
+      "count": 12115
+    },
+    {
+      "family": "movea",
+      "role": "src",
+      "mode": "d8(An,Xn)",
+      "count": 11411
+    },
+    {
+      "family": "cmpi",
+      "role": "dst",
+      "mode": "Dn",
+      "count": 10568
+    },
+    {
+      "family": "btst",
+      "role": "dst",
+      "mode": "d16(An)",
+      "count": 9275
+    },
+    {
+      "family": "cmpi",
+      "role": "dst",
+      "mode": "abs.L",
+      "count": 9211
+    },
+    {
+      "family": "btst",
+      "role": "dst",
+      "mode": "(An)",
+      "count": 8582
+    },
+    {
+      "family": "btst",
+      "role": "dst",
+      "mode": "Dn",
+      "count": 7322
+    },
+    {
+      "family": "move",
+      "role": "src",
+      "mode": "(An)",
+      "count": 5514
+    },
+    {
+      "family": "move",
+      "role": "src",
+      "mode": "d8(An,Xn)",
+      "count": 4496
+    },
+    {
+      "family": "move",
+      "role": "dst",
+      "mode": "(An)",
+      "count": 4372
+    },
+    {
+      "family": "cmpi",
+      "role": "dst",
+      "mode": "d16(An)",
+      "count": 3818
+    },
+    {
+      "family": "cmpi",
+      "role": "dst",
+      "mode": "(An)",
+      "count": 3705
+    },
+    {
+      "family": "move",
+      "role": "dst",
+      "mode": "(An)+",
+      "count": 2184
+    },
+    {
+      "family": "move",
+      "role": "src",
+      "mode": "(An)+",
+      "count": 2072
+    },
+    {
+      "family": "movea",
+      "role": "src",
+      "mode": "abs.L",
+      "count": 1800
+    },
+    {
+      "family": "cmpi",
+      "role": "dst",
+      "mode": "d8(An,Xn)",
+      "count": 1356
+    },
+    {
+      "family": "movea",
+      "role": "src",
+      "mode": "#imm",
+      "count": 1212
+    },
+    {
+      "family": "movea",
+      "role": "src",
+      "mode": "An",
+      "count": 1191
+    },
+    {
+      "family": "movea",
+      "role": "src",
+      "mode": "(An)",
+      "count": 1074
+    },
+    {
+      "family": "movea",
+      "role": "src",
+      "mode": "d16(An)",
+      "count": 733
+    },
+    {
+      "family": "btst",
+      "role": "src",
+      "mode": "Dn",
+      "count": 600
+    },
+    {
+      "family": "move",
+      "role": "src",
+      "mode": "An",
+      "count": 420
+    },
+    {
+      "family": "movea",
+      "role": "src",
+      "mode": "(An)+",
+      "count": 120
+    },
+    {
+      "family": "movea",
+      "role": "src",
+      "mode": "Dn",
+      "count": 84
+    },
+    {
+      "family": "move",
+      "role": "dst",
+      "mode": "-(An)",
+      "count": 70
+    },
+    {
+      "family": "cmpi",
+      "role": "dst",
+      "mode": "(An)+",
+      "count": 52
+    }
+  ],
+  "mode_pairs": [
+    {
+      "family": "btst",
+      "source": "#imm",
+      "destination": "abs.L",
+      "bytes": 1,
+      "count": 44901
+    },
+    {
+      "family": "move",
+      "source": "abs.L",
+      "destination": "Dn",
+      "bytes": 2,
+      "count": 20418
+    },
+    {
+      "family": "move",
+      "source": "abs.L",
+      "destination": "abs.L",
+      "bytes": 2,
+      "count": 19245
+    },
+    {
+      "family": "move",
+      "source": "d16(An)",
+      "destination": "Dn",
+      "bytes": 2,
+      "count": 17266
+    },
+    {
+      "family": "movea",
+      "source": "d8(An,Xn)",
+      "destination": "An",
+      "bytes": 4,
+      "count": 11411
+    },
+    {
+      "family": "btst",
+      "source": "#imm",
+      "destination": "d16(An)",
+      "bytes": 1,
+      "count": 9275
+    },
+    {
+      "family": "btst",
+      "source": "#imm",
+      "destination": "(An)",
+      "bytes": 1,
+      "count": 8582
+    },
+    {
+      "family": "move",
+      "source": "Dn",
+      "destination": "abs.L",
+      "bytes": 4,
+      "count": 7746
+    },
+    {
+      "family": "move",
+      "source": "Dn",
+      "destination": "abs.L",
+      "bytes": 2,
+      "count": 7429
+    },
+    {
+      "family": "move",
+      "source": "Dn",
+      "destination": "Dn",
+      "bytes": 2,
+      "count": 7349
+    },
+    {
+      "family": "btst",
+      "source": "#imm",
+      "destination": "Dn",
+      "bytes": 4,
+      "count": 7322
+    },
+    {
+      "family": "move",
+      "source": "abs.L",
+      "destination": "Dn",
+      "bytes": 4,
+      "count": 6971
+    },
+    {
+      "family": "cmpi",
+      "source": "#imm",
+      "destination": "abs.L",
+      "bytes": 1,
+      "count": 6831
+    },
+    {
+      "family": "move",
+      "source": "abs.L",
+      "destination": "abs.L",
+      "bytes": 4,
+      "count": 6600
+    },
+    {
+      "family": "move",
+      "source": "d16(An)",
+      "destination": "Dn",
+      "bytes": 1,
+      "count": 6476
+    },
+    {
+      "family": "move",
+      "source": "abs.L",
+      "destination": "Dn",
+      "bytes": 1,
+      "count": 6363
+    },
+    {
+      "family": "cmpi",
+      "source": "#imm",
+      "destination": "Dn",
+      "bytes": 2,
+      "count": 6079
+    },
+    {
+      "family": "move",
+      "source": "Dn",
+      "destination": "(An)",
+      "bytes": 4,
+      "count": 4250
+    },
+    {
+      "family": "cmpi",
+      "source": "#imm",
+      "destination": "Dn",
+      "bytes": 1,
+      "count": 3871
+    },
+    {
+      "family": "move",
+      "source": "(An)",
+      "destination": "Dn",
+      "bytes": 1,
+      "count": 3711
+    },
+    {
+      "family": "cmpi",
+      "source": "#imm",
+      "destination": "d16(An)",
+      "bytes": 2,
+      "count": 2726
+    },
+    {
+      "family": "cmpi",
+      "source": "#imm",
+      "destination": "(An)",
+      "bytes": 1,
+      "count": 2646
+    },
+    {
+      "family": "move",
+      "source": "#imm",
+      "destination": "abs.L",
+      "bytes": 2,
+      "count": 2628
+    },
+    {
+      "family": "move",
+      "source": "#imm",
+      "destination": "d16(An)",
+      "bytes": 4,
+      "count": 2610
+    },
+    {
+      "family": "move",
+      "source": "#imm",
+      "destination": "d16(An)",
+      "bytes": 2,
+      "count": 2508
+    },
+    {
+      "family": "move",
+      "source": "d16(An)",
+      "destination": "Dn",
+      "bytes": 4,
+      "count": 2489
+    },
+    {
+      "family": "move",
+      "source": "d16(An)",
+      "destination": "d16(An)",
+      "bytes": 4,
+      "count": 2266
+    },
+    {
+      "family": "move",
+      "source": "#imm",
+      "destination": "Dn",
+      "bytes": 2,
+      "count": 2222
+    },
+    {
+      "family": "cmpi",
+      "source": "#imm",
+      "destination": "abs.L",
+      "bytes": 2,
+      "count": 1957
+    },
+    {
+      "family": "movea",
+      "source": "abs.L",
+      "destination": "An",
+      "bytes": 4,
+      "count": 1800
+    },
+    {
+      "family": "move",
+      "source": "d8(An,Xn)",
+      "destination": "Dn",
+      "bytes": 2,
+      "count": 1711
+    },
+    {
+      "family": "move",
+      "source": "#imm",
+      "destination": "abs.L",
+      "bytes": 4,
+      "count": 1628
+    },
+    {
+      "family": "cmpi",
+      "source": "#imm",
+      "destination": "d8(An,Xn)",
+      "bytes": 2,
+      "count": 1344
+    },
+    {
+      "family": "move",
+      "source": "d8(An,Xn)",
+      "destination": "d16(An)",
+      "bytes": 1,
+      "count": 1293
+    },
+    {
+      "family": "movea",
+      "source": "#imm",
+      "destination": "An",
+      "bytes": 4,
+      "count": 1212
+    },
+    {
+      "family": "movea",
+      "source": "An",
+      "destination": "An",
+      "bytes": 4,
+      "count": 1191
+    },
+    {
+      "family": "movea",
+      "source": "(An)",
+      "destination": "An",
+      "bytes": 4,
+      "count": 1074
+    },
+    {
+      "family": "cmpi",
+      "source": "#imm",
+      "destination": "(An)",
+      "bytes": 2,
+      "count": 1059
+    },
+    {
+      "family": "move",
+      "source": "(An)",
+      "destination": "Dn",
+      "bytes": 2,
+      "count": 1042
+    },
+    {
+      "family": "move",
+      "source": "Dn",
+      "destination": "d16(An)",
+      "bytes": 4,
+      "count": 1016
+    },
+    {
+      "family": "move",
+      "source": "Dn",
+      "destination": "(An)+",
+      "bytes": 1,
+      "count": 864
+    },
+    {
+      "family": "move",
+      "source": "(An)+",
+      "destination": "(An)+",
+      "bytes": 1,
+      "count": 864
+    },
+    {
+      "family": "cmpi",
+      "source": "#imm",
+      "destination": "d16(An)",
+      "bytes": 1,
+      "count": 844
+    },
+    {
+      "family": "move",
+      "source": "d16(An)",
+      "destination": "d16(An)",
+      "bytes": 2,
+      "count": 837
+    },
+    {
+      "family": "movea",
+      "source": "d16(An)",
+      "destination": "An",
+      "bytes": 4,
+      "count": 733
+    },
+    {
+      "family": "move",
+      "source": "d8(An,Xn)",
+      "destination": "d16(An)",
+      "bytes": 2,
+      "count": 649
+    },
+    {
+      "family": "move",
+      "source": "Dn",
+      "destination": "Dn",
+      "bytes": 4,
+      "count": 646
+    },
+    {
+      "family": "move",
+      "source": "d8(An,Xn)",
+      "destination": "Dn",
+      "bytes": 4,
+      "count": 645
+    },
+    {
+      "family": "move",
+      "source": "(An)+",
+      "destination": "Dn",
+      "bytes": 2,
+      "count": 641
+    },
+    {
+      "family": "move",
+      "source": "Dn",
+      "destination": "Dn",
+      "bytes": 1,
+      "count": 624
+    },
+    {
+      "family": "cmpi",
+      "source": "#imm",
+      "destination": "Dn",
+      "bytes": 4,
+      "count": 618
+    },
+    {
+      "family": "move",
+      "source": "(An)",
+      "destination": "Dn",
+      "bytes": 4,
+      "count": 612
+    },
+    {
+      "family": "move",
+      "source": "abs.L",
+      "destination": "abs.L",
+      "bytes": 1,
+      "count": 600
+    },
+    {
+      "family": "btst",
+      "source": "Dn",
+      "destination": "abs.L",
+      "bytes": 1,
+      "count": 600
+    },
+    {
+      "family": "cmpi",
+      "source": "#imm",
+      "destination": "abs.L",
+      "bytes": 4,
+      "count": 423
+    },
+    {
+      "family": "move",
+      "source": "abs.L",
+      "destination": "d16(An)",
+      "bytes": 4,
+      "count": 340
+    },
+    {
+      "family": "move",
+      "source": "An",
+      "destination": "Dn",
+      "bytes": 2,
+      "count": 303
+    },
+    {
+      "family": "move",
+      "source": "Dn",
+      "destination": "d16(An)",
+      "bytes": 2,
+      "count": 279
+    },
+    {
+      "family": "cmpi",
+      "source": "#imm",
+      "destination": "d16(An)",
+      "bytes": 4,
+      "count": 248
+    },
+    {
+      "family": "move",
+      "source": "#imm",
+      "destination": "d16(An)",
+      "bytes": 1,
+      "count": 207
+    },
+    {
+      "family": "move",
+      "source": "d8(An,Xn)",
+      "destination": "(An)+",
+      "bytes": 1,
+      "count": 192
+    },
+    {
+      "family": "move",
+      "source": "(An)+",
+      "destination": "d16(An)",
+      "bytes": 2,
+      "count": 191
+    },
+    {
+      "family": "move",
+      "source": "d16(An)",
+      "destination": "d16(An)",
+      "bytes": 1,
+      "count": 182
+    },
+    {
+      "family": "move",
+      "source": "#imm",
+      "destination": "(An)+",
+      "bytes": 2,
+      "count": 144
+    },
+    {
+      "family": "move",
+      "source": "#imm",
+      "destination": "Dn",
+      "bytes": 4,
+      "count": 127
+    },
+    {
+      "family": "movea",
+      "source": "(An)+",
+      "destination": "An",
+      "bytes": 4,
+      "count": 120
+    },
+    {
+      "family": "move",
+      "source": "(An)+",
+      "destination": "(An)+",
+      "bytes": 2,
+      "count": 120
+    },
+    {
+      "family": "move",
+      "source": "abs.L",
+      "destination": "d16(An)",
+      "bytes": 2,
+      "count": 110
+    },
+    {
+      "family": "move",
+      "source": "(An)+",
+      "destination": "Dn",
+      "bytes": 1,
+      "count": 96
+    },
+    {
+      "family": "movea",
+      "source": "Dn",
+      "destination": "An",
+      "bytes": 4,
+      "count": 84
+    },
+    {
+      "family": "move",
+      "source": "(An)+",
+      "destination": "d16(An)",
+      "bytes": 1,
+      "count": 81
+    },
+    {
+      "family": "move",
+      "source": "(An)",
+      "destination": "d16(An)",
+      "bytes": 1,
+      "count": 77
+    },
+    {
+      "family": "move",
+      "source": "(An)+",
+      "destination": "d16(An)",
+      "bytes": 4,
+      "count": 66
+    },
+    {
+      "family": "move",
+      "source": "An",
+      "destination": "-(An)",
+      "bytes": 4,
+      "count": 64
+    },
+    {
+      "family": "move",
+      "source": "(An)",
+      "destination": "d16(An)",
+      "bytes": 2,
+      "count": 60
+    },
+    {
+      "family": "cmpi",
+      "source": "#imm",
+      "destination": "(An)+",
+      "bytes": 1,
+      "count": 52
+    },
+    {
+      "family": "move",
+      "source": "Dn",
+      "destination": "(An)",
+      "bytes": 2,
+      "count": 45
+    },
+    {
+      "family": "move",
+      "source": "d16(An)",
+      "destination": "(An)",
+      "bytes": 1,
+      "count": 40
+    },
+    {
+      "family": "move",
+      "source": "An",
+      "destination": "Dn",
+      "bytes": 4,
+      "count": 28
+    },
+    {
+      "family": "move",
+      "source": "An",
+      "destination": "d16(An)",
+      "bytes": 4,
+      "count": 25
+    },
+    {
+      "family": "move",
+      "source": "#imm",
+      "destination": "(An)",
+      "bytes": 2,
+      "count": 24
+    },
+    {
+      "family": "move",
+      "source": "(An)+",
+      "destination": "(An)",
+      "bytes": 1,
+      "count": 13
+    },
+    {
+      "family": "move",
+      "source": "(An)",
+      "destination": "abs.L",
+      "bytes": 4,
+      "count": 12
+    },
+    {
+      "family": "cmpi",
+      "source": "#imm",
+      "destination": "d8(An,Xn)",
+      "bytes": 1,
+      "count": 12
+    },
+    {
+      "family": "move",
+      "source": "#imm",
+      "destination": "abs.L",
+      "bytes": 1,
+      "count": 10
+    },
+    {
+      "family": "move",
+      "source": "Dn",
+      "destination": "d16(An)",
+      "bytes": 1,
+      "count": 9
+    },
+    {
+      "family": "move",
+      "source": "#imm",
+      "destination": "Dn",
+      "bytes": 1,
+      "count": 7
+    },
+    {
+      "family": "move",
+      "source": "d8(An,Xn)",
+      "destination": "Dn",
+      "bytes": 1,
+      "count": 6
+    },
+    {
+      "family": "move",
+      "source": "d16(An)",
+      "destination": "-(An)",
+      "bytes": 2,
+      "count": 6
+    }
+  ],
+  "operand_region_counts": [
+    {
+      "family": "move",
+      "direction": "write",
+      "region": "register",
+      "count": 79753
+    },
+    {
+      "family": "move",
+      "direction": "read",
+      "region": "WRAM",
+      "count": 75334
+    },
+    {
+      "family": "btst",
+      "direction": "read",
+      "region": "WRAM",
+      "count": 60326
+    },
+    {
+      "family": "move",
+      "direction": "write",
+      "region": "WRAM",
+      "count": 54597
+    },
+    {
+      "family": "move",
+      "direction": "read",
+      "region": "register",
+      "count": 30677
+    },
+    {
+      "family": "movea",
+      "direction": "write",
+      "region": "register",
+      "count": 17625
+    },
+    {
+      "family": "move",
+      "direction": "read",
+      "region": "ROM",
+      "count": 14931
+    },
+    {
+      "family": "movea",
+      "direction": "read",
+      "region": "ROM",
+      "count": 12541
+    },
+    {
+      "family": "move",
+      "direction": "read",
+      "region": "immediate",
+      "count": 12115
+    },
+    {
+      "family": "move",
+      "direction": "read",
+      "region": "device_or_unmapped",
+      "count": 12026
+    },
+    {
+      "family": "cmpi",
+      "direction": "read",
+      "region": "register",
+      "count": 10568
+    },
+    {
+      "family": "cmpi",
+      "direction": "read",
+      "region": "device_or_unmapped",
+      "count": 7425
+    },
+    {
+      "family": "btst",
+      "direction": "read",
+      "region": "register",
+      "count": 7322
+    },
+    {
+      "family": "move",
+      "direction": "write",
+      "region": "video_RAM",
+      "count": 7088
+    },
+    {
+      "family": "cmpi",
+      "direction": "read",
+      "region": "WRAM",
+      "count": 5656
+    },
+    {
+      "family": "cmpi",
+      "direction": "read",
+      "region": "ROM",
+      "count": 5061
+    },
+    {
+      "family": "move",
+      "direction": "write",
+      "region": "device_or_unmapped",
+      "count": 3645
+    },
+    {
+      "family": "btst",
+      "direction": "read",
+      "region": "device_or_unmapped",
+      "count": 3014
+    },
+    {
+      "family": "movea",
+      "direction": "read",
+      "region": "WRAM",
+      "count": 2597
+    },
+    {
+      "family": "movea",
+      "direction": "read",
+      "region": "register",
+      "count": 1275
+    },
+    {
+      "family": "movea",
+      "direction": "read",
+      "region": "immediate",
+      "count": 1212
+    },
+    {
+      "family": "btst",
+      "direction": "read",
+      "region": "ROM",
+      "count": 18
+    }
+  ],
+  "ordinary_data_rejections": {
+    "cmpi: read_device_or_unmapped": 7425,
+    "move: write_device_or_unmapped": 3645,
+    "move: read_device_or_unmapped": 12026,
+    "btst: read_device_or_unmapped": 3014,
+    "move: write_video_RAM": 7088
+  },
+  "data_without_memory": {
+    "movea": 2487,
+    "move": 11306,
+    "btst": 7322,
+    "cmpi": 10568
+  },
+  "variants": {
+    "control_only": {
+      "eligible": {
+        "rts": 75463,
+        "nop": 53740,
+        "bcc": 139604,
+        "jsr": 76442,
+        "moveq": 23783,
+        "lea": 37511,
+        "jmp": 2260,
+        "bra": 6779,
+        "dbcc": 4488,
+        "bsr": 3600
+      },
+      "eligible_total": 423670,
+      "eligible_fraction": 0.5186669670096126,
+      "rejections": {
+        "cmpi: data_family": 28710,
+        "move: data_family": 145083,
+        "movea: data_family": 17625,
+        "btst: data_family": 70680
+      },
+      "bursts": 219074,
+      "mean_burst_length": 1.9339127418132687,
+      "max_burst_length": 11,
+      "burst_histogram": {
+        "1": 119715,
+        "2": 44355,
+        "3": 31623,
+        "4": 13019,
+        "5": 3287,
+        "6": 2278,
+        "7": 2112,
+        "8": 1347,
+        "9": 1031,
+        "10": 19,
+        "11": 288
+      },
+      "boundary_counts": {
+        "slice": 9787,
+        "native_progress": 6428,
+        "native_entry": 1309
+      },
+      "potential_removed_between_instruction_dispatches": 204596,
+      "eligible_at_known_native_entry": 4492,
+      "prediction_mismatch_samples": []
+    },
+    "bounded_no_index": {
+      "eligible": {
+        "rts": 75463,
+        "nop": 53740,
+        "bcc": 139604,
+        "jsr": 76442,
+        "moveq": 23783,
+        "move": 116738,
+        "lea": 37511,
+        "movea": 6094,
+        "jmp": 2260,
+        "bra": 6779,
+        "btst": 67666,
+        "cmpi": 19877,
+        "dbcc": 4488,
+        "bsr": 3600
+      },
+      "eligible_total": 634045,
+      "eligible_fraction": 0.7762130835263527,
+      "rejections": {
+        "cmpi: read_device_or_unmapped": 7425,
+        "move: write_device_or_unmapped": 3645,
+        "move: excluded_address_mode": 7646,
+        "move: read_device_or_unmapped": 12026,
+        "btst: read_device_or_unmapped": 3014,
+        "movea: excluded_address_mode": 11531,
+        "cmpi: excluded_address_mode": 1408,
+        "move: write_video_RAM": 5028
+      },
+      "bursts": 167028,
+      "mean_burst_length": 3.796040184879182,
+      "max_burst_length": 36,
+      "burst_histogram": {
+        "1": 54947,
+        "2": 41303,
+        "3": 16125,
+        "4": 10781,
+        "5": 9597,
+        "6": 7451,
+        "7": 4504,
+        "8": 4967,
+        "9": 4830,
+        "10": 1337,
+        "11": 1800,
+        "12": 887,
+        "13": 1803,
+        "14": 841,
+        "15": 280,
+        "16": 1959,
+        "17": 806,
+        "18": 340,
+        "19": 199,
+        "20": 259,
+        "21": 370,
+        "22": 566,
+        "23": 18,
+        "24": 92,
+        "25": 23,
+        "26": 28,
+        "27": 29,
+        "28": 293,
+        "33": 4,
+        "34": 2,
+        "35": 252,
+        "36": 335
+      },
+      "boundary_counts": {
+        "slice": 23204,
+        "native_progress": 14608,
+        "native_entry": 5744
+      },
+      "potential_removed_between_instruction_dispatches": 467017,
+      "eligible_at_known_native_entry": 16951,
+      "prediction_mismatch_samples": []
+    },
+    "bounded": {
+      "eligible": {
+        "rts": 75463,
+        "nop": 53740,
+        "bcc": 139604,
+        "jsr": 76442,
+        "moveq": 23783,
+        "move": 121042,
+        "lea": 37511,
+        "movea": 17505,
+        "jmp": 2260,
+        "bra": 6779,
+        "btst": 67666,
+        "cmpi": 21233,
+        "dbcc": 4488,
+        "bsr": 3600
+      },
+      "eligible_total": 651116,
+      "eligible_fraction": 0.7971118108231192,
+      "rejections": {
+        "cmpi: read_device_or_unmapped": 7425,
+        "move: write_device_or_unmapped": 3645,
+        "move: read_device_or_unmapped": 12026,
+        "btst: read_device_or_unmapped": 3014,
+        "move: excluded_address_mode": 3342,
+        "movea: excluded_address_mode": 120,
+        "move: write_video_RAM": 5028,
+        "cmpi: excluded_address_mode": 52
+      },
+      "bursts": 157712,
+      "mean_burst_length": 4.128512732068581,
+      "max_burst_length": 36,
+      "burst_histogram": {
+        "1": 50598,
+        "2": 30267,
+        "3": 18932,
+        "4": 12439,
+        "5": 9488,
+        "6": 7677,
+        "7": 3253,
+        "8": 5621,
+        "9": 3721,
+        "10": 2516,
+        "11": 2494,
+        "12": 1446,
+        "13": 2011,
+        "14": 819,
+        "15": 321,
+        "16": 1507,
+        "17": 531,
+        "18": 922,
+        "19": 816,
+        "20": 146,
+        "21": 399,
+        "22": 574,
+        "23": 156,
+        "24": 92,
+        "25": 23,
+        "26": 28,
+        "27": 29,
+        "28": 293,
+        "33": 4,
+        "34": 2,
+        "35": 252,
+        "36": 335
+      },
+      "boundary_counts": {
+        "slice": 23498,
+        "native_progress": 14608,
+        "native_entry": 5744
+      },
+      "potential_removed_between_instruction_dispatches": 493404,
+      "eligible_at_known_native_entry": 16951,
+      "prediction_mismatch_samples": []
+    },
+    "all_ordinary": {
+      "eligible": {
+        "rts": 75463,
+        "nop": 53740,
+        "bcc": 139604,
+        "jsr": 76442,
+        "moveq": 23783,
+        "move": 122324,
+        "lea": 37511,
+        "movea": 17625,
+        "jmp": 2260,
+        "bra": 6779,
+        "btst": 67666,
+        "cmpi": 21285,
+        "dbcc": 4488,
+        "bsr": 3600
+      },
+      "eligible_total": 652570,
+      "eligible_fraction": 0.7988918324673989,
+      "rejections": {
+        "cmpi: read_device_or_unmapped": 7425,
+        "move: write_device_or_unmapped": 3645,
+        "move: read_device_or_unmapped": 12026,
+        "btst: read_device_or_unmapped": 3014,
+        "move: write_video_RAM": 7088
+      },
+      "bursts": 157035,
+      "mean_burst_length": 4.155570414238864,
+      "max_burst_length": 36,
+      "burst_histogram": {
+        "1": 50518,
+        "2": 30326,
+        "3": 18294,
+        "4": 12442,
+        "5": 9326,
+        "6": 7770,
+        "7": 3265,
+        "8": 4981,
+        "9": 3684,
+        "10": 2548,
+        "11": 2499,
+        "12": 2056,
+        "13": 2014,
+        "14": 818,
+        "15": 334,
+        "16": 1508,
+        "17": 536,
+        "18": 924,
+        "19": 817,
+        "20": 160,
+        "21": 427,
+        "22": 574,
+        "23": 156,
+        "24": 92,
+        "25": 23,
+        "26": 28,
+        "27": 29,
+        "28": 293,
+        "33": 4,
+        "34": 2,
+        "35": 252,
+        "36": 335
+      },
+      "boundary_counts": {
+        "slice": 23520,
+        "native_progress": 14613,
+        "native_entry": 5744
+      },
+      "potential_removed_between_instruction_dispatches": 495535,
+      "eligible_at_known_native_entry": 16951,
+      "prediction_mismatch_samples": []
+    }
+  },
+  "top_rejected_sites": [
+    {
+      "pc": "025e40",
+      "reason": "write_device_or_unmapped",
+      "count": 1800,
+      "instruction": {
+        "pc": 155200,
+        "opcode": 13305,
+        "op": "move",
+        "size": 2,
+        "len": 10,
+        "cond": 0,
+        "target": 0,
+        "data": 0,
+        "shift_reg": 0,
+        "src": {
+          "mode": 8,
+          "reg": 1,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 1603228
+        },
+        "dst": {
+          "mode": 8,
+          "reg": 1,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 1638402
+        }
+      }
+    },
+    {
+      "pc": "025e4a",
+      "reason": "read_device_or_unmapped",
+      "count": 1800,
+      "instruction": {
+        "pc": 155210,
+        "opcode": 12345,
+        "op": "move",
+        "size": 2,
+        "len": 6,
+        "cond": 0,
+        "target": 0,
+        "data": 0,
+        "shift_reg": 0,
+        "src": {
+          "mode": 8,
+          "reg": 1,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 1638404
+        },
+        "dst": {
+          "mode": 1,
+          "reg": 0,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 0
+        }
+      }
+    },
+    {
+      "pc": "00fb5a",
+      "reason": "read_device_or_unmapped",
+      "count": 1200,
+      "instruction": {
+        "pc": 64346,
+        "opcode": 3193,
+        "op": "cmpi",
+        "size": 2,
+        "len": 8,
+        "cond": 0,
+        "target": 0,
+        "data": 0,
+        "shift_reg": 0,
+        "src": {
+          "mode": 11,
+          "reg": 4,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 20
+        },
+        "dst": {
+          "mode": 8,
+          "reg": 1,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 1818752
+        }
+      }
+    },
+    {
+      "pc": "022754",
+      "reason": "write_video_RAM",
+      "count": 864,
+      "instruction": {
+        "pc": 141140,
+        "opcode": 4801,
+        "op": "move",
+        "size": 1,
+        "len": 2,
+        "cond": 0,
+        "target": 0,
+        "data": 0,
+        "shift_reg": 0,
+        "src": {
+          "mode": 1,
+          "reg": 1,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 0
+        },
+        "dst": {
+          "mode": 4,
+          "reg": 1,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 0
+        }
+      }
+    },
+    {
+      "pc": "022756",
+      "reason": "write_video_RAM",
+      "count": 864,
+      "instruction": {
+        "pc": 141142,
+        "opcode": 4824,
+        "op": "move",
+        "size": 1,
+        "len": 2,
+        "cond": 0,
+        "target": 0,
+        "data": 0,
+        "shift_reg": 0,
+        "src": {
+          "mode": 4,
+          "reg": 0,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 0
+        },
+        "dst": {
+          "mode": 4,
+          "reg": 1,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 0
+        }
+      }
+    },
+    {
+      "pc": "0120fa",
+      "reason": "read_device_or_unmapped",
+      "count": 613,
+      "instruction": {
+        "pc": 73978,
+        "opcode": 15929,
+        "op": "move",
+        "size": 2,
+        "len": 6,
+        "cond": 0,
+        "target": 0,
+        "data": 0,
+        "shift_reg": 0,
+        "src": {
+          "mode": 8,
+          "reg": 1,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 1818752
+        },
+        "dst": {
+          "mode": 1,
+          "reg": 7,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 0
+        }
+      }
+    },
+    {
+      "pc": "01210c",
+      "reason": "read_device_or_unmapped",
+      "count": 613,
+      "instruction": {
+        "pc": 73996,
+        "opcode": 15417,
+        "op": "move",
+        "size": 2,
+        "len": 6,
+        "cond": 0,
+        "target": 0,
+        "data": 0,
+        "shift_reg": 0,
+        "src": {
+          "mode": 8,
+          "reg": 1,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 1818846
+        },
+        "dst": {
+          "mode": 1,
+          "reg": 6,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 0
+        }
+      }
+    },
+    {
+      "pc": "001080",
+      "reason": "read_device_or_unmapped",
+      "count": 600,
+      "instruction": {
+        "pc": 4224,
+        "opcode": 3129,
+        "op": "cmpi",
+        "size": 1,
+        "len": 8,
+        "cond": 0,
+        "target": 0,
+        "data": 0,
+        "shift_reg": 0,
+        "src": {
+          "mode": 11,
+          "reg": 4,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 12
+        },
+        "dst": {
+          "mode": 8,
+          "reg": 1,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 1820328
+        }
+      }
+    },
+    {
+      "pc": "001092",
+      "reason": "write_device_or_unmapped",
+      "count": 600,
+      "instruction": {
+        "pc": 4242,
+        "opcode": 13248,
+        "op": "move",
+        "size": 2,
+        "len": 6,
+        "cond": 0,
+        "target": 0,
+        "data": 0,
+        "shift_reg": 0,
+        "src": {
+          "mode": 1,
+          "reg": 0,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 0
+        },
+        "dst": {
+          "mode": 8,
+          "reg": 1,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 1638404
+        }
+      }
+    },
+    {
+      "pc": "025df8",
+      "reason": "write_device_or_unmapped",
+      "count": 600,
+      "instruction": {
+        "pc": 155128,
+        "opcode": 13248,
+        "op": "move",
+        "size": 2,
+        "len": 6,
+        "cond": 0,
+        "target": 0,
+        "data": 0,
+        "shift_reg": 0,
+        "src": {
+          "mode": 1,
+          "reg": 0,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 0
+        },
+        "dst": {
+          "mode": 8,
+          "reg": 1,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 1638402
+        }
+      }
+    },
+    {
+      "pc": "025dfe",
+      "reason": "read_device_or_unmapped",
+      "count": 600,
+      "instruction": {
+        "pc": 155134,
+        "opcode": 12345,
+        "op": "move",
+        "size": 2,
+        "len": 6,
+        "cond": 0,
+        "target": 0,
+        "data": 0,
+        "shift_reg": 0,
+        "src": {
+          "mode": 8,
+          "reg": 1,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 1638404
+        },
+        "dst": {
+          "mode": 1,
+          "reg": 0,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 0
+        }
+      }
+    },
+    {
+      "pc": "000e90",
+      "reason": "read_device_or_unmapped",
+      "count": 600,
+      "instruction": {
+        "pc": 3728,
+        "opcode": 12345,
+        "op": "move",
+        "size": 2,
+        "len": 6,
+        "cond": 0,
+        "target": 0,
+        "data": 0,
+        "shift_reg": 0,
+        "src": {
+          "mode": 8,
+          "reg": 1,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 1818678
+        },
+        "dst": {
+          "mode": 1,
+          "reg": 0,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 0
+        }
+      }
+    },
+    {
+      "pc": "000ea6",
+      "reason": "read_device_or_unmapped",
+      "count": 600,
+      "instruction": {
+        "pc": 3750,
+        "opcode": 12345,
+        "op": "move",
+        "size": 2,
+        "len": 6,
+        "cond": 0,
+        "target": 0,
+        "data": 0,
+        "shift_reg": 0,
+        "src": {
+          "mode": 8,
+          "reg": 1,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 1819180
+        },
+        "dst": {
+          "mode": 1,
+          "reg": 0,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 0
+        }
+      }
+    },
+    {
+      "pc": "000e18",
+      "reason": "read_device_or_unmapped",
+      "count": 600,
+      "instruction": {
+        "pc": 3608,
+        "opcode": 2105,
+        "op": "btst",
+        "size": 1,
+        "len": 8,
+        "cond": 0,
+        "target": 0,
+        "data": 0,
+        "shift_reg": 0,
+        "src": {
+          "mode": 11,
+          "reg": 0,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 3
+        },
+        "dst": {
+          "mode": 8,
+          "reg": 1,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 1819925
+        }
+      }
+    },
+    {
+      "pc": "000de6",
+      "reason": "read_device_or_unmapped",
+      "count": 600,
+      "instruction": {
+        "pc": 3558,
+        "opcode": 2105,
+        "op": "btst",
+        "size": 1,
+        "len": 8,
+        "cond": 0,
+        "target": 0,
+        "data": 0,
+        "shift_reg": 0,
+        "src": {
+          "mode": 11,
+          "reg": 0,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 2
+        },
+        "dst": {
+          "mode": 8,
+          "reg": 1,
+          "disp": 0,
+          "xreg": 0,
+          "xlong": 0,
+          "value": 1819924
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Read-only observation and static code-shape evidence, not a native speed result.",
+    "The retained residual trace precedes later idle-wait coalescing; hot-control candidate counts confirm these family totals before that separate change.",
+    "The bounded proposal excludes postincrement/predecrement, abs.W and PC-relative operand forms; all unrecognized cases fall back.",
+    "Only canonical complete ordinary ROM reads and WRAM reads/writes are admitted; device/video/palette/sprite accesses remain interpreted."
+  ]
+}

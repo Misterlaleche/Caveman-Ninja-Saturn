@@ -1,0 +1,466 @@
+[
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=0"
+    ],
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=0",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/board.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/gate.o"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=0"
+    ],
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=0",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/board.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/gate.o"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=0"
+    ],
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=0",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/board.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/gate.o"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=0"
+    ],
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=0",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/board.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/gate.o"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=0"
+    ],
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=0",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/board.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/gate.o"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=0"
+    ],
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=0",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/board.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/gate.o"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=0"
+    ],
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=0",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/board.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/gate.o"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=0"
+    ],
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=0",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/board.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/gate.o"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=1"
+    ],
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=1",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/board.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/gate.o"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=1"
+    ],
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=1",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/board.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/gate.o"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=1"
+    ],
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=1",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/board.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/gate.o"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=1"
+    ],
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=1",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/board.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/gate.o"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=1"
+    ],
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=1",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/board.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/gate.o"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=1"
+    ],
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=1",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/board.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/gate.o"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=1"
+    ],
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=1",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/board.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/gate.o"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=1"
+    ],
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=1",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/board.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/gate.o"
+    ],
+    "returncode": 0,
+    "output": ""
+  }
+]

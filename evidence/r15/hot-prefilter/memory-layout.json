@@ -1,0 +1,70 @@
+{
+  "sections": {
+    ".text": {
+      "baseline": {
+        "index": 2,
+        "address": 100679776,
+        "bytes": 263124,
+        "end": 100942900
+      },
+      "candidate": {
+        "index": 2,
+        "address": 100679776,
+        "bytes": 263084,
+        "end": 100942860
+      }
+    },
+    ".bss": {
+      "baseline": {
+        "index": 5,
+        "address": 100969920,
+        "bytes": 274316,
+        "end": 101244236
+      },
+      "candidate": {
+        "index": 5,
+        "address": 100969888,
+        "bytes": 274348,
+        "end": 101244236
+      }
+    },
+    "JO_WORK": {
+      "baseline": {
+        "index": 6,
+        "address": 101253120,
+        "bytes": 40396,
+        "end": 101293516
+      },
+      "candidate": {
+        "index": 6,
+        "address": 101253120,
+        "bytes": 40396,
+        "end": 101293516
+      }
+    }
+  },
+  "bss_objects_identical": true,
+  "bss_object_count": 235,
+  "new_bss_objects": {},
+  "removed_bss_objects": {},
+  "size_changed_objects": {},
+  "linker_symbols": {
+    "__jo_work_start": [
+      101253120,
+      101253120
+    ],
+    "__etext": [
+      100942900,
+      100942860
+    ],
+    "__bend": [
+      101244236,
+      101244236
+    ],
+    "__jo_work_end": [
+      101293516,
+      101293516
+    ]
+  },
+  "qualification": "All235BSSobjects and their sizes are unchanged. The32-byte section-size increase is layout padding as its start moves32bytes earlier. Its end(__bend),JO_WORKstart/end and heap extent remain identical."
+}

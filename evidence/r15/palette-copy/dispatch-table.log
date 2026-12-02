@@ -1,0 +1,8 @@
+test_all_build_gates_all_pcs_and_aliases (test_native_dispatch_table.NativeDispatchTableTests.test_all_build_gates_all_pcs_and_aliases) ... ok
+test_nested_target_cases_are_not_resumable_entries (test_native_dispatch_table.NativeDispatchTableTests.test_nested_target_cases_are_not_resumable_entries) ... ok
+test_table_is_current (test_native_dispatch_table.NativeDispatchTableTests.test_table_is_current) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.511s
+
+OK

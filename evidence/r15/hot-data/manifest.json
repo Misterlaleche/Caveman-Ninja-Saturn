@@ -1,0 +1,27 @@
+{
+  "sha256": {
+    "DESIGN.md": "f5016e0c028c7613b50e112e01005d8116faa4231f23ed58e583b204d89a5deb",
+    "analyze_data.py": "980f30be4fc517fd553b00f8197f339e3913f0c8d3248e6b2bacae2dc4ac0d48",
+    "build-gates.json": "a29a7a2c77958fcf7b9d73d704a380700e683e50eaa4545b6e4fc90c99385324",
+    "build_data_assembly.py": "b9420ca5ca6d3c3fcf91578eaad6d260a034480c48ac7d606c18c7b959153783",
+    "coverage-provenance.json": "041ae080319d80707fb7505f54a4777eb29600562374199a658d9d03eabe9e54",
+    "coverage.json": "40779877368052192b0c3a62b3fd00911b5ed556a7999b391d3a1a4762e7275f",
+    "data-runner.s": "fe82ea5dc5bc6fb9e211c0426c7dd946abc41a4df3e1d102bb242865571582aa",
+    "data-selector.s": "e8df71fed258ee4fe58cc9a06ae38a5611f0aeab89449f58b80f8508ab0e600d",
+    "green.log": "9bd171db2d15c78f6747df083d1fe04d7431ede9af1c39ca3f10e541875f5691",
+    "independent-control-review.json": "faf385217134fd03f934f20bbf6db6f14f61afa1dcceac3a89c9a0582aa3513e",
+    "oracle-provenance.json": "d047b6649249962ffc224ee2d688343a5fb6f3f0c1178bfda3d0d2fb8635c68a",
+    "play-v1-parity.json": "7fbddf28726fd65b3fa5e848644c3e0fbce4742badbbb054b3dce4090d84d968",
+    "profile-comparison.json": "70c2f23adfaa50f9608f723e060f3307efd1d3e6c51c0131750b9b36950821ee",
+    "profile_data.py": "62b7fbc426cd7dc5f8fb5a2a640fc3f0a3ae55537ea42f701caf4be50162d7f7",
+    "red.log": "e5cf0be9af59741589b3a26890eeec297d9cddafdf815a2d9cc7b59a9188fab3",
+    "regression-results.json": "ea6d9dcc43feab5af67e224177d8f617d78af7c57b485446b09efe1b26cccf30",
+    "regressions.log": "38870997dd4bc277deb53eb8ca3dd794273938ac579a6c736f2bcec507c16950",
+    "root-static-review.json": "3d6c7ace4e84a315bb598ae17f21f508073ae9ec4e165eb6b1c3fb62690aa177",
+    "run_candidate.py": "1b67f78bbab0d625bb1ae89234a9f1111fdb8fc938974200dfdc6c162efb57b1",
+    "sh2-build-commands.json": "3142eb33017eef2f6e271bae0363d21006d864c79c9526d03ff1b203ddbfeca6",
+    "sh2-shape.json": "183225443c018c7e9b2bb45a9c35abce8c0b31abc7152c7b8720d99cd92c45b0",
+    "test-commands.json": "6bda3ec9380b99745c32c7a26b9f267f39209282a61dc335bc3c56cb321ada84",
+    "validation.json": "e756e4781dbfa332345406dc8be067e24a3b6aa19ecf74dc59d94a84399281aa"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "source_revision": "40a9b05d519212f642ca58d704fb4a746488b700",
+  "window": [
+    600,
+    1200
+  ],
+  "guest_observers_installed": false,
+  "source_sha256": {
+    "src/board.c": "4b87f4b99457ee4a1786df42c45b68f853893d4517db715c119d9014514eb83c",
+    "src/native_routines.inc": "f8a2fea5d33bb6276beaf4e09cde52e9cdc1dd7f696cc58ac2c9f32fb78491fc",
+    "src/native_routines_generated.inc": "6e09ffc1240c020dedd8882ea710f5de281db60c349e1d20fc254b33270884e7",
+    "src/native_sort.inc": "107581ae21c458c4f9fff2aa3ab2f545c1ea25daae18523c23c2a347df294252"
+  },
+  "probe_sha256": {
+    "board.c": "f0865ff0b915f4be2f65c39ff7b772c563682b928adafc129b116a5ca2aca204",
+    "driver.c": "1c54738d3ae3419deda006de63a618fcbca59d77557cd3b50bbb3ffe21eaaa1e",
+    "native_routines_generated.inc": "915b38a26cc2d50605befb18592626abdfadd72742b88c1a2ddd09b6355e9481",
+    "native_routines.inc": "bce2ae51197c9b88b1ca520e547bf82f32e03e913d8d92272c2f879d7d865e90",
+    "native_sort.inc": "e19935f8d81b136460ce745afabd501d8c5393ff5ed409f030482cea6304073d",
+    "probe.inc": "547b17ac0b93fbd98dc37753aa4483fe1a3b4a557ba635f35ebc7777482f850c"
+  },
+  "sort_probe_second_replay": "All canonical files and the retirement trace are byte-identical to first probe."
+}

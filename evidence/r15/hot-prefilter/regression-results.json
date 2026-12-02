@@ -1,0 +1,506 @@
+[
+  {
+    "name": "native_routines",
+    "commands": [
+      [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wclobbered",
+        "-DCN_NATIVE_ROUTINES=1",
+        "-DCN_NATIVE_BLOCKS=1",
+        "-DCN_FAST_POLLS=1",
+        "-DCN_SLICE_EXEC=1",
+        "-I",
+        "src",
+        "tests/test_native_routines.c",
+        "src/board.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/m68k.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_arith.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_bit.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_control.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_logic.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_move.c",
+        "-o",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_routines"
+      ],
+      [
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_routines"
+      ]
+    ],
+    "returncodes": [
+      0,
+      0
+    ],
+    "passed": true,
+    "log": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_routines.log"
+  },
+  {
+    "name": "native_movement",
+    "commands": [
+      [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wclobbered",
+        "-DCN_NATIVE_ROUTINES=1",
+        "-DCN_NATIVE_BLOCKS=1",
+        "-DCN_FAST_POLLS=1",
+        "-DCN_SLICE_EXEC=1",
+        "-I",
+        "src",
+        "tests/test_native_movement.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/m68k.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_arith.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_bit.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_control.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_logic.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_move.c",
+        "-o",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_movement"
+      ],
+      [
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_movement"
+      ]
+    ],
+    "returncodes": [
+      0,
+      0
+    ],
+    "passed": true,
+    "log": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_movement.log"
+  },
+  {
+    "name": "native_collision",
+    "commands": [
+      [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wclobbered",
+        "-DCN_NATIVE_ROUTINES=1",
+        "-DCN_NATIVE_BLOCKS=1",
+        "-DCN_FAST_POLLS=1",
+        "-DCN_SLICE_EXEC=1",
+        "-I",
+        "src",
+        "tests/test_native_collision.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/m68k.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_arith.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_bit.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_control.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_logic.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_move.c",
+        "-o",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_collision"
+      ],
+      [
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_collision"
+      ]
+    ],
+    "returncodes": [
+      0,
+      0
+    ],
+    "passed": true,
+    "log": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_collision.log"
+  },
+  {
+    "name": "native_sprite_driver",
+    "commands": [
+      [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wclobbered",
+        "-DCN_NATIVE_ROUTINES=1",
+        "-DCN_NATIVE_BLOCKS=1",
+        "-DCN_FAST_POLLS=1",
+        "-DCN_SLICE_EXEC=1",
+        "-I",
+        "src",
+        "tests/test_native_sprite_driver.c",
+        "src/board.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/m68k.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_arith.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_bit.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_control.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_logic.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_move.c",
+        "-o",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_sprite_driver"
+      ],
+      [
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_sprite_driver"
+      ]
+    ],
+    "returncodes": [
+      0,
+      0
+    ],
+    "passed": true,
+    "log": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_sprite_driver.log"
+  },
+  {
+    "name": "native_title_wait",
+    "commands": [
+      [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wclobbered",
+        "-DCN_NATIVE_ROUTINES=1",
+        "-DCN_NATIVE_BLOCKS=1",
+        "-DCN_FAST_POLLS=1",
+        "-DCN_SLICE_EXEC=1",
+        "-I",
+        "src",
+        "tests/test_native_title_wait.c",
+        "src/board.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/m68k.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_arith.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_bit.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_control.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_logic.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_move.c",
+        "-o",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_title_wait"
+      ],
+      [
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_title_wait"
+      ]
+    ],
+    "returncodes": [
+      0,
+      0
+    ],
+    "passed": true,
+    "log": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_title_wait.log"
+  },
+  {
+    "name": "native_sprite_clear",
+    "commands": [
+      [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wclobbered",
+        "-DCN_NATIVE_ROUTINES=1",
+        "-DCN_NATIVE_BLOCKS=1",
+        "-DCN_FAST_POLLS=1",
+        "-DCN_SLICE_EXEC=1",
+        "-I",
+        "src",
+        "tests/test_native_sprite_clear.c",
+        "src/board.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/m68k.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_arith.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_bit.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_control.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_logic.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_move.c",
+        "-o",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_sprite_clear"
+      ],
+      [
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_sprite_clear"
+      ]
+    ],
+    "returncodes": [
+      0,
+      0
+    ],
+    "passed": true,
+    "log": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_sprite_clear.log"
+  },
+  {
+    "name": "native_blocks",
+    "commands": [
+      [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wclobbered",
+        "-DCN_NATIVE_ROUTINES=1",
+        "-DCN_NATIVE_BLOCKS=1",
+        "-DCN_FAST_POLLS=1",
+        "-DCN_SLICE_EXEC=1",
+        "-I",
+        "src",
+        "tests/test_native_blocks.c",
+        "src/board.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/m68k.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_arith.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_bit.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_control.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_logic.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_move.c",
+        "-o",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_blocks"
+      ],
+      [
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_blocks"
+      ]
+    ],
+    "returncodes": [
+      0,
+      0
+    ],
+    "passed": true,
+    "log": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_blocks.log"
+  },
+  {
+    "name": "slice_exec",
+    "commands": [
+      [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wclobbered",
+        "-DCN_NATIVE_ROUTINES=1",
+        "-DCN_NATIVE_BLOCKS=1",
+        "-DCN_FAST_POLLS=1",
+        "-DCN_SLICE_EXEC=1",
+        "-I",
+        "src",
+        "tests/test_slice_exec.c",
+        "src/board.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/m68k.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_arith.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_bit.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_control.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_logic.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_move.c",
+        "-o",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/slice_exec"
+      ],
+      [
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/slice_exec"
+      ]
+    ],
+    "returncodes": [
+      0,
+      0
+    ],
+    "passed": true,
+    "log": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/slice_exec.log"
+  },
+  {
+    "name": "native_polls",
+    "commands": [
+      [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wclobbered",
+        "-DCN_NATIVE_ROUTINES=1",
+        "-DCN_NATIVE_BLOCKS=1",
+        "-DCN_FAST_POLLS=1",
+        "-DCN_SLICE_EXEC=1",
+        "-I",
+        "src",
+        "tests/test_native_polls.c",
+        "src/board.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/m68k.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_arith.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_bit.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_control.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_logic.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_move.c",
+        "-o",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_polls"
+      ],
+      [
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_polls"
+      ]
+    ],
+    "returncodes": [
+      0,
+      0
+    ],
+    "passed": true,
+    "log": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_polls.log"
+  },
+  {
+    "name": "native_kernels",
+    "commands": [
+      [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wclobbered",
+        "-DCN_NATIVE_ROUTINES=1",
+        "-DCN_NATIVE_BLOCKS=1",
+        "-DCN_FAST_POLLS=1",
+        "-DCN_SLICE_EXEC=1",
+        "-I",
+        "src",
+        "tests/test_native_kernels.c",
+        "src/board.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/m68k.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_arith.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_bit.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_control.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_logic.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_move.c",
+        "-o",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_kernels"
+      ],
+      [
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_kernels"
+      ]
+    ],
+    "returncodes": [
+      0,
+      0
+    ],
+    "passed": true,
+    "log": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_kernels.log"
+  },
+  {
+    "name": "native_hot_control",
+    "commands": [
+      [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wclobbered",
+        "-DCN_NATIVE_ROUTINES=1",
+        "-DCN_NATIVE_BLOCKS=1",
+        "-DCN_FAST_POLLS=1",
+        "-DCN_SLICE_EXEC=1",
+        "-I",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/tests/test_native_hot_control.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/m68k.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_arith.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_bit.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_control.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_logic.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_move.c",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_m68k.o",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_arith.o",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_bit.o",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_control.o",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_logic.o",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_move.o",
+        "-o",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_hot_control"
+      ],
+      [
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_hot_control"
+      ]
+    ],
+    "returncodes": [
+      0,
+      0
+    ],
+    "passed": true,
+    "log": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_hot_control.log"
+  },
+  {
+    "name": "native_dispatch",
+    "commands": [
+      [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wclobbered",
+        "-DCN_NATIVE_ROUTINES=1",
+        "-DCN_NATIVE_BLOCKS=1",
+        "-DCN_FAST_POLLS=1",
+        "-DCN_SLICE_EXEC=1",
+        "-I",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+        "-finstrument-functions",
+        "-c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/tests/test_native_dispatch.c",
+        "-o",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_dispatch-instrumented.o"
+      ],
+      [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wclobbered",
+        "-DCN_NATIVE_ROUTINES=1",
+        "-DCN_NATIVE_BLOCKS=1",
+        "-DCN_FAST_POLLS=1",
+        "-DCN_SLICE_EXEC=1",
+        "-I",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_dispatch-instrumented.o",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/m68k.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_arith.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_bit.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_control.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_logic.c",
+        "/workspace/scratch/2e50c771c446/caveman-r15-data-prefilter/src/core/src/m68k/ops_move.c",
+        "-o",
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_dispatch"
+      ],
+      [
+        "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_dispatch"
+      ]
+    ],
+    "returncodes": [
+      0,
+      0,
+      0
+    ],
+    "passed": true,
+    "log": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-prefilter/regression/native_dispatch.log"
+  }
+]

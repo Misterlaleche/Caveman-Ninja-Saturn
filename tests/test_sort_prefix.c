@@ -39,9 +39,12 @@ static void boundary(unsigned mode,unsigned cost,int delta,unsigned flags,int di
             CHECK("complete CPU including dirty latches and debt agrees",!memcmp(&reference,&result,sizeof(result)));
             CHECK("both object byte lanes and devices agree",!memcmp(&expected_board,&board,sizeof(board)) && !memcmp(&expected_devices,&devices,sizeof(devices)));
             CHECK("partial work never counts a complete native comparison",board_native_iterations[CN_NATIVE_OBJECT_SORT]==0);
-            if(!dirty)CHECK("prefix bypasses key load only with room for first store",loads==(unsigned)(delta<=0));
+            if(!dirty)CHECK("bounded tail also replaces budget-limited key loads",loads==0);
         }
-        CHECK("first store is interpreted exactly when its boundary is crossed",stores==(unsigned)(delta>0));
+        if(!native || dirty)
+            CHECK("unguarded fallback interprets first store at its original boundary",stores==(unsigned)(delta>0));
+        else
+            CHECK("bounded native tail owns the first store",stores==0);
         if(delta==1){
             CHECK("first MOVE leaves correct PC, IR and signed debt",cpu.ppc==0x25d6c && cpu.ir==0x14c1 && cpu.pc==0x25d6e && cpu.cycles_remaining==-7);
             CHECK("earlier logical shifts clear X before first store",!(cpu.sr&M68K_SR_X));

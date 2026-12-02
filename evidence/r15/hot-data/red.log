@@ -1,0 +1,13 @@
+FAIL required data retirement op1200 expected1 actual0
+FAIL required data retirement op1210 expected1 actual0
+FAIL required data retirement op1228 expected1 actual0
+FAIL required data retirement op1230 expected1 actual0
+FAIL required data retirement op1239 expected1 actual0
+FAIL required data retirement op123c expected1 actual0
+FAIL required data retirement op3200 expected1 actual0
+FAIL required data retirement op3240 expected1 actual0
+FAIL required data retirement op3208 expected1 actual0
+FAIL required data retirement op3248 expected1 actual0
+FAIL required data retirement op3210 expected1 actual0
+FAIL required data retirement op3250 expected1 actual0
+Hot data: 71 frozen-state cases; 0 active; 0 retired; 71 activity failures

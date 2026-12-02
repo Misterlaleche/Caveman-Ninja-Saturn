@@ -1,0 +1,18 @@
+{
+  "reviewer": "performance_trace",
+  "kind": "independent static review",
+  "source": "/workspace/scratch/2e50c771c446/caveman-r15-data/src/native_hot_control.inc",
+  "source_sha256": "c914aa67c012f82210f37b1c960b70813813c5adae6907a117c1ec117409bde6",
+  "comparison_revision": "02f1114",
+  "test_inspected": "/workspace/scratch/2e50c771c446/caveman-r15-data/tests/test_native_hot_data.c",
+  "test_sha256": "44d6cd81b1f4f85b871d140c122a1c3f8105459d68070d7b80d53624c9f7d4e5",
+  "verdict": "No production blocker found in the reviewed data-family extension.",
+  "findings": [
+    "Scalar source cursor and fault-PC latch agree with the original EA resolver: source extensions precede destination extensions; absolute-long source adds four to the latch; MOVE memory destinations override the latch from the source cursor with the original register-source special case.",
+    "Rejected data instructions perform no guest mutation: source accesses are restricted to side-effect-free canonical ROM/WRAM; destination extension and full extent checks precede the only store. Existing completed prefixes publish once through the shared finish path.",
+    "MOVE byte-address-register encodings and unsupported auto-update, PC-relative, abs.W and indexed-store forms fall back. Dynamic bit mode 1 (MOVEP) falls back before any extension fetch or guest mutation. BTST alters only Z; MOVE preserves X; CMPI keeps X and computes the size-truncated borrow/overflow conditions.",
+    "The admitted forms cannot change SR interrupt/trace bits, invoke observers, or mutate ROM/callback identities; existing trusted-slice and native-entry first-refusal boundaries remain intact.",
+    "Inspected tests include all-opcode fixtures, all admitted operand forms, lane/longword overlap, boundaries and aliases, extension limits, 26 guard states, frozen complete-state comparisons and mixed-prefix fallback/native-priority checks."
+  ],
+  "qualification": "Review is static source/test inspection; no independent rerun of the C suite, canonical replay or native benchmark was performed in this review. No hardware speed claim."
+}

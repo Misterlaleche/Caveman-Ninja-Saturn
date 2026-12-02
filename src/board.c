@@ -349,6 +349,7 @@ static inline int native_routine_execution_is_unobserved(void)
 #endif
 #if CN_NATIVE_BLOCKS
 #include "native_sort.inc"
+#include "native_palette_copy.inc"
 #include "native_sprite_clear.inc"
 #include "native_stage.inc"
 #include "native_sprite.inc"
@@ -364,6 +365,7 @@ static CN_FUSION_NOINLINE int fuse_native_iterations(void)
      * aligned, so each emulated longword is two native 16-bit writes. */
     if(!native_blocks_enabled || !native_execution_is_unobserved())return 0;
     if(cpu.pc==0x25d24u)return fuse_native_object_sort();
+    if(cpu.pc==0x59au)return fuse_native_palette_copy();
     if(cpu.pc==0x446u || cpu.pc==0x44eu)return fuse_native_stage();
     if(cpu.pc==0x3294u || cpu.pc==0x32f0u)return fuse_native_sprite_packets();
     if(cpu.pc==0x315au)return fuse_native_object_scan();
@@ -468,10 +470,19 @@ void board_set_native_bodies(int enabled)
 }
 #if CN_FAST_POLLS || CN_NATIVE_BLOCKS || CN_NATIVE_ROUTINES
 #include "native_dispatch.inc"
+#if CN_SLICE_EXEC && CN_NATIVE_ROUTINES
+#include "native_hot_control.inc"
+#else
+static inline int fuse_native_hot_control(void){return 0;}
+#endif
 static int board_fuse_step(M68kCpu *unused)
 {
     (void)unused;
-    if(!native_dispatch_entry(cpu.pc))return 0;
+#if CN_NATIVE_BLOCKS && !CN_NATIVE_ROUTINES
+    if(!native_dispatch_entry(cpu.pc) && !native_sort_tail_entry(cpu.pc))goto hot_fallback;
+#else
+    if(!native_dispatch_entry(cpu.pc))goto hot_fallback;
+#endif
     /* One small selector rejects ordinary PCs before any kernel guards.
      * R10 completes polls; the existing bulk fusions keep priority over
      * the broader R09 translations and R11 active function bodies. */
@@ -491,22 +502,31 @@ static int board_fuse_step(M68kCpu *unused)
     if(cpu.pc-0x313cu<0x246u && fuse_native_sprite_driver())return 1;
 #endif
 #if CN_FAST_POLLS
-    if(cpu.pc==0x1148u || cpu.pc==0x115cu)return fuse_poll_iterations();
+    if(cpu.pc==0x1148u || cpu.pc==0x115cu){
+        if(fuse_poll_iterations())return 1;
+        goto hot_fallback;
+    }
 #endif
 #if CN_NATIVE_BLOCKS
     if(cpu.pc==0x484u || cpu.pc==0x48au || cpu.pc==0x490u || cpu.pc==0x496u ||
-       cpu.pc==0x11e14u || cpu.pc==0x25d24u ||
+       cpu.pc==0x11e14u || cpu.pc==0x25d24u || cpu.pc==0x59au ||
        (cpu.pc&~8u)==0x446u || cpu.pc==0x3294u || cpu.pc==0x32f0u ||
        cpu.pc==0x315au)
        if(fuse_native_iterations())return 1;
 #endif
     }
-#if CN_NATIVE_ROUTINES
-    if(cpu.pc-0x3118u<0x2e8u || cpu.pc-0x25d0cu<0x6cu)
-        return fuse_native_routines();
-    return fuse_native_functions();
+#if CN_NATIVE_BLOCKS
+    if(cpu.pc-0x25d24u<=0x50u && fuse_native_sort_tail())return 1;
 #endif
-    return 0;
+#if CN_NATIVE_ROUTINES
+    if(cpu.pc-0x3118u<0x2e8u || cpu.pc-0x25d0cu<0x6cu){
+        if(fuse_native_routines())return 1;
+    }else if(fuse_native_functions())return 1;
+#endif
+hot_fallback:
+    /* One shared tail keeps eligibility/fetch/decode out of every native
+     * return path, while each old family retains its original first refusal. */
+    return fuse_native_hot_control();
 }
 #endif
 #if CN_SLICE_EXEC
@@ -616,6 +636,9 @@ void board_reset(unsigned char *rom,unsigned short dip)
 #endif
 #if CN_NATIVE_ROUTINES
     prepare_native_routines();native_routines_enabled=1;prepare_native_kernels();
+#if CN_SLICE_EXEC
+    board_native_hot_control_instructions=0;
+#endif
     prepare_native_title_wait();
     prepare_native_sprite_driver();
     prepare_native_functions();
@@ -626,6 +649,7 @@ void board_reset(unsigned char *rom,unsigned short dip)
     native_signature_valid[CN_NATIVE_STRIDED_CLEAR]=memcmp(program+0x11e14u,
         native_stride_signature,sizeof(native_stride_signature))==0;
     prepare_native_object_sort();
+    prepare_native_palette_copy();
     prepare_native_stage();
     prepare_native_sprite_packets();
     prepare_native_object_scan();

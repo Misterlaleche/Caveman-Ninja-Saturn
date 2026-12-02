@@ -1,0 +1,3 @@
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+object/tile kernels: 1380 complete-state comparisons, six walker entries and one tile entry accelerated

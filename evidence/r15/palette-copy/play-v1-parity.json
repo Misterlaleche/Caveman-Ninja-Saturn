@@ -1,0 +1,167 @@
+{
+  "events_equal": true,
+  "usage_equal": true,
+  "snapshots": [
+    {
+      "name": "frame_000000.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000060.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000120.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000180.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000240.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000300.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000360.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000420.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000480.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000540.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000600.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000660.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000720.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000780.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000840.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000900.json",
+      "equal": true
+    },
+    {
+      "name": "frame_000960.json",
+      "equal": true
+    },
+    {
+      "name": "frame_001020.json",
+      "equal": true
+    },
+    {
+      "name": "frame_001080.json",
+      "equal": true
+    },
+    {
+      "name": "frame_001140.json",
+      "equal": true
+    },
+    {
+      "name": "frame_001200.json",
+      "equal": true
+    }
+  ],
+  "rows": 1200,
+  "event_sha256": "02e29db810ff9669863ec913208764a91fb70ed8ba20b82723ff6a63188b2ae6",
+  "checkpoints": [
+    {
+      "frame": "300",
+      "pad": "ffff",
+      "system": "fff7",
+      "pc": "00116c",
+      "sr": "2500",
+      "cycles_remaining": "-6",
+      "irq": "5",
+      "dmas": "108",
+      "sound_commands": "",
+      "state_fnv32": "8dbd1df5"
+    },
+    {
+      "frame": "360",
+      "pad": "ffff",
+      "system": "fff7",
+      "pc": "0225c2",
+      "sr": "2204",
+      "cycles_remaining": "0",
+      "irq": "0",
+      "dmas": "112",
+      "sound_commands": "",
+      "state_fnv32": "9c541f1d"
+    },
+    {
+      "frame": "600",
+      "pad": "fff7",
+      "system": "fff7",
+      "pc": "001164",
+      "sr": "2508",
+      "cycles_remaining": "-16",
+      "irq": "5",
+      "dmas": "318",
+      "sound_commands": "",
+      "state_fnv32": "f04ead09"
+    },
+    {
+      "frame": "1200",
+      "pad": "fff7",
+      "system": "fff7",
+      "pc": "00115c",
+      "sr": "2500",
+      "cycles_remaining": "0",
+      "irq": "5",
+      "dmas": "918",
+      "sound_commands": "",
+      "state_fnv32": "5f56553d"
+    }
+  ],
+  "native_iterations": [
+    {
+      "window": "0-300",
+      "iterations": 336
+    },
+    {
+      "window": "300-360",
+      "iterations": 223
+    },
+    {
+      "window": "360-600",
+      "iterations": 16010
+    },
+    {
+      "window": "600-1200",
+      "iterations": 0
+    }
+  ],
+  "qualification": "Ordinary inputs and no guest instruction/PC observers. Coverage counts are not native speed measurements.",
+  "source_sha256": {
+    "src/board.c": "a1fe27efb63f7375e741726b7cc5e75afb592732534f8c7a5d00acc5094332a5",
+    "src/native_palette_copy.inc": "9cc801f2dcc3e1b0a9affb2ec702c390dd8bf3b6d7869c6041bcc8157571269b",
+    "src/native_dispatch.inc": "ad589769e42db6fc228b5df9cd1e64bdaa37e95ffa9ad0668109cdc8f66d4cab",
+    "tests/test_native_palette_copy.c": "6b4b50a0970c868a4fea8506cb59a44d9fbc17b82b4b0c2997512ac47380df51"
+  }
+}

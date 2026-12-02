@@ -1,0 +1,9 @@
+{
+  "reviewer": "root",
+  "kind": "independent static review only",
+  "source_sha256": "c914aa67c012f82210f37b1c960b70813813c5adae6907a117c1ec117409bde6",
+  "scope": "139-line native_hot_control.inc diff plus entry/finish context; MOVE source/destination preflight, no-auto-update address stability, ordinary complete-range access, odd/high alias decline, flags/byte lanes, bounded CMPI/BTST",
+  "result": "no blocker found",
+  "independent_test_execution": false,
+  "qualification": "Reviewer did not rerun the 609,561 differential cases; native timing pending and coverage is not a speed claim."
+}

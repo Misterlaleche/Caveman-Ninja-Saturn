@@ -1,0 +1,86 @@
+{
+  "generic_before": 393174,
+  "generic_after": 165728,
+  "additional_data_retired": 227446,
+  "families": {
+    "btst": 67666,
+    "move": 121042,
+    "movea": 17505,
+    "cmpi": 21233
+  },
+  "counter_changes": {
+    "board_rom_bus_fetches": [
+      665137,
+      234361
+    ],
+    "board_native_hot_control_instructions": [
+      423670,
+      651116
+    ]
+  },
+  "old_native_counters_identical": true,
+  "checkpoints": {
+    "600": "f04ead09",
+    "1200": "5f56553d"
+  },
+  "commands": [
+    [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-flto",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=1",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data/src",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data/src/core/src/m68k",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-data/candidate/profile_driver.c",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-data/candidate/control-v2/board.c",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-data/candidate/m68k.profile.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data/src/core/src/m68k/ops_arith.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data/src/core/src/m68k/ops_bit.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data/src/core/src/m68k/ops_control.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data/src/core/src/m68k/ops_logic.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data/src/core/src/m68k/ops_move.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-data/candidate/profile-control-v2"
+    ],
+    [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-flto",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=1",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data/src",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data/src/core/src/m68k",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-data/candidate/profile_driver.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data/src/board.c",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-data/candidate/m68k.profile.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data/src/core/src/m68k/ops_arith.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data/src/core/src/m68k/ops_bit.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data/src/core/src/m68k/ops_control.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data/src/core/src/m68k/ops_logic.c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-data/src/core/src/m68k/ops_move.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-hot-data/candidate/profile-data"
+    ]
+  ],
+  "host_timing_claim": false,
+  "actual_hot_counter_delta_matches_removed_fallback": true
+}

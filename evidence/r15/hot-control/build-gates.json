@@ -1,0 +1,162 @@
+[
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=0"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=0"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=0"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=0"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=0"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=0"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=0"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=0"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=1"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=1"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=1"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=0",
+      "-DCN_SLICE_EXEC=1"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=1"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=0",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=1"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=0",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=1"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "flags": [
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=1"
+    ],
+    "returncode": 0,
+    "output": ""
+  }
+]

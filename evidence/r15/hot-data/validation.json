@@ -1,0 +1,70 @@
+{
+  "stage": "R15 bounded hot data extension",
+  "status": "correctness and SH-2 size gates pass; native timing pending",
+  "created_utc": "2026-12-02T20:57:18.484028+00:00",
+  "base_revision": "02f1114e2031006301d0504e6a555de08475092f",
+  "original_integrated_baseline": "93c0700",
+  "production_files": [
+    "src/native_hot_control.inc"
+  ],
+  "test_files": [
+    "tests/test_native_hot_data.c"
+  ],
+  "source_sha256": {
+    "src/native_hot_control.inc": "c914aa67c012f82210f37b1c960b70813813c5adae6907a117c1ec117409bde6",
+    "tests/test_native_hot_data.c": "44d6cd81b1f4f85b871d140c122a1c3f8105459d68070d7b80d53624c9f7d4e5",
+    "src/board.c": "0ef7ec24bd646c772d17032702055c476bdb2087d045b679ed8f767ed2b03ed1"
+  },
+  "red": {
+    "frozen_state_cases": 71,
+    "state_mismatches": 0,
+    "native_retired": 0,
+    "required_activity_failures": 71
+  },
+  "green": {
+    "frozen_state_cases": 609561,
+    "active_cases": 114061,
+    "native_retired": 118918,
+    "activity_failures": 0
+  },
+  "regression_binaries_passed": 12,
+  "build_flag_combinations_passed": 16,
+  "play_v1": {
+    "events": 1200,
+    "snapshots": 21,
+    "compared_files": 23,
+    "all_bytes_equal": true
+  },
+  "actual_600_1200_extra_data_retired": 227446,
+  "original_native_counters_identical": true,
+  "original_residual_fraction_accelerated": 0.7971118108231192,
+  "sh2": {
+    "text_added": 2256,
+    "rodata_added": 128,
+    "data_added": 0,
+    "bss_added": 0,
+    "jo_work_added": 0,
+    "runner_bytes_before": 1804,
+    "runner_bytes_after": 3974,
+    "runner_local_bytes_before": 52,
+    "runner_local_bytes_after": 52,
+    "selector_bytes_before": 944,
+    "selector_bytes_after": 1008,
+    "size_gate_pass": true
+  },
+  "dispatch_harness_correction": "Initial diagnostic omitted the fixture-required -finstrument-functions, so only the trust-entry count assertion failed (0 instead of1); test was recompiled with that flag on its translation unit. All5,274 checks pass; production unchanged. Exact corrected commands are in regression-results.json.",
+  "native_acceptance": {
+    "pending": true,
+    "required_absolute_baseline_600_1200_ms": 74468,
+    "control_v2_600_1200_ms": 76384,
+    "must_beat_absolute_baseline": true,
+    "full_audio_required": true,
+    "no_speed_claim": true,
+    "no_image_delivery": true
+  },
+  "private_evidence_directory": "/workspace/scratch/2e50c771c446/host_tools/r15-hot-data",
+  "independent_review": [
+    "root-static-review.json",
+    "independent-control-review.json"
+  ]
+}

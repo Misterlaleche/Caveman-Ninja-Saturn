@@ -1,0 +1,28 @@
+{
+  "sha256": {
+    "DESIGN.md": "6334ef0bb324042798055437fcd60f1bbf458fa468343a29dbc6eb361d8a3279",
+    "board_fuse_step.s": "3765788e2d5f405de9b5c203db54d954e77f638bc776ca06390f1f0e59891c9f",
+    "build-gates.json": "da572e983e946ce4aef04cc7a5cdc6e58e6f6ce676a7ed85a184df18f7204c47",
+    "build_assembly.py": "fd10b9ed4de732754f87920d5a173d02a1855e8a55e766496eacc40cf98852f2",
+    "counter-comparison.json": "d3a81ebb5a79d8c1e69faf86c7737e7ea8a6c63dfdc0a8d2d7dd6f4a71420867",
+    "data-commands.json": "62a619ea84c9ccc0ed3528e3da3fb20adde45da9868e239f35244e8696d3644a",
+    "data-green.log": "106a02dd16bcffd4515d3985f5371024d66a819c8928cc7166c6a07bd056a0f5",
+    "green-commands.json": "a0103c558cb77ca915f314226a38f59b8df2fbebe8fae26b2364b73558ffa5f0",
+    "green.log": "f968057da92274620bfe0caf569baab8b32592bb50e87543c87616b8e7e02d4b",
+    "historical-selector-gate.log": "527d899a3b70c47cfdf49e95fa64efb36c7b7cb76994f8e480081dd7cf753924",
+    "memory-layout.json": "b286cb5bcb8709f03a542f41e7711a3dcbf4610204071b0721a749fae19cf8d9",
+    "native_hot_run.s": "032879425f6ed267e83c78e03062a53954acb59dd47443b02feb08a3f637eca5",
+    "red-commands.json": "4a84fb6a6701176e8dc1d57d43ad098d8fb8a898240212a0378768b2059305be",
+    "red.log": "8ba7848b7fdc09ab40a0cba47d3dadcae22b2b3da30b6914a8994e5f23e5429a",
+    "regression-results.json": "0f7d070dbc7ec5d7b48865c69aee8940697a16d470b880275a8b080a07c67e75",
+    "regressions.log": "38870997dd4bc277deb53eb8ca3dd794273938ac579a6c736f2bcec507c16950",
+    "rejections-after.json": "d88be6c7a2951bf6732491de11f07ab5fe48183fe115a9eb0d72adf22326ce57",
+    "rejections-before.json": "4fc7c2562bdc0015e06ee109a96742efd61d8149088003349a4fed7b359daf18",
+    "rejections_diagnostic.py": "aad1835892c08ac691b1b3fc58e455ff1edbede385236330c544bf31349d6c9e",
+    "selector-budget-exception.json": "a2365e32984b5e5a1909e68777dee90b1e1468306c23f24c42a66c892c452178",
+    "sh2-commands.json": "5d2c8dea1d27c74e7bf2405651aac5e5999de941fb3c7bf8c57ffa79f0dbbbf1",
+    "sh2-shape.json": "d08e188a90f16f1e885d29cb7dccfdca245075aee7f587e7e36cfcb3a61ceadc",
+    "static-review.json": "14ef8d46258be4f40b5950484902d2905a8461f7a9089c712fff801c0f4ae2c6",
+    "validation.json": "85b731d0079e4c1db7dd11714f2e7567ec22a26bd9888b55e616528f520ec769"
+  }
+}

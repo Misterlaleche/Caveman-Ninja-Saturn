@@ -1,0 +1,22 @@
+[
+  {
+    "stage": "baseline",
+    "elf_sha256": "1344af7c712d4c796ec5513984bac0544fc4e42b0da82999aefb08775e11ce09",
+    "baseline_receipt": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-palette/build/build_receipt.json",
+    "byte_identical_to_executed_baseline": true,
+    "source_sha256": {
+      "src/board.c": "f8150c1fb69b41aca644819933ee2f6979b1b8cf0fe5987d90016bdcb646f18a",
+      "src/native_sort.inc": "9820bc778b05c0eb1c1c21e2868f78fff9eac4f61fe4d0f0d5c458a768071da6"
+    }
+  },
+  {
+    "stage": "candidate",
+    "elf_sha256": "05ada2fbc75f143faf39e20242ad428666680083411fbb7cf82c1df70c25466d",
+    "baseline_receipt": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-palette/build/build_receipt.json",
+    "byte_identical_to_executed_baseline": false,
+    "source_sha256": {
+      "src/board.c": "f8150c1fb69b41aca644819933ee2f6979b1b8cf0fe5987d90016bdcb646f18a",
+      "src/native_sort.inc": "9820bc778b05c0eb1c1c21e2868f78fff9eac4f61fe4d0f0d5c458a768071da6"
+    }
+  }
+]

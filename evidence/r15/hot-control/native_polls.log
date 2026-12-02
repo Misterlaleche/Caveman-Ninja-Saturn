@@ -1,0 +1,3 @@
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+R10 polls: 39828 complete-state differential cases; all 6 entries accelerated; 213112 native instructions

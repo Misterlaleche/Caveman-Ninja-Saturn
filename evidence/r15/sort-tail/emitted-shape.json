@@ -1,0 +1,146 @@
+{
+  "baseline_elf_sha256": "1344af7c712d4c796ec5513984bac0544fc4e42b0da82999aefb08775e11ce09",
+  "candidate_elf_sha256": "05ada2fbc75f143faf39e20242ad428666680083411fbb7cf82c1df70c25466d",
+  "baseline_byte_identical_to_executed_palette": true,
+  "text_growth": 4296,
+  "sections": {
+    "baseline": {
+      ".text": {
+        "address": 100679776,
+        "size": 258924
+      },
+      ".rodata": {
+        "address": 100938720,
+        "size": 24968
+      },
+      ".data": {
+        "address": 100963696,
+        "size": 1628
+      },
+      ".bss": {
+        "address": 100965328,
+        "size": 274396
+      }
+    },
+    "candidate": {
+      ".text": {
+        "address": 100679776,
+        "size": 263220
+      },
+      ".rodata": {
+        "address": 100943008,
+        "size": 24968
+      },
+      ".data": {
+        "address": 100967984,
+        "size": 1628
+      },
+      ".bss": {
+        "address": 100969616,
+        "size": 274400
+      }
+    }
+  },
+  "functions": {
+    "baseline": {
+      "board_fuse_step": {
+        "size": 644,
+        "jsr_sites": 6
+      },
+      "fuse_native_routines": {
+        "size": 36088,
+        "jsr_sites": 1
+      }
+    },
+    "candidate": {
+      "board_fuse_step": {
+        "size": 700,
+        "jsr_sites": 7
+      },
+      "fuse_native_sort_tail": {
+        "size": 4148,
+        "jsr_sites": 3
+      },
+      "fuse_native_routines": {
+        "size": 36088,
+        "jsr_sites": 1
+      }
+    }
+  },
+  "stack": {
+    "selector_saved_registers": [
+      "r8",
+      "pr"
+    ],
+    "selector_locals_bytes": 0,
+    "old_generated_saved_registers": [
+      "r8",
+      "r9",
+      "r10",
+      "r11",
+      "r12",
+      "r13",
+      "r14",
+      "pr"
+    ],
+    "old_generated_locals_bytes": 12,
+    "sort_tail_saved_registers": [
+      "r8",
+      "r9",
+      "r10",
+      "r11",
+      "r12",
+      "r13",
+      "r14",
+      "pr"
+    ],
+    "sort_tail_locals_bytes": 60
+  },
+  "tail_calls": {
+    "untrusted_guard_jsr_sites": 1,
+    "shared_cmp_helper_jsr_sites": 2,
+    "ordinary_board_memory_callback_calls": 0
+  },
+  "private_counter": {
+    "present_in_exact_candidate": true,
+    "bytes": 4,
+    "symbol": "_native_sort_tail_instructions.lto_priv.257"
+  },
+  "jo_work": {
+    "address": "0x06090000",
+    "size": 40396,
+    "changed": false
+  },
+  "scope": "Exact baseline final link reproduced byte-identical to executed palette ELF. Candidate replaces only board object using original receipt flags; original remaining objects/libraries/link order are retained. No executable-media creation or native speed claim.",
+  "private_evidence": "/workspace/scratch/2e50c771c446/host_tools/r15-sort-tail",
+  "source_sha256": {
+    "src/board.c": "f8150c1fb69b41aca644819933ee2f6979b1b8cf0fe5987d90016bdcb646f18a",
+    "src/native_sort.inc": "9820bc778b05c0eb1c1c21e2868f78fff9eac4f61fe4d0f0d5c458a768071da6"
+  },
+  "executed_native_elf": {
+    "sha256": "07176907c9cf9406b0908e4ef32d614e262defede94dd4833045f0b125c54456",
+    "symbols": [
+      {
+        "name": "_fuse_native_routines.lto_priv.227",
+        "address": 100884284,
+        "size": 36088
+      },
+      {
+        "name": "_native_sort_tail_instructions.lto_priv.257",
+        "address": 101062020,
+        "size": 4
+      },
+      {
+        "name": "_board_fuse_step.lto_priv.172",
+        "address": 100776212,
+        "size": 700
+      },
+      {
+        "name": "_fuse_native_sort_tail.lto_priv.228",
+        "address": 100920372,
+        "size": 4148
+      }
+    ],
+    "qualification": "Symbol sizes inspected directly in the exact executed ELF; frame/call audit is bound to the separate original-object link above."
+  }
+}

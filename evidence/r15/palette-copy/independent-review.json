@@ -1,0 +1,17 @@
+{
+  "kind": "Independent static source review by root",
+  "verdict": "No blocking issue found.",
+  "source_sha256": {
+    "src/board.c": "a1fe27efb63f7375e741726b7cc5e75afb592732534f8c7a5d00acc5094332a5",
+    "src/native_palette_copy.inc": "9cc801f2dcc3e1b0a9affb2ec702c390dd8bf3b6d7869c6041bcc8157571269b",
+    "src/native_dispatch.inc": "ad589769e42db6fc228b5df9cd1e64bdaa37e95ffa9ad0668109cdc8f66d4cab"
+  },
+  "scope": [
+    "All eight ordered byte writes and notifications",
+    "A1 duplication/postincrement sequence",
+    "DBF start budget, exact final negative debt and count wrap",
+    "Last-byte X/N/Z/C/V and numeric fault metadata",
+    "Blocks ownership, callbacks including B1/R0, and exact bitmap wiring"
+  ],
+  "qualification": "Static source review only. Reviewer did not rerun the focused tests or native benchmark."
+}

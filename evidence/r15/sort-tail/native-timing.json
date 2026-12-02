@@ -1,0 +1,82 @@
+{
+  "candidate_report": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-sort-tail/benchmark_report.json",
+  "candidate_report_sha256": "2b609180a727f96fd579eb60c372b1d53371ca9e0102b52f41e1f433d895a344",
+  "baseline_report": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-palette/benchmark_report.json",
+  "audio_enabled": true,
+  "passed": true,
+  "checks": {
+    "exact_checkpoints_published": true,
+    "matches_host_play_v1_digests": true,
+    "native_acceptance": true,
+    "nondecreasing_timing_counters": true,
+    "positive_window_elapsed_ms": true,
+    "source_unchanged": true
+  },
+  "exact_elf_sha256": "07176907c9cf9406b0908e4ef32d614e262defede94dd4833045f0b125c54456",
+  "checkpoint_digest_checks": [
+    {
+      "actual": "8dbd1df5",
+      "expected": "8dbd1df5",
+      "matches": true,
+      "tick": 300
+    },
+    {
+      "actual": "9c541f1d",
+      "expected": "9c541f1d",
+      "matches": true,
+      "tick": 360
+    },
+    {
+      "actual": "f04ead09",
+      "expected": "f04ead09",
+      "matches": true,
+      "tick": 600
+    },
+    {
+      "actual": "5f56553d",
+      "expected": "5f56553d",
+      "matches": true,
+      "tick": 1200
+    }
+  ],
+  "windows": [
+    {
+      "first_tick": 300,
+      "last_tick": 360,
+      "baseline_elapsed_ms": 2343,
+      "candidate_elapsed_ms": 2364,
+      "elapsed_change_ms": 21,
+      "elapsed_change_percent": 0.8962868117797784,
+      "baseline_updates_per_second": 25.60819462227913,
+      "candidate_updates_per_second": 25.380710659898476,
+      "baseline_logic_ms_per_update": 19.016666666666666,
+      "candidate_logic_ms_per_update": 19.3
+    },
+    {
+      "first_tick": 360,
+      "last_tick": 600,
+      "baseline_elapsed_ms": 34894,
+      "candidate_elapsed_ms": 34877,
+      "elapsed_change_ms": -17,
+      "elapsed_change_percent": -0.048718977474637715,
+      "baseline_updates_per_second": 6.877973290537055,
+      "candidate_updates_per_second": 6.881325802104539,
+      "baseline_logic_ms_per_update": 111.70833333333333,
+      "candidate_logic_ms_per_update": 111.58333333333333
+    },
+    {
+      "first_tick": 600,
+      "last_tick": 1200,
+      "baseline_elapsed_ms": 73179,
+      "candidate_elapsed_ms": 72655,
+      "elapsed_change_ms": -524,
+      "elapsed_change_percent": -0.7160524194099405,
+      "baseline_updates_per_second": 8.19907350469397,
+      "candidate_updates_per_second": 8.258206592801596,
+      "baseline_logic_ms_per_update": 99.74333333333334,
+      "candidate_logic_ms_per_update": 98.59333333333333
+    }
+  ],
+  "decision": "Small measured isolated gain; candidate for root integration, not a cadence fix. Original game-update rate remains the release gate.",
+  "qualification": "Private Mednafen full-audio timing uses emulated Saturn time. No physical Saturn test or BIN/CUE delivery claim."
+}

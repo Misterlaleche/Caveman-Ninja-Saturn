@@ -1,0 +1,3 @@
+lto-wrapper: warning: using serial compilation of 5 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+Hot data: 609561 frozen-state cases; 114061 active; 118918 retired; 0 activity failures

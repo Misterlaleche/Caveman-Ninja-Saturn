@@ -1,0 +1,23 @@
+{
+  "measured_source": "2f1e6b3",
+  "exact_elf_sha256": "9c76c07d059d46846c5287541fe7440eec1253dd560d5282d7ed9ab1a00e96a0",
+  "relink_byte_identical": true,
+  "historical_size_gate": {
+    "result": "FAIL",
+    "limit_bytes": 1024,
+    "actual_bytes": 1076,
+    "excess_bytes": 52,
+    "previous_prefilter_bytes": 1036
+  },
+  "entry_saves": [
+    "r8",
+    "pr"
+  ],
+  "exception": "Root technical review accepts the additional40 bytes over the previously accepted1036-byte selector for reviewed exact sort/palette entries. Shared fallback and entry saves remain unchanged. Measured combined total300\u20131200 improves100397\u219290041ms. Individual window regressions remain documented; this is not a speed-goal waiver.",
+  "performance_receipts": [
+    "evidence/r15/timing/sort-integrated.json",
+    "evidence/r15/timing/palette-copy-integrated.json"
+  ],
+  "speed_goal": "NOT_MET",
+  "disc_delivery_permitted": false
+}
