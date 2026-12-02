@@ -321,6 +321,96 @@ int graphics_r12_sprite_parity(const unsigned char *source, unsigned int bytes)
 #undef CHECK
 }
 
+#ifdef CN_R15_CULL_PROFILE
+int graphics_r15_sprite_cull_work(const unsigned char *source, unsigned int bytes)
+{
+#define CHECK(condition) do {if (!(condition)) return __LINE__;} while (0)
+    CHECK(r12_init(source, bytes));
+    for (unsigned int object = 0; object < 256; ++object) {
+        /* Alternate the two independently invisible axes, including all
+           chain heights/widths. The visible object remains in its order. */
+        board.display[object * 4] = (unsigned short)((object & 7u) << 9);
+        board.display[object * 4 + 1] = 1;
+        board.display[object * 4 + 2] = 256;
+        if (object & 1u) {
+            board.display[object * 4] |= 256;
+            board.display[object * 4 + 2] = 0;
+        }
+    }
+    board.display[128 * 4] = 200;
+    board.display[128 * 4 + 1] = 1;
+    board.display[128 * 4 + 2] = 190;
+    r15_geometry_setups = 0;
+    test_tag = 0;
+    video_draw();
+    CHECK(video_stats()->commands == 1 && !video_stats()->command_drops);
+    CHECK(test_commands[0].xa == 82 && test_commands[0].ya == 32);
+    CHECK(cn_video_sprite_stats.decoded_pieces == 1);
+    CHECK(r15_geometry_setups == 1); /* Work RED: baseline reaches all256. */
+    CHECK(!video_stats()->missing_resources && !video_stats()->stale_views);
+    return 0;
+#undef CHECK
+}
+#endif
+
+int graphics_r15_sprite_cull_boundaries(const unsigned char *source, unsigned int bytes)
+{
+#define CHECK(condition) do {if (!(condition)) return __LINE__;} while (0)
+    static const unsigned short coordinates[2][6] = {
+        {247, 248, 249, 391, 392, 393}, {255, 256, 257, 447, 448, 449}
+    };
+    static const unsigned int rooms[6] = {0, 1, 7, 31, 128, JO_VDP1_MAX_COMMANDS};
+    static jo_vdp1_command actual[JO_VDP1_MAX_COMMANDS];
+    static unsigned short actual_keys[JO_VDP1_MAX_COMMANDS];
+    unsigned int sample = 0, reused = 0, overflowed = 0;
+    CHECK(r12_init(source, bytes));
+    for (unsigned int object = 0; object < 256; ++object)
+        board.display[object * 4] = 256;
+    /* Surviving neighbors check that culling never renumbers priority or
+       changes the relative command order of the boundary chain. */
+    board.display[4] = 200; board.display[5] = 65; board.display[6] = 190;
+    board.display[1020] = 190; board.display[1021] = 97; board.display[1022] = 180;
+    for (unsigned int mirror = 0; mirror < 2; ++mirror)
+    for (unsigned int shape = 0; shape < 8; ++shape)
+    for (unsigned int flip = 0; flip < 4; ++flip)
+    for (unsigned int flash = 0; flash < 4; ++flash)
+    for (unsigned int axis = 0; axis < 2; ++axis)
+    for (unsigned int coordinate = 0; coordinate < 6; ++coordinate, ++sample) {
+        board.ticks = flash & 1u;
+        board.display[0] = (unsigned short)((shape << 9) | (flip << 13) |
+                            ((flash & 2u) ? 0x1000u : 0u) |
+                            (axis ? 16u : coordinates[axis][coordinate]));
+        board.display[1] = 31;
+        board.display[2] = (unsigned short)(0xa600u | (axis ? coordinates[axis][coordinate] : 128u));
+        if (sample) CHECK(assets_view_presented(sample - 1));
+        CHECK(assets_view_begin(sample));
+        r12_hud_begin();
+        emit.room = rooms[sample % 6u];
+        emit.prepared = emit.overflow = 0;
+        draw_sprites(mirror != 0, true);
+        CHECK(assets_view_resolve());
+        unsigned int uploaded = assets_stream_stats()->tiles_uploaded;
+        r11_draw_sprites(mirror != 0, true);
+        CHECK(assets_view_resolve());
+        CHECK(assets_stream_stats()->tiles_uploaded == uploaded);
+        if (emit.overflow) {draw_sprites(mirror != 0, false); ++overflowed;}
+        else {draw_prepared_sprites(); ++reused;}
+        unsigned int used = emit.used, drops = cn_video_stats.command_drops;
+        memcpy(actual, test_commands, used * sizeof(actual[0]));
+        memcpy(actual_keys, test_keys, used * sizeof(actual_keys[0]));
+        r12_hud_begin(); emit.room = rooms[sample % 6u];
+        r11_draw_sprites(mirror != 0, false);
+        CHECK(emit.used == used && cn_video_stats.command_drops == drops);
+        CHECK(memcmp(actual, test_commands, used * sizeof(actual[0])) == 0);
+        CHECK(memcmp(actual_keys, test_keys, used * sizeof(actual_keys[0])) == 0);
+        CHECK(!assets_stats()->misses && !test_memory_errors);
+        CHECK(!assets_stream_stats()->capacity_failures && !assets_stream_stats()->lifetime_errors);
+    }
+    CHECK(sample == 3072 && reused && overflowed);
+    return 0;
+#undef CHECK
+}
+
 int graphics_r12_sprite_failed_load(const unsigned char *source, unsigned int bytes)
 {
 #define CHECK(condition) do {if (!(condition)) return __LINE__;} while (0)

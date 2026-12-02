@@ -121,3 +121,11 @@ Task 4 remains active: measure each new candidate, integrate winners, recheck
 combined timing, extend the route when cadence is close, and preserve source
 and evidence. Original-speed goal **NOT_MET**. No new BIN/CUE is permitted as a
 user deliverable while that result remains unchanged.
+
+### Adopted early invisible-sprite rejection
+
+Measured candidate `7526cd6` against the adopted palette source: title2,241ms, transition34,336ms, gameplay71,909ms (26.774 / 8.344 updates/s). All four independent state digests and full-audio native acceptance pass. Production change is six lines before geometry setup, with 3,072 oracle geometry cases and 1,200-update full renderer parity. Original cadence remains NOT_MET; no disc delivery. See `evidence/r15/timing/sprite-cull.json`.
+
+### Adopted aligned demand clear
+
+Measured `20a89d6` adds only the aligned word clear to adopted sprite-cull. Title2,197ms, transition34,198ms, gameplay71,515ms (27.310 / 8.390 updates/s); all checkpoint digests and full-audio native acceptance pass. Same4096-byte buffer, no extraRAM;1,024 word stores replace4,096 byte stores. Root static review found no alias/extent/lifetime blocker. Original cadence remains NOT_MET; no disc delivery. See `evidence/r15/timing/word-clear.json`.

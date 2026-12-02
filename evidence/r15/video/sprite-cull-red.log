@@ -1,0 +1,16 @@
+test_invisible_whole_chains_skip_geometry_setup (test_graphics_r12.SparseHudTests.test_invisible_whole_chains_skip_geometry_setup) ... FAIL
+
+======================================================================
+FAIL: test_invisible_whole_chains_skip_geometry_setup (test_graphics_r12.SparseHudTests.test_invisible_whole_chains_skip_geometry_setup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2e50c771c446/caveman-r15-video/tests/test_graphics_r12.py", line 95, in test_invisible_whole_chains_skip_geometry_setup
+    self.check_harness("graphics_r15_sprite_cull_work")
+  File "/workspace/scratch/2e50c771c446/caveman-r15-video/tests/test_graphics_r12.py", line 71, in check_harness
+    self.assertEqual(line, 0, f"R12 graphics C harness failed at line {line}")
+AssertionError: 349 != 0 : R12 graphics C harness failed at line 349
+
+----------------------------------------------------------------------
+Ran 1 test in 3.024s
+
+FAILED (failures=1)

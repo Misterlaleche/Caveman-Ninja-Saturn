@@ -482,6 +482,12 @@ static void draw_sprites(bool mirror, bool demand_only)
         unsigned int xw = board.display[index + 2];
         if ((yw & 0x1000u) && (board.ticks & 1u))
             continue;
+        /* Even an eight-high, two-wide chain cannot intersect 320x240 in
+           these raw-coordinate intervals. Global mirror reflects the same
+           rectangles, so visibility is unchanged. Reject before decoding;
+           survivors keep the original exact per-piece clipping below. */
+        if (((yw & 511u) - 248u) <= 144u || ((xw & 511u) - 256u) <= 192u)
+            continue;
         unsigned int count = 1u << ((yw >> 9) & 3u);
         int multi = (int)count - 1;
         int x = xw & 511, y = yw & 511;

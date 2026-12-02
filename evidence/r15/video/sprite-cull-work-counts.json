@@ -1,0 +1,63 @@
+{
+  "scope": "Read-only actual original play-v1 host replay. Conservative geometry rejection only; no production mutation or native timing claim.",
+  "library_sha256": "b1f152b58b29ec875592806bcc37a5a11e82dac7cca51603d9e39fa8af32bd55",
+  "script_sha256": "fa150226596ee017f34877366b492c95ada82eca66338cb49ee37b664855c6c8",
+  "exhaustive_axis_cases": 16384,
+  "all_visible_piece_counts_match_actual_renderer": true,
+  "windows": [
+    {
+      "after_tick": 0,
+      "through_tick": 300,
+      "flash_skipped": 0,
+      "broad_rejected": 75782,
+      "sentinel_y_rejected": 0,
+      "surviving_empty": 0,
+      "visible_chains": 1018,
+      "decoded_pieces": 1700,
+      "chains_visited": 76800,
+      "nonflash_chains": 76800,
+      "broad_fraction_of_nonflash_chains": 0.9867447916666666
+    },
+    {
+      "after_tick": 300,
+      "through_tick": 360,
+      "flash_skipped": 0,
+      "broad_rejected": 13002,
+      "sentinel_y_rejected": 0,
+      "surviving_empty": 162,
+      "visible_chains": 2196,
+      "decoded_pieces": 6099,
+      "chains_visited": 15360,
+      "nonflash_chains": 15360,
+      "broad_fraction_of_nonflash_chains": 0.846484375
+    },
+    {
+      "after_tick": 360,
+      "through_tick": 600,
+      "flash_skipped": 0,
+      "broad_rejected": 55771,
+      "sentinel_y_rejected": 0,
+      "surviving_empty": 467,
+      "visible_chains": 5202,
+      "decoded_pieces": 11193,
+      "chains_visited": 61440,
+      "nonflash_chains": 61440,
+      "broad_fraction_of_nonflash_chains": 0.9077311197916667
+    },
+    {
+      "after_tick": 600,
+      "through_tick": 1200,
+      "flash_skipped": 230,
+      "broad_rejected": 132818,
+      "sentinel_y_rejected": 15,
+      "surviving_empty": 208,
+      "visible_chains": 20344,
+      "decoded_pieces": 31878,
+      "chains_visited": 153600,
+      "nonflash_chains": 153370,
+      "broad_fraction_of_nonflash_chains": 0.865997261524418
+    }
+  ],
+  "full_trace_path": "/workspace/scratch/2e50c771c446/host_tools/r15-render-work-audit/sprite-work.json",
+  "full_trace_sha256": "29b1fd782f8aff152848f71bef077329177ada25f2f5e83aedb90804d3eb387a"
+}

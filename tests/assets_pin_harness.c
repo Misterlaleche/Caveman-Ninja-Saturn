@@ -46,6 +46,22 @@ void cn_asset_test_reset_checks(void) {pin_failures=0;}
 unsigned cn_asset_test_pin_at(unsigned index)
 {return index<sizeof(cache)/sizeof(cache[0]) ? cache[index].pins : 0;}
 
+unsigned cn_asset_test_demand_bytes(void) {return sizeof(demand);}
+const unsigned char *cn_asset_test_demand_data(void)
+{return (const unsigned char *)&demand;}
+const unsigned char *cn_asset_test_page_data(void) {return page;}
+void cn_asset_test_poison_demand(void)
+{
+    unsigned char *bytes=(unsigned char *)&demand;
+    for(unsigned i=0;i<sizeof(demand);++i)bytes[i]=(unsigned char)(i*29u+0x5au);
+}
+#ifdef CN_R15_DEMAND_PROFILE
+void cn_asset_test_reset_demand_work(void)
+{r15_demand_clear_stores=r15_demand_clear_bytes=0;}
+unsigned cn_asset_test_demand_clear_stores(void) {return r15_demand_clear_stores;}
+unsigned cn_asset_test_demand_clear_bytes(void) {return r15_demand_clear_bytes;}
+#endif
+
 bool assets_init(const void *source,unsigned size)
 {bool ok=raw_assets_init(source,size);check_pins();return ok;}
 bool assets_stream_init(unsigned bytes,CnAssetRead read,void *context)

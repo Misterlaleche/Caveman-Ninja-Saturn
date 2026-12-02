@@ -2,6 +2,7 @@
 import ctypes
 import importlib.util
 from pathlib import Path
+import re
 import struct
 import subprocess
 import tempfile
@@ -46,10 +47,26 @@ class GraphicsStreamTests(unittest.TestCase):
     def setUpClass(cls):
         cls.directory = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls.directory.cleanup)
-        path = Path(cls.directory.name) / "graphics.so"
+        work = Path(cls.directory.name)
+        path = work / "graphics.so"
+        # Count source-level clear stores in a generated host-only copy. The
+        # separate final-link audit verifies the actual Saturn store width.
+        source = (ROOT / "src/assets.c").read_text()
+        clear = re.compile(r"(?m)^(\s*)(demand(?:\.\w+)?\[i\]) = 0;$")
+        source, count = clear.subn(lambda match:
+            f"{match[1]}{{ {match[2]} = 0; ++r15_demand_clear_stores; "
+            f"r15_demand_clear_bytes += sizeof({match[2]}); }}", source)
+        if not count:
+            raise AssertionError("demand clear instrumentation found no assignments")
+        generated = work / "counted_assets.c"
+        generated.write_text("static unsigned r15_demand_clear_stores, r15_demand_clear_bytes;\n" + source)
+        harness = work / "counted_pin_harness.c"
+        harness.write_text((ROOT / "tests/assets_pin_harness.c").read_text().replace(
+            '#include "../src/assets.c"', f'#include "{generated}"'))
         built = subprocess.run(["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
+                                "-DCN_R15_DEMAND_PROFILE=1",
                                 "-shared", "-fPIC", "-I", str(ROOT / "src"),
-                                str(ROOT / "tests/assets_pin_harness.c"), "-o", str(path)],
+                                str(harness), "-o", str(path)],
                                capture_output=True, text=True)
         if built.returncode:
             raise AssertionError(built.stderr)
@@ -71,6 +88,8 @@ class GraphicsStreamTests(unittest.TestCase):
         cls.native.assets_tile.restype = ctypes.c_void_p
         cls.native.assets_stats.restype = ctypes.POINTER(Stats)
         cls.native.assets_stream_stats.restype = ctypes.POINTER(StreamStats)
+        cls.native.cn_asset_test_demand_data.restype = ctypes.c_void_p
+        cls.native.cn_asset_test_page_data.restype = ctypes.c_void_p
 
     def setUp(self):
         self.native.cn_asset_test_reset_checks()
@@ -181,6 +200,65 @@ class GraphicsStreamTests(unittest.TestCase):
         self.assertTrue(self.reuse_backgrounds(1))
         self.assertTrue(self.native.assets_view_resolve())
         self.assertEqual(self.native.cn_asset_test_pin_at(slot), 7)
+
+    def test_new_view_clears_4096_demand_bytes_in_at_most_1024_stores(self):
+        self.assertEqual(self.native.cn_asset_test_demand_bytes(), 4096)
+        self.native.cn_asset_test_poison_demand()
+        self.native.cn_asset_test_reset_demand_work()
+        self.assertTrue(self.native.assets_view_begin(0))
+        self.assertEqual(self.native.cn_asset_test_demand_clear_bytes(), 4096)
+        self.assertEqual(ctypes.string_at(self.native.cn_asset_test_demand_data(), 4096), bytes(4096))
+        self.assertLessEqual(self.native.cn_asset_test_demand_clear_stores(), 1024)
+
+    def test_demand_bitmap_exact_bytes_preserve_old_view_pins_and_other_buffers(self):
+        data = self.native.cn_asset_test_demand_data()
+        self.assertEqual(self.native.cn_asset_test_demand_bytes(), 4096)
+        self.assertEqual(data % ctypes.alignment(ctypes.c_uint32), 0)
+        self.assertEqual(ctypes.string_at(data, 4096), bytes(4096))
+        demands = [(kind, code) for kind in range(4)
+                   for code in (0, 1, 7, 8, 31, 32, REGIONS[kind][0] - 1)]
+        self.assertTrue(self.begin(0, demands + demands))
+        expected = bytearray(4096)
+        bases = (0, 4096, 8192, 16384)
+        for kind, code in demands:
+            if kind:  # Immutable chars never enter the streamed-demand map.
+                bit = bases[kind] + code
+                expected[bit >> 3] |= 1 << (bit & 7)
+        self.assertEqual(ctypes.string_at(data, 4096), bytes(expected))
+        pins = [self.native.cn_asset_test_pin_at(i) for i in range(3519)]
+        page = ctypes.string_at(self.native.cn_asset_test_page_data(), 2048)
+        missing = (ctypes.c_ubyte * 4096).in_dll(self.native, "cn_asset_missing_ids")
+        missing[:] = bytes((i * 13 + 7) & 255 for i in range(4096))
+        diagnostics = bytes(missing)
+        self.native.cn_asset_test_poison_demand()
+        self.assertTrue(self.native.assets_view_begin(1))
+        self.assertEqual(ctypes.string_at(data, 4096), bytes(4096))
+        self.assertEqual([self.native.cn_asset_test_pin_at(i) for i in range(3519)], pins)
+        self.assertEqual(ctypes.string_at(self.native.cn_asset_test_page_data(), 2048), page)
+        self.assertEqual(bytes(missing), diagnostics)
+        self.assertTrue(self.native.assets_require(3, 16383))
+        expected[:] = bytes(4096)
+        expected[-1] = 0x80
+        self.assertEqual(ctypes.string_at(data, 4096), bytes(expected))
+        self.native.cn_asset_test_reset_demand_work()
+        self.assertFalse(self.native.assets_view_begin(1))  # Live-tag rejection must not clear.
+        self.assertEqual(ctypes.string_at(data, 4096), bytes(expected))
+        self.assertEqual(self.native.cn_asset_test_demand_clear_stores(), 0)
+        self.assertEqual(bytes(missing), diagnostics)
+        self.assertEqual(ctypes.string_at(self.native.cn_asset_test_page_data(), 2048), page)
+        self.assertTrue(self.native.assets_view_resolve())
+        self.assertTrue(self.native.assets_view_presented(1))
+        self.assertEqual(self.native.cn_asset_test_pin_count(), 1)
+
+    def test_reset_clears_the_full_demand_extent_and_pin_state(self):
+        self.assertTrue(self.begin(0, [(1, 4095), (2, 8191), (3, 16383)]))
+        self.native.cn_asset_test_poison_demand()
+        self.assertTrue(self.native.assets_stream_init(len(self.image), self.reader, None))
+        self.assertEqual(self.native.cn_asset_test_demand_bytes(), 4096)
+        self.assertEqual(ctypes.string_at(self.native.cn_asset_test_demand_data(), 4096), bytes(4096))
+        self.assertEqual(self.native.cn_asset_test_pin_count(), 0)
+        missing = (ctypes.c_ubyte * 4096).in_dll(self.native, "cn_asset_missing_ids")
+        self.assertEqual(bytes(missing), bytes(4096))
 
     def assert_pixels(self, kind, code):
         slot = self.native.assets_slot(kind, code)

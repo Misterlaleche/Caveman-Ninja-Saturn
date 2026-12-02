@@ -1,0 +1,52 @@
+{
+  "scope": "Host correctness and actual SH2 emitted-code audit only. Native timing pending root comparison.",
+  "reference_commit": "12abeedb001924a57d907a633b1935a384e16594",
+  "video_source_sha256": "21277be1f3762644dcf39ddecb513c7cf6d0ff06f2eb8a9c821461e51f40a26f",
+  "focused_command": "cd tests && python -m unittest -v test_graphics_stream test_graphics_video test_graphics_r12 test_graphics_hud_rows test_renderer_comparison",
+  "focused_tests": 51,
+  "focused_passed": true,
+  "activity_red": {
+    "log": "sprite-cull-red.log",
+    "check": "r15_geometry_setups == 1",
+    "baseline_setups": 256,
+    "candidate_setups": 1
+  },
+  "oracle_cases": 3072,
+  "oracle_baseline_passed": true,
+  "oracle_candidate_passed": true,
+  "independent_axis_cases": 16384,
+  "all_visible_piece_counts_match_actual_renderer": true,
+  "renderer_parity": {
+    "passed": true,
+    "ticks": 1200,
+    "display_lag": 2,
+    "bytes_compared": 1331191440,
+    "work": {
+      "baseline": {
+        "asset_requests": 168019,
+        "map_cells_scanned": 593920,
+        "map_cells_written": 40776,
+        "frames_built": 1200
+      },
+      "candidate": {
+        "asset_requests": 168019,
+        "map_cells_scanned": 593920,
+        "map_cells_written": 40776,
+        "frames_built": 1200
+      }
+    }
+  },
+  "native_audit": {
+    "baseline_byte_identical": true,
+    "text_bytes_control": 283980,
+    "text_bytes_candidate": 283996,
+    "data_bytes_both": 1628,
+    "bss_bytes_both": 314792,
+    "draw_sprites_bytes_control": 800,
+    "draw_sprites_bytes_candidate": 816,
+    "local_stack_bytes_both": 96,
+    "range_branches_precede_count_helper": true,
+    "source_and_retained_objects_unchanged": true
+  },
+  "native_timing": "Pending; no elapsed-speed claim."
+}

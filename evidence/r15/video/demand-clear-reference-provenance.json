@@ -1,0 +1,5 @@
+{
+  "reference_commit": "12abeedb001924a57d907a633b1935a384e16594",
+  "all_copied_source_files_match_commit": true,
+  "scope": "Both variants share this unmodified CPU/board and each uses its own renderer/assets. Reference already includes accepted palette conversion reuse."
+}

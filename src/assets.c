@@ -37,7 +37,12 @@ static CacheEntry cache[CN_ASSETS_BG_SLOTS + CN_ASSETS_SPRITE_SLOTS];
    Set on the first pin and clear when the final view releases the entry. */
 static uint32_t active_pins[(CN_ASSETS_BG_SLOTS + CN_ASSETS_SPRITE_SLOTS + 31) / 32];
 static CacheView cache_views[CN_ASSETS_VIEW_COUNT];
-static unsigned char demand[CN_ASSET_MISSING_BYTES];
+/* The byte view preserves original-ID bit numbering. The word view gives
+   the complete clear aligned stores without adding storage or alias casts. */
+static union {
+    unsigned char bytes[CN_ASSET_MISSING_BYTES];
+    uint32_t words[CN_ASSET_MISSING_BYTES / sizeof(uint32_t)];
+} demand;
 static unsigned char page[CN_ASSETS_PAGE_BYTES] __attribute__((aligned(4)));
 static unsigned int source_offsets[CN_ASSET_KIND_COUNT];
 static unsigned int cache_clock[2], current_view, current_valid, current_demands_valid;
@@ -56,6 +61,14 @@ static volatile CnAssetStreamStats cn_asset_stream_stats;
 _Static_assert(CN_ASSETS_SPRITE_SLOTS == 1472u, "VDP1 cache layout changed");
 _Static_assert(CN_ASSETS_BG_SLOTS == 2047u, "VDP2 cache layout changed");
 _Static_assert(CN_ASSETS_VIEW_COUNT == 4u, "Cache pins need a four-bit view mask");
+_Static_assert(sizeof(demand) == CN_ASSET_MISSING_BYTES, "Demand storage extent changed");
+_Static_assert(sizeof(demand.words) == sizeof(demand.bytes), "Demand clear must cover every byte");
+
+static void clear_demand(void)
+{
+    for (unsigned int i = 0; i < sizeof(demand.words) / sizeof(demand.words[0]); ++i)
+        demand.words[i] = 0;
+}
 
 static void reset_assets(void)
 {
@@ -70,10 +83,9 @@ static void reset_assets(void)
     pinned_counts[0] = pinned_counts[1] = 0;
     for (unsigned int i = 0; i < sizeof(active_pins) / sizeof(active_pins[0]); ++i)
         active_pins[i] = 0;
-    for (unsigned int i = 0; i < CN_ASSET_MISSING_BYTES; ++i) {
+    for (unsigned int i = 0; i < CN_ASSET_MISSING_BYTES; ++i)
         cn_asset_missing_ids[i] = 0;
-        demand[i] = 0;
-    }
+    clear_demand();
     for (unsigned int i = 0; i < CN_ASSET_KIND_COUNT; ++i) {
         regions[i] = (Region){0};
         source_offsets[i] = 0;
@@ -368,8 +380,7 @@ bool assets_view_begin(unsigned int tag)
     current_valid = 1;
     current_demands_valid = 1;
     pending_demands = 0;
-    for (unsigned int i = 0; i < sizeof(demand); ++i)
-        demand[i] = 0;
+    clear_demand();
     ++cn_asset_stream_stats.active_views;
     if (cn_asset_stream_stats.active_views > cn_asset_stream_stats.peak_active_views)
         cn_asset_stream_stats.peak_active_views = cn_asset_stream_stats.active_views;
@@ -438,10 +449,10 @@ bool assets_require(unsigned int kind, unsigned int code)
         return true; /* Immutable and complete after assets_stream_upload(). */
     unsigned int bit = slot_base[kind] + code;
     unsigned int flag = 1u << (bit & 7);
-    if (demand[bit >> 3] & flag)
+    if (demand.bytes[bit >> 3] & flag)
         return true; /* Most full-map cells repeat a previously pinned ID. */
     cache_views[current_view].complete = 0;
-    demand[bit >> 3] |= (unsigned char)flag;
+    demand.bytes[bit >> 3] |= (unsigned char)flag;
     unsigned int value = slots[bit];
     if (value) {
         unsigned int index = entry_index(kind, value - 1);
@@ -484,7 +495,7 @@ bool assets_view_resolve(void)
        a sector share one read, even when map/command order is unrelated. */
     for (unsigned int kind = CN_ASSET_TILES1; pending_demands && kind < CN_ASSET_KIND_COUNT; ++kind) {
         for (unsigned int byte = 0; byte < universes[kind] / 8; ++byte) {
-            unsigned int wanted = demand[(slot_base[kind] >> 3) + byte];
+            unsigned int wanted = demand.bytes[(slot_base[kind] >> 3) + byte];
             if (!wanted)
                 continue;
             for (unsigned int bit = 0; bit < 8; ++bit) {
