@@ -1,0 +1,17 @@
+{
+  "reviewer": "runtime_recovery",
+  "scope": "Read-only integration and priority/decline/budget semantics; existing callee bodies unchanged.",
+  "source_sha256": {
+    "src/native_sprite_chain.inc": "6df35d88b65318bdf745a8a9f2082f330391a862dc9c304a90dcf4b984c1a506",
+    "src/board.c": "7888d6c126b9354d2c9d9906d502ee4b73db92ba509268600a4d3f33d0a0e8ca"
+  },
+  "production_blockers": [],
+  "independent_test_rerun": false,
+  "native_timing_claim": false,
+  "findings": [
+    "Only existing driver entries and315a/3294/32f0 bulk entries have prior priority within3118..33ff; switch preserves them.",
+    "Every callee retains live guard/runtime gate and exact state publication.",
+    "Negative/exhausted budget, out-of-range and non-native entries exit.",
+    "Rejected suffix preserves PC; completed prefix returns success to outer prepare/IRQ boundary."
+  ]
+}

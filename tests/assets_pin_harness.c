@@ -45,6 +45,15 @@ unsigned cn_asset_test_bitmap_bytes(void) {return sizeof(active_pins);}
 void cn_asset_test_reset_checks(void) {pin_failures=0;}
 unsigned cn_asset_test_pin_at(unsigned index)
 {return index<sizeof(cache)/sizeof(cache[0]) ? cache[index].pins : 0;}
+const void *cn_asset_test_cache_data(void) {return cache;}
+const void *cn_asset_test_active_pins_data(void) {return active_pins;}
+const void *cn_asset_test_background_data(unsigned view)
+{return view<CN_ASSETS_VIEW_COUNT ? cache_views[view].backgrounds : 0;}
+void cn_asset_test_set_last_background_word(unsigned view,uint32_t bits)
+{
+    if(view<CN_ASSETS_VIEW_COUNT)
+        cache_views[view].backgrounds[CN_ASSETS_BG_SLOTS/32u]=bits;
+}
 
 unsigned cn_asset_test_demand_bytes(void) {return sizeof(demand);}
 const unsigned char *cn_asset_test_demand_data(void)
@@ -60,6 +69,10 @@ void cn_asset_test_reset_demand_work(void)
 {r15_demand_clear_stores=r15_demand_clear_bytes=0;}
 unsigned cn_asset_test_demand_clear_stores(void) {return r15_demand_clear_stores;}
 unsigned cn_asset_test_demand_clear_bytes(void) {return r15_demand_clear_bytes;}
+#endif
+#ifdef CN_R15_PIN_PROFILE
+void cn_asset_test_reset_pin_searches(void) {r15_pin_searches=0;}
+unsigned cn_asset_test_pin_searches(void) {return r15_pin_searches;}
 #endif
 
 bool assets_init(const void *source,unsigned size)

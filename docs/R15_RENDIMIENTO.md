@@ -27,9 +27,24 @@ Saturn física.
 | Limpieza alineada del mapa de demanda, `20a89d6` | 27,310 | 8,390 |
 | Instrucciones comunes y filtro previo, `c092bf1` | 28,024 | 9,430 |
 | Continuaciones de ordenación integradas, `6e7cad5` | 27,946 | 9,641 |
-| Copia de paleta integrada, `2f1e6b3` | **29,426** | **9,527** |
+| Copia de paleta integrada, `2f1e6b3` | 29,426 | 9,527 |
+| Agrupación de sprites aislada, `3c3cb3b` | 29,542 | 9,685 |
+| Pins de fondos completos aislados, `6d4c6a8` | 29,571 | 9,613 |
+| Agrupación de sprites y pins combinados, `0ec4a7e` | **29,600** | **9,752** |
 
-La última fila incorpora una iteración compacta de la copia de paleta original,
+Las dos candidatas aisladas parten de `2f1e6b3`. La combinación vigente se ha
+medido de nuevo con audio: título 2.027 ms, transición 24.476 ms y partida
+61.523 ms para las mismas ventanas. Frente a esa base, el total 300–1200 baja
+de 90.041 a 88.026 ms (−2,24 %) y la partida de 62.981 a 61.523 ms (−2,31 %).
+El vídeo del título sube de 688 a 693 ms aunque su tiempo total mejora 12 ms.
+Las ganancias aisladas no se suman para construir estos resultados.
+
+La lógica vigente tarda 83,307 ms y el vídeo 13,435 ms por actualización de
+partida; ambos incluyen las interrupciones que puedan ocurrir en su intervalo.
+El presupuesto total del original es aproximadamente 17,171 ms: aún falta mucho.
+Son mediciones de un recorrido canónico, sin prueba en una Saturn física.
+
+La copia de paleta anterior incorpora una iteración compacta de la rutina original,
 con ocho escrituras de byte y sus notificaciones conservadas. La transición
 360–600 baja de 34.292 a 25.021 ms (−27,04 %) y el título de 2.147 a 2.039 ms.
 El intervalo completo 300–1200 mejora de 98.676 a 90.041 ms (−8,75 %).
@@ -37,9 +52,8 @@ El intervalo completo 300–1200 mejora de 98.676 a 90.041 ms (−8,75 %).
 La partida pasa de 62.237 a 62.981 ms para 600 actualizaciones (+1,20 %), una
 regresión explícita de esta adopción. El nuevo bloque tiene cero actividad
 registrada en esa ventana; la causa de la diferencia de tiempo no está
-establecida. La lógica tarda 85,418 ms y el vídeo 14,068 ms por actualización;
-ambos incluyen interrupciones que puedan ocurrir durante su intervalo. El
-presupuesto total del original es aproximadamente 17,171 ms: aún falta mucho.
+establecida. En aquella adopción la lógica tardaba 85,418 ms y el vídeo
+14,068 ms por actualización. Ese resultado histórico se conserva en su recibo.
 
 Las continuaciones de ordenación habían mejorado la partida de 63.624 a
 62.237 ms y la transición de 34.632 a 34.292 ms, con 6 ms más en el título.
@@ -58,6 +72,10 @@ mejora en todas las ventanas.
 
 ## Cambios incorporados
 
+- Agrupación de los mismos auxiliares de sprites dentro del presupuesto de
+  CPU disponible, conservando prioridades, guardas, pila real, ciclos y contadores.
+- Reutilización de las mismas referencias de fondos mediante recorrido directo
+  de grupos completos de 32 pins; las palabras parciales conservan su ruta.
 - Copia acotada de la paleta original, conservando cada lectura, escritura,
   notificación, registro, flag y ciclo, con fallback antes de cualquier cambio.
 - Continuaciones acotadas de la ordenación original, con prioridad del bloque
@@ -93,6 +111,16 @@ de 1.331.191.440 bytes de salida gráfica durante las mismas 1.200 actualizacion
 La limpieza alineada pasa 52 pruebas gráficas y la misma comparación completa;
 el enlazado SH-2 confirma 1.024 escrituras de palabra y la misma extensión y
 dirección del buffer, con datos y BSS idénticos.
+
+La agrupación de sprites pasa 116.880 comparaciones triples de estado en cada
+una de tres configuraciones de bloques/rutinas, las regresiones de 18.423 casos
+del driver y 84.912 de rutinas, y los 23 archivos del recorrido canónico.
+Su actividad elimina 132.610 llamadas al selector durante la partida sin cambiar
+las instrucciones ni los contadores originales. El recorrido de pins pasa
+56 pruebas gráficas y la comparación completa de 1.331.191.440 bytes. La
+integración conserva exactamente ambos cambios y pasa los cuatro resúmenes
+de estado y la aceptación nativa de vídeo/audio; no se atribuye a la integración
+otra repetición de la comparación gráfica completa.
 
 Cada medición nativa adoptada conserva los cuatro resúmenes independientes
 de estado: `8dbd1df5`, `9c541f1d`, `f04ead09` y `5f56553d`. Las verificaciones de
@@ -133,6 +161,15 @@ cada ventana explícitas. El enlazado de inspección es idéntico byte a byte al
 ELF ejecutado; véase `evidence/r15/timing/selector-integrated/`. Esta excepción
 no cambia el criterio de velocidad necesario para entregar una imagen.
 
+La agrupación de sprites reduce después ese selector a 1.068 bytes, todavía
+44 bytes por encima del límite histórico, con R8 + PR y sin marco local.
+La excepción existente sigue explícita. El enlazado de inspección de la
+combinación es idéntico al ejecutado: añade 432 bytes de texto frente a
+`2f1e6b3`, conserva datos, BSS y JO_WORK, y mantiene 264 bytes locales en
+`frame`. El bucle denso de pins usa seis instrucciones por elemento, con
+accesos de byte y sin llamadas ni accesos a pila dentro del bucle. Véase
+`evidence/r15/timing/sprite-pins-integrated-shape/`.
+
 La continuación compacta de comparaciones parciales de ordenación pasa
 100.561 casos y mejora de forma aislada la partida de 73.179 a 72.655 ms. Su
 integración está adoptada tras mejorar la partida a 62.237 ms y superar los
@@ -165,8 +202,9 @@ Estos son límites del perfil instrumentado, no porcentajes exactos del tiempo
 de producción. Las interrupciones de igual/mayor prioridad no se observan y
 la instrumentación produce dos cargas extra de efectos respecto a producción.
 Los límites, la inferencia y las fuentes están en
-`evidence/r15/sh2-profile-audio/`. Se investigan tanto el ejecutor común como
-las vueltas repetidas por el selector en la preparación nativa de sprites.
+`evidence/r15/sh2-profile-audio/`. Tras incorporar la agrupación de sprites,
+se investigan decisiones repetidas en el ejecutor común, bloques acotados de
+las rutinas de sprites y la emisión de comandos del HUD ya recortados.
 
 La evidencia detallada está en `evidence/r15/`. El criterio de entrega completo
 permanece en `docs/superpowers/specs/2026-12-02-cadence-release-gate.md`.

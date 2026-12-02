@@ -1,0 +1,140 @@
+{
+  "passed": true,
+  "expected_red": true,
+  "observed_activity_red": true,
+  "exit_code": 1,
+  "result": "ACTIVITY missing pc=3172 budget=128 old_calls=3 candidate_calls=3 (complete states and counters match)\nACTIVITY missing pc=3172 budget=160 old_calls=5 candidate_calls=5 (complete states and counters match)\nACTIVITY missing pc=3172 budget=192 old_calls=6 candidate_calls=6 (complete states and counters match)\nACTIVITY missing pc=3172 budget=224 old_calls=9 candidate_calls=9 (complete states and counters match)\nACTIVITY missing pc=3172 budget=256 old_calls=10 candidate_calls=10 (complete states and counters match)\nACTIVITY missing pc=3172 budget=288 old_calls=10 candidate_calls=10 (complete states and counters match)\nACTIVITY missing pc=3172 budget=320 old_calls=10 candidate_calls=10 (complete states and counters match)\nACTIVITY missing pc=3172 budget=352 old_calls=10 candidate_calls=10 (complete states and counters match)\nFAIL complete states/counters match, but bounded chaining activity is absent\nSprite chain: 116870 complete-state triple comparisons; old outer calls=896394 candidate=896394 removed=0 activity_failures=20; all original family counters identical\n",
+  "commands": [
+    [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-sprite-chain/src/core/src/m68k/m68k.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-sprite-chain/red/m68k.o"
+    ],
+    [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-sprite-chain/src/core/src/m68k/ops_arith.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-sprite-chain/red/ops_arith.o"
+    ],
+    [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-sprite-chain/src/core/src/m68k/ops_bit.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-sprite-chain/red/ops_bit.o"
+    ],
+    [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-sprite-chain/src/core/src/m68k/ops_control.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-sprite-chain/red/ops_control.o"
+    ],
+    [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-sprite-chain/src/core/src/m68k/ops_logic.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-sprite-chain/red/ops_logic.o"
+    ],
+    [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c",
+      "/workspace/scratch/2e50c771c446/caveman-r15-sprite-chain/src/core/src/m68k/ops_move.c",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-sprite-chain/red/ops_move.o"
+    ],
+    [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-flto",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wclobbered",
+      "-DCN_NATIVE_ROUTINES=1",
+      "-DCN_NATIVE_BLOCKS=1",
+      "-DCN_FAST_POLLS=1",
+      "-DCN_SLICE_EXEC=1",
+      "-I",
+      "/workspace/scratch/2e50c771c446/caveman-r15-sprite-chain/src",
+      "/workspace/scratch/2e50c771c446/caveman-r15-sprite-chain/tests/test_native_sprite_chain.c",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-sprite-chain/red/m68k.o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-sprite-chain/red/ops_arith.o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-sprite-chain/red/ops_bit.o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-sprite-chain/red/ops_control.o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-sprite-chain/red/ops_logic.o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-sprite-chain/red/ops_move.o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_m68k.o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_arith.o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_bit.o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_control.o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_logic.o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_move.o",
+      "-Wl,--wrap=m68k_execute_sliced_mapped_bus",
+      "-o",
+      "/workspace/scratch/2e50c771c446/host_tools/r15-sprite-chain/red/sprite-chain"
+    ],
+    [
+      "/workspace/scratch/2e50c771c446/host_tools/r15-sprite-chain/red/sprite-chain",
+      "/workspace/scratch/2e50c771c446/caveman-r15-sprite-chain/data/regions/maincpu.bin"
+    ]
+  ],
+  "oracle_revision": "3ee4502f5f01e6c414231c8548fe4e6e8e5e9c6e",
+  "oracle_object_sha256": {
+    "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_m68k.o": "3ce574bf820d3cd6dcd32914b5ed4dd2ad8b4532ae26bd21343b2c0601687d5b",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_arith.o": "eda37bd5603c2335fbf0df0952b172e994cdcd60e8e3f6658d6b4abed84a382e",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_bit.o": "2ba6347d7460a4836f9812e1348a3e72850a3c7789e8bcb0291ac4030cb6555f",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_control.o": "e9c5bf9408a339ee06fbbe477defbe25224e503a79dfb1b0f92029d48cf5180e",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_logic.o": "c6f83a731ef55a4d458b48741296b79ed6f06ff3c04bd5edbb6e143735bb0407",
+    "/workspace/scratch/2e50c771c446/host_tools/r15-core/frozen-differential/oracle_ops_move.o": "8d202f291090ab6f228bffb43b1d964141ad291c95e60826b898c20b6e32bb6a"
+  },
+  "source_sha256": {
+    "src/board.c": "ed7450d7a1970eca45d599431b3bf950a9ea5c63c0f5579f10861c883fab893b",
+    "tests/test_native_sprite_chain.c": "be095e9fb6e85d82c48045c605043830d1673b4d9dde5fe768eba01203c3b537",
+    "tests/fixtures/sprite_chain_entries.inc": "f1db140564baca7a26f8b18f72f6cda01cf59299ff673325523f53aa95ed11b0",
+    "tests/fixtures/sprite_chain_original_selector.inc": "4ab0d62e0145375f70aee01c89dc6cb43c545abc6710af25fcebf37f0319f290"
+  },
+  "rom_sha256": "b5653f72c96fab80e44f6b2c12eb93bed63b9a1386c32a4f7d732fbbaac578a1",
+  "guest_observer_for_activity": false,
+  "build": {
+    "blocks": 1,
+    "routines": 1,
+    "polls": 1,
+    "sliced": 1
+  }
+}

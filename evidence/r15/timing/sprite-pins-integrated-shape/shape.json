@@ -1,0 +1,702 @@
+{
+  "palette-integrated": {
+    "path": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-palette-integrated/build/CNINJA_R14.elf",
+    "sha256": "9c76c07d059d46846c5287541fe7440eec1253dd560d5282d7ed9ab1a00e96a0",
+    "sections": {
+      ".text": {
+        "address": "06004060",
+        "bytes": 268180
+      },
+      ".rodata": {
+        "address": "06045800",
+        "bytes": 25408
+      },
+      ".data": {
+        "address": "0604bb40",
+        "bytes": 1628
+      },
+      ".bss": {
+        "address": "0604c1a0",
+        "bytes": 274396
+      },
+      "JO_WORK": {
+        "address": "06090000",
+        "bytes": 40396
+      }
+    },
+    "symbols": {
+      "_native_hot_run": {
+        "address": "06017a64",
+        "bytes": 3908,
+        "initial_words": [
+          "2f86",
+          "2f96",
+          "2fa6",
+          "2fb6",
+          "2fc6",
+          "6c43",
+          "d9b9",
+          "2fd6",
+          "589d",
+          "2fe6",
+          "4815",
+          "4f22",
+          "dab7",
+          "8f11",
+          "7fd0",
+          "d1b7",
+          "6110",
+          "2118",
+          "8b17",
+          "d0b6",
+          "400b",
+          "2f52",
+          "2008",
+          "8d07"
+        ]
+      },
+      "__jo_work_start": {
+        "address": "06090000",
+        "bytes": 0
+      },
+      "__jo_work_end": {
+        "address": "06099dcc",
+        "bytes": 0
+      },
+      "_fuse_native_routines.lto_priv.228": {
+        "address": "06037254",
+        "bytes": 36088,
+        "initial_words": [
+          "2f86",
+          "2f96",
+          "2fa6",
+          "2fb6",
+          "2fc6",
+          "2fd6",
+          "2fe6",
+          "d110",
+          "4f22",
+          "6110",
+          "2118",
+          "8d10",
+          "7ff4",
+          "d10e",
+          "6110",
+          "2118",
+          "8d0c",
+          "e000",
+          "d10c",
+          "6110",
+          "2118",
+          "8901",
+          "a116",
+          "0009"
+        ]
+      },
+      "_board_fuse_step.lto_priv.172": {
+        "address": "0601c868",
+        "bytes": 1076,
+        "initial_words": [
+          "2f86",
+          "d87b",
+          "d17b",
+          "5780",
+          "3716",
+          "8d67",
+          "4f22",
+          "d27a",
+          "6173",
+          "4119",
+          "6013",
+          "6173",
+          "022c",
+          "4109",
+          "e30f",
+          "4109",
+          "2139",
+          "632c",
+          "d275",
+          "4308",
+          "4308",
+          "6013",
+          "323c",
+          "e10f"
+        ]
+      },
+      "_end": {
+        "address": "0608f17c",
+        "bytes": 0
+      },
+      "_fuse_native_sprite_driver.lto_priv.232": {
+        "address": "0603594c",
+        "bytes": 760,
+        "initial_words": [
+          "2f86",
+          "2f96",
+          "2fa6",
+          "2fb6",
+          "2fc6",
+          "dc61",
+          "91b2",
+          "58c0",
+          "3810",
+          "8f02",
+          "4f22",
+          "a0d4",
+          "e902",
+          "3816",
+          "8901",
+          "a086",
+          "71f2",
+          "91a8",
+          "3810",
+          "8f02",
+          "3816",
+          "a0c7",
+          "e903",
+          "8974"
+        ]
+      }
+    }
+  },
+  "sprite-chain": {
+    "path": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-sprite-chain/build/CNINJA_R14.elf",
+    "sha256": "198e94defb5d2472bdc6f7115738990c2dedacb02f7e535bff75f458631b0817",
+    "sections": {
+      ".text": {
+        "address": "06004060",
+        "bytes": 268508
+      },
+      ".rodata": {
+        "address": "06045940",
+        "bytes": 25408
+      },
+      ".data": {
+        "address": "0604bc80",
+        "bytes": 1628
+      },
+      ".bss": {
+        "address": "0604c2e0",
+        "bytes": 274396
+      },
+      "JO_WORK": {
+        "address": "06090000",
+        "bytes": 40396
+      }
+    },
+    "symbols": {
+      "_native_hot_run": {
+        "address": "06017a64",
+        "bytes": 3908,
+        "initial_words": [
+          "2f86",
+          "2f96",
+          "2fa6",
+          "2fb6",
+          "2fc6",
+          "6c43",
+          "d9b9",
+          "2fd6",
+          "589d",
+          "2fe6",
+          "4815",
+          "4f22",
+          "dab7",
+          "8f11",
+          "7fd0",
+          "d1b7",
+          "6110",
+          "2118",
+          "8b17",
+          "d0b6",
+          "400b",
+          "2f52",
+          "2008",
+          "8d07"
+        ]
+      },
+      "_fuse_native_sprite_chain": {
+        "address": "060189a8",
+        "bytes": 336,
+        "initial_words": [
+          "2f86",
+          "2f96",
+          "2fa6",
+          "ea00",
+          "2fb6",
+          "2fc6",
+          "db48",
+          "2fd6",
+          "2fe6",
+          "57b0",
+          "9980",
+          "9880",
+          "9e80",
+          "9d80",
+          "9c80",
+          "4f22",
+          "3790",
+          "8d45",
+          "3796",
+          "8f57",
+          "3780",
+          "8d60",
+          "3786",
+          "8f39"
+        ]
+      },
+      "__jo_work_start": {
+        "address": "06090000",
+        "bytes": 0
+      },
+      "__jo_work_end": {
+        "address": "06099dcc",
+        "bytes": 0
+      },
+      "_fuse_native_routines.lto_priv.228": {
+        "address": "0603739c",
+        "bytes": 36088,
+        "initial_words": [
+          "2f86",
+          "2f96",
+          "2fa6",
+          "2fb6",
+          "2fc6",
+          "2fd6",
+          "2fe6",
+          "d110",
+          "4f22",
+          "6110",
+          "2118",
+          "8d10",
+          "7ff4",
+          "d10e",
+          "6110",
+          "2118",
+          "8d0c",
+          "e000",
+          "d10c",
+          "6110",
+          "2118",
+          "8901",
+          "a116",
+          "0009"
+        ]
+      },
+      "_board_fuse_step.lto_priv.172": {
+        "address": "0601c9b8",
+        "bytes": 1068,
+        "initial_words": [
+          "2f86",
+          "d85c",
+          "d15c",
+          "5780",
+          "3716",
+          "8d39",
+          "4f22",
+          "d25b",
+          "6173",
+          "4119",
+          "6013",
+          "6173",
+          "022c",
+          "4109",
+          "e30f",
+          "4109",
+          "2139",
+          "632c",
+          "d256",
+          "4308",
+          "4308",
+          "6013",
+          "323c",
+          "e10f"
+        ]
+      },
+      "_end": {
+        "address": "0608f2bc",
+        "bytes": 0
+      },
+      "_fuse_native_sprite_driver.lto_priv.238": {
+        "address": "06035a94",
+        "bytes": 760,
+        "initial_words": [
+          "2f86",
+          "2f96",
+          "2fa6",
+          "2fb6",
+          "2fc6",
+          "dc61",
+          "91b2",
+          "58c0",
+          "3810",
+          "8f02",
+          "4f22",
+          "a0d4",
+          "e902",
+          "3816",
+          "8901",
+          "a086",
+          "71f2",
+          "91a8",
+          "3810",
+          "8f02",
+          "3816",
+          "a0c7",
+          "e903",
+          "8974"
+        ]
+      }
+    }
+  },
+  "fullword-pins": {
+    "path": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-fullword-pins/build/CNINJA_R14.elf",
+    "sha256": "2f2bfb6cc0b7759927891cd64c2c055b14262c3eb65b362bbbe49f6890d9fb8e",
+    "sections": {
+      ".text": {
+        "address": "06004060",
+        "bytes": 268284
+      },
+      ".rodata": {
+        "address": "06045860",
+        "bytes": 25408
+      },
+      ".data": {
+        "address": "0604bba0",
+        "bytes": 1628
+      },
+      ".bss": {
+        "address": "0604c200",
+        "bytes": 274364
+      },
+      "JO_WORK": {
+        "address": "06090000",
+        "bytes": 40396
+      }
+    },
+    "symbols": {
+      "_native_hot_run": {
+        "address": "06017ad0",
+        "bytes": 3908,
+        "initial_words": [
+          "2f86",
+          "2f96",
+          "2fa6",
+          "2fb6",
+          "2fc6",
+          "6c43",
+          "d9b9",
+          "2fd6",
+          "589d",
+          "2fe6",
+          "4815",
+          "4f22",
+          "dab7",
+          "8f11",
+          "7fd0",
+          "d1b7",
+          "6110",
+          "2118",
+          "8b17",
+          "d0b6",
+          "400b",
+          "2f52",
+          "2008",
+          "8d07"
+        ]
+      },
+      "__jo_work_start": {
+        "address": "06090000",
+        "bytes": 0
+      },
+      "__jo_work_end": {
+        "address": "06099dcc",
+        "bytes": 0
+      },
+      "_fuse_native_routines.lto_priv.228": {
+        "address": "060372c0",
+        "bytes": 36088,
+        "initial_words": [
+          "2f86",
+          "2f96",
+          "2fa6",
+          "2fb6",
+          "2fc6",
+          "2fd6",
+          "2fe6",
+          "d110",
+          "4f22",
+          "6110",
+          "2118",
+          "8d10",
+          "7ff4",
+          "d10e",
+          "6110",
+          "2118",
+          "8d0c",
+          "e000",
+          "d10c",
+          "6110",
+          "2118",
+          "8901",
+          "a116",
+          "0009"
+        ]
+      },
+      "_board_fuse_step.lto_priv.172": {
+        "address": "0601c8d4",
+        "bytes": 1076,
+        "initial_words": [
+          "2f86",
+          "d87b",
+          "d17b",
+          "5780",
+          "3716",
+          "8d67",
+          "4f22",
+          "d27a",
+          "6173",
+          "4119",
+          "6013",
+          "6173",
+          "022c",
+          "4109",
+          "e30f",
+          "4109",
+          "2139",
+          "632c",
+          "d275",
+          "4308",
+          "4308",
+          "6013",
+          "323c",
+          "e10f"
+        ]
+      },
+      "_end": {
+        "address": "0608f1bc",
+        "bytes": 0
+      },
+      "_fuse_native_sprite_driver.lto_priv.232": {
+        "address": "060359b8",
+        "bytes": 760,
+        "initial_words": [
+          "2f86",
+          "2f96",
+          "2fa6",
+          "2fb6",
+          "2fc6",
+          "dc61",
+          "91b2",
+          "58c0",
+          "3810",
+          "8f02",
+          "4f22",
+          "a0d4",
+          "e902",
+          "3816",
+          "8901",
+          "a086",
+          "71f2",
+          "91a8",
+          "3810",
+          "8f02",
+          "3816",
+          "a0c7",
+          "e903",
+          "8974"
+        ]
+      }
+    }
+  },
+  "sprite-pins-integrated": {
+    "path": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-sprite-pins-integrated/build/CNINJA_R14.elf",
+    "sha256": "b3738bbe6b5970b920d18ee32fcf81c55cd1a7d2c7d0fabec50ce2f9d94d61c9",
+    "sections": {
+      ".text": {
+        "address": "06004060",
+        "bytes": 268612
+      },
+      ".rodata": {
+        "address": "060459c0",
+        "bytes": 25408
+      },
+      ".data": {
+        "address": "0604bd00",
+        "bytes": 1628
+      },
+      ".bss": {
+        "address": "0604c360",
+        "bytes": 274396
+      },
+      "JO_WORK": {
+        "address": "06090000",
+        "bytes": 40396
+      }
+    },
+    "symbols": {
+      "_native_hot_run": {
+        "address": "06017ad0",
+        "bytes": 3908,
+        "initial_words": [
+          "2f86",
+          "2f96",
+          "2fa6",
+          "2fb6",
+          "2fc6",
+          "6c43",
+          "d9b9",
+          "2fd6",
+          "589d",
+          "2fe6",
+          "4815",
+          "4f22",
+          "dab7",
+          "8f11",
+          "7fd0",
+          "d1b7",
+          "6110",
+          "2118",
+          "8b17",
+          "d0b6",
+          "400b",
+          "2f52",
+          "2008",
+          "8d07"
+        ]
+      },
+      "_fuse_native_sprite_chain": {
+        "address": "06018a14",
+        "bytes": 336,
+        "initial_words": [
+          "2f86",
+          "2f96",
+          "2fa6",
+          "ea00",
+          "2fb6",
+          "2fc6",
+          "db48",
+          "2fd6",
+          "2fe6",
+          "57b0",
+          "9980",
+          "9880",
+          "9e80",
+          "9d80",
+          "9c80",
+          "4f22",
+          "3790",
+          "8d45",
+          "3796",
+          "8f57",
+          "3780",
+          "8d60",
+          "3786",
+          "8f39"
+        ]
+      },
+      "__jo_work_start": {
+        "address": "06090000",
+        "bytes": 0
+      },
+      "__jo_work_end": {
+        "address": "06099dcc",
+        "bytes": 0
+      },
+      "_fuse_native_routines.lto_priv.228": {
+        "address": "06037408",
+        "bytes": 36088,
+        "initial_words": [
+          "2f86",
+          "2f96",
+          "2fa6",
+          "2fb6",
+          "2fc6",
+          "2fd6",
+          "2fe6",
+          "d110",
+          "4f22",
+          "6110",
+          "2118",
+          "8d10",
+          "7ff4",
+          "d10e",
+          "6110",
+          "2118",
+          "8d0c",
+          "e000",
+          "d10c",
+          "6110",
+          "2118",
+          "8901",
+          "a116",
+          "0009"
+        ]
+      },
+      "_board_fuse_step.lto_priv.172": {
+        "address": "0601ca24",
+        "bytes": 1068,
+        "initial_words": [
+          "2f86",
+          "d85c",
+          "d15c",
+          "5780",
+          "3716",
+          "8d39",
+          "4f22",
+          "d25b",
+          "6173",
+          "4119",
+          "6013",
+          "6173",
+          "022c",
+          "4109",
+          "e30f",
+          "4109",
+          "2139",
+          "632c",
+          "d256",
+          "4308",
+          "4308",
+          "6013",
+          "323c",
+          "e10f"
+        ]
+      },
+      "_end": {
+        "address": "0608f33c",
+        "bytes": 0
+      },
+      "_fuse_native_sprite_driver.lto_priv.238": {
+        "address": "06035b00",
+        "bytes": 760,
+        "initial_words": [
+          "2f86",
+          "2f96",
+          "2fa6",
+          "2fb6",
+          "2fc6",
+          "dc61",
+          "91b2",
+          "58c0",
+          "3810",
+          "8f02",
+          "4f22",
+          "a0d4",
+          "e902",
+          "3816",
+          "8901",
+          "a086",
+          "71f2",
+          "91a8",
+          "3810",
+          "8f02",
+          "3816",
+          "a0c7",
+          "e903",
+          "8974"
+        ]
+      }
+    }
+  }
+}

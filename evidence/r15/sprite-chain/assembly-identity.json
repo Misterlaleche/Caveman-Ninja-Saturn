@@ -1,0 +1,12 @@
+[
+  {
+    "stage": "candidate",
+    "elf_sha256": "18cb17a81fda9a60155a3d1817d32ebe3a88291f16f36242ba401eb6309dc03b",
+    "baseline_receipt": "/workspace/scratch/2e50c771c446/host_tools/r15-windows-palette-integrated/build/build_receipt.json",
+    "byte_identical_to_executed_baseline": false,
+    "source_sha256": {
+      "src/board.c": "7888d6c126b9354d2c9d9906d502ee4b73db92ba509268600a4d3f33d0a0e8ca",
+      "src/native_sprite_chain.inc": "6df35d88b65318bdf745a8a9f2082f330391a862dc9c304a90dcf4b984c1a506"
+    }
+  }
+]

@@ -417,6 +417,17 @@ bool assets_view_reuse_backgrounds(unsigned int tag)
     for (unsigned int word = 0; word < sizeof(source->backgrounds) / sizeof(source->backgrounds[0]); ++word) {
         uint32_t bits = source->backgrounds[word];
         destination->backgrounds[word] |= bits;
+        /* Full valid words visit the same 32 pins in ascending order without
+           repeatedly finding their next bit. Keep the final partial word on
+           the original path, including any unusual top-bit metadata. */
+        if (bits == UINT32_MAX && word < CN_ASSETS_BG_SLOTS / 32u) {
+            CacheEntry *entry = &cache[word * 32u], *end = entry + 32;
+            do {
+                entry->pins |= (unsigned char)pin;
+                ++entry;
+            } while (entry != end);
+            continue;
+        }
         while (bits) {
             unsigned int slot = word * 32u + first_pin(bits);
             cache[slot].pins |= (unsigned char)pin;

@@ -1,0 +1,10 @@
+{
+  "kind": "static source review only",
+  "reviewer": "root",
+  "production_sha256": {
+    "src/board.c": "7888d6c126b9354d2c9d9906d502ee4b73db92ba509268600a4d3f33d0a0e8ca",
+    "src/native_sprite_chain.inc": "6df35d88b65318bdf745a8a9f2082f330391a862dc9c304a90dcf4b984c1a506"
+  },
+  "verdict": "no blocking issue",
+  "scope": "Confirmed kernel/title entry disjointness, exact driver and three bulk priorities, retained live guards and independent gates, first-decline and refused-suffix fallback/IRQ semantics, original counters. Reviewer did not rerun fixtures or native benchmarks."
+}

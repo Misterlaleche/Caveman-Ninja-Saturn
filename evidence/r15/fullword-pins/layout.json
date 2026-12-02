@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "elf_sha256": "9c76c07d059d46846c5287541fe7440eec1253dd560d5282d7ed9ab1a00e96a0",
+    "text": 293676,
+    "data": 1628,
+    "bss": 314792,
+    "frame_local_stack_bytes": 264,
+    "symbol_sizes": {
+      "_active_pins": 440,
+      "_cache": 14076,
+      "_cache_views": 1072,
+      "_demand": 4096,
+      "_frame": 14476,
+      "_pinned_counts": 8
+    }
+  },
+  "candidate": {
+    "elf_sha256": "a29d4486cd131e9c30693cccbdd5ccc8602ca0d145a171af7cb6a8eb765d6951",
+    "text": 293780,
+    "data": 1628,
+    "bss": 314760,
+    "frame_local_stack_bytes": 264,
+    "symbol_sizes": {
+      "_active_pins": 440,
+      "_cache": 14076,
+      "_cache_views": 1072,
+      "_demand": 4096,
+      "_frame": 14584,
+      "_pinned_counts": 8
+    }
+  }
+}

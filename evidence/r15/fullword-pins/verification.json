@@ -1,0 +1,54 @@
+{
+  "base_commit": "2f1e6b377479ac601d1cbddf447ee55d2efc4466",
+  "production_scope": [
+    "src/assets.c"
+  ],
+  "source_sha256": {
+    "src/assets.c": "c76fc2f910b28461834c6bed7f4ffb1a3931a478f0efdc81e6e551d9093f3b3c",
+    "tests/assets_pin_harness.c": "df07db14de339e19843a7726eec63273adc4f43ae51d93c79824ae721d841cc0",
+    "tests/test_graphics_stream.py": "19fe1ceb471fcaf1620dbd3e65aa93e60aa32b4542eecd83bc7a28fb79f3d26f"
+  },
+  "red": "One focused activity test failed only at 32 != 0 searches; exact pins/bitmap/counters/IO checks had already passed. Production source was unchanged.",
+  "graphics_tests": {
+    "baseline_count": 53,
+    "added": 3,
+    "executed": 56,
+    "failures": 0
+  },
+  "parity": {
+    "passed": true,
+    "ticks": 1200,
+    "bytes_compared": 1331191440,
+    "display_lag": 2
+  },
+  "dense_loop": {
+    "instructions_per_pin": 6,
+    "instructions": [
+      "mov.b\t@r1,r2",
+      "dt\tr3",
+      "or\tr7,r2",
+      "mov.b\tr2,@r1",
+      "bf.s\t.L3812",
+      "add\t#4,r1"
+    ],
+    "instructions_per_full_word": 192,
+    "baseline_corresponding_pin_paths_per_full_word": 1232,
+    "caveat": "Actual emitted instructions, excluding word setup/guards; not clock cycles or elapsed-time proof."
+  },
+  "storage": {
+    "added_named_static_storage": 0,
+    "data_bytes": 1628,
+    "data_delta": 0,
+    "whole_elf_bss_delta": -32,
+    "bss_delta_reason": "Alignment padding; named cache/view/pin/demand objects have unchanged extents.",
+    "text_delta": 104,
+    "frame_local_stack_bytes": 264,
+    "frame_local_stack_delta": 0
+  },
+  "review": {
+    "reviewer": "root",
+    "scope": "Exact 11-line production diff and design, static only",
+    "finding": "No blocker; guard excludes word63, typed ordered byte writes and preflight source guards preserved, no new active-count transition."
+  },
+  "native_status": "Pending root-owned isolated full-audio native A/B; no disc or emulation performed for this stage."
+}

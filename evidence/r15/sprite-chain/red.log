@@ -1,0 +1,10 @@
+ACTIVITY missing pc=3172 budget=128 old_calls=3 candidate_calls=3 (complete states and counters match)
+ACTIVITY missing pc=3172 budget=160 old_calls=5 candidate_calls=5 (complete states and counters match)
+ACTIVITY missing pc=3172 budget=192 old_calls=6 candidate_calls=6 (complete states and counters match)
+ACTIVITY missing pc=3172 budget=224 old_calls=9 candidate_calls=9 (complete states and counters match)
+ACTIVITY missing pc=3172 budget=256 old_calls=10 candidate_calls=10 (complete states and counters match)
+ACTIVITY missing pc=3172 budget=288 old_calls=10 candidate_calls=10 (complete states and counters match)
+ACTIVITY missing pc=3172 budget=320 old_calls=10 candidate_calls=10 (complete states and counters match)
+ACTIVITY missing pc=3172 budget=352 old_calls=10 candidate_calls=10 (complete states and counters match)
+FAIL complete states/counters match, but bounded chaining activity is absent
+Sprite chain: 116870 complete-state triple comparisons; old outer calls=896394 candidate=896394 removed=0 activity_failures=20; all original family counters identical

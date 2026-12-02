@@ -1,0 +1,14 @@
+test_full_background_word_reuses_pins_without_bit_searches (test_graphics_stream.GraphicsStreamTests.test_full_background_word_reuses_pins_without_bit_searches) ... FAIL
+
+======================================================================
+FAIL: test_full_background_word_reuses_pins_without_bit_searches (test_graphics_stream.GraphicsStreamTests.test_full_background_word_reuses_pins_without_bit_searches)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2e50c771c446/caveman-r15-fullword-pins/tests/test_graphics_stream.py", line 173, in test_full_background_word_reuses_pins_without_bit_searches
+    self.assertEqual(self.native.cn_asset_test_pin_searches(), 0)
+AssertionError: 32 != 0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.324s
+
+FAILED (failures=1)

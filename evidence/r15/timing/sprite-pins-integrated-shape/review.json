@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "exact_executed_elf_sha256": "b3738bbe6b5970b920d18ee32fcf81c55cd1a7d2c7d0fabec50ce2f9d94d61c9",
+  "source_revision": "0ec4a7e3737d38773a3ca2909affbdda1f439bc5",
+  "basis": "Original executed objects relinked with save-temps; ELF byte-identical. Root inspected actual emitted prologues and dense pin loop.",
+  "selector": {
+    "bytes": 1068,
+    "saved_gprs": [
+      "r8"
+    ],
+    "saved_pr": true,
+    "local_stack_bytes": 0,
+    "historical_1024_byte_gate": "FAIL",
+    "accepted_existing_exception": "44 bytes over historical gate; 8 bytes smaller than prior adopted selector1076; no new frame/save penalty."
+  },
+  "sprite_chain": {
+    "bytes": 336,
+    "saved_gprs": [
+      "r8",
+      "r9",
+      "r10",
+      "r11",
+      "r12",
+      "r13",
+      "r14"
+    ],
+    "saved_pr": true,
+    "local_stack_bytes": 0
+  },
+  "hot_runner": {
+    "bytes": 3908,
+    "local_stack_bytes": 48
+  },
+  "frame_local_bytes": 264,
+  "dense_pin_loop": {
+    "instructions_per_pin": 6,
+    "instructions": [
+      "mov.b",
+      "dt",
+      "or",
+      "mov.b",
+      "bf.s",
+      "add #4"
+    ],
+    "uses_typed_byte_access": true,
+    "calls_or_spills_inside": false,
+    "requires_word_le_62": true
+  },
+  "section_delta_vs_palette": {
+    ".text": 432,
+    ".rodata": 0,
+    ".data": 0,
+    ".bss": 0,
+    "JO_WORK": 0
+  },
+  "jo_work_unchanged": true,
+  "scope": "Static shape/identity and memory, not a new timing run."
+}

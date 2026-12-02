@@ -475,6 +475,9 @@ void board_set_native_bodies(int enabled)
 #else
 static inline int fuse_native_hot_control(void){return 0;}
 #endif
+#if CN_NATIVE_ROUTINES
+#include "native_sprite_chain.inc"
+#endif
 static int board_fuse_step(M68kCpu *unused)
 {
     (void)unused;
@@ -482,6 +485,12 @@ static int board_fuse_step(M68kCpu *unused)
     if(!native_dispatch_entry(cpu.pc) && !native_sort_tail_entry(cpu.pc))goto hot_fallback;
 #else
     if(!native_dispatch_entry(cpu.pc))goto hot_fallback;
+#endif
+#if CN_NATIVE_ROUTINES
+    if(cpu.pc-0x3118u<0x2e8u){
+        if(fuse_native_sprite_chain())return 1;
+        goto hot_fallback;
+    }
 #endif
     /* One small selector rejects ordinary PCs before any kernel guards.
      * R10 completes polls; the existing bulk fusions keep priority over
@@ -499,7 +508,6 @@ static int board_fuse_step(M68kCpu *unused)
 #if CN_NATIVE_ROUTINES
     if(fuse_native_kernels())return 1;
     if(cpu.pc-0x225bau<0xf8u && fuse_native_title_wait())return 1;
-    if(cpu.pc-0x313cu<0x246u && fuse_native_sprite_driver())return 1;
 #endif
 #if CN_FAST_POLLS
     if(cpu.pc==0x1148u || cpu.pc==0x115cu){
@@ -519,7 +527,7 @@ static int board_fuse_step(M68kCpu *unused)
     if(cpu.pc-0x25d24u<=0x50u && fuse_native_sort_tail())return 1;
 #endif
 #if CN_NATIVE_ROUTINES
-    if(cpu.pc-0x3118u<0x2e8u || cpu.pc-0x25d0cu<0x6cu){
+    if(cpu.pc-0x25d0cu<0x6cu){
         if(fuse_native_routines())return 1;
     }else if(fuse_native_functions())return 1;
 #endif

@@ -58,13 +58,17 @@ class GraphicsStreamTests(unittest.TestCase):
             f"r15_demand_clear_bytes += sizeof({match[2]}); }}", source)
         if not count:
             raise AssertionError("demand clear instrumentation found no assignments")
+        pin_search = "static unsigned int first_pin(uint32_t bits)\n{"
+        if source.count(pin_search) != 1:
+            raise AssertionError("pin-search instrumentation requires one exact function")
+        source = source.replace(pin_search, pin_search + "\n    ++r15_pin_searches;")
         generated = work / "counted_assets.c"
-        generated.write_text("static unsigned r15_demand_clear_stores, r15_demand_clear_bytes;\n" + source)
+        generated.write_text("static unsigned r15_demand_clear_stores, r15_demand_clear_bytes, r15_pin_searches;\n" + source)
         harness = work / "counted_pin_harness.c"
         harness.write_text((ROOT / "tests/assets_pin_harness.c").read_text().replace(
             '#include "../src/assets.c"', f'#include "{generated}"'))
         built = subprocess.run(["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
-                                "-DCN_R15_DEMAND_PROFILE=1",
+                                "-DCN_R15_DEMAND_PROFILE=1", "-DCN_R15_PIN_PROFILE=1",
                                 "-shared", "-fPIC", "-I", str(ROOT / "src"),
                                 str(harness), "-o", str(path)],
                                capture_output=True, text=True)
@@ -90,6 +94,11 @@ class GraphicsStreamTests(unittest.TestCase):
         cls.native.assets_stream_stats.restype = ctypes.POINTER(StreamStats)
         cls.native.cn_asset_test_demand_data.restype = ctypes.c_void_p
         cls.native.cn_asset_test_page_data.restype = ctypes.c_void_p
+        cls.native.cn_asset_test_cache_data.restype = ctypes.c_void_p
+        cls.native.cn_asset_test_active_pins_data.restype = ctypes.c_void_p
+        cls.native.cn_asset_test_background_data.argtypes = (ctypes.c_uint,)
+        cls.native.cn_asset_test_background_data.restype = ctypes.c_void_p
+        cls.native.cn_asset_test_set_last_background_word.argtypes = (ctypes.c_uint, ctypes.c_uint32)
 
     def setUp(self):
         self.native.cn_asset_test_reset_checks()
@@ -136,6 +145,85 @@ class GraphicsStreamTests(unittest.TestCase):
         reuse.restype = ctypes.c_bool
         return reuse(tag)
 
+    def pin_state(self, view):
+        return (ctypes.string_at(self.native.cn_asset_test_cache_data(), 3519 * 4),
+                ctypes.string_at(self.native.cn_asset_test_active_pins_data(), 110 * 4),
+                ctypes.string_at(self.native.cn_asset_test_background_data(view), 64 * 4),
+                self.native.cn_asset_test_pin_count())
+
+    def test_full_background_word_reuses_pins_without_bit_searches(self):
+        self.assertTrue(self.begin(0, [(1, code) for code in range(32)]))
+        self.assertTrue(self.native.assets_view_begin(1))
+        before = self.pin_state(1)
+        reads, uploads = len(self.reads), dict(self.uploads)
+        stats = bytes(self.native.assets_stream_stats().contents)
+        self.native.cn_asset_test_reset_pin_searches()
+        self.assertTrue(self.reuse_backgrounds(0))
+        after = self.pin_state(1)
+        expected = bytearray(before[0])
+        for slot in range(32):
+            expected[slot * 4 + 3] |= 2
+        self.assertEqual(after[0], expected)
+        self.assertEqual(after[1], before[1])
+        self.assertEqual(after[2], struct.pack("=64I", 0xffffffff, *([0] * 63)))
+        self.assertEqual(after[3], before[3])
+        self.assertEqual(bytes(self.native.assets_stream_stats().contents), stats)
+        self.assertEqual((len(self.reads), self.uploads), (reads, uploads))
+        # Work RED: the original loop searches all 32 bits despite exact pins.
+        self.assertEqual(self.native.cn_asset_test_pin_searches(), 0)
+
+    def test_mixed_full_partial_and_highest_full_words_preserve_union_and_membership(self):
+        self.assertTrue(self.begin(0, [(1, code) for code in range(2047)]))
+        chosen = [1, 5, 31, *range(32, 64), *range(1984, 2016), 2016, 2032, 2046]
+        self.assertTrue(self.begin(1, [(1, code) for code in chosen] + [(3, 0)]))
+        self.assertTrue(self.native.assets_view_presented(1))
+        self.assertTrue(self.native.assets_view_begin(2))
+        self.assertTrue(self.native.assets_require(1, 80))  # Existing destination bit survives.
+        before = self.pin_state(2)
+        source = ctypes.string_at(self.native.cn_asset_test_background_data(1), 256)
+        demand = ctypes.string_at(self.native.cn_asset_test_demand_data(), 4096)
+        stats = bytes(self.native.assets_stream_stats().contents)
+        reads, uploads = len(self.reads), dict(self.uploads)
+        self.native.cn_asset_test_reset_pin_searches()
+        self.assertTrue(self.reuse_backgrounds(1))
+        after = self.pin_state(2)
+        expected = bytearray(before[0])
+        for slot in chosen:
+            self.assertEqual(self.native.assets_slot(1, slot), slot)
+            expected[slot * 4 + 3] |= 4
+        self.assertEqual(after[0], expected)
+        self.assertEqual(after[1], before[1])
+        self.assertEqual(after[2], bytes(a | b for a, b in zip(before[2], source)))
+        self.assertEqual(after[3], before[3])
+        self.assertEqual(self.native.cn_asset_test_pin_at(2047), 2)  # Sprite pin is not inherited.
+        self.assertEqual(ctypes.string_at(self.native.cn_asset_test_demand_data(), 4096), demand)
+        self.assertEqual(bytes(self.native.assets_stream_stats().contents), stats)
+        self.assertEqual((len(self.reads), self.uploads), (reads, uploads))
+        self.assertEqual(self.native.cn_asset_test_pin_searches(), 6)  # Two three-bit partial words.
+
+    def test_last_background_word_always_uses_original_sparse_path(self):
+        self.assertTrue(self.begin(0, [(1, code) for code in range(2047)] + [(3, 0)]))
+        self.assertTrue(self.native.assets_view_begin(1))
+        self.native.cn_asset_test_reset_pin_searches()
+        self.assertTrue(self.reuse_backgrounds(0))
+        self.assertEqual(self.native.cn_asset_test_pin_searches(), 31)
+        self.assertEqual([self.native.cn_asset_test_pin_at(i) for i in range(2047)], [3] * 2047)
+        self.assertEqual(self.native.cn_asset_test_pin_at(2047), 1)
+        before = self.pin_state(1)
+        # Deliberately malformed source metadata: preserve the old final-word
+        # behavior, rather than silently introducing a new sanitizer policy.
+        # The first sprite was already pinned, so active membership is valid.
+        self.native.cn_asset_test_set_last_background_word(0, 0xffffffff)
+        self.native.cn_asset_test_reset_pin_searches()
+        self.assertTrue(self.reuse_backgrounds(0))
+        self.assertEqual(self.native.cn_asset_test_pin_searches(), 32)
+        after = self.pin_state(1)
+        expected = bytearray(before[0]); expected[2047 * 4 + 3] |= 2
+        self.assertEqual(after[0], expected)
+        self.assertEqual(after[1], before[1])
+        self.assertEqual(after[2], before[2][:-4] + struct.pack("=I", 0xffffffff))
+        self.assertEqual(after[3], before[3])
+
     def test_reused_background_pins_survive_retirement_and_cache_pressure(self):
         self.assertTrue(self.begin(0, [(1, code) for code in range(2047)]))
         self.assertTrue(self.native.assets_view_begin(1))
@@ -154,9 +242,13 @@ class GraphicsStreamTests(unittest.TestCase):
         self.assertEqual(self.native.cn_asset_test_pin_at(0), 2)
         self.assertTrue(self.native.assets_view_begin(3))
         before = self.native.cn_asset_test_pin_count()
+        state = self.pin_state(3)
+        self.native.cn_asset_test_reset_pin_searches()
         self.assertFalse(self.reuse_backgrounds(0))  # Retired source.
         self.assertFalse(self.reuse_backgrounds(2))  # Incomplete source.
         self.assertFalse(self.reuse_backgrounds(3))  # Cannot copy the building view to itself.
+        self.assertEqual(self.native.cn_asset_test_pin_searches(), 0)
+        self.assertEqual(self.pin_state(3), state)
         self.assertEqual(self.native.cn_asset_test_pin_count(), before)
         self.assertEqual(self.native.assets_stream_stats().contents.lifetime_errors, 0)
         self.assertTrue(self.native.assets_require(1, 9))
@@ -171,7 +263,11 @@ class GraphicsStreamTests(unittest.TestCase):
         self.fail_read = 2048 + 4096 * 32
         self.assertFalse(self.begin(0, [(1, 5)]))
         self.assertTrue(self.native.assets_view_begin(1))
+        state = self.pin_state(1)
+        self.native.cn_asset_test_reset_pin_searches()
         self.assertFalse(self.reuse_backgrounds(0))
+        self.assertEqual(self.native.cn_asset_test_pin_searches(), 0)
+        self.assertEqual(self.pin_state(1), state)
         self.assertEqual(self.native.cn_asset_test_pin_count(), 0)
         self.fail_read = None
         self.assertTrue(self.native.assets_require(1, 5))

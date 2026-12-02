@@ -1,0 +1,38 @@
+{
+  "status": "HOST_AND_SH2_GATES_PASSED_NATIVE_PENDING_ROOT",
+  "production_sha256": {
+    "src/board.c": "7888d6c126b9354d2c9d9906d502ee4b73db92ba509268600a4d3f33d0a0e8ca",
+    "src/native_sprite_chain.inc": "6df35d88b65318bdf745a8a9f2082f330391a862dc9c304a90dcf4b984c1a506"
+  },
+  "red": {
+    "complete_state_cases": 116870,
+    "activity_failures": 20,
+    "states_and_old_counters_equal": true
+  },
+  "green": {
+    "complete_state_cases": 116880,
+    "activity_failures": 0,
+    "old_outer_calls": 897765,
+    "new_outer_calls": 794139,
+    "removed": 103626
+  },
+  "alternate_builds": {
+    "B0R1": 116880,
+    "B1R0": 116880
+  },
+  "focused_regressions": {
+    "sprite_driver_cases": 18423,
+    "native_routine_cases": 84912,
+    "exact_dispatch_table_tests": 3
+  },
+  "canonical_files_equal": 23,
+  "actual_gameplay_crossings_removed": 132610,
+  "native_performance_claim": false,
+  "native_measurement_owner": "root",
+  "worktree_base": "2f1e6b377479ac601d1cbddf447ee55d2efc4466",
+  "notes": [
+    "Production source is frozen for private native A/B.",
+    "Initial harness membership assertion compared a bit mask to literal1; it was corrected to boolean before the meaningful RED. No production code existed at that point.",
+    "Zero stack-pointer coverage was added after RED, increasing116870 cases to116880. All existing20 activity cases stayed unchanged."
+  ]
+}
